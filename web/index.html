@@ -78,6 +78,14 @@
               </label>
             </div>
           </fieldset>
+          <label class="shuffle-option">
+            <input type="checkbox" id="shuffle">
+            <span>Xáo trộn câu hỏi</span>
+          </label>
+          <label class="shuffle-option">
+            <input type="checkbox" id="shuffle-choices">
+            <span>Xáo trộn phương án</span>
+          </label>
         </section>
         <section class="panel progress-panel">
           <h2><svg class="icon heading-icon" aria-hidden="true"><use href="#i-chart"></use></svg>Tiến độ</h2>
@@ -99,7 +107,7 @@
             </div>
             <h2 id="question" tabindex="-1"></h2>
             <p id="question-warning" class="feedback" hidden></p>
-            <p class="question-instruction">Chọn một phương án.</p>
+            <p class="question-instruction">Chọn một phương án. <span id="choice-order-note" hidden>Câu này giữ thứ tự phương án gốc vì có tham chiếu trong đề hoặc giải thích.</span></p>
             <div id="choices" class="choices" role="group" aria-labelledby="question"></div>
             <div id="feedback" aria-live="polite" aria-atomic="true"></div>
           </div>
@@ -134,7 +142,8 @@
   </dialog>
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <div class="dialog-heading"><h2 id="reset-title">Làm lại lượt ôn?</h2></div>
-    <p>Tiến độ của phạm vi và chế độ đang chọn sẽ được đặt về đầu.</p>
+    <p>Tiến độ của lượt ôn đang mở sẽ được đặt về đầu.</p>
+    <p id="reshuffle-note" hidden></p>
     <form method="dialog" class="dialog-actions">
       <button class="button button-secondary" type="submit" value="cancel" autofocus>Quay lại</button>
       <button class="button button-primary" type="submit" value="reset">Làm lại</button>

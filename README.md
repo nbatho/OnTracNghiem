@@ -9,6 +9,7 @@ Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4
 - **Luyện tập tự do.** Web chấm ngay khi chọn. Bạn có thể sang câu kế tiếp sau khi trả lời.
 - **Đúng mới qua.** Khi chọn sai, phần giải thích hiện dưới các lựa chọn. Chọn lại đúng để mở nút **Câu tiếp theo**.
 - Chọn toàn bộ ngân hàng, một bộ đề từ Chương 2 đến Chương 6 hoặc bộ **LMS** gồm 95 câu theo đúng bản người dùng gửi. Tiến độ của từng phạm vi và chế độ được lưu trong trình duyệt.
+- Bật **Xáo trộn câu hỏi** hoặc **Xáo trộn phương án** để đổi thứ tự trong phạm vi đang chọn. Các câu có tham chiếu đến phương án khác theo chữ cái hoặc vị trí giữ thứ tự gốc. Mỗi tổ hợp tùy chọn có tiến độ riêng, giữ thứ tự khi tải lại trang và xáo lại khi bấm **Làm lại lượt ôn**.
 - Ba câu chưa có đáp án chấm được trong ngân hàng chung vẫn xem được trong mục **Ngân hàng câu hỏi**. Ở bộ LMS, câu về vai trò của văn hóa được chấm theo khóa của bản LMS và có ghi chú ngay dưới câu hỏi.
 
 ### Triển khai lên Vercel

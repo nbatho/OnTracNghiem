@@ -1,5 +1,7 @@
 const byId = id => document.getElementById(id);
 const scopeInput = byId('scope');
+const shuffleInput = byId('shuffle');
+const shuffleChoicesInput = byId('shuffle-choices');
 const modes = Array.from(document.querySelectorAll('input[name="mode"]'));
 const choices = byId('choices');
 const feedback = byId('feedback');
@@ -28,10 +30,18 @@ function readProgress() {
   return { sessions: {} };
 }
 
+function sessionKey() {
+  const questionOrder = shuffleInput.checked ? ':shuffled' : '';
+  const choiceOrder = shuffleChoicesInput.checked ? ':choices' : '';
+  return `${scope}:${mode}${questionOrder}${choiceOrder}`;
+}
+
 function saveProgress() {
   saved.scope = scope;
   saved.mode = mode;
-  saved.sessions[`${scope}:${mode}`] = session;
+  saved.shuffle = shuffleInput.checked;
+  saved.shuffleChoices = shuffleChoicesInput.checked;
+  saved.sessions[sessionKey()] = session;
   try {
     localStorage.setItem(storageKey, JSON.stringify(saved));
   } catch {
@@ -60,11 +70,63 @@ function complete(question, response) {
   return Boolean(response) && (mode === 'free' || response.choice === question.answer);
 }
 
+function shuffleItems(items) {
+  for (let index = items.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [items[index], items[randomIndex]] = [items[randomIndex], items[index]];
+  }
+  return items;
+}
+
+function shuffledQuestions(list, order) {
+  const remaining = new Map(list.map(question => [question.id, question]));
+  const restored = [];
+  if (Array.isArray(order)) {
+    for (const id of order) {
+      if (!remaining.has(id)) continue;
+      restored.push(remaining.get(id));
+      remaining.delete(id);
+    }
+  }
+
+  return restored.concat(shuffleItems([...remaining.values()]));
+}
+
+const labelReference = /(?:đáp án|phương án|lựa chọn|key(?: đề)?|chữ|chọn|tô)\s+(?:là\s+)?[A-D](?![\p{L}\p{N}])/iu;
+const labelList = /(?<![\p{L}\p{N}])[A-D]\s*(?:[,;/+&]|và|hay|hoặc)\s*[A-D](?![\p{L}\p{N}])/iu;
+const positionReference = /(?:đáp án|phương án|lựa chọn|ý)\s+(?:(?:ở|nêu|bên)\s+)?(?:trên|dưới|(?:đầu|cuối)\b|thứ\s+(?:nhất|hai|ba|tư|\d))/iu;
+const combinedChoice = /^(?:tất cả|cả\s+(?:hai|ba|bốn|[2-4]))(?:\s+(?:các\s+)?(?:đáp án|phương án|lựa chọn|ý)|.*\btrên\b)|^tất cả[.!]?$/iu;
+
+function canShuffleChoices(question) {
+  const texts = [question.text, question.explanation, ...question.choices.map(choice => choice.text)];
+  return !texts.some(text => labelReference.test(text) || labelList.test(text) || positionReference.test(text))
+    && !question.choices.some(choice => combinedChoice.test(choice.text.trim()));
+}
+
+function shuffledChoiceOrders(previousOrders) {
+  const orders = {};
+  for (const question of questions) {
+    if (!canShuffleChoices(question)) continue;
+    const ids = question.choices.map(choice => choice.id);
+    const previous = previousOrders?.[question.id];
+    const valid = Array.isArray(previous) && previous.length === ids.length
+      && new Set(previous).size === ids.length && previous.every(id => ids.includes(id));
+    orders[question.id] = valid ? previous : shuffleItems(ids);
+  }
+  return orders;
+}
+
+function displayedChoices(question, order) {
+  const list = order ? order.map(id => question.choices.find(choice => choice.id === id)) : question.choices;
+  return list.map((choice, index) => ({ ...choice, label: question.choices[index].id }));
+}
+
 function startSession() {
   scope = scopeInput.value;
   mode = modes.find(input => input.checked).value;
-  questions = scopes.get(scope);
-  const previousSession = saved.sessions[`${scope}:${mode}`];
+  const previousSession = saved.sessions[sessionKey()];
+  const originalOrder = scopes.get(scope);
+  questions = shuffleInput.checked ? shuffledQuestions(originalOrder, previousSession?.order) : originalOrder;
   const responses = {};
   let firstIncomplete = questions.length;
 
@@ -87,6 +149,8 @@ function startSession() {
     responses,
     finished: firstIncomplete === questions.length && previousSession?.finished === true,
   };
+  if (shuffleInput.checked) session.order = questions.map(question => question.id);
+  if (shuffleChoicesInput.checked) session.choiceOrders = shuffledChoiceOrders(previousSession?.choiceOrders);
   saveProgress();
   render();
 }
@@ -103,14 +167,14 @@ function renderProgress() {
   byId('progress').max = questions.length;
   byId('progress').value = completed;
   byId('first-try').textContent = `${number.format(firstTry)} / ${number.format(attempted)}`;
-  byId('open-reset').disabled = attempted === 0;
+  byId('open-reset').disabled = attempted === 0 && !shuffleInput.checked && !shuffleChoicesInput.checked;
   byId('result-summary').textContent = `Bạn đã hoàn thành ${number.format(completed)} câu, trong đó ${number.format(firstTry)} câu đúng ngay lần đầu.`;
 }
 
-function renderChoices(question, response) {
+function renderChoices(question, response, options) {
   const locked = complete(question, response);
   const revealAnswer = response && (mode === 'free' || locked);
-  const buttons = question.choices.map(choice => {
+  const buttons = options.map(choice => {
     const selected = response?.choice === choice.id;
     const correct = revealAnswer && choice.id === question.answer;
     const wrong = selected && !correct;
@@ -119,11 +183,11 @@ function renderChoices(question, response) {
     button.dataset.choice = choice.id;
     button.setAttribute('aria-pressed', String(selected));
     button.setAttribute('aria-disabled', String(locked));
-    button.append(element('span', 'choice-letter', choice.id), element('span', '', choice.text));
+    button.append(element('span', 'choice-letter', choice.label), element('span', '', choice.text));
     if (correct || wrong) {
       button.classList.add(correct ? 'is-correct' : 'is-wrong');
       const answerLabel = question.warning ? 'Đáp án theo khóa LMS' : 'Đáp án đúng';
-      button.setAttribute('aria-label', `${choice.id}. ${choice.text}. ${correct ? answerLabel : 'Đã chọn sai'}`);
+      button.setAttribute('aria-label', `${choice.label}. ${choice.text}. ${correct ? answerLabel : 'Đã chọn sai'}`);
       button.append(icon(correct ? 'check' : 'close'));
     }
     return button;
@@ -131,7 +195,7 @@ function renderChoices(question, response) {
   choices.replaceChildren(...buttons);
 }
 
-function renderFeedback(question, response) {
+function renderFeedback(question, response, options) {
   feedback.replaceChildren();
   if (!response) return;
 
@@ -140,10 +204,10 @@ function renderFeedback(question, response) {
   const correctLabel = question.warning ? 'Khớp khóa LMS' : 'Chính xác!';
   notice.append(element('strong', '', isCorrect ? correctLabel : 'Chưa chính xác'));
   if (!isCorrect || response.hadMistake || question.confidence === 'low' || question.warning) {
-    const answer = question.choices.find(choice => choice.id === question.answer);
     if (!isCorrect && mode === 'free') {
+      const answer = options.find(choice => choice.id === question.answer);
       const label = question.warning ? 'Đáp án theo khóa LMS là' : 'Đáp án đúng là';
-      notice.append(element('p', '', `${label} ${answer.id}. ${answer.text}`));
+      notice.append(element('p', '', `${label} ${answer.label}. ${answer.text}`));
     }
     notice.append(element('p', '', question.explanation));
     const source = [question.basis];
@@ -174,8 +238,11 @@ function render() {
   const warning = byId('question-warning');
   warning.textContent = question.warning ?? '';
   warning.hidden = !question.warning;
-  renderChoices(question, response);
-  renderFeedback(question, response);
+  const choiceOrder = session.choiceOrders?.[question.id];
+  const options = displayedChoices(question, choiceOrder);
+  byId('choice-order-note').hidden = !shuffleChoicesInput.checked || Boolean(choiceOrder);
+  renderChoices(question, response, options);
+  renderFeedback(question, response, options);
   previous.disabled = index === 0;
   next.disabled = !canAdvance;
   next.textContent = index === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
@@ -220,6 +287,8 @@ function initialize({ questions: graded, excluded, lms }) {
     scopeInput.add(new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id));
   }
   scopeInput.value = scopes.has(saved.scope) ? saved.scope : 'all';
+  shuffleInput.checked = saved.shuffle === true;
+  shuffleChoicesInput.checked = saved.shuffleChoices === true;
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
   byId('hero-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Bộ LMS riêng`;
   showBank(graded, excluded);
@@ -230,6 +299,8 @@ function initialize({ questions: graded, excluded, lms }) {
 }
 
 scopeInput.addEventListener('change', startSession);
+shuffleInput.addEventListener('change', startSession);
+shuffleChoicesInput.addEventListener('change', startSession);
 for (const input of modes) input.addEventListener('change', startSession);
 
 choices.addEventListener('click', event => {
@@ -270,13 +341,19 @@ byId('review').addEventListener('click', () => showQuestion(0));
 byId('open-bank').addEventListener('click', () => bankDialog.showModal());
 for (const id of ['open-reset', 'result-reset']) {
   byId(id).addEventListener('click', () => {
+    const note = byId('reshuffle-note');
+    const parts = [];
+    if (shuffleInput.checked) parts.push('câu hỏi');
+    if (shuffleChoicesInput.checked) parts.push('phương án');
+    note.hidden = parts.length === 0;
+    note.textContent = `Thứ tự ${parts.join(' và ')} sẽ được xáo lại.`;
     resetDialog.returnValue = '';
     resetDialog.showModal();
   });
 }
 resetDialog.addEventListener('close', () => {
   if (resetDialog.returnValue !== 'reset') return;
-  delete saved.sessions[`${scope}:${mode}`];
+  delete saved.sessions[sessionKey()];
   startSession();
   byId('question').focus();
 });
