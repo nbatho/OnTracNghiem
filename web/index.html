@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="Ôn trắc nghiệm môn Tư tưởng Hồ Chí Minh theo chương, bộ LMS hoặc toàn bộ ngân hàng, kèm giải thích khi trả lời sai.">
+  <title>Ôn trắc nghiệm · Tư tưởng Hồ Chí Minh</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V7m5 9V4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><img src="./icon.svg" alt="" width="40" height="40"><span>Ôn Trắc Nghiệm</span></div>
+      <button id="open-bank" class="bank-button" type="button" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+        <span>Ngân hàng câu hỏi</span>
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="subject">
+      <div class="hero-content">
+        <div class="hero-label"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Ôn tập theo bộ đề</div>
+        <h1 id="subject">Tư tưởng Hồ Chí Minh</h1>
+        <p id="hero-summary">Đang tải ngân hàng câu hỏi…</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <i class="spark spark-top"></i><i class="spark spark-bottom"></i>
+        <div class="paper paper-back"></div>
+        <div class="paper paper-front">
+          <div class="paper-title"></div>
+          <div class="paper-line"><span><svg class="icon"><use href="#i-check"></use></svg></span><b></b></div>
+          <div class="paper-line"><span></span><b></b></div>
+          <div class="paper-line"><span></span><b></b></div>
+        </div>
+      </div>
+    </section>
+
+    <p id="load-status" class="load-status" role="status">Đang tải câu hỏi…</p>
+    <noscript>Hãy bật JavaScript để làm bài ôn tập.</noscript>
+    <div id="study" class="study-layout" hidden>
+      <aside class="sidebar" aria-label="Cài đặt và tiến độ">
+        <section class="panel settings">
+          <h2><svg class="icon heading-icon" aria-hidden="true"><use href="#i-sliders"></use></svg>Cài đặt ôn tập</h2>
+          <label class="field-label" for="scope">Phạm vi</label>
+          <div class="select-wrap">
+            <select id="scope"></select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </div>
+          <fieldset>
+            <legend class="field-label">Chế độ luyện tập</legend>
+            <div class="mode-options">
+              <label class="mode-option">
+                <input type="radio" name="mode" value="free" checked>
+                <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+                <span><strong>Luyện tập tự do</strong><small>Chấm ngay, tiếp tục dù chọn sai</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="mode" value="strict">
+                <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+                <span><strong>Đúng mới qua</strong><small>Chọn đúng để mở câu tiếp theo</small></span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+        <section class="panel progress-panel">
+          <h2><svg class="icon heading-icon" aria-hidden="true"><use href="#i-chart"></use></svg>Tiến độ</h2>
+          <div class="progress-label"><span>Đã hoàn thành</span><strong id="progress-count"></strong></div>
+          <progress id="progress" value="0" max="1" aria-label="Số câu đã hoàn thành"></progress>
+          <div class="progress-label accuracy"><span>Đúng ngay lần đầu</span><strong id="first-try"></strong></div>
+          <button class="reset-button" id="open-reset" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>Làm lại lượt ôn
+          </button>
+        </section>
+      </aside>
+
+      <section id="quiz" class="panel quiz" aria-label="Câu hỏi ôn tập">
+        <div id="question-view">
+          <div class="quiz-content">
+            <div class="quiz-meta">
+              <span class="question-index" id="question-index"></span>
+              <span class="quiz-scope" id="quiz-scope"></span>
+            </div>
+            <h2 id="question" tabindex="-1"></h2>
+            <p id="question-warning" class="feedback" hidden></p>
+            <p class="question-instruction">Chọn một phương án.</p>
+            <div id="choices" class="choices" role="group" aria-labelledby="question"></div>
+            <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="quiz-footer">
+            <button class="button button-secondary" id="previous" type="button">Câu trước</button>
+            <p id="advance-hint"></p>
+            <button class="button button-primary" id="next" type="button" aria-describedby="advance-hint">Câu tiếp theo</button>
+          </div>
+        </div>
+        <div id="result-view" class="quiz-content result" hidden>
+          <span class="result-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <h2 id="result-title" tabindex="-1">Hoàn thành lượt ôn</h2>
+          <p id="result-summary"></p>
+          <div class="result-actions">
+            <button class="button button-secondary" id="review" type="button">Xem lại các câu</button>
+            <button class="button button-primary" id="result-reset" type="button">Làm lại lượt ôn</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="site-footer">Tư tưởng Hồ Chí Minh <span aria-hidden="true">·</span> Tiến độ được lưu trên trình duyệt này.</footer>
+  </main>
+
+  <dialog id="bank-dialog" aria-labelledby="bank-title">
+    <div class="dialog-heading">
+      <h2 id="bank-title">Ngân hàng câu hỏi</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
+    </div>
+    <p id="bank-summary"></p>
+    <p>Phạm vi từng chương dựa trên bộ đề của chương đó. Ngân hàng đầy đủ có thêm câu từ LMS và GradePTIT, đã gộp các câu trùng. Phạm vi LMS dùng thứ tự và khóa đáp án của bản LMS riêng.</p>
+    <div id="excluded"></div>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-heading"><h2 id="reset-title">Làm lại lượt ôn?</h2></div>
+    <p>Tiến độ của phạm vi và chế độ đang chọn sẽ được đặt về đầu.</p>
+    <form method="dialog" class="dialog-actions">
+      <button class="button button-secondary" type="submit" value="cancel" autofocus>Quay lại</button>
+      <button class="button button-primary" type="submit" value="reset">Làm lại</button>
+    </form>
+  </dialog>
+</body>
+</html>

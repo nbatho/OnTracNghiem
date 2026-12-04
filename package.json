@@ -1,0 +1,10 @@
+{
+  "name": "on-trac-nghiem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-web.mjs",
+    "dev": "npm run build && node tools/preview-web.mjs"
+  }
+}
