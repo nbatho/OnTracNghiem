@@ -95,10 +95,10 @@ function shuffledQuestions(list, order) {
 const labelReference = /(?:đáp án|phương án|lựa chọn|key(?: đề)?|chữ|chọn|tô)\s+(?:là\s+)?[A-D](?![\p{L}\p{N}])/iu;
 const labelList = /(?<![\p{L}\p{N}])[A-D]\s*(?:[,;/+&]|và|hay|hoặc)\s*[A-D](?![\p{L}\p{N}])/iu;
 const positionReference = /(?:đáp án|phương án|lựa chọn|ý)\s+(?:(?:ở|nêu|bên)\s+)?(?:trên|dưới|(?:đầu|cuối)\b|thứ\s+(?:nhất|hai|ba|tư|\d))/iu;
-const combinedChoice = /^(?:tất cả|cả\s+(?:hai|ba|bốn|[2-4]))(?:\s+(?:các\s+)?(?:đáp án|phương án|lựa chọn|ý)|.*\btrên\b)|^tất cả[.!]?$/iu;
+const combinedChoice = /^(?:tất cả|cả\s+(?:hai|ba|bốn|0?[2-4]))(?:\s+(?:các\s+)?(?:đáp án|phương án|lựa chọn|ý)|.*\btrên\b)|^tất cả[.!]?$/iu;
 
 function canShuffleChoices(question) {
-  const texts = [question.text, question.explanation, ...question.choices.map(choice => choice.text)];
+  const texts = [question.text, question.explanation, question.textbookReview?.note, ...question.choices.map(choice => choice.text)];
   return !texts.some(text => labelReference.test(text) || labelList.test(text) || positionReference.test(text))
     && !question.choices.some(choice => combinedChoice.test(choice.text.trim()));
 }
@@ -135,9 +135,8 @@ function startSession() {
     if (question.choices.some(choice => choice.id === response?.choice)) {
       responses[question.id] = { choice: response.choice, hadMistake: response.hadMistake === true };
     }
-    if (!complete(question, responses[question.id])) {
+    if (firstIncomplete === questions.length && !complete(question, responses[question.id])) {
       firstIncomplete = index;
-      break;
     }
   }
 
@@ -186,8 +185,10 @@ function renderChoices(question, response, options) {
     button.append(element('span', 'choice-letter', choice.label), element('span', '', choice.text));
     if (correct || wrong) {
       button.classList.add(correct ? 'is-correct' : 'is-wrong');
-      const answerLabel = question.warning ? 'Đáp án theo khóa LMS' : 'Đáp án đúng';
-      button.setAttribute('aria-label', `${choice.label}. ${choice.text}. ${correct ? answerLabel : 'Đã chọn sai'}`);
+      const answerLabel = question.warning ? 'Đáp án theo khóa LMS'
+        : question.textbookReview?.status === 'insufficient_evidence' ? 'Đáp án theo khóa đề' : 'Đáp án đúng';
+      const incorrectLabel = question.textbookReview?.status === 'insufficient_evidence' ? 'Khác khóa đề' : 'Đã chọn sai';
+      button.setAttribute('aria-label', `${choice.label}. ${choice.text}. ${correct ? answerLabel : incorrectLabel}`);
       button.append(icon(correct ? 'check' : 'close'));
     }
     return button;
@@ -195,27 +196,63 @@ function renderChoices(question, response, options) {
   choices.replaceChildren(...buttons);
 }
 
+function appendTextbookReview(container, review) {
+  if (!review) return;
+  if (review.status === 'corrected') container.append(element('p', 'source', 'Đáp án đã chỉnh sau khi đối chiếu.'));
+  if (review.note) container.append(element('p', '', review.note));
+  for (const { title, url, pages, locator } of review.evidence) {
+    const reference = element('p', 'source');
+    const appendLink = (label, href) => {
+      const link = element('a', '', label);
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      reference.append(link);
+    };
+    if (url && !pages.length) appendLink(title, url);
+    else reference.append(title);
+    if (locator) reference.append(' · ' + locator);
+    if (pages.length) {
+      reference.append(' · Trang PDF ');
+      if (url) {
+        for (const [index, page] of pages.entries()) {
+          if (index) reference.append(', ');
+          appendLink(String(page), url + '#page=' + page);
+        }
+      } else {
+        reference.append(pages.join(', '));
+      }
+    }
+    container.append(reference);
+  }
+}
+
 function renderFeedback(question, response, options) {
   feedback.replaceChildren();
   if (!response) return;
 
   const isCorrect = response.choice === question.answer;
+  const insufficient = question.textbookReview?.status === 'insufficient_evidence';
   const notice = element('div', isCorrect ? 'feedback correct' : 'feedback');
-  const correctLabel = question.warning ? 'Khớp khóa LMS' : 'Chính xác!';
-  notice.append(element('strong', '', isCorrect ? correctLabel : 'Chưa chính xác'));
+  const correctLabel = question.warning ? 'Khớp khóa LMS' : insufficient ? 'Khớp khóa đề' : 'Chính xác!';
+  notice.append(element('strong', '', isCorrect ? correctLabel : insufficient ? 'Khác khóa đề' : 'Chưa chính xác'));
   if (!isCorrect || response.hadMistake || question.confidence === 'low' || question.warning) {
     if (!isCorrect && mode === 'free') {
       const answer = options.find(choice => choice.id === question.answer);
-      const label = question.warning ? 'Đáp án theo khóa LMS là' : 'Đáp án đúng là';
+      const label = question.warning ? 'Đáp án theo khóa LMS là'
+        : insufficient ? 'Đáp án theo khóa đề là' : 'Đáp án đúng là';
       notice.append(element('p', '', `${label} ${answer.label}. ${answer.text}`));
     }
-    notice.append(element('p', '', question.explanation));
-    const source = [question.basis];
-    if (question.confidence === 'low') source.push('Độ tin cậy thấp');
-    if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
-    if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
-    notice.append(element('p', 'source', source.join(' · ')));
+    if (!question.textbookReview) {
+      notice.append(element('p', '', question.explanation));
+      const source = [question.basis];
+      if (question.confidence === 'low') source.push('Độ tin cậy thấp');
+      if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
+      if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
+      notice.append(element('p', 'source', source.join(' · ')));
+    }
   }
+  appendTextbookReview(notice, question.textbookReview);
   if (!isCorrect && mode === 'strict') notice.append(element('p', '', 'Hãy chọn lại để mở câu tiếp theo.'));
   feedback.append(notice);
 }
@@ -236,8 +273,10 @@ function render() {
     : scopeLabels.get(scope);
   byId('question').textContent = question.text;
   const warning = byId('question-warning');
-  warning.textContent = question.warning ?? '';
-  warning.hidden = !question.warning;
+  warning.textContent = question.warning ?? (question.textbookReview?.status === 'insufficient_evidence'
+    ? 'Chưa đủ căn cứ để chốt đáp án. Web chấm tạm theo khóa đề.'
+    : '');
+  warning.hidden = !warning.textContent;
   const choiceOrder = session.choiceOrders?.[question.id];
   const options = displayedChoices(question, choiceOrder);
   byId('choice-order-note').hidden = !shuffleChoicesInput.checked || Boolean(choiceOrder);
@@ -267,8 +306,24 @@ function showBank(graded, excluded) {
     for (const choice of question.choices) {
       options.append(element('li', '', `${choice.id}. ${choice.text}`));
     }
-    detail.append(element('summary', '', question.text), options, element('p', '', question.explanation));
+    const title = question.textbookReview ? 'Chưa chốt đáp án · ' + question.text : question.text;
+    detail.append(element('summary', '', title), options);
+    if (question.textbookReview) {
+      appendTextbookReview(detail, question.textbookReview);
+    } else {
+      detail.append(element('p', '', question.explanation));
+    }
     byId('excluded').append(detail);
+  }
+  const unconfirmed = graded.filter(question => question.textbookReview?.status === 'insufficient_evidence');
+  byId('unconfirmed').hidden = unconfirmed.length === 0;
+  byId('unconfirmed-summary').textContent = `${number.format(unconfirmed.length)} câu chưa đủ căn cứ, đang chấm tạm theo khóa đề`;
+  for (const question of unconfirmed) {
+    const detail = element('details');
+    const chapterLabels = Object.keys(question.chapters).map(chapter => scopeLabels.get(chapter));
+    detail.append(element('summary', '', [...chapterLabels, question.text].join(' · ')));
+    appendTextbookReview(detail, question.textbookReview);
+    byId('unconfirmed-items').append(detail);
   }
 }
 

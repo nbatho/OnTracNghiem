@@ -1,18 +1,26 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const bank = JSON.parse(await readFile(new URL('../data/tthcm-question-bank.json', import.meta.url), 'utf8'));
-const gradedStatuses = new Set(['verified', 'reference_verified', 'user_confirmed']);
+const gradedStatuses = new Set(['verified', 'reference_verified', 'user_confirmed', 'textbook_verified', 'source_key']);
 const verifiedReviews = new Set(['verified', 'corrected', 'added']);
+const chapterId = /^C[1-6]$/;
+const chapterSupplementCounts = new Map(
+  Object.values(bank.sourceSets).filter(set => set.chapter).map(set => [set.chapter, set.questionCount]),
+);
 const questions = [];
 const excluded = [];
 
 for (const question of bank.questions) {
-  const { canonicalSource, sources, secondReview, status, choices, answer } = question;
+  const { canonicalSource, sources, secondReview, textbookReview, status, choices, answer } = question;
   const chapterNumbers = new Map();
-  for (const { sourceId, questionNumber } of sources) {
-    if (/^C[1-6]$/.test(sourceId)) {
-      chapterNumbers.set(sourceId, Math.min(questionNumber, chapterNumbers.get(sourceId) ?? Infinity));
-    }
+  for (const { sourceId, questionNumber, chapter: assignedChapter } of sources) {
+    const originalChapter = chapterId.test(sourceId);
+    const chapter = originalChapter ? sourceId : assignedChapter ?? bank.sourceSets[sourceId].chapter;
+    if (!chapter) continue;
+    const originalCount = originalChapter ? 0 : bank.sourceSets[chapter]?.questionCount ?? 0;
+    const supplementCount = assignedChapter ? chapterSupplementCounts.get(chapter) ?? 0 : 0;
+    const position = originalCount + supplementCount + questionNumber;
+    chapterNumbers.set(chapter, Math.min(position, chapterNumbers.get(chapter) ?? Infinity));
   }
 
   const canonical = sources.find(({ sourceId, questionNumber }) =>
@@ -31,9 +39,29 @@ for (const question of bank.questions) {
       ? 'Rà soát theo giáo trình và sử liệu'
       : status === 'user_confirmed'
         ? 'Khóa đáp án LMS'
-        : 'Đối chiếu bài giảng PTIT',
+        : status === 'source_key'
+          ? 'Khóa đáp án · ' + bank.sourceSets[canonicalSource.sourceId].label
+          : 'Đối chiếu bài giảng PTIT',
     confidence: secondReview?.confidence ?? null,
   };
+  if (textbookReview) {
+    const evidence = textbookReview.evidence.map(({ referenceId, pages = [], locator }) => {
+      const reference = bank.textbookReferences[referenceId];
+      if (!reference || (!pages.length && !reference.url) || pages.some(page =>
+        !Number.isInteger(page) || page < 1 || !reference.pageCount || page > reference.pageCount)) {
+        throw new Error(`Nguồn hoặc trang căn cứ không hợp lệ cho ${question.id}`);
+      }
+      return { title: reference.title, url: reference.url, pages, locator };
+    });
+    if (['verified', 'corrected'].includes(textbookReview.status) && (!answer || !evidence.length)) {
+      throw new Error(`Thiếu đáp án hoặc nguồn căn cứ cho ${question.id}`);
+    }
+    shared.textbookReview = {
+      status: textbookReview.status,
+      note: textbookReview.note,
+      evidence,
+    };
+  }
 
   if (!description) throw new Error(`Thiếu giải thích cho ${question.id}`);
   if (!gradedStatuses.has(status) || !answer) {

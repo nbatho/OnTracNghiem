@@ -4,6 +4,7 @@ Chạy từ thư mục gốc của repo sau mỗi lần sửa secondReview trong
 import json, re
 d=json.load(open('data/tthcm-question-bank.json',encoding='utf-8'))
 LABEL={'C2':'Azota Chương 2','C3':'Azota Chương 3','C4':'Azota Chương 4','C5':'Azota Chương 5','C6':'Azota Chương 6','LMS':'LMS','GradePTIT':'GradePTIT'}
+LABEL.update({key: source['label'] for key, source in d['sourceSets'].items() if 'label' in source})
 ORDER=['C2','C3','C4','C5','C6','LMS','GradePTIT']
 files={k:v['file'] for k,v in d['sourceSets'].items()}
 qs=[q for q in d['questions'] if 'secondReview' in q]
