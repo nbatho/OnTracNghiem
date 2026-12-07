@@ -10,6 +10,7 @@ const previous = byId('previous');
 const bankDialog = byId('bank-dialog');
 const resetDialog = byId('reset-dialog');
 const storageKey = 'on-trac-nghiem:v1';
+const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
 const scopes = new Map();
@@ -66,8 +67,8 @@ function icon(name) {
   return svg;
 }
 
-function complete(question, response) {
-  return Boolean(response) && (mode === 'free' || response.choice === question.answer);
+function canAdvance(question, response) {
+  return Boolean(response?.choice) && (mode === 'free' || response.choice === question.answer);
 }
 
 function shuffleItems(items) {
@@ -121,33 +122,68 @@ function displayedChoices(question, order) {
   return list.map((choice, index) => ({ ...choice, label: question.choices[index].id }));
 }
 
+function restoreAttempts(previousSession) {
+  const byQuestionId = new Map(questions.map(question => [question.id, question]));
+  const remaining = new Set(byQuestionId.keys());
+  const pending = new Set();
+  const attempts = [];
+  let savedCurrent;
+  let savedAttempts = previousSession?.attempts;
+  let savedIndex = previousSession?.index;
+  const legacySession = !Array.isArray(savedAttempts);
+
+  if (legacySession) {
+    // Preserve answered attempts from sessions that kept retries at the end.
+    const savedRetries = Array.isArray(previousSession?.retries) ? previousSession.retries : [];
+    savedAttempts = questions.map(({ id }) => ({ ...previousSession?.responses?.[id], id }));
+    savedAttempts.push(...savedRetries.map(retry => ({ ...retry, retry: true })));
+    savedIndex = Number.isInteger(previousSession?.retryIndex)
+      ? questions.length + previousSession.retryIndex
+      : questions.findIndex(question => question.id === previousSession?.currentId);
+  }
+
+  for (const [index, savedAttempt] of savedAttempts.entries()) {
+    const question = byQuestionId.get(savedAttempt?.id);
+    if (!question) continue;
+    const { id } = question;
+    const retry = savedAttempt.retry === true;
+    const choice = question.choices.find(option => option.id === savedAttempt.choice)?.id;
+    if (retry) {
+      if (mode !== 'free' || (legacySession && !choice) || !pending.delete(id)) continue;
+    } else if (!remaining.delete(id)) {
+      continue;
+    }
+    if (mode === 'free' && choice && choice !== question.answer) pending.add(id);
+    const attempt = { id, choice };
+    if (retry) attempt.retry = true;
+    if (savedAttempt.hadMistake === true) attempt.hadMistake = true;
+    attempts.push(attempt);
+    if (index === savedIndex) savedCurrent = attempt;
+  }
+
+  for (const id of remaining) attempts.push({ id });
+  let firstIncomplete = attempts.findIndex(attempt => !canAdvance(byQuestionId.get(attempt.id), attempt));
+  if (firstIncomplete === -1) firstIncomplete = attempts.length;
+  if (pending.size) {
+    const retryIndex = Math.min(firstIncomplete + retryGap, attempts.length);
+    attempts.splice(retryIndex, 0, ...Array.from(pending, id => ({ id, retry: true })));
+  }
+  const savedPosition = attempts.indexOf(savedCurrent);
+  const lastReachable = Math.min(firstIncomplete, attempts.length - 1);
+  return {
+    attempts,
+    index: savedPosition === -1 ? lastReachable : Math.min(savedPosition, lastReachable),
+    finished: firstIncomplete === attempts.length && previousSession?.finished === true,
+  };
+}
+
 function startSession() {
   scope = scopeInput.value;
   mode = modes.find(input => input.checked).value;
   const previousSession = saved.sessions[sessionKey()];
   const originalOrder = scopes.get(scope);
   questions = shuffleInput.checked ? shuffledQuestions(originalOrder, previousSession?.order) : originalOrder;
-  const responses = {};
-  let firstIncomplete = questions.length;
-
-  for (const [index, question] of questions.entries()) {
-    const response = previousSession?.responses?.[question.id];
-    if (question.choices.some(choice => choice.id === response?.choice)) {
-      responses[question.id] = { choice: response.choice, hadMistake: response.hadMistake === true };
-    }
-    if (firstIncomplete === questions.length && !complete(question, responses[question.id])) {
-      firstIncomplete = index;
-    }
-  }
-
-  const maxIndex = Math.min(firstIncomplete, questions.length - 1);
-  const priorIndex = questions.findIndex(question => question.id === previousSession?.currentId);
-  const index = priorIndex === -1 ? maxIndex : Math.min(priorIndex, maxIndex);
-  session = {
-    currentId: questions[index].id,
-    responses,
-    finished: firstIncomplete === questions.length && previousSession?.finished === true,
-  };
+  session = restoreAttempts(previousSession);
   if (shuffleInput.checked) session.order = questions.map(question => question.id);
   if (shuffleChoicesInput.checked) session.choiceOrders = shuffledChoiceOrders(previousSession?.choiceOrders);
   saveProgress();
@@ -155,12 +191,19 @@ function startSession() {
 }
 
 function renderProgress() {
-  const completed = questions.filter(question => complete(question, session.responses[question.id])).length;
+  const answers = new Map();
+  const firstAnswers = new Map();
+  for (const attempt of session.attempts) {
+    if (!attempt.choice) continue;
+    answers.set(attempt.id, attempt.choice);
+    if (!attempt.retry) firstAnswers.set(attempt.id, attempt);
+  }
+  const completed = questions.filter(question => answers.get(question.id) === question.answer).length;
   const firstTry = questions.filter(question => {
-    const response = session.responses[question.id];
+    const response = firstAnswers.get(question.id);
     return response?.choice === question.answer && !response.hadMistake;
   }).length;
-  const attempted = Object.keys(session.responses).length;
+  const attempted = firstAnswers.size;
 
   byId('progress-count').textContent = `${number.format(completed)} / ${number.format(questions.length)}`;
   byId('progress').max = questions.length;
@@ -171,7 +214,7 @@ function renderProgress() {
 }
 
 function renderChoices(question, response, options) {
-  const locked = complete(question, response);
+  const locked = canAdvance(question, response);
   const revealAnswer = response && (mode === 'free' || locked);
   const buttons = options.map(choice => {
     const selected = response?.choice === choice.id;
@@ -236,7 +279,7 @@ function renderFeedback(question, response, options) {
   const notice = element('div', isCorrect ? 'feedback correct' : 'feedback');
   const correctLabel = question.warning ? 'Khớp khóa LMS' : insufficient ? 'Khớp khóa đề' : 'Chính xác!';
   notice.append(element('strong', '', isCorrect ? correctLabel : insufficient ? 'Khác khóa đề' : 'Chưa chính xác'));
-  if (!isCorrect || response.hadMistake || question.confidence === 'low' || question.warning) {
+  if (!isCorrect || response.retry || response.hadMistake || question.confidence === 'low' || question.warning) {
     if (!isCorrect && mode === 'free') {
       const answer = options.find(choice => choice.id === question.answer);
       const label = question.warning ? 'Đáp án theo khóa LMS là'
@@ -253,8 +296,19 @@ function renderFeedback(question, response, options) {
     }
   }
   appendTextbookReview(notice, question.textbookReview);
-  if (!isCorrect && mode === 'strict') notice.append(element('p', '', 'Hãy chọn lại để mở câu tiếp theo.'));
+  if (!isCorrect) {
+    notice.append(element('p', '', mode === 'strict'
+      ? 'Hãy chọn lại để mở câu tiếp theo.'
+      : 'Câu này sẽ được hỏi lại.'));
+  }
   feedback.append(notice);
+}
+
+function currentAttempt() {
+  const attempt = session.attempts[session.index];
+  const questionIndex = questions.findIndex(question => question.id === attempt.id);
+  const question = questions[questionIndex];
+  return { attempt, questionIndex, question };
 }
 
 function render() {
@@ -263,11 +317,11 @@ function render() {
   byId('result-view').hidden = !session.finished;
   if (session.finished) return;
 
-  const index = questions.findIndex(question => question.id === session.currentId);
-  const question = questions[index];
-  const response = session.responses[question.id];
-  const canAdvance = complete(question, response);
-  byId('question-index').textContent = `Câu ${number.format(index + 1)} / ${number.format(questions.length)}`;
+  const { attempt, questionIndex, question } = currentAttempt();
+  const response = attempt.choice ? attempt : undefined;
+  const advanceAllowed = canAdvance(question, response);
+  const questionLabel = `Câu ${number.format(questionIndex + 1)} / ${number.format(questions.length)}`;
+  byId('question-index').textContent = attempt.retry ? `Hỏi lại · ${questionLabel}` : questionLabel;
   byId('quiz-scope').textContent = scope === 'lms'
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
     : scopeLabels.get(scope);
@@ -282,16 +336,16 @@ function render() {
   byId('choice-order-note').hidden = !shuffleChoicesInput.checked || Boolean(choiceOrder);
   renderChoices(question, response, options);
   renderFeedback(question, response, options);
-  previous.disabled = index === 0;
-  next.disabled = !canAdvance;
-  next.textContent = index === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
-  byId('advance-hint').textContent = canAdvance ? '' : mode === 'strict'
+  previous.disabled = session.index === 0;
+  next.disabled = !advanceAllowed;
+  next.textContent = session.index === session.attempts.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
+  byId('advance-hint').textContent = advanceAllowed ? '' : mode === 'strict'
     ? 'Cần chọn đúng để tiếp tục'
     : 'Chọn đáp án để tiếp tục';
 }
 
 function showQuestion(index) {
-  session.currentId = questions[index].id;
+  session.index = index;
   session.finished = false;
   saveProgress();
   render();
@@ -361,30 +415,29 @@ for (const input of modes) input.addEventListener('change', startSession);
 choices.addEventListener('click', event => {
   const button = event.target.closest('button[data-choice]');
   if (!button) return;
-  const question = questions.find(item => item.id === session.currentId);
-  const response = session.responses[question.id];
-  if (complete(question, response)) return;
+  const { attempt, question } = currentAttempt();
+  if (canAdvance(question, attempt)) return;
 
   const choice = button.dataset.choice;
-  session.responses[question.id] = {
-    choice,
-    hadMistake: response?.hadMistake === true || choice !== question.answer,
-  };
+  const isWrong = choice !== question.answer;
+  attempt.choice = choice;
+  if (isWrong) attempt.hadMistake = true;
+  if (mode === 'free' && isWrong) {
+    session.attempts.splice(session.index + retryGap + 1, 0, { id: question.id, retry: true });
+  }
   saveProgress();
   render();
   Array.from(choices.children).find(option => option.dataset.choice === choice).focus({ preventScroll: true });
 });
 
 previous.addEventListener('click', () => {
-  const index = questions.findIndex(question => question.id === session.currentId);
-  if (index > 0) showQuestion(index - 1);
+  if (session.index > 0) showQuestion(session.index - 1);
 });
 next.addEventListener('click', () => {
-  const index = questions.findIndex(question => question.id === session.currentId);
-  const question = questions[index];
-  if (!complete(question, session.responses[question.id])) return;
-  if (index < questions.length - 1) {
-    showQuestion(index + 1);
+  const { attempt, question } = currentAttempt();
+  if (!canAdvance(question, attempt)) return;
+  if (session.index < session.attempts.length - 1) {
+    showQuestion(session.index + 1);
     return;
   }
   session.finished = true;

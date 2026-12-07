@@ -6,7 +6,7 @@ Ngân hàng **Tư tưởng Hồ Chí Minh** nằm tại [`data/tthcm-question-ba
 
 Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4173`. Khi sửa tệp giao diện hoặc ngân hàng, dừng và chạy lại lệnh để tạo bản mới.
 
-- **Luyện tập tự do.** Web chấm ngay khi chọn. Bạn có thể sang câu kế tiếp sau khi trả lời.
+- **Luyện tập tự do.** Web chấm ngay khi chọn. Câu trả lời sai được hỏi lại sau 3 câu khác, hoặc sớm hơn nếu lượt ôn còn ít câu. Mỗi lần trả lời sai, câu đó lại được xếp lịch hỏi lại. Lượt ôn hoàn thành khi bạn đã trả lời đúng tất cả các câu.
 - **Đúng mới qua.** Khi chọn sai, phần giải thích hiện dưới các lựa chọn. Chọn lại đúng để mở nút **Câu tiếp theo**.
 - Chọn toàn bộ ngân hàng, một bộ đề từ Chương 1 đến Chương 6 hoặc bộ **LMS** gồm 95 câu theo đúng bản người dùng gửi. Các câu bổ sung xuất hiện sau các câu đã có trong từng chương. Tiến độ của từng phạm vi và chế độ được lưu trong trình duyệt.
 - Bật **Xáo trộn câu hỏi** hoặc **Xáo trộn phương án** để đổi thứ tự trong phạm vi đang chọn. Các câu có tham chiếu đến phương án khác theo chữ cái hoặc vị trí giữ thứ tự gốc. Mỗi tổ hợp tùy chọn có tiến độ riêng, giữ thứ tự khi tải lại trang và xáo lại khi bấm **Làm lại lượt ôn**.
