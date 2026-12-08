@@ -112,9 +112,9 @@
             <div id="feedback" aria-live="polite" aria-atomic="true"></div>
           </div>
           <div class="quiz-footer">
-            <button class="button button-secondary" id="previous" type="button">Câu trước</button>
+            <button class="button button-secondary" id="previous" type="button" aria-keyshortcuts="ArrowLeft"><kbd class="shortcut-key" aria-hidden="true">←</kbd><span>Câu trước</span></button>
             <p id="advance-hint"></p>
-            <button class="button button-primary" id="next" type="button" aria-describedby="advance-hint">Câu tiếp theo</button>
+            <button class="button button-primary" id="next" type="button" aria-describedby="advance-hint" aria-keyshortcuts="ArrowRight"><span id="next-label">Câu tiếp theo</span><kbd class="shortcut-key" aria-hidden="true">→</kbd></button>
           </div>
         </div>
         <div id="result-view" class="quiz-content result" hidden>

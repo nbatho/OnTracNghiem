@@ -216,7 +216,7 @@ function renderProgress() {
 function renderChoices(question, response, options) {
   const locked = canAdvance(question, response);
   const revealAnswer = response && (mode === 'free' || locked);
-  const buttons = options.map(choice => {
+  const buttons = options.map((choice, index) => {
     const selected = response?.choice === choice.id;
     const correct = revealAnswer && choice.id === question.answer;
     const wrong = selected && !correct;
@@ -225,6 +225,7 @@ function renderChoices(question, response, options) {
     button.dataset.choice = choice.id;
     button.setAttribute('aria-pressed', String(selected));
     button.setAttribute('aria-disabled', String(locked));
+    if (index < 4) button.setAttribute('aria-keyshortcuts', String(index + 1));
     button.append(element('span', 'choice-letter', choice.label), element('span', '', choice.text));
     if (correct || wrong) {
       button.classList.add(correct ? 'is-correct' : 'is-wrong');
@@ -233,6 +234,10 @@ function renderChoices(question, response, options) {
       const incorrectLabel = question.textbookReview?.status === 'insufficient_evidence' ? 'Khác khóa đề' : 'Đã chọn sai';
       button.setAttribute('aria-label', `${choice.label}. ${choice.text}. ${correct ? answerLabel : incorrectLabel}`);
       button.append(icon(correct ? 'check' : 'close'));
+    } else if (!locked && index < 4) {
+      const key = element('kbd', 'shortcut-key', String(index + 1));
+      key.setAttribute('aria-hidden', 'true');
+      button.append(key);
     }
     return button;
   });
@@ -338,7 +343,7 @@ function render() {
   renderFeedback(question, response, options);
   previous.disabled = session.index === 0;
   next.disabled = !advanceAllowed;
-  next.textContent = session.index === session.attempts.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
+  byId('next-label').textContent = session.index === session.attempts.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
   byId('advance-hint').textContent = advanceAllowed ? '' : mode === 'strict'
     ? 'Cần chọn đúng để tiếp tục'
     : 'Chọn đáp án để tiếp tục';
@@ -412,13 +417,10 @@ shuffleInput.addEventListener('change', startSession);
 shuffleChoicesInput.addEventListener('change', startSession);
 for (const input of modes) input.addEventListener('change', startSession);
 
-choices.addEventListener('click', event => {
-  const button = event.target.closest('button[data-choice]');
-  if (!button) return;
+function selectChoice(choice) {
   const { attempt, question } = currentAttempt();
   if (canAdvance(question, attempt)) return;
 
-  const choice = button.dataset.choice;
   const isWrong = choice !== question.answer;
   attempt.choice = choice;
   if (isWrong) attempt.hadMistake = true;
@@ -427,13 +429,14 @@ choices.addEventListener('click', event => {
   }
   saveProgress();
   render();
-  Array.from(choices.children).find(option => option.dataset.choice === choice).focus({ preventScroll: true });
-});
+  Array.from(choices.children).find(option => option.dataset.choice === choice)?.focus({ preventScroll: true });
+}
 
-previous.addEventListener('click', () => {
+function goPrevious() {
   if (session.index > 0) showQuestion(session.index - 1);
-});
-next.addEventListener('click', () => {
+}
+
+function goNext() {
   const { attempt, question } = currentAttempt();
   if (!canAdvance(question, attempt)) return;
   if (session.index < session.attempts.length - 1) {
@@ -444,6 +447,38 @@ next.addEventListener('click', () => {
   saveProgress();
   render();
   byId('result-title').focus();
+}
+
+choices.addEventListener('click', event => {
+  const button = event.target.closest('button[data-choice]');
+  if (!button) return;
+  selectChoice(button.dataset.choice);
+});
+
+previous.addEventListener('click', goPrevious);
+next.addEventListener('click', goNext);
+
+document.addEventListener('keydown', event => {
+  if (!session || session.finished || bankDialog.open || resetDialog.open) return;
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('select, textarea, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"])')) return;
+
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    if (target?.closest('input[type="radio"]')) return;
+    event.preventDefault();
+    if (event.key === 'ArrowLeft') goPrevious();
+    else goNext();
+    return;
+  }
+
+  if (/^[1-4]$/.test(event.key)) {
+    if (event.repeat) return;
+    const button = choices.children[Number(event.key) - 1];
+    if (!button) return;
+    event.preventDefault();
+    selectChoice(button.dataset.choice);
+  }
 });
 byId('review').addEventListener('click', () => showQuestion(0));
 byId('open-bank').addEventListener('click', () => bankDialog.showModal());

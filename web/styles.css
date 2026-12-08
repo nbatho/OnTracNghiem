@@ -207,7 +207,25 @@ progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
 .feedback .source { font-size: .875rem; }
 .quiz-footer { padding: 16px 30px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
 .quiz-footer p { text-align: center; color: var(--muted); font-size: .85rem; line-height: 1.35; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 8px 15px; border: 1px solid transparent; border-radius: 9px; font-size: .9rem; line-height: 1.35; font-weight: 700; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 8px 15px; border: 1px solid transparent; border-radius: 9px; font-size: .9rem; line-height: 1.35; font-weight: 700; }
+.shortcut-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 5px;
+  border: 1px solid #dfd9ec;
+  border-radius: 6px;
+  background: #f6f4fb;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.button-primary .shortcut-key { border-color: #ffffff4d; background: #ffffff24; color: #fff; }
+.button-primary:disabled .shortcut-key { border-color: #d7d0e7; background: #e3ddf2; color: #665e78; }
+.button-secondary:disabled .shortcut-key { border-color: #e4dfee; background: #f2f0f6; color: #716980; }
 .button-primary { background: var(--accent); color: white; }
 .button-primary:enabled:hover { background: var(--accent-dark); }
 .button-primary:disabled { background: #eeeaf7; color: #665e78; }
@@ -238,6 +256,10 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
   .settings, .progress-panel { padding: 16px; }
   .quiz-content { padding-inline: 21px; }
   .quiz-footer { padding-inline: 21px; }
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 720px) {
+  .shortcut-key { display: none; }
 }
 
 @media (max-width: 720px) {
