@@ -335,13 +335,7 @@ function renderExplanation(question, response, options) {
     if (question.confidence === 'low') source.push('Độ tin cậy thấp');
     if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
     if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
-    const reference = element('p', 'source', source.join(' · '));
-    if (question.sourceUrl) {
-      const link = element('a', '', question.basis);
-      link.href = question.sourceUrl;
-      reference.replaceChildren(link);
-    }
-    content.append(reference);
+    content.append(element('p', 'source', source.join(' · ')));
   }
 }
 

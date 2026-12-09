@@ -138,7 +138,6 @@ for (const { id, chapter, text, choices, answer, explain } of onthiptitBank.ques
     answer: options[answer].id,
     explanation: explain,
     basis: 'Đáp án và giải thích từ Ôn thi PTIT',
-    sourceUrl: onthiptitBank.sourceUrl,
     pages: [],
   });
 }
