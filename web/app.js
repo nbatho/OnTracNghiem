@@ -284,7 +284,7 @@ function renderFeedback(question, response, options) {
   const notice = element('div', isCorrect ? 'feedback correct' : 'feedback');
   const correctLabel = question.warning ? 'Khớp khóa LMS' : insufficient ? 'Khớp khóa đề' : 'Chính xác!';
   notice.append(element('strong', '', isCorrect ? correctLabel : insufficient ? 'Khác khóa đề' : 'Chưa chính xác'));
-  if (!isCorrect || response.retry || response.hadMistake || question.confidence === 'low' || question.warning) {
+  if (question.sourceUrl || !isCorrect || response.retry || response.hadMistake || question.confidence === 'low' || question.warning) {
     if (!isCorrect && mode === 'free') {
       const answer = options.find(choice => choice.id === question.answer);
       const label = question.warning ? 'Đáp án theo khóa LMS là'
@@ -297,7 +297,13 @@ function renderFeedback(question, response, options) {
       if (question.confidence === 'low') source.push('Độ tin cậy thấp');
       if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
       if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
-      notice.append(element('p', 'source', source.join(' · ')));
+      const reference = element('p', 'source', source.join(' · '));
+      if (question.sourceUrl) {
+        const link = element('a', '', question.basis);
+        link.href = question.sourceUrl;
+        reference.replaceChildren(link);
+      }
+      notice.append(reference);
     }
   }
   appendTextbookReview(notice, question.textbookReview);

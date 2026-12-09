@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const bank = JSON.parse(await readFile(new URL('../data/tthcm-question-bank.json', import.meta.url), 'utf8'));
+const onthiptitBank = JSON.parse(await readFile(new URL('../data/tthcm-onthiptit.json', import.meta.url), 'utf8'));
 const gradedStatuses = new Set(['verified', 'reference_verified', 'user_confirmed', 'textbook_verified', 'source_key']);
 const verifiedReviews = new Set(['verified', 'corrected', 'added']);
 const chapterId = /^C[1-6]$/;
@@ -108,8 +109,42 @@ const lms = bank.sourceSets.LMS.userProvidedVersion.questionIdsInOrder.map((id, 
   };
 });
 
+const lastChapterPosition = new Map();
+for (const question of [...questions, ...excluded]) {
+  for (const [chapter, position] of Object.entries(question.chapters)) {
+    lastChapterPosition.set(chapter, Math.max(lastChapterPosition.get(chapter) ?? 0, position));
+  }
+}
+
+const usedIds = new Set(questionsById.keys());
+for (const { id, chapter, text, choices, answer, explain } of onthiptitBank.questions) {
+  if (
+    !id || usedIds.has(id) || !chapterId.test(chapter) || !text?.trim() || !explain?.trim() ||
+    !Array.isArray(choices) || choices.length < 2 ||
+    choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
+    !Number.isInteger(answer) || !choices[answer]
+  ) {
+    throw new Error(`Dữ liệu Ôn thi PTIT chưa hợp lệ cho câu ${id}`);
+  }
+  usedIds.add(id);
+  const position = (lastChapterPosition.get(chapter) ?? 0) + 1;
+  lastChapterPosition.set(chapter, position);
+  const options = choices.map((text, index) => ({ id: String.fromCharCode(65 + index), text }));
+  questions.push({
+    id,
+    text,
+    choices: options,
+    chapters: { [chapter]: position },
+    answer: options[answer].id,
+    explanation: explain,
+    basis: 'Đáp án và giải thích từ Ôn thi PTIT',
+    sourceUrl: onthiptitBank.sourceUrl,
+    pages: [],
+  });
+}
+
 const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms }));
-console.log(`Đã tạo dist với ${questions.length} câu ngân hàng, ${lms.length} câu trong bộ LMS riêng và ${excluded.length} câu tham khảo.`);
+console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS và ${excluded.length} câu tham khảo.`);
