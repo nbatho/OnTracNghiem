@@ -223,8 +223,19 @@ progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
 .quiz-status p[data-result="wrong"] { color: var(--bad); font-weight: 700; }
 .quiz-action { min-height: 30px; padding: 3px 7px; border: 1px solid #ded5f5; border-radius: 6px; background: #fff; color: var(--accent-dark); font-size: .8rem; font-weight: 700; }
 .quiz-action:hover { background: var(--tint); }
-#explanation-dialog .dialog-heading { position: sticky; top: 0; background: #fff; }
-#explanation-content .source { font-size: .875rem; }
+.explanation {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e3dcf5;
+  border-radius: 9px;
+  background: #f8f5ff;
+  font-size: .92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.explanation h3 { margin: 0 0 5px; color: var(--accent-dark); font-size: .95rem; }
+.explanation p + p { margin-top: 5px; }
+.explanation .source { color: var(--muted); font-size: .84rem; }
 #settings-dialog .sidebar { overflow: visible; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 8px 15px; border: 1px solid transparent; border-radius: 9px; font-size: .9rem; line-height: 1.35; font-weight: 700; }

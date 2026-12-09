@@ -11,9 +11,9 @@ const previous = byId('previous');
 const bankDialog = byId('bank-dialog');
 const resetDialog = byId('reset-dialog');
 const settingsDialog = byId('settings-dialog');
-const explanationDialog = byId('explanation-dialog');
 const openSettings = byId('open-settings');
-const openExplanation = byId('open-explanation');
+const explanation = byId('explanation');
+const jumpExplanation = byId('jump-explanation');
 const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
 const storageKey = 'on-trac-nghiem:v1';
@@ -312,13 +312,14 @@ function appendTextbookReview(container, review) {
   }
 }
 
-function showExplanation() {
-  const { attempt, question } = currentAttempt();
-  const options = displayedChoices(question, session.choiceOrders?.[question.id]);
+function renderExplanation(question, response, options) {
   const content = byId('explanation-content');
   content.replaceChildren();
+  explanation.hidden = !response;
+  if (!response) return;
+
   const insufficient = question.textbookReview?.status === 'insufficient_evidence';
-  if (canAdvance(question, attempt)) {
+  if (canAdvance(question, response)) {
     const answer = options.find(choice => choice.id === question.answer);
     const label = question.warning ? 'Đáp án theo khóa LMS' : insufficient ? 'Đáp án theo khóa đề' : 'Đáp án đúng';
     const key = element('p');
@@ -342,17 +343,15 @@ function showExplanation() {
     }
     content.append(reference);
   }
-  explanationDialog.showModal();
-  explanationDialog.scrollTop = 0;
 }
 
-function updateChoiceShortcut() {
-  jumpChoices.hidden = !openExplanation.hidden || quizContent.scrollHeight <= quizContent.clientHeight;
+function updateQuizShortcuts() {
+  const overflows = quizContent.scrollHeight > quizContent.clientHeight;
+  jumpChoices.hidden = !explanation.hidden || !overflows;
+  jumpExplanation.hidden = explanation.hidden || !overflows;
 }
 
 function renderFeedback(question, response) {
-  openExplanation.hidden = !response;
-  updateChoiceShortcut();
   if (!response) {
     feedback.dataset.result = '';
     feedback.textContent = 'Chọn một phương án';
@@ -402,6 +401,8 @@ function render() {
   byId('choice-order-note').hidden = !shuffleChoicesInput.checked || Boolean(choiceOrder);
   renderChoices(question, response, options);
   renderFeedback(question, response);
+  renderExplanation(question, response, options);
+  updateQuizShortcuts();
   previous.disabled = session.index === 0;
   next.disabled = !advanceAllowed;
   byId('next-label').textContent = session.index === session.attempts.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
@@ -485,18 +486,22 @@ function placeSettings() {
   }
 }
 
-const quizResize = new ResizeObserver(updateChoiceShortcut);
+const quizResize = new ResizeObserver(updateQuizShortcuts);
 quizResize.observe(quizContent);
 quizResize.observe(choices);
+quizResize.observe(explanation);
 jumpChoices.addEventListener('click', () => {
   quizContent.scrollTop += choices.getBoundingClientRect().top - quizContent.getBoundingClientRect().top - 8;
   choices.firstElementChild?.focus({ preventScroll: true });
+});
+jumpExplanation.addEventListener('click', () => {
+  quizContent.scrollTop += explanation.getBoundingClientRect().top - quizContent.getBoundingClientRect().top - 8;
+  byId('explanation-title').focus({ preventScroll: true });
 });
 
 placeSettings();
 phoneLayout.addEventListener('change', placeSettings);
 openSettings.addEventListener('click', () => settingsDialog.showModal());
-openExplanation.addEventListener('click', showExplanation);
 scopeInput.addEventListener('change', startSession);
 shuffleInput.addEventListener('change', startSession);
 shuffleChoicesInput.addEventListener('change', startSession);

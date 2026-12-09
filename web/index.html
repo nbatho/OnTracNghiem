@@ -100,12 +100,16 @@
             <p id="question-warning" class="feedback" hidden></p>
             <p class="question-instruction" id="choice-order-note" hidden>Câu này giữ thứ tự phương án gốc vì có tham chiếu trong đề hoặc giải thích.</p>
             <div id="choices" class="choices" role="group" aria-labelledby="question"></div>
+            <section class="explanation" id="explanation" aria-labelledby="explanation-title" hidden>
+              <h3 id="explanation-title" tabindex="-1">Lời giải</h3>
+              <div id="explanation-content"></div>
+            </section>
           </div>
           <div class="quiz-footer">
             <div class="quiz-status">
               <p id="feedback" role="status"></p>
               <button class="quiz-action" id="jump-choices" type="button" hidden>Đến phương án</button>
-              <button class="quiz-action" id="open-explanation" type="button" aria-haspopup="dialog" hidden>Xem lời giải</button>
+              <button class="quiz-action" id="jump-explanation" type="button" aria-controls="explanation" hidden>Xem lời giải</button>
             </div>
             <button class="button button-secondary" id="previous" type="button" aria-keyshortcuts="ArrowLeft"><kbd class="shortcut-key" aria-hidden="true">←</kbd><span>Câu trước</span></button>
             <button class="button button-primary" id="next" type="button" aria-describedby="feedback" aria-keyshortcuts="ArrowRight"><span id="next-label">Câu tiếp theo</span><kbd class="shortcut-key" aria-hidden="true">→</kbd></button>
@@ -129,13 +133,6 @@
       <h2 id="settings-title">Cài đặt và tiến độ</h2>
       <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
     </div>
-  </dialog>
-  <dialog id="explanation-dialog" aria-labelledby="explanation-title">
-    <div class="dialog-heading">
-      <h2 id="explanation-title">Lời giải</h2>
-      <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
-    </div>
-    <div id="explanation-content"></div>
   </dialog>
   <dialog id="bank-dialog" aria-labelledby="bank-title">
     <div class="dialog-heading">

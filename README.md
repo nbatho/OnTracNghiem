@@ -7,7 +7,7 @@ Ngân hàng **Tư tưởng Hồ Chí Minh** nằm tại [`data/tthcm-question-ba
 Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4173`. Khi sửa tệp giao diện hoặc ngân hàng, dừng và chạy lại lệnh để tạo bản mới.
 
 - **Luyện tập tự do.** Web chấm ngay khi chọn. Câu trả lời sai được hỏi lại sau 3 câu khác, hoặc sớm hơn nếu lượt ôn còn ít câu. Mỗi lần trả lời sai, câu đó lại được xếp lịch hỏi lại. Lượt ôn hoàn thành khi bạn đã trả lời đúng tất cả các câu.
-- **Đúng mới qua.** Chọn lại đúng để mở nút **Câu tiếp theo**. Sau khi chọn phương án, bấm **Xem lời giải** trên thanh chuyển câu.
+- **Đúng mới qua.** Chọn lại đúng để mở nút **Câu tiếp theo**. Sau khi chọn phương án, lời giải hiện ngay dưới các lựa chọn. Nếu khung câu hỏi chưa hiện hết nội dung, bấm **Xem lời giải** trên thanh chuyển câu để đến phần này.
 - Chọn toàn bộ ngân hàng, một bộ đề từ Chương 1 đến Chương 6 hoặc bộ **LMS** gồm 95 câu theo đúng bản người dùng gửi. Các câu bổ sung xuất hiện sau các câu đã có trong từng chương. Tiến độ của từng phạm vi và chế độ được lưu trong trình duyệt.
 - **Toàn bộ ngân hàng** mặc định đi từ Chương 1 đến Chương 6, sau đó đến các câu tổng ôn chưa gắn chương. Câu thuộc nhiều chương xuất hiện một lần ở chương đầu tiên.
 - Các câu bổ sung từ Ôn thi PTIT đã lọc trùng được đưa vào cuối chương tương ứng và xuất hiện trong **Toàn bộ ngân hàng**. Dữ liệu và nguồn nằm trong [tệp JSON Ôn thi PTIT](data/tthcm-onthiptit.json).
