@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7fc">
-  <meta name="description" content="Ôn trắc nghiệm môn Tư tưởng Hồ Chí Minh theo chương, bộ LMS hoặc toàn bộ ngân hàng, kèm giải thích khi trả lời sai.">
+  <meta name="description" content="Ôn trắc nghiệm môn Tư tưởng Hồ Chí Minh theo chương, bộ LMS hoặc toàn bộ ngân hàng, kèm lời giải.">
   <title>Ôn trắc nghiệm · Tư tưởng Hồ Chí Minh</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -25,37 +25,28 @@
   </svg>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <div class="brand"><img src="./icon.svg" alt="" width="40" height="40"><span>Ôn Trắc Nghiệm</span></div>
+      <div class="brand"><img src="./icon.svg" alt="" width="33" height="33"><span>Ôn Trắc Nghiệm</span></div>
       <button id="open-bank" class="bank-button" type="button" disabled>
         <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
         <span>Ngân hàng câu hỏi</span>
       </button>
     </div>
   </header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="subject">
-      <div class="hero-content">
-        <div class="hero-label"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Ôn tập theo bộ đề</div>
+  <main class="shell workspace">
+    <div class="subject-bar">
+      <div class="subject-heading">
         <h1 id="subject">Tư tưởng Hồ Chí Minh</h1>
-        <p id="hero-summary">Đang tải ngân hàng câu hỏi…</p>
+        <p id="subject-summary">Đang tải ngân hàng câu hỏi…</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
-        <i class="spark spark-top"></i><i class="spark spark-bottom"></i>
-        <div class="paper paper-back"></div>
-        <div class="paper paper-front">
-          <div class="paper-title"></div>
-          <div class="paper-line"><span><svg class="icon"><use href="#i-check"></use></svg></span><b></b></div>
-          <div class="paper-line"><span></span><b></b></div>
-          <div class="paper-line"><span></span><b></b></div>
-        </div>
-      </div>
-    </section>
+      <button id="open-settings" class="bank-button" type="button" aria-haspopup="dialog" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>Cài đặt
+      </button>
+    </div>
 
     <p id="load-status" class="load-status" role="status">Đang tải câu hỏi…</p>
     <noscript>Hãy bật JavaScript để làm bài ôn tập.</noscript>
     <div id="study" class="study-layout" hidden>
-      <aside class="sidebar" aria-label="Cài đặt và tiến độ">
+      <aside id="sidebar" class="sidebar" aria-label="Cài đặt và tiến độ">
         <section class="panel settings">
           <h2><svg class="icon heading-icon" aria-hidden="true"><use href="#i-sliders"></use></svg>Cài đặt ôn tập</h2>
           <label class="field-label" for="scope">Phạm vi</label>
@@ -100,21 +91,24 @@
 
       <section id="quiz" class="panel quiz" aria-label="Câu hỏi ôn tập">
         <div id="question-view">
-          <div class="quiz-content">
-            <div class="quiz-meta">
-              <span class="question-index" id="question-index"></span>
-              <span class="quiz-scope" id="quiz-scope"></span>
-            </div>
+          <div class="quiz-meta">
+            <span class="question-index" id="question-index"></span>
+            <span class="quiz-scope" id="quiz-scope"></span>
+          </div>
+          <div class="quiz-content" id="quiz-content">
             <h2 id="question" tabindex="-1"></h2>
             <p id="question-warning" class="feedback" hidden></p>
-            <p class="question-instruction">Chọn một phương án. <span id="choice-order-note" hidden>Câu này giữ thứ tự phương án gốc vì có tham chiếu trong đề hoặc giải thích.</span></p>
+            <p class="question-instruction" id="choice-order-note" hidden>Câu này giữ thứ tự phương án gốc vì có tham chiếu trong đề hoặc giải thích.</p>
             <div id="choices" class="choices" role="group" aria-labelledby="question"></div>
-            <div id="feedback" aria-live="polite" aria-atomic="true"></div>
           </div>
           <div class="quiz-footer">
+            <div class="quiz-status">
+              <p id="feedback" role="status"></p>
+              <button class="quiz-action" id="jump-choices" type="button" hidden>Đến phương án</button>
+              <button class="quiz-action" id="open-explanation" type="button" aria-haspopup="dialog" hidden>Xem lời giải</button>
+            </div>
             <button class="button button-secondary" id="previous" type="button" aria-keyshortcuts="ArrowLeft"><kbd class="shortcut-key" aria-hidden="true">←</kbd><span>Câu trước</span></button>
-            <p id="advance-hint"></p>
-            <button class="button button-primary" id="next" type="button" aria-describedby="advance-hint" aria-keyshortcuts="ArrowRight"><span id="next-label">Câu tiếp theo</span><kbd class="shortcut-key" aria-hidden="true">→</kbd></button>
+            <button class="button button-primary" id="next" type="button" aria-describedby="feedback" aria-keyshortcuts="ArrowRight"><span id="next-label">Câu tiếp theo</span><kbd class="shortcut-key" aria-hidden="true">→</kbd></button>
           </div>
         </div>
         <div id="result-view" class="quiz-content result" hidden>
@@ -128,9 +122,21 @@
         </div>
       </section>
     </div>
-    <footer class="site-footer">Tư tưởng Hồ Chí Minh <span aria-hidden="true">·</span> Tiến độ được lưu trên trình duyệt này.</footer>
   </main>
 
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading">
+      <h2 id="settings-title">Cài đặt và tiến độ</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
+    </div>
+  </dialog>
+  <dialog id="explanation-dialog" aria-labelledby="explanation-title">
+    <div class="dialog-heading">
+      <h2 id="explanation-title">Lời giải</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
+    </div>
+    <div id="explanation-content"></div>
+  </dialog>
   <dialog id="bank-dialog" aria-labelledby="bank-title">
     <div class="dialog-heading">
       <h2 id="bank-title">Ngân hàng câu hỏi</h2>

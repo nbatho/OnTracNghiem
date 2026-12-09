@@ -5,11 +5,19 @@ const shuffleChoicesInput = byId('shuffle-choices');
 const modes = Array.from(document.querySelectorAll('input[name="mode"]'));
 const choices = byId('choices');
 const feedback = byId('feedback');
+const quizContent = byId('quiz-content');
 const next = byId('next');
 const previous = byId('previous');
 const bankDialog = byId('bank-dialog');
 const resetDialog = byId('reset-dialog');
+const settingsDialog = byId('settings-dialog');
+const explanationDialog = byId('explanation-dialog');
+const openSettings = byId('open-settings');
+const openExplanation = byId('open-explanation');
+const jumpChoices = byId('jump-choices');
+const phoneLayout = matchMedia('(max-width: 720px)');
 const storageKey = 'on-trac-nghiem:v1';
+const bankOrderVersion = 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
@@ -177,17 +185,46 @@ function restoreAttempts(previousSession) {
   };
 }
 
+function reorderBankSession(previousSession) {
+  const savedAttempts = previousSession?.attempts;
+  if (previousSession?.bankOrderVersion === bankOrderVersion || !Array.isArray(savedAttempts)) return previousSession;
+
+  const byQuestionId = new Map(questions.map(question => [question.id, question]));
+  const history = [];
+  const unfinished = new Map();
+  const started = new Set();
+  for (const attempt of savedAttempts) {
+    const question = byQuestionId.get(attempt?.id);
+    if (!question) continue;
+    if (canAdvance(question, attempt)) {
+      history.push(attempt);
+      started.add(attempt.id);
+    } else if (!attempt.retry) {
+      unfinished.set(attempt.id, attempt);
+    }
+  }
+
+  const attempts = history.concat(questions
+    .filter(question => !started.has(question.id))
+    .map(({ id }) => unfinished.get(id) ?? { id }));
+  const savedIndex = history.indexOf(savedAttempts[previousSession.index]);
+  return { ...previousSession, attempts, index: savedIndex === -1 ? history.length : savedIndex };
+}
+
 function startSession() {
   scope = scopeInput.value;
   mode = modes.find(input => input.checked).value;
   const previousSession = saved.sessions[sessionKey()];
   const originalOrder = scopes.get(scope);
   questions = shuffleInput.checked ? shuffledQuestions(originalOrder, previousSession?.order) : originalOrder;
-  session = restoreAttempts(previousSession);
+  const usesBankOrder = scope === 'all' && !shuffleInput.checked;
+  session = restoreAttempts(usesBankOrder ? reorderBankSession(previousSession) : previousSession);
+  if (usesBankOrder) session.bankOrderVersion = bankOrderVersion;
   if (shuffleInput.checked) session.order = questions.map(question => question.id);
   if (shuffleChoicesInput.checked) session.choiceOrders = shuffledChoiceOrders(previousSession?.choiceOrders);
   saveProgress();
   render();
+  quizContent.scrollTop = 0;
 }
 
 function renderProgress() {
@@ -275,44 +312,61 @@ function appendTextbookReview(container, review) {
   }
 }
 
-function renderFeedback(question, response, options) {
-  feedback.replaceChildren();
-  if (!response) return;
+function showExplanation() {
+  const { attempt, question } = currentAttempt();
+  const options = displayedChoices(question, session.choiceOrders?.[question.id]);
+  const content = byId('explanation-content');
+  content.replaceChildren();
+  const insufficient = question.textbookReview?.status === 'insufficient_evidence';
+  if (canAdvance(question, attempt)) {
+    const answer = options.find(choice => choice.id === question.answer);
+    const label = question.warning ? 'Đáp án theo khóa LMS' : insufficient ? 'Đáp án theo khóa đề' : 'Đáp án đúng';
+    const key = element('p');
+    key.append(element('strong', '', label + ' · '), `${answer.label}. ${answer.text}`);
+    content.append(key);
+  }
+
+  if (question.textbookReview) {
+    appendTextbookReview(content, question.textbookReview);
+  } else {
+    content.append(element('p', '', question.explanation));
+    const source = [question.basis];
+    if (question.confidence === 'low') source.push('Độ tin cậy thấp');
+    if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
+    if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
+    const reference = element('p', 'source', source.join(' · '));
+    if (question.sourceUrl) {
+      const link = element('a', '', question.basis);
+      link.href = question.sourceUrl;
+      reference.replaceChildren(link);
+    }
+    content.append(reference);
+  }
+  explanationDialog.showModal();
+  explanationDialog.scrollTop = 0;
+}
+
+function updateChoiceShortcut() {
+  jumpChoices.hidden = !openExplanation.hidden || quizContent.scrollHeight <= quizContent.clientHeight;
+}
+
+function renderFeedback(question, response) {
+  openExplanation.hidden = !response;
+  updateChoiceShortcut();
+  if (!response) {
+    feedback.dataset.result = '';
+    feedback.textContent = 'Chọn một phương án';
+    return;
+  }
 
   const isCorrect = response.choice === question.answer;
   const insufficient = question.textbookReview?.status === 'insufficient_evidence';
-  const notice = element('div', isCorrect ? 'feedback correct' : 'feedback');
   const correctLabel = question.warning ? 'Khớp khóa LMS' : insufficient ? 'Khớp khóa đề' : 'Chính xác!';
-  notice.append(element('strong', '', isCorrect ? correctLabel : insufficient ? 'Khác khóa đề' : 'Chưa chính xác'));
-  if (question.sourceUrl || !isCorrect || response.retry || response.hadMistake || question.confidence === 'low' || question.warning) {
-    if (!isCorrect && mode === 'free') {
-      const answer = options.find(choice => choice.id === question.answer);
-      const label = question.warning ? 'Đáp án theo khóa LMS là'
-        : insufficient ? 'Đáp án theo khóa đề là' : 'Đáp án đúng là';
-      notice.append(element('p', '', `${label} ${answer.label}. ${answer.text}`));
-    }
-    if (!question.textbookReview) {
-      notice.append(element('p', '', question.explanation));
-      const source = [question.basis];
-      if (question.confidence === 'low') source.push('Độ tin cậy thấp');
-      if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
-      if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
-      const reference = element('p', 'source', source.join(' · '));
-      if (question.sourceUrl) {
-        const link = element('a', '', question.basis);
-        link.href = question.sourceUrl;
-        reference.replaceChildren(link);
-      }
-      notice.append(reference);
-    }
-  }
-  appendTextbookReview(notice, question.textbookReview);
-  if (!isCorrect) {
-    notice.append(element('p', '', mode === 'strict'
-      ? 'Hãy chọn lại để mở câu tiếp theo.'
-      : 'Câu này sẽ được hỏi lại.'));
-  }
-  feedback.append(notice);
+  const wrongLabel = insufficient ? 'Khác khóa đề' : 'Chưa chính xác';
+  feedback.dataset.result = isCorrect ? 'correct' : 'wrong';
+  feedback.textContent = isCorrect
+    ? correctLabel
+    : `${wrongLabel} · ${mode === 'strict' ? 'Hãy chọn lại' : 'Sẽ hỏi lại'}`;
 }
 
 function currentAttempt() {
@@ -333,9 +387,10 @@ function render() {
   const advanceAllowed = canAdvance(question, response);
   const questionLabel = `Câu ${number.format(questionIndex + 1)} / ${number.format(questions.length)}`;
   byId('question-index').textContent = attempt.retry ? `Hỏi lại · ${questionLabel}` : questionLabel;
+  const chapter = Object.keys(question.chapters ?? {}).sort()[0];
   byId('quiz-scope').textContent = scope === 'lms'
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
-    : scopeLabels.get(scope);
+    : scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope);
   byId('question').textContent = question.text;
   const warning = byId('question-warning');
   warning.textContent = question.warning ?? (question.textbookReview?.status === 'insufficient_evidence'
@@ -346,13 +401,10 @@ function render() {
   const options = displayedChoices(question, choiceOrder);
   byId('choice-order-note').hidden = !shuffleChoicesInput.checked || Boolean(choiceOrder);
   renderChoices(question, response, options);
-  renderFeedback(question, response, options);
+  renderFeedback(question, response);
   previous.disabled = session.index === 0;
   next.disabled = !advanceAllowed;
   byId('next-label').textContent = session.index === session.attempts.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
-  byId('advance-hint').textContent = advanceAllowed ? '' : mode === 'strict'
-    ? 'Cần chọn đúng để tiếp tục'
-    : 'Chọn đáp án để tiếp tục';
 }
 
 function showQuestion(index) {
@@ -360,7 +412,8 @@ function showQuestion(index) {
   session.finished = false;
   saveProgress();
   render();
-  byId('question').focus();
+  quizContent.scrollTop = 0;
+  byId('question').focus({ preventScroll: true });
 }
 
 function showBank(graded, excluded) {
@@ -393,11 +446,14 @@ function showBank(graded, excluded) {
 }
 
 function initialize({ questions: graded, excluded, lms }) {
-  scopes.set('all', graded);
   const chapterIds = [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
-  for (const chapter of chapterIds) {
-    const chapterQuestions = graded.filter(question => Object.hasOwn(question.chapters, chapter));
-    chapterQuestions.sort((left, right) => left.chapters[chapter] - right.chapters[chapter]);
+  const chapters = chapterIds.map(chapter => [
+    chapter,
+    graded.filter(question => Object.hasOwn(question.chapters, chapter))
+      .sort((left, right) => left.chapters[chapter] - right.chapters[chapter]),
+  ]);
+  scopes.set('all', [...new Set([...chapters.flatMap(([, list]) => list), ...graded])]);
+  for (const [chapter, chapterQuestions] of chapters) {
     scopeLabels.set(chapter, `Chương ${chapter.slice(1)}`);
     scopes.set(chapter, chapterQuestions);
   }
@@ -410,14 +466,37 @@ function initialize({ questions: graded, excluded, lms }) {
   shuffleInput.checked = saved.shuffle === true;
   shuffleChoicesInput.checked = saved.shuffleChoices === true;
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
-  byId('hero-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Bộ LMS riêng`;
+  byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Bộ LMS riêng`;
   showBank(graded, excluded);
   startSession();
   byId('load-status').hidden = true;
   byId('study').hidden = false;
   byId('open-bank').disabled = false;
+  openSettings.disabled = false;
 }
 
+function placeSettings() {
+  const sidebar = byId('sidebar');
+  if (phoneLayout.matches) {
+    settingsDialog.append(sidebar);
+  } else {
+    if (settingsDialog.open) settingsDialog.close();
+    byId('study').prepend(sidebar);
+  }
+}
+
+const quizResize = new ResizeObserver(updateChoiceShortcut);
+quizResize.observe(quizContent);
+quizResize.observe(choices);
+jumpChoices.addEventListener('click', () => {
+  quizContent.scrollTop += choices.getBoundingClientRect().top - quizContent.getBoundingClientRect().top - 8;
+  choices.firstElementChild?.focus({ preventScroll: true });
+});
+
+placeSettings();
+phoneLayout.addEventListener('change', placeSettings);
+openSettings.addEventListener('click', () => settingsDialog.showModal());
+openExplanation.addEventListener('click', showExplanation);
 scopeInput.addEventListener('change', startSession);
 shuffleInput.addEventListener('change', startSession);
 shuffleChoicesInput.addEventListener('change', startSession);
@@ -465,7 +544,7 @@ previous.addEventListener('click', goPrevious);
 next.addEventListener('click', goNext);
 
 document.addEventListener('keydown', event => {
-  if (!session || session.finished || bankDialog.open || resetDialog.open) return;
+  if (!session || session.finished || document.querySelector('dialog[open]')) return;
   if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest('select, textarea, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"])')) return;
@@ -504,7 +583,7 @@ resetDialog.addEventListener('close', () => {
   if (resetDialog.returnValue !== 'reset') return;
   delete saved.sessions[sessionKey()];
   startSession();
-  byId('question').focus();
+  byId('question').focus({ preventScroll: true });
 });
 
 try {
@@ -513,6 +592,6 @@ try {
   initialize(await response.json());
 } catch (error) {
   console.error(error);
-  byId('hero-summary').textContent = 'Không tải được ngân hàng câu hỏi.';
+  byId('subject-summary').textContent = 'Không tải được ngân hàng câu hỏi.';
   byId('load-status').textContent = 'Hãy tải lại trang để thử lại.';
 }
