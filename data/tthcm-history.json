@@ -1,0 +1,326 @@
+{
+  "references": {
+    "qdnd-viet-minh": {
+      "title": "Báo Quân đội nhân dân, Phát huy khối đoàn kết toàn dân, bảo vệ thành quả cách mạng",
+      "url": "https://www.qdnd.vn/chinh-tri/cac-van-de/phat-huy-khoi-doan-ket-toan-dan-bao-ve-thanh-qua-cach-mang-659960"
+    },
+    "official-bien-nien-3": {
+      "title": "Lịch sử Biên niên Đảng Cộng sản Việt Nam, tập 3, Cổng Tư liệu – Văn kiện Đảng",
+      "url": "https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/book/lich-su-dang/lich-su-bien-nien-dang-cong-san-viet-nam-tap-3-176"
+    },
+    "official-lich-su-nuoc-ta": {
+      "title": "Trang thông tin Hồ Chí Minh, Nguyễn Ái Quốc với tác phẩm Lịch sử nước ta",
+      "url": "https://hochiminh.vn/tin-tuc/nguyen-ai-quoc-voi-tac-pham-lich-su-nuoc-ta-nhung-gia-tri-bat-hu-6388"
+    },
+    "official-t12": {
+      "title": "Hồ Chí Minh Toàn tập, tập 12, NXB Chính trị quốc gia Sự thật, 2011",
+      "url": "https://tulieuvankien.dangcongsan.vn/c-mac-angghen-lenin-ho-chi-minh/book/ho-chi-minh/tac-pham/ho-chi-minh-toan-tap-tap-12-279"
+    }
+  },
+  "questions": [
+    {
+      "id": "history-roi-ben-nha-rong",
+      "text": "Nguyễn Tất Thành rời Bến Nhà Rồng đi tìm đường cứu nước vào ngày nào?",
+      "choices": ["5/6/1910", "5/6/1911", "18/6/1919", "5/7/1911"],
+      "answer": 1,
+      "explain": "Ngày 5/6/1911, Nguyễn Tất Thành rời Bến Nhà Rồng trên tàu Amiral Latouche-Tréville.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [31]}, {"referenceId": "bgddt-pdf-2021", "pages": [29]}]
+    },
+    {
+      "id": "history-yeu-sach-vecxay",
+      "text": "Bản Yêu sách của nhân dân An Nam được gửi đến Hội nghị Vécxây vào ngày nào?",
+      "choices": ["5/6/1911", "18/6/1918", "18/7/1920", "18/6/1919"],
+      "answer": 3,
+      "explain": "Ngày 18/6/1919, bản Yêu sách được gửi đến Hội nghị Vécxây dưới tên Nguyễn Ái Quốc.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [29]}, {"referenceId": "ptit-2021", "pages": [31, 32]}]
+    },
+    {
+      "id": "history-luan-cuong-lenin",
+      "text": "Nguyễn Ái Quốc đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của Lênin vào thời gian nào?",
+      "choices": ["Tháng 7/1920", "Tháng 12/1920", "Tháng 6/1919", "Tháng 6/1925"],
+      "answer": 0,
+      "explain": "Nguyễn Ái Quốc đọc Sơ thảo Luận cương trên báo L’Humanité vào tháng 7/1920.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [32]}, {"referenceId": "bgddt-pdf-2021", "pages": [30]}]
+    },
+    {
+      "id": "history-dai-hoi-tours",
+      "text": "Tại Đại hội Tours, Nguyễn Ái Quốc bỏ phiếu tán thành Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp vào tháng, năm nào?",
+      "choices": ["Tháng 3/1919", "Tháng 7/1920", "Tháng 12/1920", "Tháng 12/1921"],
+      "answer": 2,
+      "explain": "Đại hội Tours của Đảng Xã hội Pháp diễn ra từ ngày 25 đến 30/12/1920.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [30]}, {"referenceId": "ptit-2021", "pages": [32]}]
+    },
+    {
+      "id": "history-thanh-nien",
+      "text": "Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu vào thời gian nào?",
+      "choices": ["Tháng 6/1925", "Tháng 6/1927", "Tháng 12/1920", "Tháng 2/1930"],
+      "answer": 0,
+      "explain": "Hội được thành lập tháng 6/1925 và là một tổ chức tiền thân của Đảng Cộng sản Việt Nam.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [33]}, {"referenceId": "bgddt-pdf-2021", "pages": [31]}]
+    },
+    {
+      "id": "history-ban-an-xuat-ban",
+      "text": "Bản án chế độ thực dân Pháp được xuất bản lần đầu tại Paris vào năm nào?",
+      "choices": ["1920", "1923", "1927", "1925"],
+      "answer": 3,
+      "explain": "Tác phẩm viết bằng tiếng Pháp, xuất bản ở Paris năm 1925.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [31]}, {"referenceId": "ptit-2021", "pages": [33]}]
+    },
+    {
+      "id": "history-duong-kach-menh-xuat-ban",
+      "text": "Đường Kách mệnh, tập hợp các bài giảng của Nguyễn Ái Quốc dùng để huấn luyện cán bộ, được xuất bản lần đầu vào năm nào?",
+      "choices": ["1925", "1927", "1929", "1930"],
+      "answer": 1,
+      "explain": "Đường Kách mệnh được xuất bản tại Quảng Châu năm 1927.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [31]}, {"referenceId": "ptit-2021", "pages": [33, 34]}]
+    },
+    {
+      "id": "history-thanh-lap-dang",
+      "text": "Ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam lấy theo mốc lịch sử nào?",
+      "choices": ["3/2/1930", "3/2/1929", "18/2/1930", "3/10/1930"],
+      "answer": 0,
+      "explain": "Ngày 3/2/1930 là ngày được lấy làm mốc kỷ niệm thành lập Đảng Cộng sản Việt Nam.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [34, 35]}]
+    },
+    {
+      "id": "history-ve-nuoc",
+      "text": "Nguyễn Ái Quốc trở về Tổ quốc sau 30 năm hoạt động ở nước ngoài vào ngày nào?",
+      "choices": ["19/5/1941", "28/1/1940", "28/1/1941", "8/2/1941"],
+      "answer": 2,
+      "explain": "Ngày 28/1/1941, Nguyễn Ái Quốc trở về Việt Nam. Giáo trình hệ không chuyên ghi mốc cuối tháng 1/1941.",
+      "evidence": [{"referenceId": "qdnd-viet-minh"}, {"referenceId": "bgddt-pdf-2021", "pages": [33]}]
+    },
+    {
+      "id": "history-hoi-nghi-trung-uong-tam",
+      "text": "Hội nghị Trung ương lần thứ tám do Nguyễn Ái Quốc chủ trì tại Pác Bó diễn ra vào tháng, năm nào?",
+      "choices": ["Tháng 1/1941", "Tháng 11/1939", "Tháng 11/1940", "Tháng 5/1941"],
+      "answer": 3,
+      "explain": "Hội nghị Trung ương lần thứ tám diễn ra vào tháng 5/1941, đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [36]}, {"referenceId": "bgddt-pdf-2021", "pages": [33]}]
+    },
+    {
+      "id": "history-viet-minh",
+      "text": "Mặt trận Việt Nam Độc lập Đồng minh (Việt Minh) ra đời vào ngày nào?",
+      "choices": ["19/5/1940", "19/5/1941", "28/1/1941", "22/12/1944"],
+      "answer": 1,
+      "explain": "Mốc ra đời của Mặt trận Việt Minh là ngày 19/5/1941.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [34]}, {"referenceId": "qdnd-viet-minh"}]
+    },
+    {
+      "id": "history-ghi-chep-van-hoa",
+      "text": "Hồ Chí Minh nêu định nghĩa về văn hóa trong thời gian bị giam ở Quảng Tây vào năm nào?",
+      "choices": ["1941", "1942", "1943", "1946"],
+      "answer": 2,
+      "explain": "Bài giảng PTIT ghi định nghĩa về văn hóa được Hồ Chí Minh nêu năm 1943.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [142]}, {"referenceId": "official-t3", "pages": [470], "locator": "Trang in 458, ghi chép về văn hóa"}]
+    },
+    {
+      "id": "history-tuyen-truyen-giai-phong-quan",
+      "text": "Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập vào ngày nào?",
+      "choices": ["22/12/1944", "22/12/1945", "19/5/1941", "19/8/1945"],
+      "answer": 0,
+      "explain": "Đội ra đời ngày 22/12/1944, là tiền thân của Quân đội nhân dân Việt Nam.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [34]}, {"referenceId": "ptit-2021", "pages": [37]}]
+    },
+    {
+      "id": "history-doc-tuyen-ngon",
+      "text": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình vào ngày nào?",
+      "choices": ["19/8/1945", "2/9/1945", "23/9/1945", "6/1/1946"],
+      "answer": 1,
+      "explain": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, tuyên bố sự ra đời của nước Việt Nam Dân chủ Cộng hòa.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [37]}, {"referenceId": "bgddt-pdf-2021", "pages": [34]}]
+    },
+    {
+      "id": "history-tong-tuyen-cu",
+      "text": "Cuộc Tổng tuyển cử bầu Quốc hội khóa I của Việt Nam diễn ra vào ngày nào?",
+      "choices": ["2/3/1946", "9/11/1946", "2/9/1945", "6/1/1946"],
+      "answer": 3,
+      "explain": "Cuộc Tổng tuyển cử diễn ra ngày 6/1/1946. Quốc hội khóa I họp kỳ đầu ngày 2/3/1946.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [97, 98]}, {"referenceId": "official-hp46"}]
+    },
+    {
+      "id": "history-hien-phap",
+      "text": "Quốc hội khóa I thông qua bản Hiến pháp đầu tiên của nước Việt Nam Dân chủ Cộng hòa vào năm nào?",
+      "choices": ["1945", "1946", "1954", "1959"],
+      "answer": 1,
+      "explain": "Hiến pháp đầu tiên được Quốc hội thông qua ngày 9/11/1946 tại kỳ họp thứ hai.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [98]}, {"referenceId": "official-hp46"}]
+    },
+    {
+      "id": "history-toan-quoc-khang-chien",
+      "text": "Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến vào ngày nào?",
+      "choices": ["23/9/1945", "6/3/1946", "19/12/1946", "17/7/1966"],
+      "answer": 2,
+      "explain": "Lời kêu gọi gắn với mốc bùng nổ toàn quốc kháng chiến chống thực dân Pháp, ngày 19/12/1946.",
+      "evidence": [{"referenceId": "official-bien-nien-3", "locator": "Mục ngày 19/12/1946"}, {"referenceId": "ptit-2021", "pages": [44]}]
+    },
+    {
+      "id": "history-dang-lao-dong",
+      "text": "Đại hội II, tại đó Đảng quyết định hoạt động công khai với tên Đảng Lao động Việt Nam, diễn ra vào năm nào?",
+      "choices": ["1951", "1945", "1954", "1960"],
+      "answer": 0,
+      "explain": "Đại hội II diễn ra vào tháng 2/1951. Đảng Lao động Việt Nam ra mắt công khai vào tháng 3/1951.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [82]}, {"referenceId": "ptit-2021", "pages": [111]}]
+    },
+    {
+      "id": "history-dao-duc-cach-mang",
+      "text": "Bài Đạo đức cách mạng của Hồ Chí Minh đăng trên Tạp chí Học tập vào thời gian nào?",
+      "choices": ["Tháng 10/1947", "Tháng 6/1949", "Tháng 12/1958", "Tháng 2/1969"],
+      "answer": 2,
+      "explain": "Bài Đạo đức cách mạng đăng trên Tạp chí Học tập số 12, tháng 12/1958.",
+      "evidence": [{"referenceId": "official-t11", "pages": [624], "locator": "Trang in 612, xuất xứ bài Đạo đức cách mạng"}, {"referenceId": "official-drcm"}]
+    },
+    {
+      "id": "history-bat-dau-di-chuc",
+      "text": "Chủ tịch Hồ Chí Minh bắt đầu viết bản Di chúc vào năm nào?",
+      "choices": ["1960", "1965", "1968", "1969"],
+      "answer": 1,
+      "explain": "Bản Di chúc đầu tiên được viết vào tháng 5/1965. Người tiếp tục bổ sung, sửa chữa trong những năm sau.",
+      "evidence": [{"referenceId": "official-di-chuc", "locator": "Bản viết năm 1965"}]
+    },
+    {
+      "id": "history-doc-lap-tu-do",
+      "text": "Câu “Không có gì quý hơn độc lập, tự do” được nêu trong Lời kêu gọi đồng bào và chiến sĩ cả nước ngày nào?",
+      "choices": ["2/9/1945", "19/12/1946", "17/7/1965", "17/7/1966"],
+      "answer": 3,
+      "explain": "Lời kêu gọi có câu này được công bố ngày 17/7/1966, trong thời kỳ kháng chiến chống Mỹ.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [35]}, {"referenceId": "ptit-2021", "pages": [44]}]
+    },
+    {
+      "id": "history-nghi-quyet-unesco",
+      "text": "Đại hội đồng UNESCO thông qua nghị quyết về việc kỷ niệm 100 năm ngày sinh Chủ tịch Hồ Chí Minh vào năm nào?",
+      "choices": ["1987", "1986", "1990", "1991"],
+      "answer": 0,
+      "explain": "Nghị quyết được thông qua tại Khóa họp thứ 24 năm 1987. Dịp kỷ niệm 100 năm ngày sinh là năm 1990.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [9]}, {"referenceId": "ptit-2021", "pages": [10, 141]}]
+    },
+    {
+      "id": "history-dai-hoi-vii",
+      "text": "Đại hội VII của Đảng, kỳ đại hội khẳng định lấy chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, diễn ra năm nào?",
+      "choices": ["1986", "1987", "1991", "2001"],
+      "answer": 2,
+      "explain": "Đại hội VII diễn ra năm 1991. Đại hội IX năm 2001 trình bày khái niệm tư tưởng Hồ Chí Minh đầy đủ hơn.",
+      "evidence": [{"referenceId": "bgddt-pdf-2021", "pages": [8]}, {"referenceId": "ptit-2021", "pages": [8]}]
+    },
+    {
+      "id": "history-con-duong-lenin",
+      "text": "Trong bài viết nào, Hồ Chí Minh kể lại niềm xúc động đến rơi nước mắt khi đọc Sơ thảo Luận cương của Lênin?",
+      "choices": ["Đường Kách mệnh", "Con đường dẫn tôi đến chủ nghĩa Lênin", "Bản án chế độ thực dân Pháp", "Ba mươi năm hoạt động của Đảng"],
+      "answer": 1,
+      "explain": "Hồ Chí Minh hồi tưởng việc đọc Luận cương năm 1920 trong bài Con đường dẫn tôi đến chủ nghĩa Lênin, công bố năm 1960.",
+      "evidence": [{"referenceId": "official-t12", "locator": "Trang in 561–563, Con đường dẫn tôi đến chủ nghĩa Lênin"}]
+    },
+    {
+      "id": "history-dang-lam-cot",
+      "text": "Câu “Đảng muốn vững thì phải có chủ nghĩa làm cốt” nằm trong tác phẩm nào?",
+      "choices": ["Sửa đổi lối làm việc", "Thường thức chính trị", "Di chúc", "Đường Kách mệnh"],
+      "answer": 3,
+      "explain": "Trong Đường Kách mệnh, Nguyễn Ái Quốc giải thích vai trò của chủ nghĩa làm nền tảng cho đảng cách mạng.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [84]}, {"referenceId": "official-t2", "pages": [303], "locator": "Trang in 289, Đường Kách mệnh"}]
+    },
+    {
+      "id": "history-chinh-cuong",
+      "text": "Cụm từ “làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” thuộc văn kiện nào?",
+      "choices": ["Chánh cương vắn tắt của Đảng", "Sách lược vắn tắt của Đảng", "Luận cương chính trị tháng 10/1930", "Lời kêu gọi nhân dịp thành lập Đảng"],
+      "answer": 0,
+      "explain": "Đây là phương hướng chiến lược trong Chánh cương vắn tắt, một văn kiện thuộc Cương lĩnh chính trị đầu tiên của Đảng.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [34, 35]}, {"referenceId": "official-t3", "locator": "Trang in 1, Chánh cương vắn tắt của Đảng"}]
+    },
+    {
+      "id": "history-con-dia-hai-voi",
+      "text": "Hình ảnh con đỉa hai vòi, một vòi bám vào người lao động ở chính quốc và một vòi bám vào người lao động ở thuộc địa, xuất hiện trong tác phẩm nào?",
+      "choices": ["Đường Kách mệnh", "Yêu sách của nhân dân An Nam", "Bản án chế độ thực dân Pháp", "Thường thức chính trị"],
+      "answer": 2,
+      "explain": "Nguyễn Ái Quốc dùng hình ảnh này trong Bản án chế độ thực dân Pháp để nói về sự bóc lột ở cả chính quốc và thuộc địa.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [52]}, {"referenceId": "official-t2", "pages": [144], "locator": "Trang in 130, Bản án chế độ thực dân Pháp"}]
+    },
+    {
+      "id": "history-dan-ta-biet-su-ta",
+      "text": "Câu mở đầu “Dân ta phải biết sử ta” thuộc tác phẩm nào của Nguyễn Ái Quốc?",
+      "choices": ["Việt Nam yêu cầu ca", "Nhật ký trong tù", "Đường Kách mệnh", "Lịch sử nước ta"],
+      "answer": 3,
+      "explain": "Đây là câu mở đầu tác phẩm Lịch sử nước ta, một bài diễn ca lịch sử viết theo thể lục bát.",
+      "evidence": [{"referenceId": "official-lich-su-nuoc-ta"}, {"referenceId": "bgddt-pdf-2021", "pages": [121]}]
+    },
+    {
+      "id": "history-tuyen-ngon-trich-dan",
+      "text": "Cụm từ “Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng” xuất hiện trong văn bản nào của Hồ Chí Minh?",
+      "choices": ["Lời kêu gọi toàn quốc kháng chiến", "Tuyên ngôn Độc lập", "Thư gửi đồng bào Nam Bộ", "Di chúc"],
+      "answer": 1,
+      "explain": "Trong Tuyên ngôn Độc lập, Hồ Chí Minh từ quyền của con người suy rộng ra quyền bình đẳng và tự do của các dân tộc.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [43, 44]}, {"referenceId": "official-t4", "locator": "Trang in 1, Tuyên ngôn Độc lập"}]
+    },
+    {
+      "id": "history-viec-gi-loi-cho-dan",
+      "text": "Câu “Việc gì lợi cho dân, ta phải hết sức làm” nằm trong văn bản nào?",
+      "choices": ["Thư gửi ủy ban nhân dân các kỳ, tỉnh, huyện và làng", "Dân vận", "Thường thức chính trị", "Đời sống mới"],
+      "answer": 0,
+      "explain": "Hồ Chí Minh nêu nguyên tắc này trong thư gửi ủy ban nhân dân các cấp năm 1945, khi chính quyền cách mạng vừa thành lập.",
+      "evidence": [{"referenceId": "official-t4", "pages": [77], "locator": "Trang in 65, Thư gửi ủy ban nhân dân các kỳ, tỉnh, huyện và làng"}, {"referenceId": "bgddt-pdf-2021", "pages": [103]}]
+    },
+    {
+      "id": "history-ham-muon-tot-bac",
+      "text": "Lời bày tỏ “Tôi chỉ có một sự ham muốn, ham muốn tột bậc” về độc lập, tự do và đời sống của đồng bào xuất hiện trong dịp nào?",
+      "choices": ["Bài nói tại lễ kỷ niệm 30 năm thành lập Đảng", "Trả lời các nhà báo nước ngoài, tháng 1/1946", "Lời kêu gọi toàn quốc kháng chiến, tháng 12/1946", "Lời khai mạc Đại hội thi đua toàn quốc lần thứ III"],
+      "answer": 1,
+      "explain": "Hồ Chí Minh bày tỏ mong muốn ấy khi trả lời các nhà báo nước ngoài vào tháng 1/1946.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [45]}, {"referenceId": "official-t4", "pages": [199], "locator": "Trang in 187, Trả lời các nhà báo nước ngoài"}]
+    },
+    {
+      "id": "history-dong-bao-nam-bo",
+      "text": "Câu “Đồng bào Nam Bộ là dân nước Việt Nam” xuất hiện trong văn bản nào?",
+      "choices": ["Tuyên ngôn Độc lập", "Lời kêu gọi toàn quốc kháng chiến", "Hiệp định Sơ bộ ngày 6/3/1946", "Thư gửi đồng bào Nam Bộ"],
+      "answer": 3,
+      "explain": "Trong Thư gửi đồng bào Nam Bộ năm 1946, Hồ Chí Minh khẳng định Nam Bộ là một phần của Việt Nam.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [46]}, {"referenceId": "official-t4", "pages": [292], "locator": "Trang in 280, Thư gửi đồng bào Nam Bộ"}]
+    },
+    {
+      "id": "history-sua-doi-loi-lam-viec",
+      "text": "Trong tác phẩm nào, Hồ Chí Minh ví đạo đức của người cách mạng như nguồn của sông và gốc của cây?",
+      "choices": ["Đời sống mới", "Cần, Kiệm, Liêm, Chính", "Sửa đổi lối làm việc", "Di chúc"],
+      "answer": 2,
+      "explain": "Hình ảnh sông có nguồn, cây có gốc thuộc phần bàn về đạo đức cách mạng trong Sửa đổi lối làm việc.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [149]}, {"referenceId": "official-t5", "locator": "Trang in 292, Sửa đổi lối làm việc"}]
+    },
+    {
+      "id": "history-than-linh-phap-quyen",
+      "text": "Câu thơ “Bảy xin hiến pháp ban hành” nằm trong tác phẩm nào của Nguyễn Ái Quốc?",
+      "choices": ["Việt Nam yêu cầu ca", "Lịch sử nước ta", "Đường Kách mệnh", "Nhật ký trong tù"],
+      "answer": 0,
+      "explain": "Việt Nam yêu cầu ca diễn đạt các yêu sách của nhân dân An Nam bằng thơ để dễ phổ biến.",
+      "evidence": [{"referenceId": "official-t1", "pages": [509], "locator": "Trang in 473, Việt Nam yêu cầu ca"}, {"referenceId": "official-vnca"}]
+    },
+    {
+      "id": "history-chinh-quyen-cua-dan",
+      "text": "Câu “Ở nước ta chính quyền là của dân, do nhân dân làm chủ” thuộc tác phẩm nào?",
+      "choices": ["Sửa đổi lối làm việc", "Thường thức chính trị", "Đường Kách mệnh", "Đạo đức cách mạng"],
+      "answer": 1,
+      "explain": "Hồ Chí Minh nêu nhận định này trong Thường thức chính trị, tác phẩm viết năm 1953.",
+      "evidence": [{"referenceId": "official-t8", "pages": [279], "locator": "Trang in 263, Thường thức chính trị"}]
+    },
+    {
+      "id": "history-ngoc-cang-mai",
+      "text": "Hình ảnh “ngọc càng mài càng sáng, vàng càng luyện càng trong” được Hồ Chí Minh dùng trong tác phẩm nào?",
+      "choices": ["Đời sống mới", "Cần, Kiệm, Liêm, Chính", "Sửa đổi lối làm việc", "Đạo đức cách mạng"],
+      "answer": 3,
+      "explain": "Trong bài Đạo đức cách mạng năm 1958, Hồ Chí Minh dùng hình ảnh này để nói về việc rèn luyện đạo đức hằng ngày.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [158]}, {"referenceId": "official-drcm"}]
+    },
+    {
+      "id": "history-dang-dao-duc-van-minh",
+      "text": "Câu “Đảng ta là đạo đức, là văn minh” được Hồ Chí Minh nêu trong bài nói vào dịp nào?",
+      "choices": ["Lễ ra mắt Đảng Lao động Việt Nam", "Đại hội đại biểu toàn quốc lần thứ III của Đảng", "Lễ kỷ niệm 30 năm ngày thành lập Đảng", "Đại hội đại biểu Mặt trận Tổ quốc Việt Nam lần thứ II"],
+      "answer": 2,
+      "explain": "Hồ Chí Minh dùng câu này trong bài nói tại lễ kỷ niệm 30 năm ngày thành lập Đảng năm 1960.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [81]}, {"referenceId": "official-t12", "locator": "Bài nói tại lễ kỷ niệm 30 năm ngày thành lập Đảng"}]
+    },
+    {
+      "id": "history-dang-cam-quyen",
+      "text": "Câu “Đảng ta là một Đảng cầm quyền” xuất hiện trong văn bản nào của Hồ Chí Minh?",
+      "choices": ["Di chúc", "Đường Kách mệnh", "Sửa đổi lối làm việc", "Thường thức chính trị"],
+      "answer": 0,
+      "explain": "Câu này thuộc phần nói về Đảng trong Di chúc, cùng lời căn dặn cán bộ, đảng viên phải thấm nhuần đạo đức cách mạng.",
+      "evidence": [{"referenceId": "ptit-2021", "pages": [149]}, {"referenceId": "official-di-chuc", "locator": "Mục Trước hết nói về Đảng"}]
+    }
+  ]
+}

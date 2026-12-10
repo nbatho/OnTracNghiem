@@ -2,6 +2,8 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const bank = JSON.parse(await readFile(new URL('../data/tthcm-question-bank.json', import.meta.url), 'utf8'));
 const onthiptitBank = JSON.parse(await readFile(new URL('../data/tthcm-onthiptit.json', import.meta.url), 'utf8'));
+const historyBank = JSON.parse(await readFile(new URL('../data/tthcm-history.json', import.meta.url), 'utf8'));
+const references = { ...bank.textbookReferences, ...historyBank.references };
 const gradedStatuses = new Set(['verified', 'reference_verified', 'user_confirmed', 'textbook_verified', 'source_key']);
 const verifiedReviews = new Set(['verified', 'corrected', 'added']);
 const chapterId = /^C[1-6]$/;
@@ -10,6 +12,17 @@ const chapterSupplementCounts = new Map(
 );
 const questions = [];
 const excluded = [];
+
+function resolveEvidence(entries, questionId) {
+  return entries.map(({ referenceId, pages = [], locator }) => {
+    const reference = references[referenceId];
+    if (!reference || (!pages.length && !reference.url) || pages.some(page =>
+      !Number.isInteger(page) || page < 1 || !reference.pageCount || page > reference.pageCount)) {
+      throw new Error(`Nguồn hoặc trang căn cứ không hợp lệ cho ${questionId}`);
+    }
+    return { title: reference.title, url: reference.url, pages, locator };
+  });
+}
 
 for (const question of bank.questions) {
   const { canonicalSource, sources, secondReview, textbookReview, status, choices, answer } = question;
@@ -46,14 +59,7 @@ for (const question of bank.questions) {
     confidence: secondReview?.confidence ?? null,
   };
   if (textbookReview) {
-    const evidence = textbookReview.evidence.map(({ referenceId, pages = [], locator }) => {
-      const reference = bank.textbookReferences[referenceId];
-      if (!reference || (!pages.length && !reference.url) || pages.some(page =>
-        !Number.isInteger(page) || page < 1 || !reference.pageCount || page > reference.pageCount)) {
-        throw new Error(`Nguồn hoặc trang căn cứ không hợp lệ cho ${question.id}`);
-      }
-      return { title: reference.title, url: reference.url, pages, locator };
-    });
+    const evidence = resolveEvidence(textbookReview.evidence, question.id);
     if (['verified', 'corrected'].includes(textbookReview.status) && (!answer || !evidence.length)) {
       throw new Error(`Thiếu đáp án hoặc nguồn căn cứ cho ${question.id}`);
     }
@@ -117,6 +123,10 @@ for (const question of [...questions, ...excluded]) {
 }
 
 const usedIds = new Set(questionsById.keys());
+function toChoices(choices) {
+  return choices.map((text, index) => ({ id: String.fromCharCode(65 + index), text }));
+}
+
 for (const { id, chapter, text, choices, answer, explain } of onthiptitBank.questions) {
   if (
     !id || usedIds.has(id) || !chapterId.test(chapter) || !text?.trim() || !explain?.trim() ||
@@ -129,7 +139,7 @@ for (const { id, chapter, text, choices, answer, explain } of onthiptitBank.ques
   usedIds.add(id);
   const position = (lastChapterPosition.get(chapter) ?? 0) + 1;
   lastChapterPosition.set(chapter, position);
-  const options = choices.map((text, index) => ({ id: String.fromCharCode(65 + index), text }));
+  const options = toChoices(choices);
   questions.push({
     id,
     text,
@@ -142,8 +152,30 @@ for (const { id, chapter, text, choices, answer, explain } of onthiptitBank.ques
   });
 }
 
+const history = historyBank.questions.map(({ id, text, choices, answer, explain, evidence }) => {
+  if (
+    !id || usedIds.has(id) || !text?.trim() || !explain?.trim() ||
+    !Array.isArray(choices) || choices.length !== 4 ||
+    choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
+    new Set(choices.map(choice => choice.trim())).size !== choices.length ||
+    !Number.isInteger(answer) || !choices[answer] ||
+    !Array.isArray(evidence) || !evidence.length
+  ) {
+    throw new Error(`Dữ liệu ôn mốc lịch sử và trích dẫn chưa hợp lệ cho câu ${id}`);
+  }
+  usedIds.add(id);
+  const options = toChoices(choices);
+  return {
+    id,
+    text,
+    choices: options,
+    answer: options[answer].id,
+    textbookReview: { status: 'verified', note: explain, evidence: resolveEvidence(evidence, id) },
+  };
+});
+
 const dist = new URL('../dist/', import.meta.url);
 await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
-await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms }));
-console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS và ${excluded.length} câu tham khảo.`);
+await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
+console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);

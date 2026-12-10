@@ -440,7 +440,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded, lms }) {
+function initialize({ questions: graded, excluded, lms, history }) {
   const chapterIds = [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
     chapter,
@@ -454,6 +454,8 @@ function initialize({ questions: graded, excluded, lms }) {
   }
   scopeLabels.set('lms', 'LMS');
   scopes.set('lms', lms);
+  scopeLabels.set('history', 'Mốc lịch sử và trích dẫn');
+  scopes.set('history', history);
   for (const [id, list] of scopes) {
     scopeInput.add(new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id));
   }
@@ -461,7 +463,7 @@ function initialize({ questions: graded, excluded, lms }) {
   shuffleInput.checked = saved.shuffle === true;
   shuffleChoicesInput.checked = saved.shuffleChoices === true;
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
-  byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Bộ LMS riêng`;
+  byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
   showBank(graded, excluded);
   startSession();
   byId('load-status').hidden = true;
