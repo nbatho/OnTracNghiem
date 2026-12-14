@@ -47,6 +47,9 @@ h1, h2, p { margin: 0; }
 .topbar-inner { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 750; font-size: 1rem; }
 .brand img { display: block; flex: none; }
+#subject-select, #mining-exam-select { min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; }
+.subject-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.subject-actions .bank-button { padding: 4px 9px; }
 .bank-button {
   display: flex;
   align-items: center;
@@ -277,6 +280,17 @@ dialog p { line-height: 1.55; color: var(--muted); margin-top: 9px; }
 .close-button { display: grid; place-items: center; min-width: 38px; min-height: 38px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
 dialog details { margin-top: 13px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; }
 dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
+.mining-dialog { width: min(760px, calc(100% - 30px)); }
+.mining-dialog h3 { margin-bottom: 0; font-size: 1rem; }
+.mining-dialog li { margin-block: 6px; line-height: 1.5; }
+.mining-dialog ul { padding-inline-start: 1.4rem; }
+#mining-exam > p { margin-bottom: 12px; }
+.exam-score { font-weight: 700; }
+.exam-question { min-inline-size: 0; margin: 17px 0 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; }
+.exam-question legend { font-weight: 650; }
+.exam-question label { display: flex; align-items: baseline; padding-block: 4px; gap: 7px; cursor: pointer; }
+.exam-question label input { flex: none; accent-color: var(--accent); }
+.exam-question .exam-answer { color: var(--accent-dark); font-weight: 650; }
 .dialog-actions { justify-content: flex-end; margin-top: 18px; }
 
 @media (width > 940px) {
@@ -314,6 +328,8 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
   .topbar-inner { min-height: 48px; gap: 8px; }
   .brand { gap: 6px; font-size: .91rem; }
   .brand img { width: 29px; height: 29px; }
+  .brand span { display: none; }
+  #subject-select { flex: 1; font-size: .82rem; }
   .bank-button { padding: 6px 7px; font-size: .76rem; gap: 5px; }
   .bank-button .icon { width: 14px; height: 14px; }
   .subject-heading { padding-inline-start: 8px; }

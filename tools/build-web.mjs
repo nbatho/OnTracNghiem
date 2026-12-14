@@ -175,7 +175,47 @@ const history = historyBank.questions.map(({ id, text, choices, answer, explain,
 });
 
 const dist = new URL('../dist/', import.meta.url);
+const miningReview = JSON.parse(await readFile(new URL('../data/data-mining-review.json', import.meta.url), 'utf8'));
+const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questions.json', import.meta.url), 'utf8'));
+const miningIds = new Set();
+const miningStems = new Set();
+const miningChapters = {};
+const miningQuestions = [];
+const mockExams = [[], []];
+for (const chapter of miningReview.chapters) {
+  const key = `dm${chapter.id}`;
+  const rows = miningRows[chapter.id];
+  const perExam = chapter.slides ? 4 : 1;
+  if (!chapter.title || !chapter.points?.length || !chapter.example || !rows || rows.length < perExam * 2) {
+    throw new Error(`Incomplete Data Mining chapter ${chapter.id}`);
+  }
+  miningChapters[key] = `${chapter.id}. ${chapter.title}`;
+  for (const [index, [slug, kind, text, choices, answer, explanation]] of rows.entries()) {
+    const id = `${key}-${slug}`;
+    if (!slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
+        !text?.trim() || miningStems.has(text.trim()) || !explanation?.trim() || choices?.length !== 4 ||
+        choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
+        new Set(choices.map(choice => choice.trim())).size !== 4 || !Number.isInteger(answer) || !choices[answer]) {
+      throw new Error(`Invalid Data Mining question ${id}`);
+    }
+    miningIds.add(id);
+    miningStems.add(text.trim());
+    const options = toChoices(choices);
+    miningQuestions.push({
+      id, kind, text, choices: options, answer: options[answer].id, explanation,
+      chapters: { [key]: index + 1 },
+      basis: chapter.slides ? `${chapter.slides} · Han et al., Chapter ${chapter.id}` : `Han et al., Chapter ${chapter.id}`,
+      pages: [],
+    });
+    if (index < perExam * 2) mockExams[index % 2].push(id);
+  }
+}
+
 await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
+await writeFile(new URL('data-mining.json', dist), JSON.stringify({
+  questions: miningQuestions, chapters: miningChapters, review: miningReview, mockExams,
+}));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);
+console.log(`Data Mining: ${miningQuestions.length} questions and ${mockExams.length} mock exams.`);

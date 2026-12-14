@@ -26,6 +26,10 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <div class="brand"><img src="./icon.svg" alt="" width="33" height="33"><span>Ôn Trắc Nghiệm</span></div>
+      <select id="subject-select" aria-label="Môn học">
+        <option value="tthcm">Tư tưởng Hồ Chí Minh</option>
+        <option value="data-mining">Khai phá dữ liệu</option>
+      </select>
       <button id="open-bank" class="bank-button" type="button" disabled>
         <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
         <span>Ngân hàng câu hỏi</span>
@@ -37,6 +41,10 @@
       <div class="subject-heading">
         <h1 id="subject">Tư tưởng Hồ Chí Minh</h1>
         <p id="subject-summary">Đang tải ngân hàng câu hỏi…</p>
+        <div id="mining-actions" class="subject-actions" hidden>
+          <button id="open-mining-review" class="bank-button" type="button" aria-haspopup="dialog">Tóm tắt ôn tập</button>
+          <button id="open-mining-exam" class="bank-button" type="button" aria-haspopup="dialog">Thi thử</button>
+        </div>
       </div>
       <button id="open-settings" class="bank-button" type="button" aria-haspopup="dialog" disabled>
         <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>Cài đặt
@@ -144,8 +152,31 @@
       <summary id="unconfirmed-summary"></summary>
       <div id="unconfirmed-items"></div>
     </details>
-    <p>Phạm vi từng chương dựa trên bộ đề của chương đó. Ngân hàng đầy đủ có thêm câu từ LMS và GradePTIT, đã gộp các câu trùng. Phạm vi LMS dùng thứ tự và khóa đáp án của bản LMS riêng.</p>
+    <p id="bank-context">Phạm vi từng chương dựa trên bộ đề của chương đó. Ngân hàng đầy đủ có thêm câu từ LMS và GradePTIT, đã gộp các câu trùng. Phạm vi LMS dùng thứ tự và khóa đáp án của bản LMS riêng.</p>
     <div id="excluded"></div>
+  </dialog>
+  <dialog id="mining-review" class="mining-dialog" aria-labelledby="mining-review-title">
+    <div class="dialog-heading">
+      <h2 id="mining-review-title">Data Mining Study Guide</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
+    </div>
+    <div id="mining-review-content" lang="en"></div>
+  </dialog>
+  <dialog id="mining-exam" class="mining-dialog" aria-labelledby="mining-exam-title" lang="en">
+    <div class="dialog-heading">
+      <h2 id="mining-exam-title">Data Mining Mock Exams</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
+    </div>
+    <p>Each practice exam covers all 12 chapters. Choose one answer per question. Solutions appear after you submit.</p>
+    <label class="field-label" for="mining-exam-select">Choose a mock exam</label>
+    <select id="mining-exam-select"></select>
+    <form id="mining-exam-form">
+      <div id="mining-exam-questions"></div>
+      <div class="dialog-actions">
+        <button id="mining-exam-submit" class="button button-primary" type="submit">Submit exam</button>
+        <button id="mining-exam-restart" class="button button-secondary" type="button" hidden>Retake exam</button>
+      </div>
+    </form>
   </dialog>
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <div class="dialog-heading"><h2 id="reset-title">Làm lại lượt ôn?</h2></div>

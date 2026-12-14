@@ -16,7 +16,8 @@ const explanation = byId('explanation');
 const jumpExplanation = byId('jump-explanation');
 const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
-const storageKey = 'on-trac-nghiem:v1';
+const isMining = new URLSearchParams(location.search).get('subject') === 'data-mining';
+const storageKey = isMining ? 'on-trac-nghiem:data-mining:v1' : 'on-trac-nghiem:v1';
 const bankOrderVersion = 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
@@ -383,7 +384,7 @@ function render() {
   const chapter = Object.keys(question.chapters ?? {}).sort()[0];
   byId('quiz-scope').textContent = scope === 'lms'
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
-    : scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope);
+    : isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope);
   byId('question').textContent = question.text;
   const warning = byId('question-warning');
   warning.textContent = question.warning ?? (question.textbookReview?.status === 'insufficient_evidence'
@@ -440,8 +441,8 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded, lms, history }) {
-  const chapterIds = [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels }) {
+  const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
     chapter,
     graded.filter(question => Object.hasOwn(question.chapters, chapter))
@@ -449,13 +450,20 @@ function initialize({ questions: graded, excluded, lms, history }) {
   ]);
   scopes.set('all', [...new Set([...chapters.flatMap(([, list]) => list), ...graded])]);
   for (const [chapter, chapterQuestions] of chapters) {
-    scopeLabels.set(chapter, `Chương ${chapter.slice(1)}`);
+    scopeLabels.set(chapter, labels?.[chapter] ?? `Chương ${chapter.slice(1)}`);
     scopes.set(chapter, chapterQuestions);
   }
-  scopeLabels.set('lms', 'LMS');
-  scopes.set('lms', lms);
-  scopeLabels.set('history', 'Mốc lịch sử và trích dẫn');
-  scopes.set('history', history);
+  if (isMining) {
+    scopeLabels.set('calculation', 'Bài tính toán');
+    scopes.set('calculation', graded.filter(question => question.kind === 'calculation'));
+    scopeLabels.set('concept', 'Khái niệm và thuật toán');
+    scopes.set('concept', graded.filter(question => question.kind === 'concept'));
+  } else {
+    scopeLabels.set('lms', 'LMS');
+    scopes.set('lms', lms);
+    scopeLabels.set('history', 'Mốc lịch sử và trích dẫn');
+    scopes.set('history', history);
+  }
   for (const [id, list] of scopes) {
     scopeInput.add(new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id));
   }
@@ -463,8 +471,15 @@ function initialize({ questions: graded, excluded, lms, history }) {
   shuffleInput.checked = saved.shuffle === true;
   shuffleChoicesInput.checked = saved.shuffleChoices === true;
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
-  byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
-  showBank(graded, excluded);
+  if (isMining) {
+    const calculations = scopes.get('calculation').length;
+    byId('subject-summary').textContent = `${graded.length} câu tiếng Anh · ${chapterIds.length} chương · 2 đề mô phỏng`;
+    byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải tiếng Anh.`;
+    byId('bank-context').textContent = 'Chọn một chương hoặc dạng câu trong Phạm vi. Sáu chương có slide là trọng tâm. Hai đề mô phỏng được biên soạn để luyện tập theo cấu trúc bạn mô tả.';
+  } else {
+    byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
+    showBank(graded, excluded);
+  }
   startSession();
   byId('load-status').hidden = true;
   byId('study').hidden = false;
@@ -587,10 +602,26 @@ resetDialog.addEventListener('close', () => {
   byId('question').focus({ preventScroll: true });
 });
 
+const subjectSelect = byId('subject-select');
+subjectSelect.value = isMining ? 'data-mining' : 'tthcm';
+subjectSelect.addEventListener('change', () => {
+  location.href = subjectSelect.value === 'data-mining' ? './?subject=data-mining' : './';
+});
+if (isMining) {
+  document.title = 'Data Mining · Ôn Trắc Nghiệm';
+  byId('subject').textContent = 'Khai phá dữ liệu (Data Mining)';
+  for (const id of ['question', 'choices', 'explanation-content']) byId(id).lang = 'en';
+}
+
 try {
-  const response = await fetch('./questions.json');
+  const response = await fetch(isMining ? './data-mining.json' : './questions.json');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  initialize(await response.json());
+  const data = await response.json();
+  if (isMining) {
+    const { initializeMining } = await import('./data-mining.js');
+    initializeMining(data);
+  }
+  initialize(data);
 } catch (error) {
   console.error(error);
   byId('subject-summary').textContent = 'Không tải được ngân hàng câu hỏi.';

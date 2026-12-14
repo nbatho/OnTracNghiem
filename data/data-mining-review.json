@@ -1,0 +1,116 @@
+{
+  "references": [
+    { "title": "Han, Pei & Tong · Data Mining: Concepts and Techniques, 4th ed. (chapter slides)", "url": "https://hanj.cs.illinois.edu/bk4/bk4_slidesindex.htm" },
+    { "title": "PTIT · Mô tả học phần Khai phá dữ liệu (INT14155)", "url": "https://daotao.ptit.edu.vn/wp-content/uploads/sites/3/2025/03/14QD_Chuong-trinh-dao-tao.pdf#page=22" }
+  ],
+  "chapters": [
+    {
+      "id": 1, "title": "Introduction", "slides": "Introduction.pptx",
+      "points": [
+        "KDD workflow — clean and integrate data, select and transform it, mine patterns, evaluate them, then present the findings.",
+        "Match the objective to the task. Categorical target → classification. Numeric target → regression. Unlabeled groups → clustering. Co-occurrence → associations. Ordered events → sequential patterns. Unusual behavior → outlier detection.",
+        "Check whether the extracted pattern is valid, interpretable and useful. Compare an association with its baseline before interpreting it."
+      ],
+      "example": "Use labeled past renewals to learn a classifier for future renewals. Use unlabeled purchase histories to discover customer segments. Use transactions to estimate how often items co-occur."
+    },
+    {
+      "id": 2, "title": "Data & Preprocessing", "slides": "Data.pptx",
+      "points": [
+        "Know nominal, ordinal, interval and ratio attributes. Use mean and variance for numerical summaries, median and quartiles when robustness to extreme values matters.",
+        "Min–max to [0,1] uses (x − min)/(max − min). Standardization uses z = (x − μ)/σ. Estimate preprocessing parameters on training data.",
+        "L1 sums absolute differences, L2 takes the square root of summed squared differences, and L∞ takes the maximum absolute difference. Cosine compares direction. Jaccard ignores shared absences in asymmetric binary data.",
+        "For a contingency cell, expected count = row total × column total / grand total. Sum (O − E)²/E over the cells for Pearson's chi-square statistic.",
+        "Know cleaning, integration, discretization and reduction. Equal-width bins have equal numeric width. Equal-frequency bins target equal counts. PCA orders orthogonal components by captured variance."
+      ],
+      "example": "For A = (1, 0, 1, 0) and B = (1, 1, 0, 0), shared 1s = 1 and the union contains 3 positions. Jaccard similarity is 1/3 and Jaccard distance is 2/3."
+    },
+    {
+      "id": 3, "title": "Data Warehousing & OLAP",
+      "points": [
+        "A fact table holds measures and dimension keys. Star schemas join the fact table directly to dimension tables.",
+        "Roll-up aggregates up a hierarchy, drill-down shows finer detail, slice fixes one dimension, dice selects a subcube, and pivot reorients a view."
+      ],
+      "example": "With year, product and region dimensions, each either detailed or ALL, there are 2³ = 8 cuboids. To roll up averages, combine sums and counts before dividing."
+    },
+    {
+      "id": 4, "title": "Pattern Mining", "slides": "Pattern Mining.pptx",
+      "points": [
+        "For A → B, support = P(A ∩ B), confidence = P(B|A), and lift = confidence/P(B). Lift below 1 indicates negative association.",
+        "Apriori joins frequent (k − 1)-itemsets, prunes candidates with any infrequent subset, then counts candidates. ECLAT intersects transaction ID sets. FP-growth mines weighted conditional pattern bases and conditional FP-trees.",
+        "A closed frequent itemset has no proper superset with equal support. A maximal frequent itemset has no proper frequent superset. Every maximal frequent itemset is closed.",
+        "Null transactions contain neither item. Confidence and Kulczynski are null-invariant. Kulczynski averages P(A|B) and P(B|A)."
+      ],
+      "example": "Among 10 baskets, suppose 4 contain tea, 5 contain bread and 3 contain both. Tea → bread has support 3/10, confidence 3/4, and lift (3/4)/(5/10) = 1.5."
+    },
+    {
+      "id": 5, "title": "Advanced Pattern Mining",
+      "points": [
+        "Sequential pattern support counts sequences containing the pattern. Multiple matches in one sequence contribute once.",
+        "PrefixSpan projects databases onto suffixes to explore feasible prefix extensions. An anti-monotone constraint lets you prune all extensions of an itemset that violates it."
+      ],
+      "example": "⟨{a,b}, {c}⟩ occurs in ⟨{a,b}, {d}, {c}⟩. It requires a and b in the same element and c later."
+    },
+    {
+      "id": 6, "title": "Classification", "slides": "Classification.pptx",
+      "points": [
+        "Decision trees choose splits by impurity reduction. H = −Σp log₂p. Information gain subtracts the weighted post-split entropy from the parent entropy. Gain ratio divides gain by split information when it is nonzero.",
+        "Naive Bayes scores each class using its prior times the product of feature likelihoods conditional on that class. Add-one smoothing avoids zero estimates for unseen categories.",
+        "k-NN stores training cases and votes among nearby examples. Scale numeric features for distance-based voting. Logistic regression maps a linear logit z to 1/(1 + e⁻ᶻ).",
+        "Precision = TP/(TP+FP). Recall = TP/(TP+FN). Specificity = TN/(TN+FP). F1 = 2TP/(2TP+FP+FN). ROC plots recall against the false-positive rate.",
+        "Holdout and cross-validation estimate performance on unseen data. Bagging trains on bootstrap samples. Random forests also sample split features. Boosting builds learners sequentially."
+      ],
+      "example": "For TP = 12, FP = 3 and FN = 8, precision = 12/15 = 0.80, recall = 12/20 = 0.60, and F1 = 24/35 ≈ 0.686."
+    },
+    {
+      "id": 7, "title": "Advanced Classification",
+      "points": [
+        "A support vector machine finds a large-margin separator. Kernels evaluate inner products in feature space. In the standard soft-margin objective, larger C increases the cost of violations.",
+        "For a classification rule, coverage is the fraction of all records matching its antecedent, and accuracy is the fraction of covered records with the predicted class."
+      ],
+      "example": "With ‖w‖ = 5 and canonical SVM boundaries at ±1, the margin between the boundaries is 2/5 = 0.4."
+    },
+    {
+      "id": 8, "title": "Cluster Analysis", "slides": "Cluster Analysis.pptx",
+      "points": [
+        "K-means alternates nearest-centroid assignment and mean update to reduce within-cluster SSE. K-medoids uses actual objects as representatives. K-means is sensitive to initialization and extreme points.",
+        "Hierarchical linkage compares clusters using minimum (single), maximum (complete), average, or Ward's increase in SSE. BIRCH summarizes clusters with count, linear sum and squared sum.",
+        "DBSCAN grows clusters from core points. A core has at least MinPts in its ε-neighborhood, usually including itself. Border points are within ε of a core but fail the core threshold. OPTICS retains reachability ordering.",
+        "For silhouette, a is mean dissimilarity within a point's cluster and b is the smallest mean dissimilarity to another cluster. Compute (b − a)/max(a,b). Use cluster tendency and the elbow method as additional checks."
+      ],
+      "example": "For {1,3,9,11} starting from centers 1 and 11, one K-means iteration gives clusters {1,3} and {9,11}, new centers 2 and 10, and SSE = 4."
+    },
+    {
+      "id": 9, "title": "Advanced Cluster Analysis",
+      "points": [
+        "For a Gaussian mixture, EM alternates computing soft component membership and updating model parameters using those memberships as weights.",
+        "Spectral clustering embeds a similarity graph using Laplacian eigenvectors. Semi-supervised clustering can use must-link and cannot-link constraints."
+      ],
+      "example": "If two components give weighted densities 0.09 and 0.03 for x, their responsibilities are 0.09/0.12 = 0.75 and 0.25."
+    },
+    {
+      "id": 10, "title": "Deep Learning",
+      "points": [
+        "A layer applies an affine map and then an activation. ReLU(z) = max(0,z). Backpropagation computes derivatives using the chain rule.",
+        "Gradient descent updates θ ← θ − η∇L. Convolutions share learned filters across input locations."
+      ],
+      "example": "If θ = 1.5, the gradient is −0.4, and η = 0.2, the new parameter is 1.5 − 0.2 × (−0.4) = 1.58."
+    },
+    {
+      "id": 11, "title": "Outlier Detection", "slides": "Outlier detection.pptx",
+      "points": [
+        "Global anomalies differ from the full dataset, contextual anomalies differ within a context, and collective anomalies are unusual as a group.",
+        "Statistical approaches score rarity under a data model. Boxplot fences use Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. A reconstruction method uses residual size, such as ‖x − x̂‖².",
+        "For LOF, reach-distₖ(p,o) = max(k-distance(o), d(p,o)). Local reachability density is the reciprocal of mean reachability distance. LOF averages lrd(o)/lrd(p) over the neighbors. Scores near 1 indicate similar local density."
+      ],
+      "example": "If lrd(p) = 3 and neighbors have lrd values 6 and 9, LOF(p) = (6/3 + 9/3)/2 = 2.5. Its local density is lower than its neighbors'."
+    },
+    {
+      "id": 12, "title": "Trends & Research Frontiers",
+      "points": [
+        "Data mining on large or evolving datasets raises questions about distributed computation, streaming, model drift, privacy and fairness. PTIT's published course description also names distributed frameworks and unstructured data.",
+        "Combine distributed counts before computing global rates. For forecasting, evaluate in time order. For fairness checks, inspect relevant error rates by group."
+      ],
+      "example": "Partitions have 12 matches in 60 rows and 9 in 90 rows. Global support = (12 + 9)/(60 + 90) = 14%."
+    }
+  ]
+}
