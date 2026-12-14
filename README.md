@@ -8,6 +8,8 @@ Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4
 
 Chọn **Khai phá dữ liệu** trong bộ chọn môn hoặc mở `/?subject=data-mining`. Môn này có tóm tắt, ví dụ giải mẫu và câu hỏi tiếng Anh trải đều 12 chương của giáo trình, với trọng tâm là sáu chương có slide trong `docs/DataMining/`. Hai đề mô phỏng có 30 câu mỗi đề, kết hợp tính toán và hiểu thuật toán, chấm điểm và mở lời giải sau khi nộp. Tiến độ luyện tập được lưu riêng theo môn. Nội dung nằm trong [ngân hàng Data Mining](data/data-mining-questions.json) và [hướng dẫn ôn tập](data/data-mining-review.json).
 
+Trong **Phạm vi**, chọn **Câu chuyên sâu theo slide** hoặc một mục thuộc **Luyện theo chuyên đề** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
+
 - **Luyện tập tự do.** Web chấm ngay khi chọn. Câu trả lời sai được hỏi lại sau 3 câu khác, hoặc sớm hơn nếu lượt ôn còn ít câu. Mỗi lần trả lời sai, câu đó lại được xếp lịch hỏi lại. Lượt ôn hoàn thành khi bạn đã trả lời đúng tất cả các câu.
 - **Đúng mới qua.** Chọn lại đúng để mở nút **Câu tiếp theo**. Sau khi chọn phương án, lời giải hiện ngay dưới các lựa chọn. Nếu khung câu hỏi chưa hiện hết nội dung, bấm **Xem lời giải** trên thanh chuyển câu để đến phần này.
 - Chọn toàn bộ ngân hàng, một bộ đề từ Chương 1 đến Chương 6 hoặc bộ **LMS** gồm 95 câu theo đúng bản người dùng gửi. Các câu bổ sung xuất hiện sau các câu đã có trong từng chương. Tiến độ của từng phạm vi và chế độ được lưu trong trình duyệt.

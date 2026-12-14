@@ -177,11 +177,34 @@ const history = historyBank.questions.map(({ id, text, choices, answer, explain,
 const dist = new URL('../dist/', import.meta.url);
 const miningReview = JSON.parse(await readFile(new URL('../data/data-mining-review.json', import.meta.url), 'utf8'));
 const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questions.json', import.meta.url), 'utf8'));
+const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-slide-practice.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
 const miningChapters = {};
 const miningQuestions = [];
+const miningTopics = {};
 const mockExams = [[], []];
+
+function addMiningQuestion(chapter, position, row, basis, topic) {
+  const [slug, kind, text, choices, answer, explanation] = row;
+  const id = `${chapter}-${slug}`;
+  if (!slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
+      !text?.trim() || miningStems.has(text.trim()) || !explanation?.trim() || choices?.length !== 4 ||
+      choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
+      new Set(choices.map(choice => choice.trim())).size !== 4 || !Number.isInteger(answer) || !choices[answer]) {
+    throw new Error(`Invalid Data Mining question ${id}`);
+  }
+  miningIds.add(id);
+  miningStems.add(text.trim());
+  const options = toChoices(choices);
+  miningQuestions.push({
+    id, kind, text, choices: options, answer: options[answer].id, explanation,
+    chapters: { [chapter]: position }, basis, pages: [],
+    ...(topic && { topic }),
+  });
+  return id;
+}
+
 for (const chapter of miningReview.chapters) {
   const key = `dm${chapter.id}`;
   const rows = miningRows[chapter.id];
@@ -190,32 +213,36 @@ for (const chapter of miningReview.chapters) {
     throw new Error(`Incomplete Data Mining chapter ${chapter.id}`);
   }
   miningChapters[key] = `${chapter.id}. ${chapter.title}`;
-  for (const [index, [slug, kind, text, choices, answer, explanation]] of rows.entries()) {
-    const id = `${key}-${slug}`;
-    if (!slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
-        !text?.trim() || miningStems.has(text.trim()) || !explanation?.trim() || choices?.length !== 4 ||
-        choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
-        new Set(choices.map(choice => choice.trim())).size !== 4 || !Number.isInteger(answer) || !choices[answer]) {
-      throw new Error(`Invalid Data Mining question ${id}`);
-    }
-    miningIds.add(id);
-    miningStems.add(text.trim());
-    const options = toChoices(choices);
-    miningQuestions.push({
-      id, kind, text, choices: options, answer: options[answer].id, explanation,
-      chapters: { [key]: index + 1 },
-      basis: chapter.slides ? `${chapter.slides} · Han et al., Chapter ${chapter.id}` : `Han et al., Chapter ${chapter.id}`,
-      pages: [],
-    });
+  const source = `Han et al., Chapter ${chapter.id}`;
+  const basis = chapter.slides ? `${chapter.slides} · ${source}` : source;
+  for (const [index, row] of rows.entries()) {
+    const id = addMiningQuestion(key, index + 1, row, basis);
     if (index < perExam * 2) mockExams[index % 2].push(id);
   }
+  let position = rows.length;
+  for (const topic of slidePractice.filter(topic => topic.chapter === chapter.id)) {
+    const topicId = `topic-${topic.id}`;
+    if (!chapter.slides || !topic.id || Object.hasOwn(miningTopics, topicId) ||
+        !topic.title?.trim() || topic.slides?.length !== 2 ||
+        !topic.slides.every(slide => Number.isInteger(slide) && slide > 0) ||
+        topic.slides[0] > topic.slides[1] || !topic.questions?.length) {
+      throw new Error(`Invalid Data Mining topic ${topic.id}`);
+    }
+    miningTopics[topicId] = topic.title;
+    for (const row of topic.questions) {
+      addMiningQuestion(key, ++position, row, `${chapter.slides} · slides ${topic.slides.join('–')}`, topicId);
+    }
+  }
+}
+if (slidePractice.length !== Object.keys(miningTopics).length) {
+  throw new Error('A Data Mining topic refers to an unknown chapter');
 }
 
 await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
 await writeFile(new URL('data-mining.json', dist), JSON.stringify({
-  questions: miningQuestions, chapters: miningChapters, review: miningReview, mockExams,
+  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, review: miningReview, mockExams,
 }));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);
 console.log(`Data Mining: ${miningQuestions.length} questions and ${mockExams.length} mock exams.`);

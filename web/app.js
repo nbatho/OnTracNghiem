@@ -384,7 +384,7 @@ function render() {
   const chapter = Object.keys(question.chapters ?? {}).sort()[0];
   byId('quiz-scope').textContent = scope === 'lms'
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
-    : isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope);
+    : scopeLabels.get(question.topic) ?? (isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope));
   byId('question').textContent = question.text;
   const warning = byId('question-warning');
   warning.textContent = question.warning ?? (question.textbookReview?.status === 'insufficient_evidence'
@@ -441,7 +441,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded = [], lms, history, chapters: labels }) {
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {} }) {
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
     chapter,
@@ -454,6 +454,10 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     scopes.set(chapter, chapterQuestions);
   }
   if (isMining) {
+    if (Object.keys(topics).length) {
+      scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
+      scopes.set('slide-practice', graded.filter(question => question.topic));
+    }
     scopeLabels.set('calculation', 'Bài tính toán');
     scopes.set('calculation', graded.filter(question => question.kind === 'calculation'));
     scopeLabels.set('concept', 'Khái niệm và thuật toán');
@@ -467,6 +471,15 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   for (const [id, list] of scopes) {
     scopeInput.add(new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id));
   }
+  const topicOptions = document.createElement('optgroup');
+  topicOptions.label = 'Luyện theo chuyên đề';
+  for (const [id, label] of Object.entries(topics)) {
+    const list = graded.filter(question => question.topic === id);
+    scopeLabels.set(id, label);
+    scopes.set(id, list);
+    topicOptions.append(new Option(`${label} (${number.format(list.length)} câu)`, id));
+  }
+  if (topicOptions.children.length) scopeInput.append(topicOptions);
   scopeInput.value = scopes.has(saved.scope) ? saved.scope : 'all';
   shuffleInput.checked = saved.shuffle === true;
   shuffleChoicesInput.checked = saved.shuffleChoices === true;
@@ -475,7 +488,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     const calculations = scopes.get('calculation').length;
     byId('subject-summary').textContent = `${graded.length} câu tiếng Anh · ${chapterIds.length} chương · 2 đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải tiếng Anh.`;
-    byId('bank-context').textContent = 'Chọn một chương hoặc dạng câu trong Phạm vi. Sáu chương có slide là trọng tâm. Hai đề mô phỏng được biên soạn để luyện tập theo cấu trúc bạn mô tả.';
+    byId('bank-context').textContent = 'Trong Phạm vi, chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
