@@ -441,7 +441,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {} }) {
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, mockExams = [] }) {
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
     chapter,
@@ -486,7 +486,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
   if (isMining) {
     const calculations = scopes.get('calculation').length;
-    byId('subject-summary').textContent = `${graded.length} câu tiếng Anh · ${chapterIds.length} chương · 2 đề mô phỏng`;
+    byId('subject-summary').textContent = `${graded.length} câu tiếng Anh · ${chapterIds.length} chương · ${mockExams.length} đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải tiếng Anh.`;
     byId('bank-context').textContent = 'Trong Phạm vi, chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu.';
   } else {

@@ -1,0 +1,32 @@
+[
+  [
+    "dm1-selection-projection", "dm2-pooled-mean", "dm3-average", "dm4-fp-prune",
+    "dm5-sequential-support", "dm6-gain-compare", "dm7-rule-quality", "dm8-kmeans-second",
+    "dm9-responsibility", "dm10-gradient", "dm11-lof-full-step", "dm12-temporal",
+    "dm1-representation-choice", "dm2-mixed-missing", "dm3-star", "dm4-null-lift",
+    "dm5-prefixspan", "dm6-logistic-update", "dm7-soft-margin", "dm8-dbscan-trace",
+    "dm9-spectral", "dm10-shared", "dm11-lof-neighbors-ties", "dm12-drift",
+    "dm1-task-pairing", "dm2-pca-selection", "dm4-apriori-four", "dm6-imbalance-sampling",
+    "dm8-dbscan-connected", "dm11-lof-density"
+  ],
+  [
+    "dm1-record-order", "dm2-covariance", "dm3-cube", "dm4-fp-one-path",
+    "dm5-constraint", "dm6-bayes-base-rate", "dm7-svm-margin", "dm8-pam-swap",
+    "dm9-em", "dm10-relu", "dm11-mixture-outlier", "dm12-bias",
+    "dm1-sensitive-patterns", "dm2-simple-matching", "dm3-rollup", "dm4-imbalance-ratio",
+    "dm5-sequence-match", "dm6-knn-weight", "dm7-kernel", "dm8-dunn",
+    "dm9-semi", "dm10-backprop", "dm11-histogram-width", "dm12-distributed",
+    "dm1-summarization-level", "dm2-nonlinear-embedding", "dm4-confidence-prune", "dm6-forest-diversity",
+    "dm8-dbscan-bridge", "dm11-reconstruction-no-guarantee"
+  ],
+  [
+    "dm1-base-count", "dm2-pca-variance", "dm3-rollup", "dm4-eclat-extension",
+    "dm5-sequence-match", "dm6-roc-point", "dm7-rule-quality", "dm8-optics-asymmetric",
+    "dm9-responsibility", "dm10-gradient", "dm11-pca-outlier", "dm12-temporal",
+    "dm1-class-or-cluster", "dm2-qq-plots", "dm3-average", "dm4-fp-separate-counts",
+    "dm5-prefixspan", "dm6-adaboost-error", "dm7-kernel", "dm8-agglomerative-merge",
+    "dm9-semi", "dm10-backprop", "dm11-chi-distance", "dm12-distributed",
+    "dm1-evaluation-replication", "dm2-stratum", "dm4-hash-collision", "dm6-gain-ratio-id",
+    "dm8-clique-projection", "dm11-kde-bandwidth"
+  ]
+]

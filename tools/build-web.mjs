@@ -178,6 +178,7 @@ const dist = new URL('../dist/', import.meta.url);
 const miningReview = JSON.parse(await readFile(new URL('../data/data-mining-review.json', import.meta.url), 'utf8'));
 const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questions.json', import.meta.url), 'utf8'));
 const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-slide-practice.json', import.meta.url), 'utf8'));
+const additionalMockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
 const miningChapters = {};
@@ -236,6 +237,33 @@ for (const chapter of miningReview.chapters) {
 }
 if (slidePractice.length !== Object.keys(miningTopics).length) {
   throw new Error('A Data Mining topic refers to an unknown chapter');
+}
+
+const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
+for (const paper of additionalMockExams) {
+  const examNumber = mockExams.length + 1;
+  if (paper.length !== 30 || new Set(paper).size !== paper.length) {
+    throw new Error(`Data Mining Mock Exam ${examNumber} must have 30 distinct questions`);
+  }
+  const selected = paper.map(id => {
+    const question = miningQuestionsById.get(id);
+    if (!question) throw new Error(`Unknown question ${id} in Data Mining Mock Exam ${examNumber}`);
+    return question;
+  });
+  for (const { id, slides } of miningReview.chapters) {
+    const expected = slides ? 3 : 2;
+    const count = selected.filter(question => Object.hasOwn(question.chapters, `dm${id}`)).length;
+    if (count !== expected) {
+      throw new Error(`Data Mining Mock Exam ${examNumber} needs ${expected} questions from chapter ${id}, found ${count}`);
+    }
+  }
+  if (selected.filter(question => question.kind === 'calculation').length !== 15) {
+    throw new Error(`Data Mining Mock Exam ${examNumber} must have 15 calculation questions`);
+  }
+  if (mockExams.some(prior => prior.length === paper.length && paper.every(id => prior.includes(id)))) {
+    throw new Error(`Duplicate Data Mining Mock Exam ${examNumber}`);
+  }
+  mockExams.push(paper);
 }
 
 await mkdir(dist, { recursive: true });
