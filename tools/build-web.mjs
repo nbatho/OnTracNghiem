@@ -178,6 +178,8 @@ const dist = new URL('../dist/', import.meta.url);
 const miningReview = JSON.parse(await readFile(new URL('../data/data-mining-review.json', import.meta.url), 'utf8'));
 const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questions.json', import.meta.url), 'utf8'));
 const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-slide-practice.json', import.meta.url), 'utf8'));
+const studocu = JSON.parse(await readFile(new URL('../data/data-mining-studocu.json', import.meta.url), 'utf8'));
+const extraPractice = JSON.parse(await readFile(new URL('../data/data-mining-extra-practice.json', import.meta.url), 'utf8'));
 const additionalMockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
@@ -186,7 +188,7 @@ const miningQuestions = [];
 const miningTopics = {};
 const mockExams = [[], []];
 
-function addMiningQuestion(chapter, position, row, basis, topic) {
+function addMiningQuestion(chapter, position, row, basis, topic, context) {
   const [slug, kind, text, choices, answer, explanation] = row;
   const id = `${chapter}-${slug}`;
   if (!slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
@@ -202,6 +204,7 @@ function addMiningQuestion(chapter, position, row, basis, topic) {
     id, kind, text, choices: options, answer: options[answer].id, explanation,
     chapters: { [chapter]: position }, basis, pages: [],
     ...(topic && { topic }),
+    ...context,
   });
   return id;
 }
@@ -239,6 +242,34 @@ if (slidePractice.length !== Object.keys(miningTopics).length) {
   throw new Error('A Data Mining topic refers to an unknown chapter');
 }
 
+for (const [index, question] of studocu.questions.entries()) {
+  const [chapter, kind, text, choices, answer, explanation, details, figure] = question;
+  const key = `dm${chapter}`;
+  const sourceNumber = index + 1;
+  if (!Object.hasOwn(miningChapters, key) || (figure && !/^[a-z-]+$/.test(figure))) {
+    throw new Error(`Invalid Studocu question ${sourceNumber}`);
+  }
+  addMiningQuestion(key, miningQuestions.length + 1,
+    [`studocu-de-${sourceNumber}`, kind, text, choices, answer, explanation],
+    `Studocu exam · question ${sourceNumber}`, 'studocu', {
+      ...(details && { details }),
+      ...(figure && { figure: `data-mining-figures/${figure}.png` }),
+    });
+}
+
+for (const [chapter, rows] of Object.entries(extraPractice.chapters)) {
+  const key = `dm${chapter}`;
+  for (const row of rows) {
+    const reference = extraPractice.references[row[6]];
+    if (!Object.hasOwn(miningChapters, key) || !reference?.title || !reference.url?.startsWith('https://')) {
+      throw new Error(`Invalid Data Mining practice reference for ${row[0]}`);
+    }
+    addMiningQuestion(key, miningQuestions.length + 1, row, reference.title, 'extra-practice', {
+      basisUrl: reference.url,
+    });
+  }
+}
+
 const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
 for (const paper of additionalMockExams) {
   const examNumber = mockExams.length + 1;
@@ -270,7 +301,8 @@ await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
 await writeFile(new URL('data-mining.json', dist), JSON.stringify({
-  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, review: miningReview, mockExams,
+  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, mockExams,
+  review: { ...miningReview, references: [...miningReview.references, studocu.source] },
 }));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);
 console.log(`Data Mining: ${miningQuestions.length} questions and ${mockExams.length} mock exams.`);

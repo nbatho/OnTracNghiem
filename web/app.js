@@ -332,11 +332,20 @@ function renderExplanation(question, response, options) {
     appendTextbookReview(content, question.textbookReview);
   } else {
     content.append(element('p', '', question.explanation));
-    const source = [question.basis];
-    if (question.confidence === 'low') source.push('Độ tin cậy thấp');
-    if (question.confidence === 'medium') source.push('Độ tin cậy trung bình');
-    if (question.pages.length) source.push(`Trang PDF tham khảo ${question.pages.join(', ')}`);
-    content.append(element('p', 'source', source.join(' · ')));
+    const source = element('p', 'source');
+    if (question.basisUrl) {
+      const link = element('a', '', question.basis);
+      link.href = question.basisUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      source.append(link);
+    } else {
+      source.textContent = question.basis ?? '';
+    }
+    if (question.confidence === 'low') source.append(' · Độ tin cậy thấp');
+    if (question.confidence === 'medium') source.append(' · Độ tin cậy trung bình');
+    if (question.pages.length) source.append(` · Trang PDF tham khảo ${question.pages.join(', ')}`);
+    content.append(source);
   }
 }
 
@@ -386,6 +395,16 @@ function render() {
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
     : scopeLabels.get(question.topic) ?? (isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope));
   byId('question').textContent = question.text;
+  const context = byId('question-context');
+  context.replaceChildren();
+  if (question.details) context.append(element('p', 'question-data', question.details));
+  if (question.figure) {
+    const figure = element('img', 'question-figure');
+    figure.src = question.figure;
+    figure.alt = 'Figure for the question';
+    figure.addEventListener('load', updateQuizShortcuts, { once: true });
+    context.append(figure);
+  }
   const warning = byId('question-warning');
   warning.textContent = question.warning ?? (question.textbookReview?.status === 'insufficient_evidence'
     ? 'Chưa đủ căn cứ để chốt đáp án. Web chấm tạm theo khóa đề.'
@@ -456,7 +475,16 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   if (isMining) {
     if (Object.keys(topics).length) {
       scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
-      scopes.set('slide-practice', graded.filter(question => question.topic));
+      scopes.set('slide-practice', graded.filter(question => Object.hasOwn(topics, question.topic)));
+    }
+    for (const [id, label] of [
+      ['studocu', 'Ôn theo Studocu (tiếng Anh)'],
+      ['extra-practice', 'Câu luyện thêm (tiếng Anh)'],
+    ]) {
+      const list = graded.filter(question => question.topic === id);
+      if (!list.length) continue;
+      scopeLabels.set(id, label);
+      scopes.set(id, list);
     }
     scopeLabels.set('calculation', 'Bài tính toán');
     scopes.set('calculation', graded.filter(question => question.kind === 'calculation'));
@@ -486,9 +514,9 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
   if (isMining) {
     const calculations = scopes.get('calculation').length;
-    byId('subject-summary').textContent = `${graded.length} câu tiếng Anh · ${chapterIds.length} chương · ${mockExams.length} đề mô phỏng`;
-    byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải tiếng Anh.`;
-    byId('bank-context').textContent = 'Trong Phạm vi, chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu.';
+    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương · ${mockExams.length} đề mô phỏng`;
+    byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
+    byId('bank-context').textContent = 'Trong Phạm vi, chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
@@ -623,7 +651,7 @@ subjectSelect.addEventListener('change', () => {
 if (isMining) {
   document.title = 'Data Mining · Ôn Trắc Nghiệm';
   byId('subject').textContent = 'Khai phá dữ liệu (Data Mining)';
-  for (const id of ['question', 'choices', 'explanation-content']) byId(id).lang = 'en';
+  for (const id of ['question', 'question-context', 'choices', 'explanation-content']) byId(id).lang = 'en';
 }
 
 try {

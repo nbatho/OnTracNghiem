@@ -14,7 +14,11 @@ const port = Number(process.env.PORT ?? 4173);
 
 createServer(async (request, response) => {
   const { pathname } = new URL(request.url, 'http://localhost');
-  const asset = Object.hasOwn(files, pathname) && files[pathname];
+  const asset = Object.hasOwn(files, pathname)
+    ? files[pathname]
+    : /^\/data-mining-figures\/[a-z-]+\.png$/.test(pathname)
+      ? [pathname.slice(1), 'image/png']
+      : undefined;
   if (!asset) {
     response.writeHead(404).end();
     return;

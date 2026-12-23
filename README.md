@@ -12,6 +12,10 @@ Mục **Thi thử** có năm đề tiếng Anh, mỗi đề 30 câu và có lờ
 
 Trong **Phạm vi**, chọn **Câu chuyên sâu theo slide** hoặc một mục thuộc **Luyện theo chuyên đề** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
 
+Trong **Phạm vi**, chọn **Ôn theo Studocu (tiếng Anh)** để luyện đủ 100 câu theo thứ tự của bản HTML người dùng gửi, kèm dữ kiện, hình minh họa và lời giải đã đối chiếu. Dữ liệu nằm trong [ngân hàng ôn theo Studocu](data/data-mining-studocu.json).
+
+Trong **Phạm vi**, chọn **Câu luyện thêm (tiếng Anh)** để luyện các câu bổ sung theo chương. Mỗi lời giải có liên kết tài liệu tham khảo. Dữ liệu nằm trong [ngân hàng câu luyện thêm](data/data-mining-extra-practice.json).
+
 - **Luyện tập tự do.** Web chấm ngay khi chọn. Câu trả lời sai được hỏi lại sau 3 câu khác, hoặc sớm hơn nếu lượt ôn còn ít câu. Mỗi lần trả lời sai, câu đó lại được xếp lịch hỏi lại. Lượt ôn hoàn thành khi bạn đã trả lời đúng tất cả các câu.
 - **Đúng mới qua.** Chọn lại đúng để mở nút **Câu tiếp theo**. Sau khi chọn phương án, lời giải hiện ngay dưới các lựa chọn. Nếu khung câu hỏi chưa hiện hết nội dung, bấm **Xem lời giải** trên thanh chuyển câu để đến phần này.
 - Chọn toàn bộ ngân hàng, một bộ đề từ Chương 1 đến Chương 6 hoặc bộ **LMS** gồm 95 câu theo đúng bản người dùng gửi. Các câu bổ sung xuất hiện sau các câu đã có trong từng chương. Tiến độ của từng phạm vi và chế độ được lưu trong trình duyệt.

@@ -167,6 +167,8 @@ progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
   border-bottom: 1px solid var(--line);
 }
 .quiz-content { min-height: 0; overflow-y: auto; padding: 16px 22px; scrollbar-width: thin; }
+.question-data { margin: 10px 0; white-space: pre-line; }
+.question-figure { display: block; max-width: 100%; height: auto; margin: 12px 0; }
 .question-index { padding: 4px 9px; border-radius: 7px; background: var(--tint); color: var(--accent-dark); font-size: .875rem; font-weight: 750; }
 .quiz-scope { color: var(--muted); font-size: .875rem; font-weight: 650; }
 .quiz h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.38; letter-spacing: -.012em; overflow-wrap: anywhere; }

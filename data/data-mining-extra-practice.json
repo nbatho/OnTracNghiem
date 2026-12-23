@@ -1,0 +1,116 @@
+{
+  "references": {
+    "olap": {
+      "title": "PostgreSQL · GROUPING SETS, CUBE, and ROLLUP",
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-GROUPING-SETS"
+    },
+    "han": {
+      "title": "Han, Pei & Tong · Data Mining: Concepts and Techniques",
+      "url": "https://hanj.cs.illinois.edu/bk4/bk4_slidesindex.htm"
+    },
+    "patterns": {
+      "title": "Han et al. · Sequential Pattern Mining",
+      "url": "https://hanj.cs.illinois.edu/pdf/jcst04_han.pdf"
+    },
+    "svm": {
+      "title": "scikit-learn · Support Vector Machines",
+      "url": "https://scikit-learn.org/stable/modules/svm.html"
+    },
+    "hinge": {
+      "title": "scikit-learn · Hinge loss",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.hinge_loss.html"
+    },
+    "calibration": {
+      "title": "scikit-learn · Probability Calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html"
+    },
+    "gmm": {
+      "title": "University of Toronto · Gaussian Mixture Models",
+      "url": "https://www.teach.cs.toronto.edu/~csc311notes/unsupervised/gmm.html"
+    },
+    "spectral": {
+      "title": "Stanford STATS 306B · Spectral Clustering",
+      "url": "https://web.stanford.edu/class/stats306b/doc/stats306b-spring14-lecture7_scribed.pdf"
+    },
+    "mixture": {
+      "title": "scikit-learn · Gaussian Mixture Models",
+      "url": "https://scikit-learn.org/stable/modules/mixture.html"
+    },
+    "conv": {
+      "title": "PyTorch · Conv2d",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d"
+    },
+    "dropout": {
+      "title": "PyTorch · Dropout",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Dropout.html"
+    },
+    "crossEntropy": {
+      "title": "PyTorch · CrossEntropyLoss",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html"
+    },
+    "outliers": {
+      "title": "scikit-learn · Novelty and Outlier Detection",
+      "url": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+    },
+    "precision": {
+      "title": "scikit-learn · Precision",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html"
+    },
+    "streams": {
+      "title": "University of Michigan · Data Stream Mining",
+      "url": "https://socr.umich.edu/DSPA3/DSPA3_notes/DSPA3_10_DataFormats_Streams_Performance.html"
+    },
+    "progressive": {
+      "title": "River · Progressive Validation",
+      "url": "https://riverml.xyz/latest/api/evaluate/progressive-val-score/"
+    },
+    "roc": {
+      "title": "scikit-learn · ROC and False Positive Rates",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html"
+    }
+  },
+  "chapters": {
+    "3": [
+      ["cube-rows", "calculation", "A sales table has three product categories, two regions, and transactions for all six product-region combinations. How many rows does GROUP BY CUBE(product, region) return, including the grand total?", ["6", "10", "12", "14"], 2, "There are six detail rows, three product totals, two region totals, and one grand total. That makes 12 rows.", "olap"],
+      ["rollup-prefix", "concept", "A report uses GROUP BY ROLLUP(year, quarter, month). Which subtotal does this produce?", ["A subtotal by quarter and month only", "A subtotal by year and month that skips quarter", "A subtotal by month only", "A subtotal by year and quarter that combines all months in that quarter"], 3, "ROLLUP keeps prefixes of the grouping list. The levels are (year, quarter, month), (year, quarter), (year), and the grand total.", "olap"],
+      ["fact-grain", "concept", "A data warehouse must report revenue per product for orders that can contain several different products. What should one row in the sales fact table represent?", ["One product line in one order", "One customer across their entire purchase history", "One order with the full order total repeated for each product", "One product category per year"], 0, "Store one row per order line, with its product key and line amount. Summing those amounts by product avoids double-counting order totals.", "han"],
+      ["distinct-rollup", "calculation", "Store A has 120 distinct customers and store B has 100. Of these, 30 shop at both stores. How many distinct customers do the stores have in total?", ["160", "190", "220", "250"], 1, "Add the two distinct counts and subtract the 30 customers counted twice: 120 + 100 − 30 = 190.", "han"]
+    ],
+    "5": [
+      ["max-gap", "calculation", "A pattern A → B counts only when B follows A by at most two minutes. The sessions are S1 = (A@0, B@2), S2 = (A@0, B@3), S3 = (B@1, A@2, B@4), and S4 = (B@0, A@1). What is the support of the pattern?", ["25%", "75%", "100%", "50%"], 3, "S1 and S3 have a qualifying pair exactly two minutes apart. S2 exceeds the limit and S4 has no B after A. Support is 2/4 = 50%.", "patterns"],
+      ["closed-sequence", "concept", "The sequence A → B occurs in six records. Its proper supersequence A → B → C also occurs in six records. What can you conclude about A → B?", ["It is not a closed pattern.", "It is a maximal pattern.", "Its support count must drop to five.", "Every extension of it has a support count of six."], 0, "A closed pattern has no proper supersequence with equal support. A → B → C is a proper supersequence with the same support, so A → B is not closed.", "patterns"],
+      ["gsp-prune", "concept", "In standard GSP without gap constraints, A → B and B → C are frequent but A → C is infrequent. What should happen to the candidate A → B → C?", ["Keep it because both adjacent pairs are frequent.", "Increase the support of A → C before continuing.", "Prune it because one of its subsequences is infrequent.", "Keep it if A, B, and C each occur at least once."], 2, "Every sequence containing A → B → C also contains A → C. Since A → C is below the threshold, A → B → C must also be below it.", "patterns"],
+      ["minimum-price", "concept", "A pattern is accepted only if its distinct items cost at least VND 100,000 in total. All item prices are nonnegative. Pattern P currently costs VND 70,000. What can you conclude about extensions of P?", ["Every extension will fail the threshold.", "An extension may reach the threshold if it adds enough value.", "Every extension is guaranteed to reach the threshold.", "Each added item must cost more than VND 100,000."], 1, "The condition sets a lower bound. For example, adding a VND 35,000 item raises the total to VND 105,000. P's current value does not rule out all extensions.", "patterns"]
+    ],
+    "7": [
+      ["hinge", "calculation", "Three samples have signed margins y·f(x) of 1.4, 0.3, and −0.2. What is their mean hinge loss, rounded to two decimal places?", ["0.63", "0.70", "0.77", "1.90"], 0, "For each sample, the loss is max(0, 1 − y·f(x)). The losses are 0, 0.7, and 1.2, so the mean is 1.9/3 ≈ 0.63.", "hinge"],
+      ["one-vs-one", "calculation", "How many binary classifiers does the one-vs-one strategy train for six classes?", ["6", "12", "30", "15"], 3, "There is one classifier per unordered class pair, so the total is 6 × 5/2 = 15.", "svm"],
+      ["calibration-bin", "concept", "A group of 100 predictions all assign probability 0.80 to the positive class. In fact, 62 of the examples are positive. What does this indicate about predictions in this group?", ["The model underestimates the positive probability.", "The model overestimates the positive probability.", "The model is well calibrated because more than half of the examples are positive.", "The actual positive rate is 80% because the predicted probabilities are identical."], 1, "The predictions report an 80% probability, but the observed frequency is 62%. In this group, the probabilities are too high.", "calibration"],
+      ["calibration-holdout", "concept", "You have three independent datasets for training, calibration, and testing a classifier. How should you use them to obtain a reliable final evaluation?", ["Train and calibrate on the test set.", "Calibrate on predictions from the training set and report performance on that same set.", "Train on the first set, calibrate on the second set, and evaluate on the third set.", "Merge all three sets for calibration, then shuffle them and report performance."], 2, "Fit the calibrator on predictions from data separate from the model's training data. Reserve the test set for final evaluation.", "calibration"]
+    ],
+    "9": [
+      ["em-weighted-mean", "calculation", "In the M-step of a one-dimensional Gaussian mixture, points 2, 6, and 10 have responsibilities of 0.2, 0.6, and 0.2 for one component. What is that component's updated mean?", ["5.2", "6.0", "6.8", "7.2"], 1, "The weighted mean is (0.2×2 + 0.6×6 + 0.2×10)/(0.2 + 0.6 + 0.2) = 6.", "gmm"],
+      ["laplacian-components", "calculation", "An undirected similarity graph has three connected components. How many zero eigenvalues does its unnormalized Laplacian have, counting multiplicity?", ["1", "2", "3", "4"], 2, "Each connected component provides an independent indicator vector in the null space of the Laplacian. The zero eigenvalue therefore has multiplicity three.", "spectral"],
+      ["constraint-conflict", "concept", "A clustering problem has hard constraints. A must share a cluster with B, B must share a cluster with C, and A and C must belong to different clusters. What follows?", ["Increasing the number of clusters to three always resolves the constraints.", "A solution exists if C is chosen as a centroid.", "A solution exists if the points are processed in a different order.", "No partition can satisfy all three constraints."], 3, "The two must-link constraints force A, B, and C into the same cluster, directly violating the cannot-link constraint between A and C.", "han"],
+      ["gmm-covariance-size", "calculation", "A four-dimensional Gaussian component uses a full symmetric covariance matrix. How many independent entries does this covariance matrix have?", ["10", "4", "8", "16"], 0, "The matrix has four diagonal entries and 4 × 3/2 = 6 distinct off-diagonal entries. Symmetry determines the other entries.", "mixture"]
+    ],
+    "10": [
+      ["conv-shape", "calculation", "A convolutional layer takes a 31 × 31 input with a 5 × 5 kernel, stride 2, padding 1 on each side, and dilation 1. What is the spatial size of the output?", ["14 × 14", "16 × 16", "15 × 15", "17 × 17"], 2, "Each dimension is ⌊(31 + 2×1 − 5)/2⌋ + 1 = 15.", "conv"],
+      ["dropout-eval", "concept", "What does a standard PyTorch Dropout layer with p = 0.2 do during inference in evaluation mode?", ["It leaves the input unchanged.", "It randomly zeros out 20% of the entries.", "It multiplies every entry by 0.8.", "It multiplies every entry by 1/0.8."], 0, "During training, PyTorch randomly zeros entries and rescales those that remain. In evaluation mode, Dropout acts as the identity.", "dropout"],
+      ["cross-entropy-example", "calculation", "A model predicts class probabilities of 0.2, 0.5, and 0.3. The true label is the class assigned probability 0.2. What is the natural-log cross-entropy loss for this sample, rounded to two decimal places?", ["0.22", "0.69", "1.20", "1.61"], 3, "For a one-hot target, only the predicted probability of the true class contributes. The loss is −ln(0.2) ≈ 1.61.", "crossEntropy"],
+      ["softmax-shift", "concept", "The logits [2, 1, −1] are changed to [102, 101, 99] before calculating softmax in exact arithmetic. What happens to the resulting probability distribution?", ["All three class probabilities increase.", "It stays the same.", "The first class gets probability exactly one.", "All three classes get probability 1/3."], 1, "Adding 100 to every logit multiplies the numerator and denominator by e¹⁰⁰. The common factor cancels.", "crossEntropy"]
+    ],
+    "11": [
+      ["isolation-depth", "concept", "In Isolation Forest, point P is typically isolated after fewer splits than other points. What does this suggest?", ["P has more similar neighbors.", "P has a longer root-to-leaf path.", "P is easy to isolate and may be anomalous.", "P is definitely a normal point inside a cluster."], 2, "Points that are easy to isolate usually have shorter average path lengths. Isolation Forest uses this signal to rank potential anomalies.", "outliers"],
+      ["contamination-threshold", "concept", "An anomaly detector uses its contamination parameter to set a threshold on its anomaly scores. What does setting contamination = 0.02 imply?", ["Exactly 2% of the records are true anomalies.", "Recall on new data is 98%.", "The alerts have precision of 2%.", "The threshold reflects an assumed anomaly proportion of about 2% in the data used to set it."], 3, "Contamination sets a cutoff on the observed scores under an assumed anomaly rate. True labels and performance on new data require separate evaluation.", "outliers"],
+      ["investigation-budget", "calculation", "A team checks the 25 highest-scoring alerts and confirms that eight of them are genuine anomalies. What is precision@25?", ["25%", "32%", "68%", "75%"], 1, "Precision@25 is the fraction of checked alerts that are truly anomalous. Here that is 8/25 = 32%.", "precision"],
+      ["robust-cutoff", "calculation", "The data are 3, 4, 5, 6, and 32. Let MAD be the median absolute deviation from the median. Which values does the rule |x − median| > 3 × MAD flag?", ["Only 32", "6 and 32", "3 and 32", "4, 6, and 32"], 0, "The median is 5. The absolute deviations are 2, 1, 0, 1, and 27, so MAD = 1. Only 32 has a deviation greater than 3.", "han"]
+    ],
+    "12": [
+      ["reservoir-probability", "calculation", "After reading 1,200 records, a reservoir contains a uniform random sample of 60 records without replacement. What is the probability that the tenth record is in the sample?", ["0.5%", "2%", "5%", "20%"], 2, "Every stream position has the same inclusion probability in a uniform sample. The probability is 60/1,200 = 5%.", "streams"],
+      ["window-events", "calculation", "A sliding window keeps the four most recent events. The stream is A, B, A, C, A, B, B. Once the whole stream has arrived, how many A events are in the window?", ["1", "2", "3", "4"], 0, "The last four events are C, A, B, B. Exactly one of them has label A.", "streams"],
+      ["prequential", "concept", "An online model receives an event, and its true label arrives later. How can you evaluate the prediction made at the time the event arrived?", ["Update the model with the label, then rerun the prediction for the event.", "Evaluate only events for which the model was confident.", "Wait for all labels, shuffle the events, and then evaluate.", "Store the prediction when the event arrives, score it when the label arrives, and then train on the labeled example."], 3, "Record the prediction before the label becomes available. When the label arrives, compare it with the saved prediction and then update the model using the new labeled example.", "progressive"],
+      ["group-false-positive", "calculation", "Group X has eight false alerts among 80 actual negatives, and group Y has 12 false alerts among 60 actual negatives. What is the absolute difference in false positive rates?", ["5 percentage points", "10 percentage points", "15 percentage points", "20 percentage points"], 1, "The FPR denominator is the number of actual negatives. X has 8/80 = 10%, and Y has 12/60 = 20%. The difference is 10 percentage points.", "roc"]
+    ]
+  }
+}
