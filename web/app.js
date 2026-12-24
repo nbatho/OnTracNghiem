@@ -353,6 +353,12 @@ function renderExplanation(question, response, options) {
     appendTextbookReview(content, question.textbookReview);
   } else {
     content.append(element('p', '', question.explanation));
+    if (question.explanationVi) {
+      const translation = element('p', 'explanation-vi');
+      translation.lang = 'vi';
+      translation.append(element('strong', '', 'Giải thích tiếng Việt · '), question.explanationVi);
+      content.append(translation);
+    }
     const source = element('p', 'source');
     if (question.basisUrl) {
       const link = element('a', '', question.basis);

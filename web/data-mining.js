@@ -73,6 +73,10 @@ function initializeExams(questions, mockExams) {
         const result = selected === question.answer ? 'Correct' : selected ? 'Incorrect' : 'Unanswered';
         item.append(element('p', `${result} · Answer ${answer.id}. ${answer.text}`, 'exam-answer'));
         item.append(element('p', question.explanation));
+        const translation = element('p', '', 'explanation-vi');
+        translation.lang = 'vi';
+        translation.append(element('strong', 'Giải thích tiếng Việt · '), question.explanationVi);
+        item.append(translation);
       }
       questionList.append(item);
     }

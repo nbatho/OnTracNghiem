@@ -241,6 +241,7 @@ progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
 }
 .explanation h3 { margin: 0 0 5px; color: var(--accent-dark); font-size: .95rem; }
 .explanation p + p { margin-top: 5px; }
+.explanation-vi { padding-top: 7px; border-top: 1px dashed var(--line); }
 .explanation .source { color: var(--muted); font-size: .84rem; }
 #settings-dialog .sidebar { overflow: visible; }
 
