@@ -482,7 +482,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [] }) {
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [], review }) {
   const levelIds = Object.keys(levels);
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
@@ -496,7 +496,12 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     scopeLabels.set(chapter, labels?.[chapter] ?? `Chương ${chapter.slice(1)}`);
     scopes.set(chapter, chapterQuestions);
   }
+  const slideChapters = new Set(review?.chapters.filter(chapter => chapter.slides).map(({ id }) => `dm${id}`));
   if (isMining) {
+    const beyondSlides = chapterIds.filter(chapter => !slideChapters.has(chapter));
+    scopeLabels.set('beyond-slides', 'Ngoài slide (theo giáo trình)');
+    scopes.set('beyond-slides', beyondSlides.flatMap(chapter => scopes.get(chapter)));
+    for (const chapter of beyondSlides) scopes.delete(chapter);
     if (Object.keys(topics).length) {
       scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
       scopes.set('slide-practice', graded.filter(question => Object.hasOwn(topics, question.topic)));
@@ -521,13 +526,13 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     scopes.set('history', history);
   }
   const chapterOptions = document.createElement('optgroup');
-  chapterOptions.label = 'Luyện theo chương';
+  chapterOptions.label = 'Luyện theo chương trong slide';
   const otherOptions = document.createElement('optgroup');
   otherOptions.label = 'Bộ câu hỏi khác';
   for (const [id, list] of scopes) {
     const option = new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id);
     if (!isMining || id === 'all') scopeInput.add(option);
-    else (chapterIds.includes(id) ? chapterOptions : otherOptions).append(option);
+    else (slideChapters.has(id) ? chapterOptions : otherOptions).append(option);
   }
   for (const group of [chapterOptions, otherOptions]) {
     if (group.children.length) scopeInput.append(group);
@@ -547,9 +552,9 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
   if (isMining) {
     const calculations = scopes.get('calculation').length;
-    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương · ${mockExams.length} đề mô phỏng`;
+    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${slideChapters.size} chương theo slide · ${mockExams.length} đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
-    byId('bank-context').textContent = 'Trong Phạm vi, chọn một chương thuộc Luyện theo chương. Chọn thêm Mức độ (Cơ bản, Nhận biết, Vận dụng, Vận dụng cao) để luyện theo độ khó. Chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
+    byId('bank-context').textContent = 'Trong Phạm vi, chọn một chương thuộc Luyện theo chương trong slide. Chọn Ngoài slide để luyện các chương chỉ có trong giáo trình. Chọn thêm Mức độ (Cơ bản, Nhận biết, Vận dụng, Vận dụng cao) để luyện theo độ khó. Chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
