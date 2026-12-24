@@ -394,6 +394,7 @@ function render() {
   byId('quiz-scope').textContent = scope === 'lms'
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
     : scopeLabels.get(question.topic) ?? (isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope));
+  if (question.level) byId('quiz-scope').prepend(`${scopeLabels.get(question.level)} · `);
   byId('question').textContent = question.text;
   const context = byId('question-context');
   context.replaceChildren();
@@ -460,7 +461,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, mockExams = [] }) {
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [] }) {
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
     chapter,
@@ -499,6 +500,15 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   for (const [id, list] of scopes) {
     scopeInput.add(new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id));
   }
+  const levelOptions = document.createElement('optgroup');
+  levelOptions.label = 'Luyện theo mức độ';
+  for (const [id, label] of Object.entries(levels)) {
+    const list = graded.filter(question => question.level === id);
+    scopeLabels.set(id, label);
+    scopes.set(id, list);
+    levelOptions.append(new Option(`${label} (${number.format(list.length)} câu)`, id));
+  }
+  if (levelOptions.children.length) scopeInput.append(levelOptions);
   const topicOptions = document.createElement('optgroup');
   topicOptions.label = 'Luyện theo chuyên đề';
   for (const [id, label] of Object.entries(topics)) {
@@ -516,7 +526,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     const calculations = scopes.get('calculation').length;
     byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương · ${mockExams.length} đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
-    byId('bank-context').textContent = 'Trong Phạm vi, chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
+    byId('bank-context').textContent = 'Trong Phạm vi, chọn một mục thuộc Luyện theo mức độ (Cơ bản, Nhận biết, Vận dụng, Vận dụng cao) để luyện theo độ khó. Chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);

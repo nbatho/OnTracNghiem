@@ -12,6 +12,13 @@ Mục **Thi thử** có năm đề tiếng Anh, mỗi đề 30 câu và có lờ
 
 Trong **Phạm vi**, chọn **Câu chuyên sâu theo slide** hoặc một mục thuộc **Luyện theo chuyên đề** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
 
+Trong **Phạm vi**, chọn một mục thuộc **Luyện theo mức độ** để luyện câu hỏi tiếng Anh theo độ khó. Có bốn mức, mỗi mức 44 câu, đi theo thứ tự sáu chương có slide. Lời giải ghi tên bộ slide và số slide, một số câu có thêm liên kết tài liệu ngoài. Dữ liệu nằm trong [ngân hàng câu theo mức độ](data/data-mining-levels.json).
+
+- **Cơ bản** hỏi định nghĩa, công thức và thành phần của thuật toán.
+- **Nhận biết** đưa ra mô tả hoặc ví dụ, yêu cầu gọi đúng khái niệm hay phương pháp.
+- **Vận dụng** yêu cầu tính một bước hoặc áp dụng trực tiếp công thức, thuật toán.
+- **Vận dụng cao** yêu cầu kết hợp nhiều bước, so sánh phương pháp hoặc phát hiện kết luận sai.
+
 Trong **Phạm vi**, chọn **Ôn theo Studocu (tiếng Anh)** để luyện đủ 100 câu theo thứ tự của bản HTML người dùng gửi, kèm dữ kiện, hình minh họa và lời giải đã đối chiếu. Dữ liệu nằm trong [ngân hàng ôn theo Studocu](data/data-mining-studocu.json).
 
 Trong **Phạm vi**, chọn **Câu luyện thêm (tiếng Anh)** để luyện các câu bổ sung theo chương. Mỗi lời giải có liên kết tài liệu tham khảo. Dữ liệu nằm trong [ngân hàng câu luyện thêm](data/data-mining-extra-practice.json).

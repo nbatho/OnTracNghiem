@@ -180,12 +180,14 @@ const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questi
 const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-slide-practice.json', import.meta.url), 'utf8'));
 const studocu = JSON.parse(await readFile(new URL('../data/data-mining-studocu.json', import.meta.url), 'utf8'));
 const extraPractice = JSON.parse(await readFile(new URL('../data/data-mining-extra-practice.json', import.meta.url), 'utf8'));
+const levelPractice = JSON.parse(await readFile(new URL('../data/data-mining-levels.json', import.meta.url), 'utf8'));
 const additionalMockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
 const miningChapters = {};
 const miningQuestions = [];
 const miningTopics = {};
+const miningLevels = {};
 const mockExams = [[], []];
 
 function addMiningQuestion(chapter, position, row, basis, topic, context) {
@@ -270,6 +272,33 @@ for (const [chapter, rows] of Object.entries(extraPractice.chapters)) {
   }
 }
 
+const levelSlideFiles = new Map(miningReview.chapters.map(({ id, slides }) => [String(id), slides]));
+for (const { id: levelId, title, chapters } of levelPractice.levels) {
+  const level = `level-${levelId}`;
+  if (!levelId || !title?.trim() || Object.hasOwn(miningLevels, level)) {
+    throw new Error(`Invalid Data Mining level ${levelId}`);
+  }
+  miningLevels[level] = title;
+  for (const [chapter, rows] of Object.entries(chapters)) {
+    const slideFile = levelSlideFiles.get(chapter);
+    for (const row of rows) {
+      const [slug, , , , , , slides, referenceId, details] = row;
+      const reference = referenceId ? levelPractice.references[referenceId] : null;
+      if (!slideFile || slides?.length !== 2 || !slides.every(slide => Number.isInteger(slide) && slide > 0) ||
+          slides[0] > slides[1] || (referenceId && (!reference?.title || !reference.url?.startsWith('https://')))) {
+        throw new Error(`Invalid slides or reference for ${levelId} question ${slug}`);
+      }
+      const range = slides[0] === slides[1] ? `slide ${slides[0]}` : `slides ${slides.join('–')}`;
+      addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1, [`${levelId}-${slug}`, ...row.slice(1, 6)],
+        [`${slideFile} · ${range}`, reference?.title].filter(Boolean).join(' · '), undefined, {
+          level,
+          ...(reference && { basisUrl: reference.url }),
+          ...(details && { details }),
+        });
+    }
+  }
+}
+
 const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
 for (const paper of additionalMockExams) {
   const examNumber = mockExams.length + 1;
@@ -301,7 +330,7 @@ await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
 await writeFile(new URL('data-mining.json', dist), JSON.stringify({
-  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, mockExams,
+  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, levels: miningLevels, mockExams,
   review: { ...miningReview, references: [...miningReview.references, studocu.source] },
 }));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);
