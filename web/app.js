@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id);
 const scopeInput = byId('scope');
+const levelInput = byId('level');
 const shuffleInput = byId('shuffle');
 const shuffleChoicesInput = byId('shuffle-choices');
 const modes = Array.from(document.querySelectorAll('input[name="mode"]'));
@@ -18,7 +19,7 @@ const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
 const isMining = new URLSearchParams(location.search).get('subject') === 'data-mining';
 const storageKey = isMining ? 'on-trac-nghiem:data-mining:v1' : 'on-trac-nghiem:v1';
-const bankOrderVersion = 1;
+const bankOrderVersion = isMining ? 2 : 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
@@ -26,6 +27,7 @@ const scopes = new Map();
 
 let saved = readProgress();
 let scope = 'all';
+let level = '';
 let mode = 'free';
 let questions = [];
 let session;
@@ -43,11 +45,14 @@ function readProgress() {
 function sessionKey() {
   const questionOrder = shuffleInput.checked ? ':shuffled' : '';
   const choiceOrder = shuffleChoicesInput.checked ? ':choices' : '';
-  return `${scope}:${mode}${questionOrder}${choiceOrder}`;
+  // Level practice across all chapters keeps the key it was first saved under.
+  const range = !level ? scope : scope === 'all' ? level : `${scope}:${level}`;
+  return `${range}:${mode}${questionOrder}${choiceOrder}`;
 }
 
 function saveProgress() {
   saved.scope = scope;
+  saved.level = level;
   saved.mode = mode;
   saved.shuffle = shuffleInput.checked;
   saved.shuffleChoices = shuffleChoicesInput.checked;
@@ -212,13 +217,29 @@ function reorderBankSession(previousSession) {
   return { ...previousSession, attempts, index: savedIndex === -1 ? history.length : savedIndex };
 }
 
+function questionsAtLevel(list, id) {
+  return id ? list.filter(question => question.level === id) : list;
+}
+
+function updateLevelOptions() {
+  const list = scopes.get(scopeInput.value);
+  for (const option of levelInput.options) {
+    const count = questionsAtLevel(list, option.value).length;
+    option.textContent = `${option.value ? scopeLabels.get(option.value) : 'Tất cả mức độ'} (${number.format(count)} câu)`;
+    option.disabled = count === 0;
+  }
+  if (levelInput.selectedOptions[0]?.disabled) levelInput.value = '';
+}
+
 function startSession() {
+  updateLevelOptions();
   scope = scopeInput.value;
+  level = levelInput.value;
   mode = modes.find(input => input.checked).value;
   const previousSession = saved.sessions[sessionKey()];
-  const originalOrder = scopes.get(scope);
+  const originalOrder = questionsAtLevel(scopes.get(scope), level);
   questions = shuffleInput.checked ? shuffledQuestions(originalOrder, previousSession?.order) : originalOrder;
-  const usesBankOrder = scope === 'all' && !shuffleInput.checked;
+  const usesBankOrder = (isMining || scope === 'all') && !shuffleInput.checked;
   session = restoreAttempts(usesBankOrder ? reorderBankSession(previousSession) : previousSession);
   if (usesBankOrder) session.bankOrderVersion = bankOrderVersion;
   if (shuffleInput.checked) session.order = questions.map(question => question.id);
@@ -393,7 +414,7 @@ function render() {
   const chapter = Object.keys(question.chapters ?? {}).sort()[0];
   byId('quiz-scope').textContent = scope === 'lms'
     ? `LMS · Nhóm ${question.group}, câu ${question.groupQuestion}`
-    : scopeLabels.get(question.topic) ?? (isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope));
+    : isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope);
   if (question.level) byId('quiz-scope').prepend(`${scopeLabels.get(question.level)} · `);
   byId('question').textContent = question.text;
   const context = byId('question-context');
@@ -462,11 +483,13 @@ function showBank(graded, excluded) {
 }
 
 function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [] }) {
+  const levelIds = Object.keys(levels);
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
     chapter,
     graded.filter(question => Object.hasOwn(question.chapters, chapter))
-      .sort((left, right) => left.chapters[chapter] - right.chapters[chapter]),
+      .sort((left, right) => levelIds.indexOf(left.level) - levelIds.indexOf(right.level)
+        || left.chapters[chapter] - right.chapters[chapter]),
   ]);
   scopes.set('all', [...new Set([...chapters.flatMap(([, list]) => list), ...graded])]);
   for (const [chapter, chapterQuestions] of chapters) {
@@ -497,27 +520,27 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     scopeLabels.set('history', 'Mốc lịch sử và trích dẫn');
     scopes.set('history', history);
   }
+  const chapterOptions = document.createElement('optgroup');
+  chapterOptions.label = 'Luyện theo chương';
+  const otherOptions = document.createElement('optgroup');
+  otherOptions.label = 'Bộ câu hỏi khác';
   for (const [id, list] of scopes) {
-    scopeInput.add(new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id));
+    const option = new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id);
+    if (!isMining || id === 'all') scopeInput.add(option);
+    else (chapterIds.includes(id) ? chapterOptions : otherOptions).append(option);
   }
-  const levelOptions = document.createElement('optgroup');
-  levelOptions.label = 'Luyện theo mức độ';
-  for (const [id, label] of Object.entries(levels)) {
-    const list = scopes.get('all').filter(question => question.level === id);
-    scopeLabels.set(id, label);
-    scopes.set(id, list);
-    levelOptions.append(new Option(`${label} (${number.format(list.length)} câu)`, id));
+  for (const group of [chapterOptions, otherOptions]) {
+    if (group.children.length) scopeInput.append(group);
   }
-  if (levelOptions.children.length) scopeInput.append(levelOptions);
-  const topicOptions = document.createElement('optgroup');
-  topicOptions.label = 'Luyện theo chuyên đề';
-  for (const [id, label] of Object.entries(topics)) {
-    const list = graded.filter(question => question.topic === id);
-    scopeLabels.set(id, label);
-    scopes.set(id, list);
-    topicOptions.append(new Option(`${label} (${number.format(list.length)} câu)`, id));
+  levelInput.add(new Option('', ''));
+  for (const id of levelIds) {
+    scopeLabels.set(id, levels[id]);
+    levelInput.add(new Option('', id));
   }
-  if (topicOptions.children.length) scopeInput.append(topicOptions);
+  byId('level-field').hidden = levelIds.length === 0;
+  // The level menu used to be part of the scope menu.
+  const savedLevel = levelIds.includes(saved.scope) ? saved.scope : saved.level;
+  levelInput.value = levelIds.includes(savedLevel) ? savedLevel : '';
   scopeInput.value = scopes.has(saved.scope) ? saved.scope : 'all';
   shuffleInput.checked = saved.shuffle === true;
   shuffleChoicesInput.checked = saved.shuffleChoices === true;
@@ -526,7 +549,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     const calculations = scopes.get('calculation').length;
     byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương · ${mockExams.length} đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
-    byId('bank-context').textContent = 'Trong Phạm vi, chọn một mục thuộc Luyện theo mức độ (Cơ bản, Nhận biết, Vận dụng, Vận dụng cao) để luyện theo độ khó. Chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu, hoặc chọn một chuyên đề cụ thể. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
+    byId('bank-context').textContent = 'Trong Phạm vi, chọn một chương thuộc Luyện theo chương. Chọn thêm Mức độ (Cơ bản, Nhận biết, Vận dụng, Vận dụng cao) để luyện theo độ khó. Chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
@@ -565,6 +588,7 @@ placeSettings();
 phoneLayout.addEventListener('change', placeSettings);
 openSettings.addEventListener('click', () => settingsDialog.showModal());
 scopeInput.addEventListener('change', startSession);
+levelInput.addEventListener('change', startSession);
 shuffleInput.addEventListener('change', startSession);
 shuffleChoicesInput.addEventListener('change', startSession);
 for (const input of modes) input.addEventListener('change', startSession);

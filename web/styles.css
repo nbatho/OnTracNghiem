@@ -90,6 +90,7 @@ h1, h2, p { margin: 0; }
 .heading-icon { color: var(--accent); }
 .field-label { display: block; padding: 0; margin-bottom: 8px; font-size: .875rem; font-weight: 700; }
 .select-wrap { position: relative; }
+.level-field { margin-top: 13px; }
 .select-wrap select {
   width: 100%;
   min-height: 39px;

@@ -10,9 +10,9 @@ Chọn **Khai phá dữ liệu** trong bộ chọn môn hoặc mở `/?subject=d
 
 Mục **Thi thử** có năm đề tiếng Anh, mỗi đề 30 câu và có lời giải sau khi nộp. Các đề 3–5 lấy 15 bài tính và 15 câu khái niệm hoặc thuật toán từ ngân hàng. Mỗi đề có ba câu từ mỗi chương có slide và hai câu từ mỗi chương còn lại. Danh sách câu theo đề nằm trong [tệp cấu hình đề thi thử](data/data-mining-mock-exams.json).
 
-Trong **Phạm vi**, chọn **Câu chuyên sâu theo slide** hoặc một mục thuộc **Luyện theo chuyên đề** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
+Trong **Phạm vi**, chọn **Câu chuyên sâu theo slide** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
 
-Trong **Phạm vi**, chọn một mục thuộc **Luyện theo mức độ** để luyện câu hỏi tiếng Anh theo độ khó. Mọi câu Data Mining đều được xếp vào một trong bốn mức và đi theo thứ tự chương. [Tệp mức độ](data/data-mining-levels.json) chứa các câu soạn riêng theo mức trong `levels` và mức của các câu ở những ngân hàng khác trong `existingQuestions`. Khi thêm câu vào ngân hàng khác, ghi thêm ID của câu vào `existingQuestions`; bước build báo lỗi nếu có câu chưa xếp mức.
+Trong **Phạm vi**, chọn một chương thuộc **Luyện theo chương**. Mỗi chương gộp câu từ tất cả ngân hàng và đi từ mức dễ đến mức khó. Dùng ô **Mức độ** để chỉ luyện một mức trong phạm vi đang chọn. Mọi câu Data Mining đều được xếp vào một trong bốn mức. [Tệp mức độ](data/data-mining-levels.json) chứa các câu soạn riêng theo mức trong `levels` và mức của các câu ở những ngân hàng khác trong `existingQuestions`. Khi thêm câu vào ngân hàng khác, ghi thêm ID của câu vào `existingQuestions`; bước build báo lỗi nếu có câu chưa xếp mức.
 
 - **Cơ bản** hỏi định nghĩa, công thức và thành phần của thuật toán.
 - **Nhận biết** đưa ra mô tả hoặc ví dụ, yêu cầu gọi đúng khái niệm hay phương pháp.
