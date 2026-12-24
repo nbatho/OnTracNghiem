@@ -19,6 +19,8 @@ Trong **Phạm vi**, chọn một chương thuộc **Luyện theo chương trong
 - **Vận dụng** yêu cầu tính một bước hoặc áp dụng trực tiếp công thức, thuật toán.
 - **Vận dụng cao** yêu cầu kết hợp nhiều bước, so sánh phương pháp hoặc phát hiện kết luận sai.
 
+Dưới mỗi câu hỏi Data Mining có bản dịch tiếng Việt, kể cả trong **Thi thử**; các phương án giữ nguyên tiếng Anh. Bản dịch nằm trong [tệp dịch câu hỏi](data/data-mining-questions-vi.json), mỗi dòng ứng với một ID câu, và cũng được bước build kiểm tra đủ câu.
+
 Lời giải của mỗi câu Data Mining có phần tiếng Anh và phần **Giải thích tiếng Việt**, kể cả trong **Thi thử**. Phần tiếng Việt nằm trong [tệp giải thích tiếng Việt](data/data-mining-explanations-vi.json), mỗi dòng ứng với một ID câu. Khi thêm câu mới, ghi thêm phần giải thích vào tệp này; bước build báo lỗi nếu còn thiếu.
 
 Trong **Phạm vi**, chọn **Ôn theo Studocu (tiếng Anh)** để luyện đủ 100 câu theo thứ tự của bản HTML người dùng gửi, kèm dữ kiện, hình minh họa và lời giải đã đối chiếu. Dữ liệu nằm trong [ngân hàng ôn theo Studocu](data/data-mining-studocu.json).

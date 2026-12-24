@@ -55,6 +55,9 @@ function initializeExams(questions, mockExams) {
     for (const [index, question] of paper.entries()) {
       const item = element('fieldset', '', 'exam-question');
       item.append(element('legend', `${index + 1}. ${question.text}`));
+      const questionTranslation = element('p', question.textVi, 'question-translation');
+      questionTranslation.lang = 'vi';
+      item.append(questionTranslation);
       for (const choice of question.choices) {
         const label = element('label');
         const input = element('input');

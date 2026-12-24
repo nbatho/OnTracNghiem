@@ -181,6 +181,7 @@ const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-sli
 const studocu = JSON.parse(await readFile(new URL('../data/data-mining-studocu.json', import.meta.url), 'utf8'));
 const extraPractice = JSON.parse(await readFile(new URL('../data/data-mining-extra-practice.json', import.meta.url), 'utf8'));
 const levelPractice = JSON.parse(await readFile(new URL('../data/data-mining-levels.json', import.meta.url), 'utf8'));
+const vietnameseQuestions = JSON.parse(await readFile(new URL('../data/data-mining-questions-vi.json', import.meta.url), 'utf8'));
 const vietnameseExplanations = JSON.parse(await readFile(new URL('../data/data-mining-explanations-vi.json', import.meta.url), 'utf8'));
 const additionalMockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
@@ -313,13 +314,18 @@ for (const [levelId, ids] of Object.entries(levelPractice.existingQuestions)) {
 }
 const unleveled = miningQuestions.filter(question => !question.level).map(question => question.id);
 if (unleveled.length) throw new Error(`Data Mining questions without a level: ${unleveled.join(', ')}`);
-for (const [id, text] of Object.entries(vietnameseExplanations)) {
-  const question = miningQuestionsById.get(id);
-  if (!question || !text?.trim()) throw new Error(`Invalid Vietnamese explanation for Data Mining question ${id}`);
-  question.explanationVi = text;
+for (const [field, label, entries] of [
+  ['textVi', 'translation', vietnameseQuestions],
+  ['explanationVi', 'explanation', vietnameseExplanations],
+]) {
+  for (const [id, text] of Object.entries(entries)) {
+    const question = miningQuestionsById.get(id);
+    if (!question || !text?.trim()) throw new Error(`Invalid Vietnamese ${label} for Data Mining question ${id}`);
+    question[field] = text;
+  }
+  const missing = miningQuestions.filter(question => !question[field]).map(question => question.id);
+  if (missing.length) throw new Error(`Data Mining questions without a Vietnamese ${label}: ${missing.join(', ')}`);
 }
-const untranslated = miningQuestions.filter(question => !question.explanationVi).map(question => question.id);
-if (untranslated.length) throw new Error(`Data Mining questions without a Vietnamese explanation: ${untranslated.join(', ')}`);
 for (const paper of additionalMockExams) {
   const examNumber = mockExams.length + 1;
   if (paper.length !== 30 || new Set(paper).size !== paper.length) {

@@ -423,6 +423,8 @@ function render() {
     : isMining || scope === 'all' ? scopeLabels.get(chapter) ?? 'Tổng ôn' : scopeLabels.get(scope);
   if (question.level) byId('quiz-scope').prepend(`${scopeLabels.get(question.level)} · `);
   byId('question').textContent = question.text;
+  byId('question-translation').textContent = question.textVi ?? '';
+  byId('question-translation').hidden = !question.textVi;
   const context = byId('question-context');
   context.replaceChildren();
   if (question.details) context.append(element('p', 'question-data', question.details));
