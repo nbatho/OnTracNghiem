@@ -300,6 +300,18 @@ for (const { id: levelId, title, chapters } of levelPractice.levels) {
 }
 
 const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
+for (const [levelId, ids] of Object.entries(levelPractice.existingQuestions)) {
+  const level = `level-${levelId}`;
+  for (const id of ids) {
+    const question = miningQuestionsById.get(id);
+    if (!Object.hasOwn(miningLevels, level) || !question || question.level) {
+      throw new Error(`Invalid or repeated level for Data Mining question ${id}`);
+    }
+    question.level = level;
+  }
+}
+const unleveled = miningQuestions.filter(question => !question.level).map(question => question.id);
+if (unleveled.length) throw new Error(`Data Mining questions without a level: ${unleveled.join(', ')}`);
 for (const paper of additionalMockExams) {
   const examNumber = mockExams.length + 1;
   if (paper.length !== 30 || new Set(paper).size !== paper.length) {

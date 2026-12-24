@@ -11,6 +11,58 @@
     "tanAssoc": {"title": "Tan, Steinbach, Karpatne & Kumar · Association Analysis", "url": "https://www-users.cse.umn.edu/~kumar001/dmbook/ch5_association_analysis.pdf"},
     "tanCluster": {"title": "Tan, Steinbach, Karpatne & Kumar · Cluster Analysis", "url": "https://www-users.cse.umn.edu/~kumar001/dmbook/ch7_clustering.pdf"}
   },
+  "existingQuestions": {
+    "basic": [
+      "dm1-supervised", "dm1-studocu-de-1", "dm1-studocu-de-2", "dm1-studocu-de-4", "dm1-studocu-de-15", "dm1-studocu-de-20",
+      "dm2-pca", "dm2-binning", "dm2-kl", "dm2-sampling-replacement", "dm2-nonlinear-embedding", "dm2-studocu-de-5", "dm2-studocu-de-47", "dm2-studocu-de-64", "dm2-studocu-de-76",
+      "dm3-star",
+      "dm4-fp-tree", "dm4-partition-verification", "dm4-search-order", "dm4-studocu-de-8", "dm4-studocu-de-21", "dm4-studocu-de-22", "dm4-studocu-de-23", "dm4-studocu-de-24", "dm4-studocu-de-29",
+      "dm5-prefixspan",
+      "dm6-ensemble", "dm6-boosting", "dm6-studocu-de-16", "dm6-studocu-de-39", "dm6-studocu-de-40", "dm6-studocu-de-41", "dm6-studocu-de-42",
+      "dm7-kernel", "dm7-soft-margin",
+      "dm8-optics", "dm8-plusplus", "dm8-kernel-interpretation", "dm8-diana", "dm8-studocu-de-3", "dm8-studocu-de-49", "dm8-studocu-de-50", "dm8-studocu-de-51", "dm8-studocu-de-54", "dm8-studocu-de-77",
+      "dm9-em", "dm9-spectral",
+      "dm10-shared", "dm10-backprop", "dm10-dropout-eval",
+      "dm11-svd-lowrank", "dm11-abod", "dm11-isolation-depth", "dm11-contamination-threshold"
+    ],
+    "recognition": [
+      "dm1-kdd", "dm1-task", "dm1-regression", "dm1-sequence", "dm1-integration", "dm1-characterization", "dm1-graph", "dm1-selection-projection", "dm1-evaluation-replication", "dm1-task-pairing", "dm1-class-or-cluster",
+      "dm2-ordinal", "dm2-stratum", "dm2-pca-selection",
+      "dm3-rollup",
+      "dm4-null", "dm4-studocu-de-6", "dm4-studocu-de-13", "dm4-studocu-de-35", "dm4-studocu-de-70", "dm4-studocu-de-71", "dm4-studocu-de-72", "dm4-studocu-de-73", "dm4-studocu-de-74", "dm4-studocu-de-75",
+      "dm6-studocu-de-36", "dm6-studocu-de-91",
+      "dm8-shape", "dm8-clique", "dm8-intrinsic-extrinsic", "dm8-studocu-de-17",
+      "dm9-semi",
+      "dm11-context", "dm11-semi-supervised", "dm11-collective", "dm11-subspaces", "dm11-context-model",
+      "dm12-drift"
+    ],
+    "application": [
+      "dm1-evaluation", "dm1-base-count", "dm1-correlation", "dm1-leakage", "dm1-representation-choice", "dm1-summarization-level", "dm1-record-order", "dm1-sensitive-patterns",
+      "dm2-minmax", "dm2-zscore", "dm2-jaccard", "dm2-minkowski", "dm2-cosine", "dm2-variance", "dm2-chi-square", "dm2-pooled-mean", "dm2-median-shift", "dm2-covariance", "dm2-pearson-scale", "dm2-dof", "dm2-simple-matching", "dm2-ordinal-proximity", "dm2-mixed-missing", "dm2-qq-plots", "dm2-range-novel", "dm2-constant-feature", "dm2-boundary-bins", "dm2-bin-mean", "dm2-pca-variance", "dm2-pca-projection", "dm2-studocu-de-48",
+      "dm3-cube", "dm3-average", "dm3-cube-rows", "dm3-rollup-prefix", "dm3-fact-grain", "dm3-distinct-rollup",
+      "dm4-rule", "dm4-prune", "dm4-eclat", "dm4-closed-max", "dm4-lift-baseline", "dm4-conditional-base", "dm4-chi", "dm4-kulc", "dm4-apriori-join", "dm4-apriori-four", "dm4-rule-direction", "dm4-hash-collision", "dm4-eclat-extension", "dm4-fp-insert", "dm4-fp-separate-counts", "dm4-fp-prune", "dm4-fp-one-path", "dm4-closed-equal", "dm4-imbalance-ratio", "dm4-confidence-causation", "dm4-studocu-de-7", "dm4-studocu-de-9", "dm4-studocu-de-10", "dm4-studocu-de-11", "dm4-studocu-de-12", "dm4-studocu-de-25", "dm4-studocu-de-26", "dm4-studocu-de-28", "dm4-studocu-de-30", "dm4-studocu-de-31", "dm4-studocu-de-32", "dm4-studocu-de-33", "dm4-studocu-de-34", "dm4-studocu-de-59", "dm4-studocu-de-60", "dm4-studocu-de-61", "dm4-studocu-de-65", "dm4-studocu-de-66", "dm4-studocu-de-67", "dm4-studocu-de-69", "dm4-studocu-de-85", "dm4-studocu-de-86", "dm4-studocu-de-87", "dm4-studocu-de-88", "dm4-studocu-de-89", "dm4-studocu-de-90",
+      "dm5-sequential-support", "dm5-constraint", "dm5-sequence-match", "dm5-closed-sequence", "dm5-gsp-prune",
+      "dm6-entropy", "dm6-gain", "dm6-bayes", "dm6-knn", "dm6-metrics", "dm6-logistic", "dm6-laplace", "dm6-threshold", "dm6-imbalance", "dm6-tree-threshold", "dm6-pure-split", "dm6-tree-stop", "dm6-knn-weight", "dm6-knn-regress", "dm6-knn-bias-variance", "dm6-squared-loss", "dm6-logistic-boundary", "dm6-roc-point", "dm6-specificity", "dm6-variance-gap", "dm6-stratified-kfold", "dm6-bootstrap-rows", "dm6-adaboost-error", "dm6-gradient-boosting", "dm6-cost-threshold", "dm6-studocu-de-37", "dm6-studocu-de-38", "dm6-studocu-de-43", "dm6-studocu-de-44",
+      "dm7-svm-margin", "dm7-rule-quality", "dm7-hinge", "dm7-one-vs-one", "dm7-calibration-bin",
+      "dm8-kmeans", "dm8-sse", "dm8-linkage", "dm8-dbscan", "dm8-medoid", "dm8-silhouette", "dm8-ward", "dm8-birch", "dm8-pam-swap", "dm8-kmodes", "dm8-agglomerative-merge", "dm8-average-link", "dm8-birch-add", "dm8-dbscan-connected", "dm8-optics-core-distance", "dm8-optics-asymmetric", "dm8-sting-aggregate", "dm8-dunn", "dm8-silhouette-negative", "dm8-pairwise-jaccard", "dm8-studocu-de-14", "dm8-studocu-de-18", "dm8-studocu-de-19", "dm8-studocu-de-53", "dm8-studocu-de-55", "dm8-studocu-de-56", "dm8-studocu-de-57", "dm8-studocu-de-58", "dm8-studocu-de-63", "dm8-studocu-de-78", "dm8-studocu-de-79", "dm8-studocu-de-80", "dm8-studocu-de-81", "dm8-studocu-de-82", "dm8-studocu-de-92", "dm8-studocu-de-93", "dm8-studocu-de-94", "dm8-studocu-de-95", "dm8-studocu-de-96", "dm8-studocu-de-99",
+      "dm9-responsibility", "dm9-em-weighted-mean", "dm9-laplacian-components", "dm9-gmm-covariance-size",
+      "dm10-relu", "dm10-gradient", "dm10-conv-shape", "dm10-cross-entropy-example",
+      "dm11-iqr", "dm11-distance-score", "dm11-lof", "dm11-reach", "dm11-residual", "dm11-z", "dm11-local", "dm11-lrd", "dm11-grubbs-which", "dm11-chi-distance", "dm11-mixture-outlier", "dm11-histogram-width", "dm11-kde-bandwidth", "dm11-db-fraction", "dm11-lof-neighbors-ties", "dm11-feature-bagging", "dm11-investigation-budget",
+      "dm12-bias", "dm12-temporal", "dm12-distributed", "dm12-reservoir-probability", "dm12-window-events", "dm12-group-false-positive"
+    ],
+    "advanced": [
+      "dm2-impute", "dm2-pearson-nonlinear",
+      "dm4-apriori-trace", "dm4-partition", "dm4-prune-limit", "dm4-maximal-recovery", "dm4-null-lift", "dm4-confidence-prune", "dm4-studocu-de-27", "dm4-studocu-de-68",
+      "dm5-max-gap", "dm5-minimum-price",
+      "dm6-validation", "dm6-gain-compare", "dm6-gain-ratio-id", "dm6-bayes-base-rate", "dm6-bayes-dependence", "dm6-bayes-smoothing-rank", "dm6-knn-units", "dm6-logistic-update", "dm6-imbalance-sampling", "dm6-forest-diversity", "dm6-studocu-de-45", "dm6-studocu-de-46", "dm6-studocu-de-100",
+      "dm7-calibration-holdout",
+      "dm8-elbow", "dm8-kmeans-second", "dm8-kmeans-monotonic", "dm8-mean-median-objectives", "dm8-single-chaining", "dm8-dbscan-bridge", "dm8-dbscan-parameter", "dm8-dbscan-trace", "dm8-clique-projection", "dm8-studocu-de-52", "dm8-studocu-de-62", "dm8-studocu-de-83", "dm8-studocu-de-84", "dm8-studocu-de-97", "dm8-studocu-de-98",
+      "dm9-constraint-conflict",
+      "dm10-softmax-shift",
+      "dm11-lof-full-step", "dm11-lof-density", "dm11-pca-outlier", "dm11-reconstruction-no-guarantee", "dm11-cluster-size", "dm11-subspace-grid", "dm11-robust-cutoff",
+      "dm12-prequential"
+    ]
+  },
   "levels": [
     {
       "id": "basic", "title": "Cơ bản",

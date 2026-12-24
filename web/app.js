@@ -503,7 +503,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   const levelOptions = document.createElement('optgroup');
   levelOptions.label = 'Luyện theo mức độ';
   for (const [id, label] of Object.entries(levels)) {
-    const list = graded.filter(question => question.level === id);
+    const list = scopes.get('all').filter(question => question.level === id);
     scopeLabels.set(id, label);
     scopes.set(id, list);
     levelOptions.append(new Option(`${label} (${number.format(list.length)} câu)`, id));
