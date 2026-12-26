@@ -24,7 +24,7 @@ body {
 button, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
-button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible {
   outline: 3px solid #8467eb;
   outline-offset: 3px;
 }
@@ -292,6 +292,7 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .mining-dialog li { margin-block: 6px; line-height: 1.5; }
 .mining-dialog ul { padding-inline-start: 1.4rem; }
 .chapter-study-guide { overflow-wrap: anywhere; }
+.chapter-supplement { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
 .chapter-study-guide h3 { margin-top: 18px; }
 .chapter-study-guide h4 { margin: 12px 0 4px; font-size: .94rem; }
 .chapter-study-exercise { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
@@ -302,6 +303,8 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .review-workspace, .mining-review-page .topbar-inner { max-width: 1200px; }
 .review-workspace { padding-block: clamp(20px, 4vw, 38px) 40px; }
 .review-workspace h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -.025em; }
+.review-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.review-modes a[aria-current] { border-color: var(--accent); background: var(--tint); color: var(--accent-dark); }
 .review-layout { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); align-items: start; gap: 20px; margin-top: 22px; }
 .review-chapters { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; padding: 14px; }
 .review-chapters h2 { margin-bottom: 8px; padding-inline: 8px; font-size: .95rem; }
@@ -348,6 +351,38 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .formula-expression math { font-size: clamp(1rem, 1.7vw, 1.18rem); }
 .review-content .formula-note { margin: 8px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .review-content .chapter-study-exercise { background: #fbfaff; }
+.calculation-problem {
+  margin-top: 14px;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.calculation-worked { border-inline-start: 3px solid var(--accent); background: #fbfaff; }
+.calculation-problem h4 { margin: 0; font-size: 1.05rem; }
+.calculation-problem .source a { color: var(--accent-dark); text-underline-offset: 2px; }
+.review-content .calculation-prompt { margin-block: 10px; }
+.calculation-form { margin-top: 14px; }
+.calculation-form fieldset { margin: 0; }
+.calculation-form legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.calculation-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 14px; }
+.calculation-field { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.calculation-field label { font-size: .9rem; font-weight: 650; }
+.calculation-field input { width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; border: 1px solid #d9d1e7; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
+.calculation-field-hint { color: var(--muted); line-height: 1.4; }
+.calculation-field-feedback { font-size: .84rem; font-weight: 700; }
+.calculation-field[data-result="correct"] input { border-color: var(--good); background: #ecf8f2; }
+.calculation-field[data-result="correct"] .calculation-field-feedback { color: var(--good); }
+.calculation-field input[aria-invalid="true"] { border-color: var(--bad); background: #fff6f7; }
+.calculation-field[data-result="incorrect"] .calculation-field-feedback,
+.calculation-field[data-result="format"] .calculation-field-feedback { color: var(--bad); }
+.calculation-form .button { margin-top: 12px; }
+.review-content .calculation-feedback { margin-block: 6px 0; font-weight: 650; }
+.calculation-feedback:empty { margin: 0; }
+.calculation-solution { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.calculation-solution ol { margin: 11px 0; padding-inline-start: 1.35rem; }
+.calculation-solution li::marker { color: var(--accent-dark); font-weight: 700; }
+.review-content .calculation-answer { margin: 10px 0 0; padding: 7px 10px; border-radius: 6px; background: #ecf8f2; color: var(--good); }
 .review-sources { padding-top: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 720px) {

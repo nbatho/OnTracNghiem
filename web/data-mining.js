@@ -5,7 +5,7 @@ function element(tag, text, className) {
   return node;
 }
 
-function initializeExams(questions, mockExams) {
+function initializeExams(questions, mockExams, chapters) {
   const dialog = document.getElementById('mining-exam');
   const selector = document.getElementById('mining-exam-select');
   const form = document.getElementById('mining-exam-form');
@@ -53,6 +53,9 @@ function initializeExams(questions, mockExams) {
         translation.lang = 'vi';
         translation.append(element('strong', 'Giải thích tiếng Việt · '), question.explanationVi);
         item.append(translation);
+        const chapter = chapters[Object.keys(question.chapters)[0]];
+        const pages = question.pages.length ? ` · trang PDF ${question.pages.join(', ')}` : '';
+        item.append(element('p', `Chương ${chapter} · ${question.basis}${pages}`, 'source'));
       }
       questionList.append(item);
     }
@@ -64,7 +67,8 @@ function initializeExams(questions, mockExams) {
   }
 
   for (const [index, paper] of papers.entries()) {
-    selector.add(new Option(`Mock Exam ${index + 1} · ${paper.length} questions`, index));
+    const title = paper.every(q => q.topic === 'final-review') ? 'Final Review · Ptweb' : `Mock Exam ${index + 1}`;
+    selector.add(new Option(`${title} · ${paper.length} questions`, index));
   }
   selector.addEventListener('change', renderExam);
   form.addEventListener('change', ({ target }) => {
@@ -90,7 +94,7 @@ function initializeExams(questions, mockExams) {
   });
 }
 
-export function initializeMining({ questions, mockExams }) {
-  initializeExams(questions, mockExams);
+export function initializeMining({ questions, mockExams, chapters }) {
+  initializeExams(questions, mockExams, chapters);
   document.getElementById('mining-actions').hidden = false;
 }

@@ -1,0 +1,656 @@
+[
+  {
+    "source": 1,
+    "page": 2,
+    "chapter": 1,
+    "level": "basic",
+    "kind": "concept",
+    "question": "What turns a search through millions of sales records into a data mining task?",
+    "textVi": "Điều gì khiến việc xem hàng triệu bản ghi bán hàng trở thành bài toán khai phá dữ liệu?",
+    "choices": [
+      "Sorting invoices by date",
+      "Finding a previously unknown purchase pattern that helps plan inventory",
+      "Copying records into a new table",
+      "Looking up one invoice by number"
+    ],
+    "answer": 1,
+    "explanation": "Mining discovers useful regularities in the records.",
+    "explanationVi": "Khai phá tìm quy luật có ích còn ẩn trong dữ liệu. Phát hiện các mặt hàng thường mua cùng nhau giúp lập kế hoạch tồn kho."
+  },
+  {
+    "source": 2,
+    "page": 2,
+    "chapter": 4,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "An online store recommends accessories frequently bought with a camera in the same order. Which evidence supports this recommendation most directly?",
+    "textVi": "Cửa hàng gợi ý phụ kiện thường được mua cùng máy ảnh trong một đơn hàng. Dữ liệu nào hỗ trợ trực tiếp nhất?",
+    "choices": [
+      "Average shipping time",
+      "Customer age alone",
+      "The number of page visits per day",
+      "Co-occurrence counts from shopping baskets"
+    ],
+    "answer": 3,
+    "explanation": "Basket counts reveal products that customers buy together.",
+    "explanationVi": "Cần đếm số giỏ chứa cả máy ảnh và phụ kiện. Lượt truy cập hoặc tuổi khách hàng riêng lẻ không cho biết hai món có được mua cùng nhau hay không."
+  },
+  {
+    "source": 3,
+    "page": 2,
+    "chapter": 1,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A retailer wants to reduce cancellations. What should the team establish before preparing training data?",
+    "textVi": "Một nhà bán lẻ muốn giảm hủy đơn. Nhóm nên xác định điều gì trước khi chuẩn bị dữ liệu huấn luyện?",
+    "choices": [
+      "A measurable objective and a definition of cancellation",
+      "The final number of tree leaves",
+      "The winning algorithm",
+      "The final prediction for every order"
+    ],
+    "answer": 0,
+    "explanation": "A measurable objective determines what data and outcomes are needed.",
+    "explanationVi": "Định nghĩa rõ thế nào là hủy đơn và tiêu chí thành công giúp chọn biến đích, dữ liệu và cách đánh giá phù hợp."
+  },
+  {
+    "source": 4,
+    "page": 3,
+    "chapter": 1,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Which task is primarily descriptive?",
+    "textVi": "Nhiệm vụ nào chủ yếu mang tính mô tả?",
+    "choices": [
+      "Predicting next quarter’s revenue",
+      "Estimating a customer’s default probability",
+      "Summarizing buying habits of existing customer groups",
+      "Forecasting the number of returns"
+    ],
+    "answer": 2,
+    "explanation": "Description summarizes observed patterns.",
+    "explanationVi": "Tóm tắt hành vi đã quan sát là mô tả. Ba lựa chọn còn lại đều ước lượng một kết quả chưa biết."
+  },
+  {
+    "source": 5,
+    "page": 3,
+    "chapter": 2,
+    "level": "basic",
+    "kind": "concept",
+    "question": "In a table with one row per company and columns for revenue in different years, what does one row represent?",
+    "textVi": "Một bảng có mỗi dòng là một doanh nghiệp, các cột là doanh thu từng năm. Một dòng biểu diễn gì?",
+    "choices": [
+      "An attribute",
+      "A data object",
+      "A measurement scale",
+      "An association rule"
+    ],
+    "answer": 1,
+    "explanation": "A row describes one company using several attributes.",
+    "explanationVi": "Mỗi dòng đại diện cho một đối tượng là doanh nghiệp. Doanh thu từng năm là các thuộc tính mô tả đối tượng đó."
+  },
+  {
+    "source": 6,
+    "page": 4,
+    "chapter": 2,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A team converts continuous income values into low, medium, and high bands. Which preprocessing operation is this?",
+    "textVi": "Nhóm chia thu nhập liên tục thành ba mức thấp, trung bình và cao. Đây là thao tác nào?",
+    "choices": [
+      "Sampling",
+      "Integration",
+      "Imputation",
+      "Discretization"
+    ],
+    "answer": 3,
+    "explanation": "Discretization maps numeric values into intervals.",
+    "explanationVi": "Rời rạc hóa gán giá trị số vào một số hữu hạn khoảng. Ba nhãn thu nhập có thứ tự từ thấp đến cao."
+  },
+  {
+    "source": 7,
+    "page": 4,
+    "chapter": 1,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A mining pipeline must handle a tenfold increase in transactions within the same processing window. Which property is being tested?",
+    "textVi": "Số giao dịch tăng gấp mười nhưng thời gian xử lý cho phép giữ nguyên. Tính chất nào đang được kiểm tra?",
+    "choices": [
+      "Scalability",
+      "Class purity",
+      "Rule confidence",
+      "Interpretability"
+    ],
+    "answer": 0,
+    "explanation": "Scalability concerns how resource needs grow with data volume.",
+    "explanationVi": "Khả năng mở rộng thể hiện ở cách thời gian và tài nguyên xử lý thay đổi khi lượng dữ liệu tăng."
+  },
+  {
+    "source": 8,
+    "page": 4,
+    "chapter": 2,
+    "level": "basic",
+    "kind": "concept",
+    "question": "Which repository is best suited to analyzing several years of integrated sales data from multiple operational systems?",
+    "textVi": "Kho lưu trữ nào phù hợp để phân tích doanh số nhiều năm được tích hợp từ nhiều hệ thống nghiệp vụ?",
+    "choices": [
+      "A session cache",
+      "A single checkout queue",
+      "A data warehouse",
+      "A temporary transaction lock"
+    ],
+    "answer": 2,
+    "explanation": "Warehouses integrate historical records for analysis.",
+    "explanationVi": "Kho dữ liệu tập hợp dữ liệu lịch sử từ nhiều nguồn để phân tích, so sánh và hỗ trợ ra quyết định."
+  },
+  {
+    "source": 9,
+    "page": 4,
+    "chapter": 2,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A warehouse organizes records around customers, products, and sales. Which warehouse property does this illustrate?",
+    "textVi": "Kho dữ liệu sắp xếp bản ghi quanh khách hàng, sản phẩm và doanh số. Đây là tính chất nào?",
+    "choices": [
+      "Volatility",
+      "Subject orientation",
+      "Random sampling",
+      "Time ordering alone"
+    ],
+    "answer": 1,
+    "explanation": "The organizing principle is the business subject.",
+    "explanationVi": "Khách hàng, sản phẩm và doanh số là các chủ đề phân tích. Tổ chức dữ liệu quanh các chủ đề đó thể hiện tính hướng chủ đề."
+  },
+  {
+    "source": 10,
+    "page": 5,
+    "chapter": 2,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Two branches use different product codes for the same item. Which action best illustrates data integration?",
+    "textVi": "Hai chi nhánh dùng mã khác nhau cho cùng sản phẩm. Thao tác nào thể hiện tích hợp dữ liệu?",
+    "choices": [
+      "Remove every low-priced product",
+      "Sample half of each table",
+      "Rank products by sales",
+      "Map both codes to a common product identifier"
+    ],
+    "answer": 3,
+    "explanation": "A shared identifier aligns the same entity across sources.",
+    "explanationVi": "Ánh xạ về một mã chung giúp nhận ra cùng một sản phẩm ở hai nguồn và tránh tách doanh số của sản phẩm thành hai nhóm."
+  },
+  {
+    "source": 11,
+    "page": 5,
+    "chapter": 2,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Which design best supports time-variant analysis of customer addresses?",
+    "textVi": "Thiết kế nào hỗ trợ phân tích thay đổi địa chỉ khách hàng theo thời gian?",
+    "choices": [
+      "Keep only the latest address",
+      "Store one address with no dates",
+      "Store each version with its effective dates",
+      "Replace all dates with a customer ID"
+    ],
+    "answer": 2,
+    "explanation": "Dated versions support historical queries.",
+    "explanationVi": "Lưu từng phiên bản cùng khoảng hiệu lực cho phép truy lại địa chỉ của khách vào đúng thời điểm cần phân tích."
+  },
+  {
+    "source": 12,
+    "page": 5,
+    "chapter": 6,
+    "level": "basic",
+    "kind": "concept",
+    "question": "A bank trains a model on past loans labeled repaid or defaulted. What is the task for a new loan?",
+    "textVi": "Ngân hàng huấn luyện trên các khoản vay gắn nhãn đã trả hoặc vỡ nợ. Dự đoán nhãn cho khoản vay mới là bài toán gì?",
+    "choices": [
+      "Binary classification",
+      "Clustering",
+      "Itemset mining",
+      "Dimensionality reduction"
+    ],
+    "answer": 0,
+    "explanation": "There are two known target classes.",
+    "explanationVi": "Nhãn đích có hai giá trị và dữ liệu huấn luyện có nhãn. Đây là phân lớp nhị phân có giám sát."
+  },
+  {
+    "source": 13,
+    "page": 6,
+    "chapter": 8,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Customer records have spending and visit frequency but no segment labels. How can a retailer discover groups with similar behavior?",
+    "textVi": "Hồ sơ khách có chi tiêu và tần suất ghé thăm nhưng chưa có nhãn phân khúc. Dùng cách nào để tìm nhóm có hành vi tương tự?",
+    "choices": [
+      "Fit a classifier to existing segment labels",
+      "Compute a confusion matrix",
+      "Cluster the customer vectors",
+      "Predict a single numeric target"
+    ],
+    "answer": 2,
+    "explanation": "Clustering groups records by similarity without predefined labels.",
+    "explanationVi": "Phân cụm dùng độ tương đồng giữa các vector hành vi để tạo nhóm khi chưa biết nhãn phân khúc."
+  },
+  {
+    "source": 14,
+    "page": 7,
+    "chapter": 4,
+    "level": "basic",
+    "kind": "concept",
+    "question": "For the basket rule {milk, bread} → {butter}, what is the antecedent?",
+    "textVi": "Với luật {sữa, bánh mì} → {bơ}, đâu là vế điều kiện?",
+    "choices": [
+      "{butter}",
+      "{milk, bread}",
+      "{bread, butter}",
+      "{milk, bread, butter}"
+    ],
+    "answer": 1,
+    "explanation": "The antecedent is the itemset left of the arrow.",
+    "explanationVi": "Vế trái là điều kiện đã biết. Khi tính confidence, mẫu số đếm các giỏ có cả sữa và bánh mì."
+  },
+  {
+    "source": 15,
+    "page": 7,
+    "chapter": 4,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "What is the usual order of the two main stages of association rule mining?",
+    "textVi": "Hai giai đoạn chính của khai phá luật kết hợp thường diễn ra theo thứ tự nào?",
+    "choices": [
+      "Choose a class label, then cluster the labels",
+      "Sort by confidence, then remove transactions",
+      "Generate centroids, then test support",
+      "Find frequent itemsets, then generate rules meeting minimum confidence"
+    ],
+    "answer": 3,
+    "explanation": "Frequent sets supply the items from which candidate rules are formed.",
+    "explanationVi": "Trước tiên tìm tập mục đạt minsup. Sau đó chia mỗi tập thành hai vế khác rỗng và giữ luật đạt minconf."
+  },
+  {
+    "source": 16,
+    "page": 8,
+    "chapter": 1,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Which campaign uses predictive marketing?",
+    "textVi": "Chiến dịch nào sử dụng marketing dự báo?",
+    "choices": [
+      "Selecting offers using estimated future response probabilities",
+      "Reporting last month’s total sales",
+      "Counting emails already sent",
+      "Listing product codes alphabetically"
+    ],
+    "answer": 0,
+    "explanation": "The decision uses an estimate of a future response.",
+    "explanationVi": "Mô hình ước lượng khả năng phản hồi trong tương lai để chọn ưu đãi phù hợp. Các báo cáo quá khứ chỉ mô tả kết quả đã xảy ra."
+  },
+  {
+    "source": 17,
+    "page": 8,
+    "chapter": 6,
+    "level": "application",
+    "kind": "concept",
+    "question": "To train a model that predicts whether someone will buy after a mailing, which historical field should be the target label?",
+    "textVi": "Để dự báo khách có mua sau khi nhận thư hay không, trường lịch sử nào nên dùng làm nhãn đích?",
+    "choices": [
+      "Customer identifier",
+      "Mailing date",
+      "Purchase within the defined response window, yes or no",
+      "Postal code"
+    ],
+    "answer": 2,
+    "explanation": "The target records the outcome the model should predict.",
+    "explanationVi": "Gắn nhãn có hoặc không mua trong khoảng thời gian đã quy định sau khi gửi thư. Dùng các thông tin có trước thời điểm dự đoán làm đặc trưng."
+  },
+  {
+    "source": 18,
+    "page": 8,
+    "chapter": 2,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Which representation preserves the order in which a visitor viewed products?",
+    "textVi": "Cách biểu diễn nào giữ thứ tự khách đã xem sản phẩm?",
+    "choices": [
+      "A set of unique product IDs",
+      "A time-ordered sequence of product views",
+      "An unordered basket",
+      "A single count of visits"
+    ],
+    "answer": 1,
+    "explanation": "A sequence retains event order and repetitions.",
+    "explanationVi": "Chuỗi sự kiện theo thời gian giữ cả thứ tự và lần xem lặp lại. Tập hợp mã sản phẩm làm mất các thông tin này."
+  },
+  {
+    "source": 19,
+    "page": 9,
+    "chapter": 11,
+    "level": "application",
+    "kind": "concept",
+    "question": "A bank flags a transaction because its amount is ordinary overall but unusual for this customer at this hour. Which anomaly type best describes it?",
+    "textVi": "Một giao dịch có số tiền bình thường trên toàn bộ dữ liệu nhưng bất thường với khách này vào giờ đó. Đây là dạng ngoại lệ nào?",
+    "choices": [
+      "Global outlier",
+      "Collective outlier",
+      "Duplicate record",
+      "Contextual outlier"
+    ],
+    "answer": 3,
+    "explanation": "The unusual behavior depends on customer and time context.",
+    "explanationVi": "Mốc so sánh là thói quen của khách trong khung giờ đó. Giao dịch có thể bình thường trên tổng thể nhưng bất thường trong ngữ cảnh cụ thể."
+  },
+  {
+    "source": 20,
+    "page": 10,
+    "chapter": 6,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A decision tree classifies every training record correctly but performs poorly on unseen data. Which remedy directly limits tree complexity?",
+    "textVi": "Cây quyết định phân loại đúng toàn bộ tập huấn luyện nhưng kém trên dữ liệu mới. Cách nào trực tiếp hạn chế độ phức tạp của cây?",
+    "choices": [
+      "Prune weak branches using validation performance",
+      "Add a unique ID split for each example",
+      "Always grow to pure leaves",
+      "Evaluate only on training data"
+    ],
+    "answer": 0,
+    "explanation": "Pruning can reduce overfitting by removing overly specific branches.",
+    "explanationVi": "Chênh lệch lớn giữa kết quả huấn luyện và kiểm tra gợi ý quá khớp. Cắt các nhánh ít giúp ích trên tập xác thực có thể cải thiện khả năng khái quát."
+  },
+  {
+    "source": 21,
+    "page": 10,
+    "chapter": 6,
+    "level": "application",
+    "kind": "calculation",
+    "question": "A classifier makes 4 false positives and 3 false negatives. Each false positive costs 2 units and each false negative costs 10. Correct predictions cost zero. What is the total cost?",
+    "textVi": "Bộ phân lớp có 4 dương giả và 3 âm giả. Mỗi dương giả tốn 2 đơn vị, mỗi âm giả tốn 10. Dự đoán đúng tốn 0. Tổng chi phí là bao nhiêu?",
+    "choices": [
+      "7",
+      "38",
+      "46",
+      "84"
+    ],
+    "answer": 1,
+    "explanation": "Multiply each error count by its corresponding cost.",
+    "explanationVi": "Ma trận nhầm lẫn cho số lỗi, ma trận chi phí cho mức phạt. Dương giả tốn 4 × 2 = 8, âm giả tốn 3 × 10 = 30. Tổng là 38."
+  },
+  {
+    "source": 22,
+    "page": 11,
+    "chapter": 6,
+    "level": "application",
+    "kind": "calculation",
+    "question": "In one run of 5-fold cross-validation with 200 records split evenly, how many records are used for training and testing in each round?",
+    "textVi": "Kiểm định chéo 5 phần với 200 bản ghi chia đều dùng bao nhiêu bản ghi huấn luyện và kiểm tra mỗi lượt?",
+    "choices": [
+      "40 and 160",
+      "100 and 100",
+      "160 and 40",
+      "200 and 40"
+    ],
+    "answer": 2,
+    "explanation": "One fold of 40 is held out while the other four are used for training.",
+    "explanationVi": "Mỗi phần có 200/5 = 40 bản ghi. Giữ một phần để kiểm tra và dùng bốn phần còn lại, tức 160 bản ghi, để huấn luyện."
+  },
+  {
+    "source": 23,
+    "page": 11,
+    "chapter": 4,
+    "level": "application",
+    "kind": "calculation",
+    "question": "A rule has support 5% in 600 transactions. Its antecedent occurs in 120 transactions. What is its confidence?",
+    "textVi": "Một luật có support 5% trong 600 giao dịch. Vế trái xuất hiện trong 120 giao dịch. Confidence bằng bao nhiêu?",
+    "choices": [
+      "5%",
+      "20%",
+      "30%",
+      "25%"
+    ],
+    "answer": 3,
+    "explanation": "There are 30 joint occurrences among 120 antecedent occurrences.",
+    "explanationVi": "Hai vế cùng xuất hiện trong 600 × 5% = 30 giao dịch. Chia cho 120 giao dịch chứa vế trái được 25%."
+  },
+  {
+    "source": 24,
+    "page": 11,
+    "chapter": 8,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Which pair of properties indicates a good clustering under a meaningful distance measure?",
+    "textVi": "Cặp tính chất nào thể hiện phân cụm tốt khi dùng độ đo khoảng cách phù hợp?",
+    "choices": [
+      "High within-cluster distance and low between-cluster distance",
+      "Low within-cluster distance and high between-cluster distance",
+      "High distances both within and between clusters",
+      "Identical centroids for all clusters"
+    ],
+    "answer": 1,
+    "explanation": "Good clusters are cohesive internally and separated externally.",
+    "explanationVi": "Các điểm cùng cụm nên gần nhau, các cụm khác nhau nên cách xa nhau. Đề hỏi khoảng cách nên trong cụm cần nhỏ và giữa cụm cần lớn."
+  },
+  {
+    "source": 25,
+    "page": 12,
+    "chapter": 8,
+    "level": "application",
+    "kind": "calculation",
+    "question": "Run one K-means iteration on {2, 4, 11, 15} with initial centers 2 and 15. Which centers result after reassignment and update?",
+    "textVi": "Chạy một vòng K-means trên {2, 4, 11, 15} với tâm ban đầu 2 và 15. Hai tâm mới là gì?",
+    "choices": [
+      "3 and 13",
+      "2 and 15",
+      "4 and 11",
+      "6 and 10"
+    ],
+    "answer": 0,
+    "explanation": "The two assigned groups are {2,4} and {11,15}.",
+    "explanationVi": "Gán điểm theo tâm gần nhất được hai nhóm {2,4} và {11,15}. Lấy trung bình từng nhóm: (2 + 4)/2 = 3 và (11 + 15)/2 = 13."
+  },
+  {
+    "source": 26,
+    "page": 12,
+    "chapter": 8,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "Why can standard Euclidean K-means split a ring-shaped cluster into several pieces?",
+    "textVi": "Vì sao K-means dùng khoảng cách Euclid có thể chia một cụm hình vành khuyên thành nhiều phần?",
+    "choices": [
+      "It requires labeled data",
+      "It uses only categorical attributes",
+      "It assigns points by proximity to centroids, favoring convex regions",
+      "It always chooses one cluster per observation"
+    ],
+    "answer": 2,
+    "explanation": "Nearest-centroid regions can cut across nonconvex shapes.",
+    "explanationVi": "Quy tắc gán theo tâm gần nhất tạo các miền lồi. Vành khuyên là hình không lồi nên ranh giới theo tâm có thể cắt qua cùng một cụm."
+  },
+  {
+    "source": 27,
+    "page": 13,
+    "chapter": 4,
+    "level": "application",
+    "kind": "calculation",
+    "question": "A and B occur together in 24 baskets. A appears in 60 baskets and B in 40. What are the confidences of A → B and B → A, respectively?",
+    "textVi": "A và B cùng xuất hiện trong 24 giỏ. A có trong 60 giỏ và B có trong 40 giỏ. Confidence của A → B và B → A lần lượt bằng bao nhiêu?",
+    "choices": [
+      "60% and 40%",
+      "40% and 40%",
+      "60% and 60%",
+      "40% and 60%"
+    ],
+    "answer": 3,
+    "explanation": "The numerator is shared but the antecedent count changes.",
+    "explanationVi": "A → B lấy 24/60 = 40%. B → A lấy 24/40 = 60%. Đảo chiều luật làm đổi mẫu số."
+  },
+  {
+    "source": 28,
+    "page": 15,
+    "chapter": 4,
+    "level": "advanced",
+    "kind": "concept",
+    "question": "With minimum support count 2, the frequent pairs are 12, 13, 15, 23, 24, and 25, where 12 means {I1, I2}. Which triples survive Apriori subset pruning?",
+    "textVi": "Với ngưỡng đếm 2, các cặp phổ biến là 12, 13, 15, 23, 24 và 25. Ký hiệu 12 là {I1, I2}. Những bộ ba nào qua bước cắt tỉa Apriori?",
+    "choices": [
+      "123 and 124",
+      "123 and 125",
+      "125 and 235",
+      "123, 125, and 245"
+    ],
+    "answer": 1,
+    "explanation": "All three pairs of 123 and of 125 are frequent.",
+    "explanationVi": "Bộ 123 có 12, 13, 23. Bộ 125 có 12, 15, 25. Các bộ 124, 235 và 245 lần lượt thiếu 14, 35 và 45, nên bị loại."
+  },
+  {
+    "source": 29,
+    "page": 16,
+    "chapter": 6,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A store predicts which one of five product categories a visitor will buy next using labeled purchase histories. What kind of prediction is this?",
+    "textVi": "Cửa hàng dùng lịch sử mua có nhãn để dự đoán một trong năm nhóm sản phẩm khách sẽ mua tiếp theo. Đây là bài toán gì?",
+    "choices": [
+      "Multiclass classification",
+      "Simple linear regression",
+      "Unsupervised clustering",
+      "Missing-value imputation"
+    ],
+    "answer": 0,
+    "explanation": "The target is one category from a known set of five.",
+    "explanationVi": "Biến đích là một trong năm nhãn đã xác định. Học từ lịch sử có nhãn để dự đoán nhóm tiếp theo là phân lớp đa lớp."
+  },
+  {
+    "source": 30,
+    "page": 19,
+    "chapter": 1,
+    "level": "application",
+    "kind": "concept",
+    "question": "Before adding features to revive a mature product, a team mines past purchases to identify features customers will pay for. Which evaluation best tests the business value of the finding?",
+    "textVi": "Trước khi bổ sung tính năng để hồi sinh sản phẩm, nhóm khai phá lịch sử mua để tìm tính năng khách sẵn lòng trả tiền. Cách nào kiểm tra giá trị kinh doanh của kết quả?",
+    "choices": [
+      "Count the number of patterns discovered",
+      "Select the longest pattern",
+      "Test the offer with comparable groups and measure incremental purchases",
+      "Report the size of the input database"
+    ],
+    "answer": 2,
+    "explanation": "A controlled pilot measures whether the finding improves the intended outcome.",
+    "explanationVi": "So sánh tỷ lệ mua giữa nhóm nhận đề xuất và nhóm đối chứng tương đương cho biết mức tăng gắn với thay đổi. Số mẫu tìm được chỉ phản ánh khối lượng kết quả."
+  },
+  {
+    "source": 6,
+    "page": 4,
+    "chapter": 2,
+    "level": "application",
+    "kind": "calculation",
+    "question": "A table has 500 rows and 40 attributes. Sampling keeps 60% of the rows, and feature selection retains 12 attributes. What is the resulting shape?",
+    "textVi": "Bảng có 500 dòng và 40 thuộc tính. Lấy mẫu giữ 60% dòng, chọn đặc trưng giữ 12 thuộc tính. Kích thước bảng mới là gì?",
+    "choices": [
+      "500 × 12",
+      "300 × 40",
+      "200 × 12",
+      "300 × 12"
+    ],
+    "answer": 3,
+    "explanation": "Sampling changes the row count and feature selection changes the column count.",
+    "explanationVi": "Lấy mẫu còn 500 × 0.60 = 300 dòng. Chọn đặc trưng còn 12 cột. Kích thước cuối cùng là 300 × 12.",
+    "extension": true
+  },
+  {
+    "source": 19,
+    "page": 9,
+    "chapter": 11,
+    "level": "recognition",
+    "kind": "concept",
+    "question": "A bank has no confirmed fraud labels. It wants to rank transactions by how unusual they are compared with nearby transactions. Which approach fits?",
+    "textVi": "Ngân hàng chưa có nhãn gian lận và muốn xếp hạng mức bất thường của giao dịch so với các giao dịch lân cận. Cách nào phù hợp?",
+    "choices": [
+      "Supervised classification using confirmed fraud labels",
+      "Unsupervised local outlier scoring",
+      "Association rule generation only",
+      "Linear regression with a known fraud target"
+    ],
+    "answer": 1,
+    "explanation": "Local density comparisons can score anomalies without class labels.",
+    "explanationVi": "Khi chưa có nhãn, có thể so mật độ của mỗi điểm với láng giềng bằng LOF. Điểm có mật độ thấp hơn vùng lân cận là ứng viên cần kiểm tra.",
+    "extension": true
+  },
+  {
+    "source": 19,
+    "page": 9,
+    "chapter": 11,
+    "level": "application",
+    "kind": "calculation",
+    "question": "A transaction has local reachability density 0.5. Its two neighbors have densities 1 and 2. What is its LOF score?",
+    "textVi": "Một giao dịch có mật độ tiếp cận cục bộ 0,5. Hai láng giềng có mật độ 1 và 2. LOF bằng bao nhiêu?",
+    "choices": [
+      "0.5",
+      "1.5",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Average the two neighbor-to-point density ratios.",
+    "explanationVi": "Tính hai tỷ lệ 1/0,5 = 2 và 2/0,5 = 4. Lấy trung bình (2 + 4)/2 = 3. Điểm này thưa hơn vùng lân cận.",
+    "extension": true
+  },
+  {
+    "source": 28,
+    "page": 14,
+    "chapter": 4,
+    "level": "application",
+    "kind": "calculation",
+    "question": "The nine transactions are 125, 24, 23, 124, 13, 23, 13, 1235, and 123. Each digit denotes an item. How many transactions contain both I1 and I5?",
+    "textVi": "Chín giao dịch là 125, 24, 23, 124, 13, 23, 13, 1235 và 123. Mỗi chữ số là một mục. Có bao nhiêu giao dịch chứa cả I1 và I5?",
+    "choices": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Only transactions 1 and 8 contain both items.",
+    "explanationVi": "Giao dịch thứ 1 là 125 và thứ 8 là 1235. Đây là hai giao dịch duy nhất chứa cả I1 và I5 nên support count bằng 2.",
+    "extension": true
+  },
+  {
+    "source": 28,
+    "page": 16,
+    "chapter": 4,
+    "level": "advanced",
+    "kind": "calculation",
+    "question": "The itemset {I1, I2} occurs four times and {I1, I2, I3} occurs twice. If minimum confidence is 60%, does {I1, I2} → I3 qualify?",
+    "textVi": "Tập {I1, I2} xuất hiện 4 lần và {I1, I2, I3} xuất hiện 2 lần. Với minconf 60%, luật {I1, I2} → I3 có đạt không?",
+    "choices": [
+      "Yes, confidence is 100%",
+      "Yes, confidence is 60%",
+      "Yes, confidence is 50%",
+      "No, confidence is 50%"
+    ],
+    "answer": 3,
+    "explanation": "Two of the four antecedent occurrences include I3.",
+    "explanationVi": "Confidence = 2/4 = 50%. Với ngưỡng 60% đề cho, luật bị loại. Nếu ngưỡng giảm xuống 50% thì luật đạt vì được phép bằng ngưỡng.",
+    "extension": true
+  },
+  {
+    "source": 26,
+    "page": 12,
+    "chapter": 8,
+    "level": "application",
+    "kind": "calculation",
+    "question": "A one-dimensional cluster contains 2, 3, and 4. A new point 31 joins it. How far does its K-means centroid move?",
+    "textVi": "Cụm một chiều chứa 2, 3 và 4. Khi thêm điểm 31, tâm K-means dịch chuyển bao nhiêu?",
+    "choices": [
+      "3",
+      "7",
+      "10",
+      "28"
+    ],
+    "answer": 1,
+    "explanation": "The centroid changes from 3 to 10.",
+    "explanationVi": "Tâm ban đầu bằng (2 + 3 + 4)/3 = 3. Tâm mới bằng (2 + 3 + 4 + 31)/4 = 10. Độ dịch chuyển là |10 − 3| = 7, cho thấy tâm nhạy với giá trị cực đoan.",
+    "extension": true
+  }
+]

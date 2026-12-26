@@ -6,26 +6,26 @@ Ngân hàng **Tư tưởng Hồ Chí Minh** nằm tại [`data/tthcm-question-ba
 
 Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4173`. Khi sửa tệp giao diện hoặc ngân hàng, dừng và chạy lại lệnh để tạo bản mới.
 
-Chọn **Khai phá dữ liệu** trong bộ chọn môn hoặc mở `/?subject=data-mining`. Môn này có tóm tắt, ví dụ giải mẫu và câu hỏi tiếng Anh trải đều 12 chương của giáo trình, với trọng tâm là sáu chương có slide trong `docs/DataMining/`. Tiến độ luyện tập được lưu riêng theo môn. Nội dung nằm trong [ngân hàng Data Mining](data/data-mining-questions.json) và [hướng dẫn ôn tập](data/data-mining-review.json).
+Chọn **Khai phá dữ liệu** trong bộ chọn môn hoặc mở `/?subject=data-mining`. Môn này có tóm tắt, ví dụ giải mẫu và câu hỏi tiếng Anh theo sáu chương có slide trong `docs/DataMining/`. Tiến độ luyện tập được lưu riêng theo môn. Nội dung nằm trong [ngân hàng Data Mining](data/data-mining-questions.json) và [hướng dẫn ôn tập](data/data-mining-review.json).
 
-Mục **Thi thử** có năm đề tiếng Anh, mỗi đề 30 câu và có lời giải sau khi nộp. Các đề 3–5 lấy 15 bài tính và 15 câu khái niệm hoặc thuật toán từ ngân hàng. Mỗi đề có ba câu từ mỗi chương có slide và hai câu từ mỗi chương còn lại. Danh sách câu theo đề nằm trong [tệp cấu hình đề thi thử](data/data-mining-mock-exams.json).
+Mục **Thi thử** có sáu đề tiếng Anh, mỗi đề 30 câu, kèm giải thích tiếng Việt sau khi nộp. Các đề 3–5 gồm 15 bài tính và 15 câu khái niệm hoặc thuật toán theo [cấu hình đề thi thử](data/data-mining-mock-exams.json). Đề **Final Review · Ptweb** lấy một câu từ mỗi mục trong 30 mục ôn cuối kỳ.
 
-Trong **Phạm vi**, chọn **Câu chuyên sâu theo slide** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
+Trong **Bộ câu hỏi**, chọn **Câu chuyên sâu theo slide** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
 
-Trong **Phạm vi**, chọn một chương thuộc **Luyện theo chương trong slide**. Sáu chương ứng với sáu bộ slide trong `docs/DataMining/`, giữ số chương 1, 2, 4, 6, 8 và 11. Mỗi chương gộp câu từ tất cả ngân hàng và đi từ mức dễ đến mức khó. Mục **Ngoài slide (theo giáo trình)** chứa câu của các chương 3, 5, 7, 9, 10 và 12. Dùng ô **Mức độ** để chỉ luyện một mức trong phạm vi đang chọn. Mọi câu Data Mining đều được xếp vào một trong bốn mức. [Tệp mức độ](data/data-mining-levels.json) chứa các câu soạn riêng theo mức trong `levels` và mức của các câu ở những ngân hàng khác trong `existingQuestions`. Khi thêm câu vào ngân hàng khác, ghi thêm ID của câu vào `existingQuestions`; bước build báo lỗi nếu có câu chưa xếp mức.
+Chọn **Bộ câu hỏi**, rồi lọc theo **Chương trong slide** và **Mức độ**. Mỗi câu thuộc đúng một chương trong các chương 1, 2, 4, 6, 8 và 11. Nội dung giáo trình bổ sung được xếp theo chủ đề trong [bước tạo ngân hàng](tools/build-web.mjs). ID gốc được giữ cho tiến độ, bản dịch và đề thi. [Tệp mức độ](data/data-mining-levels.json) chứa câu soạn theo mức trong `levels` và mức của các câu cũ trong `existingQuestions`.
 
 - **Cơ bản** hỏi định nghĩa, công thức và thành phần của thuật toán.
 - **Nhận biết** đưa ra mô tả hoặc ví dụ, yêu cầu gọi đúng khái niệm hay phương pháp.
 - **Vận dụng** yêu cầu tính một bước hoặc áp dụng trực tiếp công thức, thuật toán.
 - **Vận dụng cao** yêu cầu kết hợp nhiều bước, so sánh phương pháp hoặc phát hiện kết luận sai.
 
-Dưới mỗi câu hỏi Data Mining có bản dịch tiếng Việt, kể cả trong **Thi thử**; các phương án giữ nguyên tiếng Anh. Bản dịch nằm trong [tệp dịch câu hỏi](data/data-mining-questions-vi.json), mỗi dòng ứng với một ID câu, và cũng được bước build kiểm tra đủ câu.
+Dưới mỗi câu hỏi Data Mining có bản dịch tiếng Việt, kể cả trong **Thi thử**. Các phương án giữ nguyên tiếng Anh. Bản dịch của các bộ cũ nằm trong [tệp dịch câu hỏi](data/data-mining-questions-vi.json), mỗi dòng ứng với một ID câu, và cũng được bước build kiểm tra đủ câu.
 
-Lời giải của mỗi câu Data Mining có phần tiếng Anh và phần **Giải thích tiếng Việt**, kể cả trong **Thi thử**. Phần tiếng Việt nằm trong [tệp giải thích tiếng Việt](data/data-mining-explanations-vi.json), mỗi dòng ứng với một ID câu. Khi thêm câu mới, ghi thêm phần giải thích vào tệp này; bước build báo lỗi nếu còn thiếu.
+Lời giải có phần tiếng Anh và **Giải thích tiếng Việt**. Các bộ cũ dùng [tệp giải thích tiếng Việt](data/data-mining-explanations-vi.json). Bước tạo ngân hàng kiểm tra mức độ, bản dịch và giải thích của từng câu.
 
-Trong **Phạm vi**, chọn **Ôn theo Studocu (tiếng Anh)** để luyện đủ 100 câu theo thứ tự của bản HTML người dùng gửi, kèm dữ kiện, hình minh họa và lời giải đã đối chiếu. Dữ liệu nằm trong [ngân hàng ôn theo Studocu](data/data-mining-studocu.json).
+Trong **Bộ câu hỏi**, chọn **Đề trắc nghiệm · Studocu** (`/?subject=data-mining&set=studocu`) để luyện [100 câu theo đề](data/data-mining-studocu.json), kèm dữ kiện, hình minh họa và trang PDF. Chọn **Ôn tập cuối kỳ · Ptweb** (`/?subject=data-mining&set=final-review`) để luyện [30 câu theo mục và 6 câu vận dụng](data/data-mining-final-review.json). Mỗi bản ghi Ptweb có sẵn mức độ, bản dịch, giải thích và trang tham khảo.
 
-Trong **Phạm vi**, chọn **Câu luyện thêm (tiếng Anh)** để luyện các câu bổ sung theo chương. Mỗi lời giải có liên kết tài liệu tham khảo. Dữ liệu nằm trong [ngân hàng câu luyện thêm](data/data-mining-extra-practice.json).
+Trong **Bộ câu hỏi**, chọn **Câu luyện thêm (tiếng Anh)** để luyện các câu bổ sung theo chương. Mỗi lời giải có liên kết tài liệu tham khảo. Dữ liệu nằm trong [ngân hàng câu luyện thêm](data/data-mining-extra-practice.json).
 
 - **Luyện tập tự do.** Web chấm ngay khi chọn. Câu trả lời sai được hỏi lại sau 3 câu khác, hoặc sớm hơn nếu lượt ôn còn ít câu. Mỗi lần trả lời sai, câu đó lại được xếp lịch hỏi lại. Lượt ôn hoàn thành khi bạn đã trả lời đúng tất cả các câu.
 - **Đúng mới qua.** Chọn lại đúng để mở nút **Câu tiếp theo**. Sau khi chọn phương án, lời giải hiện ngay dưới các lựa chọn. Nếu khung câu hỏi chưa hiện hết nội dung, bấm **Xem lời giải** trên thanh chuyển câu để đến phần này.

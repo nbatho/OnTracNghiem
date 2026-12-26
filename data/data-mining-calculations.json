@@ -1,0 +1,320 @@
+{
+  "2": [
+    {
+      "title": "Min–max and z-score normalization",
+      "page": 74,
+      "question": "An income attribute ranges from $12,000 to $98,000. Normalize $73,600 to [0, 1] using min–max normalization. Then compute its z-score given a mean of $54,000 and a standard deviation of $16,000.",
+      "steps": [
+        "Tách hai yêu cầu. Min–max dùng hai biên 12,000 và 98,000. Z-score dùng trung bình 54,000 và độ lệch chuẩn 16,000.",
+        "Min–max về [0, 1]: (73,600 − 12,000)/(98,000 − 12,000) = 61,600/86,000 ≈ 0.7163.",
+        "Z-score: (73,600 − 54,000)/16,000 = 19,600/16,000 = 1.225. Giá trị này cao hơn trung bình 1.225 độ lệch chuẩn.",
+        "Dùng $73,600 theo phép tính trên slide. Dòng mô tả min–max trên slide ghi $73,000."
+      ],
+      "answer": "Min–max ≈ 0.7163. Z-score = 1.225."
+    },
+    {
+      "title": "Manhattan, Euclidean, and supremum distances",
+      "fields": [
+        {"label":"Manhattan từ x₁ đến x₂","value":5},
+        {"label":"Euclidean từ x₁ đến x₂","value":3.605551275463989,"tolerance":0.0051},
+        {"label":"Supremum từ x₁ đến x₂","value":3},
+        {"label":"Manhattan từ x₁ đến x₄","value":6},
+        {"label":"Euclidean từ x₁ đến x₄","value":4.242640687119285,"tolerance":0.0051},
+        {"label":"Supremum từ x₁ đến x₄","value":3},
+        {"label":"Độ đo cho kết quả bằng nhau","kind":"text","value":["supremum","supremum distance","Chebyshev","Chebyshev distance","L∞","L inf","L infinity","L-infinity"]}
+      ],
+      "page": 48,
+      "question": "Use x₁ = (1, 2), x₂ = (3, 5), and x₄ = (4, 5). Find the Manhattan, Euclidean, and supremum distances from x₁ to each of the other points. Under which measure do the two distances tie?",
+      "steps": [
+        "Độ lệch tuyệt đối theo từng chiều là (2, 3) cho cặp x₁–x₂ và (3, 3) cho cặp x₁–x₄.",
+        "Manhattan cộng độ lệch. Hai kết quả là 2 + 3 = 5 và 3 + 3 = 6.",
+        "Euclidean lấy căn tổng bình phương. Hai kết quả là √(2² + 3²) = √13 và √(3² + 3²) = √18.",
+        "Supremum lấy độ lệch lớn nhất. max(2, 3) = max(3, 3) = 3."
+      ],
+      "answer": "x₁–x₂: (5, √13, 3). x₁–x₄: (6, √18, 3). Hai cặp bằng nhau theo supremum."
+    },
+    {
+      "title": "Jaccard similarity and distance",
+      "fields": [
+        {"label":"Jaccard similarity","value":0.6666666666666666,"tolerance":0.0051},
+        {"label":"Jaccard distance","value":0.3333333333333333,"tolerance":0.0051}
+      ],
+      "page": 50,
+      "question": "The six asymmetric binary attributes of Jack and Mary are (1, 0, 1, 0, 0, 0) and (1, 0, 1, 0, 1, 0). Compute their Jaccard similarity and Jaccard distance.",
+      "steps": [
+        "Đếm từng loại cặp. Có 2 cặp 1–1, 1 cặp khác nhau và 3 cặp 0–0.",
+        "Bỏ cặp 0–0 vì hai thuộc tính cùng vắng mặt không đóng góp vào độ tương đồng Jaccard.",
+        "Similarity = 2/(2 + 1) = 2/3. Distance = 1 − 2/3 = 1/3."
+      ],
+      "answer": "Similarity = 2/3. Distance = 1/3."
+    },
+    {
+      "title": "Equal-frequency binning and smoothing",
+      "fields": [
+        {"label":"Giá trị thay thế theo bin mean","value":22.75},
+        {"label":"Bin thứ hai sau khi làm trơn theo biên","kind":"list","value":[21,21,25,25]}
+      ],
+      "page": 78,
+      "question": "The sorted prices are 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34. Split them into three equal-frequency bins. For the second bin, show smoothing by bin mean and by bin boundaries. Do not round.",
+      "steps": [
+        "Chia 12 điểm thành 3 bin liên tiếp, mỗi bin 4 điểm. Bin thứ hai là (21, 21, 24, 25).",
+        "Bin mean: (21 + 21 + 24 + 25)/4 = 91/4 = 22.75. Thay cả bốn điểm bằng 22.75.",
+        "Bin boundaries: giữ hai biên 21 và 25. Giá trị 24 cách 25 một đơn vị và cách 21 ba đơn vị nên thay 24 bằng 25."
+      ],
+      "answer": "Bin mean: (22.75, 22.75, 22.75, 22.75). Bin boundaries: (21, 21, 25, 25)."
+    }
+  ],
+  "4": [
+    {
+      "title": "Apriori by hand",
+      "page": 20,
+      "question": "The database contains T10 = {A, C, D}, T20 = {B, C, E}, T30 = {A, B, C, E}, and T40 = {B, E}. With minimum support count 2, find the frequent 1-, 2-, and 3-itemsets.",
+      "steps": [
+        "Quét lần một. Count của A, B, C, D, E lần lượt là 2, 3, 3, 1, 3. D dưới ngưỡng nên chỉ giữ A, B, C, E.",
+        "Đếm các cặp từ bốn mục còn lại: AB = 1, AC = 2, AE = 1, BC = 2, BE = 3, CE = 2. Giữ AC, BC, BE, CE.",
+        "Sinh và cắt tỉa tập ba mục. Chỉ BCE có đủ ba tập con BC, BE, CE trong danh sách phổ biến.",
+        "Kiểm tra BCE trong T20 và T30. Count = 2 nên giữ BCE."
+      ],
+      "answer": "F₁: A, B, C, E. F₂: AC, BC, BE, CE. F₃: BCE."
+    },
+    {
+      "title": "Support, confidence, and lift",
+      "fields": [
+        {"label":"Support (%)","value":15,"tolerance":0.0051,"unit":"%"},
+        {"label":"Confidence (%)","value":37.5,"tolerance":0.0051,"unit":"%"},
+        {"label":"Lift","value":1.5,"tolerance":0.0051}
+      ],
+      "page": 10,
+      "question": "Out of 200 baskets, 80 contain A, 50 contain B, and 30 contain both. Compute support, confidence, and lift for A → B.",
+      "steps": [
+        "Support của luật đếm giao dịch chứa cả A và B rồi chia toàn bộ giỏ: 30/200 = 0.15.",
+        "Confidence coi A là điều kiện: chia 30 cho 80, được 0.375. Vì là A → B nên mẫu số là count(A).",
+        "Support(B) = 50/200 = 0.25. Lift = 0.375/0.25 = 1.5."
+      ],
+      "answer": "Support = 15%. Confidence = 37.5%. Lift = 1.5.",
+      "adapted": true
+    },
+    {
+      "title": "Support count using ECLAT",
+      "fields": [
+        {"label":"Support count của AB","value":2},
+        {"label":"Support count của ABC","value":2},
+        {"label":"Cả AB và ABC đều phổ biến?","kind":"text","value":["có","co","yes","đúng","dung","true","both","both are frequent","cả hai"]}
+      ],
+      "page": 26,
+      "question": "The transaction ID lists are A = {1, 2, 5}, B = {2, 3, 5}, and C = {2, 4, 5}. Find the support counts for AB and ABC. With minimum support count 2, are both itemsets frequent?",
+      "steps": [
+        "Giao TID(A) với TID(B). Cả hai danh sách đều có 2 và 5 nên TID(AB) = {2, 5}.",
+        "Giao TID(AB) với TID(C). Hai mã 2 và 5 vẫn còn, nên TID(ABC) = {2, 5}.",
+        "Mỗi giao có hai mã giao dịch, nên cả hai count đều bằng 2. Điều kiện phổ biến là count ≥ minsup."
+      ],
+      "answer": "AB và ABC đều có support count = 2 và đều phổ biến.",
+      "adapted": true
+    },
+    {
+      "title": "Count a branch in an FP-tree",
+      "fields": [
+        {"label":"Count A trực tiếp dưới root","value":3},
+        {"label":"Count B trực tiếp dưới root","value":1},
+        {"label":"Count B dưới A","value":2},
+        {"label":"Count C dưới A","value":1}
+      ],
+      "page": 29,
+      "question": "Assume the frequent-item order is A, B, C. Insert the ordered transactions (A, B, C), (A, B), (A, C), and (B, C) into an empty FP-tree. What are the counts at the root children and at the two children of node A?",
+      "steps": [
+        "Chèn (A, B, C). Tạo root → A:1 → B:1 → C:1.",
+        "Chèn (A, B). Tăng A ở gốc và B dưới A lên 2. Nhánh dừng ở B nên C phía dưới B vẫn có count 1.",
+        "Chèn (A, C). Tăng A ở gốc lên 3 và tạo C:1 trực tiếp dưới A.",
+        "Chèn (B, C). Tạo B:1 trực tiếp dưới root, rồi C:1 dưới node B mới này."
+      ],
+      "answer": "Con của root: A:3 và B:1. Con của A: B:2 và C:1.",
+      "adapted": true
+    }
+  ],
+  "6": [
+    {
+      "title": "Bayes on a picnic day",
+      "page": 21,
+      "question": "Half of all rainy days start cloudy. A total of 40% of days start cloudy, and 10% of days are rainy. What is the probability of rain given a cloudy morning?",
+      "steps": [
+        "Đề hỏi P(Rain | Cloud). Đề đã cho xác suất theo chiều ngược P(Cloud | Rain) = 0.50.",
+        "Áp dụng Bayes: P(Rain | Cloud) = P(Cloud | Rain) × P(Rain) / P(Cloud).",
+        "Thế số: 0.50 × 0.10 / 0.40 = 0.125. Đổi sang phần trăm được 12.5%."
+      ],
+      "answer": "P(Rain | Cloud) = 12.5%."
+    },
+    {
+      "title": "Entropy and information gain",
+      "fields": [
+        {"label":"Information gain (bit)","value":0.24674981777450294,"tolerance":0.001}
+      ],
+      "page": 16,
+      "question": "A training set has 9 Yes and 5 No labels. A split on Outlook produces three groups with (Yes, No) counts (2, 3), (4, 0), and (3, 2). Compute the information gain in bits. Use base-2 logarithms.",
+      "steps": [
+        "Tính entropy trước khi chia: −(9/14)log₂(9/14) − (5/14)log₂(5/14) ≈ 0.940 bit.",
+        "Tính entropy các nhánh. Hai nhánh 2–3 và 3–2 có cùng entropy ≈ 0.971. Nhánh 4–0 thuần một lớp nên entropy = 0.",
+        "Tính entropy sau chia có trọng số: (5/14) × 0.971 + (4/14) × 0 + (5/14) × 0.971 ≈ 0.694 bit.",
+        "Lấy entropy trước chia trừ entropy sau chia. Giữ đủ chữ số khi tính, gain ≈ 0.24675 bit. Phép trừ số đã làm tròn trên slide cho 0.246 bit."
+      ],
+      "answer": "Information gain ≈ 0.247 bit khi làm tròn đến ba chữ số."
+    },
+    {
+      "title": "Precision, recall, and F1",
+      "fields": [
+        {"label":"Precision (%)","value":39.130434782608695,"tolerance":0.0051,"unit":"%"},
+        {"label":"Recall (%)","value":30,"tolerance":0.0051,"unit":"%"},
+        {"label":"F1 (%)","value":33.9622641509434,"tolerance":0.0051,"unit":"%"}
+      ],
+      "page": 57,
+      "question": "For a cancer classifier, 90 patients with cancer test positive and 210 test negative. Among patients without cancer, 140 test positive and 9,560 test negative. Compute precision, recall, and F1 for cancer as the positive class.",
+      "steps": [
+        "Ánh xạ số liệu: TP = 90, FN = 210, FP = 140 và TN = 9,560.",
+        "Precision xem toàn bộ dự đoán dương: 90/(90 + 140) = 90/230 ≈ 39.13%.",
+        "Recall xem toàn bộ ca dương thật: 90/(90 + 210) = 90/300 = 30%.",
+        "F1 = 2TP/(2TP + FP + FN) = 180/(180 + 140 + 210) = 180/530 ≈ 33.96%."
+      ],
+      "answer": "Precision ≈ 39.13%. Recall = 30%. F1 ≈ 33.96%."
+    },
+    {
+      "title": "Naive Bayes classification",
+      "fields": [
+        {"label":"Lớp dự đoán","kind":"text","value":["C2","C₂","C 2","lớp 2","class 2","2"]}
+      ],
+      "page": 22,
+      "question": "Assume two features are conditionally independent given the class. P(C₁) = 0.60 and P(C₂) = 0.40. For the observed feature values, the likelihoods are (0.20, 0.50) under C₁ and (0.75, 0.40) under C₂. Which class does Naive Bayes predict?",
+      "steps": [
+        "Với mỗi lớp, nhân prior của lớp với hai likelihood. Dùng điểm chưa chuẩn hóa vì hai lớp có chung mẫu số P(X).",
+        "Điểm C₁ = 0.60 × 0.20 × 0.50 = 0.06.",
+        "Điểm C₂ = 0.40 × 0.75 × 0.40 = 0.12. C₂ có điểm lớn hơn."
+      ],
+      "answer": "Dự đoán C₂.",
+      "adapted": true
+    }
+  ],
+  "8": [
+    {
+      "title": "One K-means iteration",
+      "page": 21,
+      "question": "Run one assignment-and-update iteration of K-means on the one-dimensional points 0, 2, 8, 10, and 14. Use initial centroids 0 and 10 and Euclidean distance.",
+      "steps": [
+        "Trong một chiều, khoảng cách Euclidean là độ lệch tuyệt đối. Ví dụ 2 cách tâm 0 là 2 và cách tâm 10 là 8, nên thuộc cụm tâm 0.",
+        "So từng điểm với hai tâm cũ. Cụm thứ nhất có 0, 2. Cụm thứ hai có 8, 10, 14.",
+        "Cập nhật tâm bằng trung bình của từng cụm: (0 + 2)/2 = 1 và (8 + 10 + 14)/3 = 32/3. Dừng sau một vòng theo yêu cầu."
+      ],
+      "answer": "Tâm mới là 1 và 32/3 ≈ 10.67.",
+      "adapted": true
+    },
+    {
+      "title": "Within-cluster SSE",
+      "fields": [
+        {"label":"Tâm của cụm {1, 3, 5}","value":3},
+        {"label":"Tâm của cụm {8, 10}","value":9},
+        {"label":"Tổng SSE","value":10}
+      ],
+      "page": 19,
+      "question": "Two clusters are {1, 3, 5} and {8, 10}. Compute each centroid and the total within-cluster sum of squared errors.",
+      "steps": [
+        "Tâm của cụm đầu là (1 + 3 + 5)/3 = 3. Tâm của cụm thứ hai là (8 + 10)/2 = 9.",
+        "SSE cụm đầu = (1 − 3)² + (3 − 3)² + (5 − 3)² = 4 + 0 + 4 = 8.",
+        "SSE cụm hai = (8 − 9)² + (10 − 9)² = 1 + 1 = 2. Cộng hai cụm được 10."
+      ],
+      "answer": "Tâm là 3 và 9. Tổng SSE = 10.",
+      "adapted": true
+    },
+    {
+      "title": "DBSCAN core, border, and noise",
+      "fields": [
+        {"label":"Core points","kind":"set","value":[0.4,0.8]},
+        {"label":"Border points","kind":"set","value":[0,1.2]},
+        {"label":"Noise","kind":"set","value":[3]}
+      ],
+      "page": 64,
+      "question": "Consider the points 0, 0.4, 0.8, 1.2, and 3 on a line. Use ε = 0.5 and MinPts = 3, counting each point itself. Which points are core points, border points, and noise?",
+      "steps": [
+        "Đếm điểm trong khoảng cách ≤ 0.5, kể cả bản thân. Các số đếm theo thứ tự đề cho là 2, 3, 3, 2, 1.",
+        "Điểm 0.4 và 0.8 đạt MinPts nên là core.",
+        "Điểm 0 nằm gần core 0.4. Điểm 1.2 nằm gần core 0.8. Cả hai đều chưa đủ MinPts nên là border.",
+        "Điểm 3 không đủ MinPts và không kề core nào nên là noise."
+      ],
+      "answer": "Core: 0.4, 0.8. Border: 0, 1.2. Noise: 3.",
+      "adapted": true
+    },
+    {
+      "title": "Silhouette coefficient",
+      "fields": [
+        {"label":"Silhouette coefficient","value":0.6,"tolerance":0.0051}
+      ],
+      "page": 103,
+      "question": "A point has average dissimilarity 2 to the other points in its own cluster. Its average dissimilarities to two other clusters are 5 and 8. Calculate the point’s silhouette coefficient.",
+      "steps": [
+        "Khoảng cách trung bình trong cụm là a = 2.",
+        "Lấy khoảng cách trung bình nhỏ nhất đến cụm khác, b = min(5, 8) = 5.",
+        "Thay vào s = (b − a)/max(a, b) = (5 − 2)/5 = 0.6."
+      ],
+      "answer": "Silhouette = 0.6.",
+      "adapted": true
+    }
+  ],
+  "11": [
+    {
+      "title": "Histogram-based outlier score",
+      "page": 30,
+      "question": "A $7,500 transaction falls in a bin with frequency 0.2%, and a $385 transaction falls in a bin with frequency 60%. Use the reciprocal of bin frequency as the outlier score. Compute both scores and identify the larger one.",
+      "steps": [
+        "Đổi 0.2% thành 0.002 và 60% thành 0.60.",
+        "Điểm ngoại lệ của giao dịch $7,500 là 1/0.002 = 500.",
+        "Điểm của giao dịch $385 là 1/0.60 ≈ 1.67. Giá trị 500 lớn hơn nên giao dịch $7,500 có điểm ngoại lệ cao hơn."
+      ],
+      "answer": "Điểm lần lượt là 500 và khoảng 1.67. Giao dịch $7,500 có điểm cao hơn."
+    },
+    {
+      "title": "Boxplot fences",
+      "fields": [
+        {"label":"Hàng rào dưới","value":0},
+        {"label":"Hàng rào trên","value":32},
+        {"label":"Điểm nằm ngoài hàng rào","kind":"set","value":[33]}
+      ],
+      "page": 25,
+      "question": "The first quartile is 12 and the third quartile is 20. Compute the lower and upper 1.5 × IQR fences. Which of the observations 0, 26, and 33 lies outside the fences?",
+      "steps": [
+        "Tính IQR = Q₃ − Q₁ = 20 − 12 = 8. Khoảng đệm là 1.5 × 8 = 12.",
+        "Hàng rào dưới = 12 − 12 = 0. Hàng rào trên = 20 + 12 = 32.",
+        "Chỉ 33 vượt ra ngoài đoạn [0, 32]. Giá trị 0 nằm đúng trên biên nên vẫn nằm trong đoạn."
+      ],
+      "answer": "Hai hàng rào là 0 và 32. Chỉ 33 nằm ngoài.",
+      "adapted": true
+    },
+    {
+      "title": "Reachability distance and local reachability density",
+      "fields": [
+        {"label":"Reachability distance đến o₁","value":4},
+        {"label":"Reachability distance đến o₂","value":5},
+        {"label":"lrd₂(p)","value":0.2222222222222222,"tolerance":0.0051}
+      ],
+      "page": 38,
+      "question": "For k = 2, p has neighbors o₁ and o₂. The distances from p to them are 2 and 5. Their k-distances are 4 and 3, respectively. Compute both reachability distances and lrd₂(p).",
+      "steps": [
+        "Reachability distance lấy max giữa khoảng cách tới láng giềng và k-distance của chính láng giềng đó.",
+        "Với o₁, reach-dist = max(2, 4) = 4. Với o₂, reach-dist = max(5, 3) = 5.",
+        "Reachability distance trung bình là (4 + 5)/2 = 4.5. Lấy nghịch đảo, lrd₂(p) = 1/4.5 = 2/9."
+      ],
+      "answer": "Reach-dist lần lượt là 4 và 5. lrd₂(p) = 2/9.",
+      "adapted": true
+    },
+    {
+      "title": "Compute a Local Outlier Factor",
+      "fields": [
+        {"label":"LOF(p)","value":2.5,"tolerance":0.0051}
+      ],
+      "page": 38,
+      "question": "A point p has local reachability density 0.25. Its two neighbors have local reachability densities 0.75 and 0.50. Compute LOF(p) and explain what the score suggests.",
+      "steps": [
+        "Chia mật độ của từng láng giềng cho mật độ của p. Hai tỷ lệ là 0.75/0.25 = 3 và 0.50/0.25 = 2.",
+        "LOF(p) là trung bình hai tỷ lệ: (3 + 2)/2 = 2.5.",
+        "LOF lớn hơn 1 cho thấy p thưa hơn lân cận. Điểm 2.5 gợi ý nên kiểm tra p như một ứng viên ngoại lệ."
+      ],
+      "answer": "LOF(p) = 2.5.",
+      "adapted": true
+    }
+  ]
+}

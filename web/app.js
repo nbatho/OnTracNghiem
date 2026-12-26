@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id);
 const scopeInput = byId('scope');
+const chapterFilter = byId('chapter-filter');
 const levelInput = byId('level');
 const shuffleInput = byId('shuffle');
 const shuffleChoicesInput = byId('shuffle-choices');
@@ -19,7 +20,7 @@ const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
 const isMining = new URLSearchParams(location.search).get('subject') === 'data-mining';
 const storageKey = isMining ? 'on-trac-nghiem:data-mining:v1' : 'on-trac-nghiem:v1';
-const bankOrderVersion = isMining ? 2 : 1;
+const bankOrderVersion = isMining ? 3 : 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
@@ -46,12 +47,15 @@ function sessionKey() {
   const questionOrder = shuffleInput.checked ? ':shuffled' : '';
   const choiceOrder = shuffleChoicesInput.checked ? ':choices' : '';
   // Level practice across all chapters keeps the key it was first saved under.
-  const range = !level ? scope : scope === 'all' ? level : `${scope}:${level}`;
+  const chapter = chapterFilter.value;
+  const selection = !chapter ? scope : scope === 'all' ? chapter : `${scope}:${chapter}`;
+  const range = !level ? selection : selection === 'all' ? level : `${selection}:${level}`;
   return `${range}:${mode}${questionOrder}${choiceOrder}`;
 }
 
 function saveProgress() {
   saved.scope = scope;
+  saved.chapter = chapterFilter.value;
   saved.level = level;
   saved.mode = mode;
   saved.shuffle = shuffleInput.checked;
@@ -221,8 +225,20 @@ function questionsAtLevel(list, id) {
   return id ? list.filter(question => question.level === id) : list;
 }
 
-function updateLevelOptions() {
+function selectedQuestions() {
   const list = scopes.get(scopeInput.value);
+  if (!isMining) return list;
+  for (const option of chapterFilter.options) {
+    const count = option.value ? list.filter(q => Object.hasOwn(q.chapters, option.value)).length : list.length;
+    option.textContent = `${option.value ? scopeLabels.get(option.value) : 'Tất cả chương'} (${count} câu)`;
+    option.disabled = !count;
+  }
+  if (chapterFilter.selectedOptions[0]?.disabled) chapterFilter.value = '';
+  if (!chapterFilter.value) return list;
+  return list.filter(q => Object.hasOwn(q.chapters, chapterFilter.value));
+}
+
+function updateLevelOptions(list) {
   for (const option of levelInput.options) {
     const count = questionsAtLevel(list, option.value).length;
     option.textContent = `${option.value ? scopeLabels.get(option.value) : 'Tất cả mức độ'} (${number.format(count)} câu)`;
@@ -232,12 +248,13 @@ function updateLevelOptions() {
 }
 
 function startSession() {
-  updateLevelOptions();
+  const list = selectedQuestions();
+  updateLevelOptions(list);
   scope = scopeInput.value;
   level = levelInput.value;
   mode = modes.find(input => input.checked).value;
   const previousSession = saved.sessions[sessionKey()];
-  const originalOrder = questionsAtLevel(scopes.get(scope), level);
+  const originalOrder = questionsAtLevel(list, level);
   questions = shuffleInput.checked ? shuffledQuestions(originalOrder, previousSession?.order) : originalOrder;
   const usesBankOrder = (isMining || scope === 'all') && !shuffleInput.checked;
   session = restoreAttempts(usesBankOrder ? reorderBankSession(previousSession) : previousSession);
@@ -490,7 +507,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [], review }) {
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [] }) {
   const levelIds = Object.keys(levels);
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
@@ -502,26 +519,26 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   scopes.set('all', [...new Set([...chapters.flatMap(([, list]) => list), ...graded])]);
   for (const [chapter, chapterQuestions] of chapters) {
     scopeLabels.set(chapter, labels?.[chapter] ?? `Chương ${chapter.slice(1)}`);
-    scopes.set(chapter, chapterQuestions);
+    if (!isMining) scopes.set(chapter, chapterQuestions);
   }
-  const slideChapters = new Set(review?.chapters.filter(chapter => chapter.slides).map(({ id }) => `dm${id}`));
   if (isMining) {
-    const beyondSlides = chapterIds.filter(chapter => !slideChapters.has(chapter));
-    scopeLabels.set('beyond-slides', 'Ngoài slide (theo giáo trình)');
-    scopes.set('beyond-slides', beyondSlides.flatMap(chapter => scopes.get(chapter)));
-    for (const chapter of beyondSlides) scopes.delete(chapter);
-    if (Object.keys(topics).length) {
-      scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
-      scopes.set('slide-practice', graded.filter(question => Object.hasOwn(topics, question.topic)));
-    }
+    document.querySelector('label[for="scope"]').textContent = 'Bộ câu hỏi';
+    byId('chapter-field').hidden = false;
+    chapterFilter.add(new Option('', ''));
+    for (const chapter of chapterIds) chapterFilter.add(new Option('', chapter));
     for (const [id, label] of [
-      ['studocu', 'Ôn theo Studocu (tiếng Anh)'],
+      ['final-review', 'Ôn tập cuối kỳ · Ptweb'],
+      ['studocu', 'Đề trắc nghiệm · Studocu'],
       ['extra-practice', 'Câu luyện thêm (tiếng Anh)'],
     ]) {
       const list = graded.filter(question => question.topic === id);
       if (!list.length) continue;
       scopeLabels.set(id, label);
       scopes.set(id, list);
+    }
+    if (Object.keys(topics).length) {
+      scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
+      scopes.set('slide-practice', graded.filter(question => Object.hasOwn(topics, question.topic)));
     }
     scopeLabels.set('calculation', 'Bài tính toán');
     scopes.set('calculation', graded.filter(question => question.kind === 'calculation'));
@@ -533,17 +550,9 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     scopeLabels.set('history', 'Mốc lịch sử và trích dẫn');
     scopes.set('history', history);
   }
-  const chapterOptions = document.createElement('optgroup');
-  chapterOptions.label = 'Luyện theo chương trong slide';
-  const otherOptions = document.createElement('optgroup');
-  otherOptions.label = 'Bộ câu hỏi khác';
   for (const [id, list] of scopes) {
     const option = new Option(`${scopeLabels.get(id)} (${number.format(list.length)} câu)`, id);
-    if (!isMining || id === 'all') scopeInput.add(option);
-    else (slideChapters.has(id) ? chapterOptions : otherOptions).append(option);
-  }
-  for (const group of [chapterOptions, otherOptions]) {
-    if (group.children.length) scopeInput.append(group);
+    scopeInput.add(option);
   }
   levelInput.add(new Option('', ''));
   for (const id of levelIds) {
@@ -559,10 +568,20 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   shuffleChoicesInput.checked = saved.shuffleChoices === true;
   modes.find(input => input.value === (saved.mode === 'strict' ? 'strict' : 'free')).checked = true;
   if (isMining) {
+    const lastChapter = chapterIds.includes(saved.scope) ? saved.scope : saved.chapter;
+    chapterFilter.value = chapterIds.includes(lastChapter) ? lastChapter : '';
+    const url = new URL(location.href);
+    const linkedSet = url.searchParams.get('set');
+    if (scopes.has(linkedSet)) {
+      scopeInput.value = linkedSet;
+      chapterFilter.value = levelInput.value = '';
+      url.searchParams.delete('set');
+      window.history.replaceState(null, '', url);
+    }
     const calculations = scopes.get('calculation').length;
-    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${slideChapters.size} chương theo slide · ${mockExams.length} đề mô phỏng`;
+    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương theo slide · ${mockExams.length} đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
-    byId('bank-context').textContent = 'Trong Phạm vi, chọn một chương thuộc Luyện theo chương trong slide. Chọn Ngoài slide để luyện các chương chỉ có trong giáo trình. Chọn thêm Mức độ (Cơ bản, Nhận biết, Vận dụng, Vận dụng cao) để luyện theo độ khó. Chọn Câu chuyên sâu theo slide để luyện toàn bộ câu chuyên sâu. Lời giải của các câu này ghi phạm vi slide để tra cứu. Chọn Ôn theo Studocu (tiếng Anh) để luyện bộ đề đầy đủ theo thứ tự câu gốc.';
+    byId('bank-context').textContent = 'Chọn Bộ câu hỏi, sau đó lọc theo Chương trong slide và Mức độ. Mọi câu, kể cả kiến thức bổ sung, đều thuộc một trong sáu chương 1, 2, 4, 6, 8 và 11. Hai bộ Ptweb và Studocu có số trang PDF trong lời giải để đối chiếu.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
@@ -601,6 +620,7 @@ placeSettings();
 phoneLayout.addEventListener('change', placeSettings);
 openSettings.addEventListener('click', () => settingsDialog.showModal());
 scopeInput.addEventListener('change', startSession);
+chapterFilter.addEventListener('change', startSession);
 levelInput.addEventListener('change', startSession);
 shuffleInput.addEventListener('change', startSession);
 shuffleChoicesInput.addEventListener('change', startSession);

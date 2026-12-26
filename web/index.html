@@ -43,6 +43,7 @@
         <p id="subject-summary">Đang tải ngân hàng câu hỏi…</p>
         <div id="mining-actions" class="subject-actions" hidden>
           <a id="open-mining-review" class="bank-button" href="./data-mining-review.html" target="_blank" rel="noopener" aria-label="Tóm tắt ôn tập (mở tab mới)">Tóm tắt ôn tập <span aria-hidden="true">↗</span></a>
+          <a class="bank-button" href="./data-mining-review.html?mode=calculations" target="_blank" rel="noopener" aria-label="Luyện bài tính (mở tab mới)">Luyện bài tính <span aria-hidden="true">↗</span></a>
           <button id="open-mining-exam" class="bank-button" type="button" aria-haspopup="dialog">Thi thử</button>
         </div>
       </div>
@@ -61,6 +62,13 @@
           <div class="select-wrap">
             <select id="scope"></select>
             <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </div>
+          <div id="chapter-field" class="level-field" hidden>
+            <label class="field-label" for="chapter-filter">Chương trong slide</label>
+            <div class="select-wrap">
+              <select id="chapter-filter"></select>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </div>
           </div>
           <div id="level-field" class="level-field" hidden>
             <label class="field-label" for="level">Mức độ</label>
@@ -169,7 +177,7 @@
       <h2 id="mining-exam-title">Data Mining Mock Exams</h2>
       <form method="dialog"><button class="close-button" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
     </div>
-    <p>Each practice exam covers all 12 chapters. Choose one answer per question. Solutions appear after you submit.</p>
+    <p>Choose one answer per question. Solutions appear after you submit.</p>
     <label class="field-label" for="mining-exam-select">Choose a mock exam</label>
     <select id="mining-exam-select"></select>
     <form id="mining-exam-form">
