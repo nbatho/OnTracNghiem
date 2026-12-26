@@ -325,6 +325,28 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .review-content li + li { margin-top: 6px; }
 .review-content details { margin-top: 10px; }
 .review-content summary { color: var(--accent-dark); font-weight: 650; cursor: pointer; }
+.formula-group { margin-top: 16px; }
+.review-content .formula-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 10px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.review-content .formula-card {
+  min-width: 0;
+  margin: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbfaff;
+}
+.formula-card h5 { margin: 0 0 7px; color: var(--accent-dark); font-size: .94rem; line-height: 1.4; }
+.formula-expression { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 5px; color: var(--ink); }
+.formula-expression + .formula-expression { margin-top: 3px; }
+.formula-expression math { font-size: clamp(1rem, 1.7vw, 1.18rem); }
+.review-content .formula-note { margin: 8px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .review-content .chapter-study-exercise { background: #fbfaff; }
 .review-sources { padding-top: 14px; border-top: 1px solid var(--line); }
 

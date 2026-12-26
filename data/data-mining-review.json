@@ -16,9 +16,9 @@
           {
             "title": "Chọn nhiệm vụ khai phá",
             "items": [
-              "Dự đoán nhãn → classification. Dự đoán giá trị số → regression.",
-              "Tìm nhóm chưa có nhãn → clustering. Tìm mục hay xuất hiện cùng nhau → association mining. Nếu thứ tự sự kiện quan trọng → sequential pattern mining.",
-              "Tìm đối tượng bất thường so với dữ liệu → outlier detection."
+              {"title":"Classification và regression","note":"Dự đoán nhãn → classification. Dự đoán giá trị số → regression."},
+              {"title":"Clustering, association và sequential patterns","note":"Gom đối tượng chưa có nhãn → clustering. Tìm mục hay xuất hiện cùng nhau → association mining. Nếu thứ tự sự kiện quan trọng → sequential pattern mining."},
+              {"title":"Outlier detection","note":"Tìm đối tượng bất thường so với dữ liệu."}
             ]
           }
         ],
@@ -69,30 +69,31 @@
           {
             "title": "Chuẩn hóa và chia khoảng",
             "items": [
-              "Min–max normalization về [a, b]: x′ = a + (x − min)/(max − min) × (b − a). Với [0, 1], chỉ còn (x − min)/(max − min).",
-              "Z-score: z = (x − μ)/σ. Nếu đề có train/test, dùng tham số tính từ tập train để biến đổi cả hai tập.",
-              "Decimal scaling: x′ = x/10ʲ, chọn j nhỏ nhất sao cho max(|x′|) < 1.",
-              "Equal-width với k khoảng: độ rộng = (max − min)/k. Bin mean thay bằng trung bình trong bin. Bin boundary thay bằng biên gần nhất."
+              {"title":"Min–max normalization","lines":[["x′ = a +",["x − min","max − min"],"× (b − a)"],["Về [0, 1]   x′ =",["x − min","max − min"]]]},
+              {"title":"Z-score standardization","lines":[["z =",["x − μ","σ"]]],"note":"Nếu có train/test, dùng μ và σ tính từ tập train để biến đổi cả hai tập."},
+              {"title":"Decimal scaling","lines":[["x′ =",["x","10ʲ"]]],"note":"Chọn j nhỏ nhất sao cho max |x′| < 1."},
+              {"title":"Equal-width binning","lines":[["w =",["max − min","k"]]],"note":"k là số khoảng. Khi làm trơn, bin mean thay mỗi giá trị bằng trung bình của bin. Bin boundary thay bằng biên gần nhất."}
             ]
           },
           {
             "title": "Khoảng cách và độ tương đồng",
             "items": [
-              "Manhattan (L₁): Σ|xᵢ − yᵢ|. Euclidean (L₂): √[Σ(xᵢ − yᵢ)²]. Supremum (L∞): max |xᵢ − yᵢ|.",
-              "Minkowski với p ≥ 1: [Σ|xᵢ − yᵢ|ᵖ]^(1/p). Thay p = 1 hoặc 2 để ra Manhattan hoặc Euclidean.",
-              "Cosine similarity: (x · y)/(‖x‖ × ‖y‖). Dot product x · y = Σxᵢyᵢ.",
-              "Jaccard similarity: n₁₁/(n₁₁ + n₁₀ + n₀₁). Jaccard distance = 1 − similarity. n₁₀ và n₀₁ đếm các vị trí lệch nhau.",
-              "Simple matching similarity: (n₁₁ + n₀₀)/(n₁₁ + n₀₀ + n₁₀ + n₀₁). Với thuộc tính thứ bậc có M mức, chuẩn hóa hạng r bằng (r − 1)/(M − 1)."
+              {"title":"Manhattan, Euclidean và supremum","lines":["L₁ = Σ |xᵢ − yᵢ|","L₂ = √[Σ (xᵢ − yᵢ)²]","L∞ = maxᵢ |xᵢ − yᵢ|"]},
+              {"title":"Minkowski","lines":["dₚ(x, y) = [Σ |xᵢ − yᵢ|ᵖ]¹⁄ᵖ"],"note":"p ≥ 1. Với p = 1, ta có Manhattan. Với p = 2, ta có Euclidean."},
+              {"title":"Cosine similarity","lines":[["cos(x, y) =",["x · y","‖x‖ × ‖y‖"]],"x · y = Σ xᵢyᵢ"]},
+              {"title":"Jaccard similarity và distance","lines":[["J =",["n₁₁","n₁₁ + n₁₀ + n₀₁"]],"dⱼ = 1 − J"],"note":"n₁₁ đếm vị trí hai giá trị cùng là 1. n₁₀ và n₀₁ đếm vị trí khác nhau. Bỏ qua cặp 0–0."},
+              {"title":"Simple matching similarity","lines":[["SMC =",["n₁₁ + n₀₀","n₁₁ + n₀₀ + n₁₀ + n₀₁"]]],"note":"Tính cả n₀₀, số vị trí hai giá trị cùng là 0."},
+              {"title":"Chuẩn hóa thứ bậc","lines":[["z =",["r − 1","M − 1"]]],"note":"r là hạng, M là số mức."}
             ]
           },
           {
             "title": "Thống kê, chi-square và PCA",
             "items": [
-              "Mean: x̄ = Σxᵢ/n. Weighted mean: Σwᵢxᵢ/Σwᵢ. IQR = Q₃ − Q₁.",
-              "Population variance: σ² = Σ(xᵢ − μ)²/N. Sample variance: s² = Σ(xᵢ − x̄)²/(n − 1). Độ lệch chuẩn là căn bậc hai của phương sai.",
-              "Covariance tổng thể: Cov(X,Y) = E[XY] − E[X]E[Y]. Sample covariance: Σ(xᵢ − x̄)(yᵢ − ȳ)/(n − 1). Pearson r = sample covariance/(sₓ × sᵧ).",
-              "Chi-square: E = tổng hàng × tổng cột / tổng toàn bảng. χ² = Σ(O − E)²/E. Bậc tự do df = (số hàng − 1)(số cột − 1).",
-              "PCA explained variance ratio của k thành phần đầu: tổng k trị riêng lớn nhất / tổng mọi trị riêng. Projection score lên hướng đơn vị v: (x − x̄) · v."
+              {"title":"Mean, weighted mean và IQR","lines":[["x̄ =",["Σ xᵢ","n"]],["x̄ có trọng số =",["Σ wᵢxᵢ","Σ wᵢ"]],"IQR = Q₃ − Q₁"]},
+              {"title":"Variance và standard deviation","lines":[["σ² =",["Σ (xᵢ − μ)²","N"]],["s² =",["Σ (xᵢ − x̄)²","n − 1"]]],"note":"σ² là phương sai tổng thể. s² là phương sai mẫu. Độ lệch chuẩn là căn bậc hai của phương sai."},
+              {"title":"Covariance và Pearson","lines":["Cov(X, Y) = E[XY] − E[X]E[Y]",["sₓᵧ =",["Σ (xᵢ − x̄)(yᵢ − ȳ)","n − 1"]],["r =",["sₓᵧ","sₓ × sᵧ"]]],"note":"Cov(X, Y) là hiệp phương sai tổng thể. sₓᵧ là hiệp phương sai mẫu."},
+              {"title":"Chi-square","lines":[["E =",["tổng hàng × tổng cột","tổng toàn bảng"]],["χ² = Σ",["(O − E)²","E"]],"df = (số hàng − 1)(số cột − 1)"],"note":"O là tần số quan sát. E là tần số kỳ vọng. Cộng qua tất cả các ô."},
+              {"title":"PCA","lines":[["Tỷ lệ phương sai =",["tổng k trị riêng lớn nhất","tổng mọi trị riêng"]],"Điểm chiếu = (x − x̄) · v"],"note":"k là số thành phần được giữ. v là vector đơn vị theo hướng thành phần chính."}
             ]
           }
         ],
@@ -154,8 +155,8 @@
           {
             "title": "Tổng hợp trong data cube",
             "items": [
-              "Với d chiều, mỗi chiều chỉ có hai lựa chọn là mức chi tiết hoặc ALL, số cuboid = 2ᵈ.",
-              "Khi gộp mean của các nhóm, dùng (tổng các giá trị)/(tổng số quan sát), hoặc Σ(nᵢ × meanᵢ)/Σnᵢ."
+              {"title":"Số cuboid","lines":["Số cuboid = 2ᵈ"],"note":"d là số chiều. Mỗi chiều có hai lựa chọn là mức chi tiết hoặc ALL."},
+              {"title":"Roll-up của trung bình","lines":[["Mean gộp =",["Σ nᵢ × meanᵢ","Σ nᵢ"]]],"note":"nᵢ là số quan sát của nhóm i. Tương đương với tổng mọi giá trị chia cho tổng số quan sát."}
             ]
           }
         ],
@@ -190,15 +191,17 @@
           {
             "title": "Support, confidence và lift",
             "items": [
-              "Support count = số giao dịch chứa tập mục. Support(A → B) = count(A ∪ B)/N.",
-              "Confidence(A → B) = count(A ∪ B)/count(A). Lift(A → B) = confidence(A → B)/support(B). Lift > 1 là đồng xuất hiện nhiều hơn mức kỳ vọng dưới độc lập.",
-              "Kulczynski(A,B) = [P(B|A) + P(A|B)]/2."
+              {"title":"Support","lines":[["sup(A → B) =",["count(A ∪ B)","N"]]],"note":"N là tổng số giao dịch. count(A ∪ B) đếm các giao dịch chứa đủ mục của A và B."},
+              {"title":"Confidence","lines":[["conf(A → B) =",["count(A ∪ B)","count(A)"]]],"note":"Mẫu số là số giao dịch chứa vế trái A."},
+              {"title":"Lift","lines":[["lift(A → B) =",["conf(A → B)","sup(B)"]]],"note":"Lift > 1 nghĩa là A và B đồng xuất hiện nhiều hơn mức kỳ vọng nếu độc lập."},
+              {"title":"Kulczynski","lines":[["Kulc(A, B) =",["P(B | A) + P(A | B)","2"]]]}
             ]
           },
           {
             "title": "Điều kiện prune",
             "items": [
-              "Một tập mục có tập con không đạt minsup sẽ bị loại. Trong ECLAT, TID(A ∪ B) = TID(A) ∩ TID(B)."
+              {"title":"Apriori pruning","note":"Loại một ứng viên nếu có tập con không đạt minsup."},
+              {"title":"ECLAT","lines":["TID(A ∪ B) = TID(A) ∩ TID(B)"],"note":"Lấy giao hai tập mã giao dịch để đếm các giao dịch chứa đủ hai tập mục."}
             ]
           }
         ],
@@ -233,8 +236,8 @@
           {
             "title": "Support của mẫu tuần tự",
             "items": [
-              "Support count(s) = số chuỗi chứa s ít nhất một lần. Support(s) = support count(s)/số chuỗi.",
-              "Phân biệt ⟨(A)(B)⟩, tức A rồi B, với ⟨(A B)⟩, tức A và B trong cùng sự kiện."
+              {"title":"Sequential support","lines":[["support(s) =",["số chuỗi chứa s","tổng số chuỗi"]]],"note":"Support count là tử số. Mỗi chuỗi chứa mẫu được tính một lần."},
+              {"title":"Thứ tự và sự kiện","lines":["⟨(A)(B)⟩   A rồi đến B","⟨(A B)⟩   A và B cùng sự kiện"]}
             ]
           }
         ],
@@ -269,16 +272,20 @@
           {
             "title": "Cây quyết định và bộ phân lớp",
             "items": [
-              "Entropy H = −Σpᵢ log₂(pᵢ), quy ước 0 log₂(0) = 0. Information gain = H(nút cha) − Σ(|Dᵥ|/|D|)H(Dᵥ). Gain ratio = gain/split information nếu mẫu số khác 0.",
-              "Bayes: P(C|X) = P(X|C)P(C)/P(X). Naive Bayes so P(C)×∏P(xᵢ|C). Laplace smoothing cho thuộc tính có k giá trị: (count + 1)/(số mẫu của lớp + k).",
-              "Logistic: p = 1/(1 + exp(−z)), với z = w·x + b."
+              {"title":"Entropy và information gain","lines":["H = −Σ pᵢ log₂(pᵢ)",["Gain = H(nút cha) − Σ",["|Dᵥ|","|D|"],"H(Dᵥ)"]],"note":"Quy ước 0 log₂(0) = 0. H(Dᵥ) là entropy của nhánh v."},
+              {"title":"Gain ratio","lines":[["Gain ratio =",["gain","split information"]]],"note":"Dùng khi split information khác 0."},
+              {"title":"Bayes và Naive Bayes","lines":[["P(C | X) =",["P(X | C) P(C)","P(X)"]],"Naive Bayes score = P(C) × ∏ P(xᵢ | C)"],"note":"So điểm giữa các lớp với cùng quan sát X."},
+              {"title":"Laplace smoothing","lines":[["Xác suất =",["count + 1","số mẫu của lớp + k"]]],"note":"k là số giá trị có thể nhận của thuộc tính."},
+              {"title":"Logistic regression","lines":["z = w · x + b",["p =",["1","1 + exp(−z)"]]]}
             ]
           },
           {
             "title": "Confusion matrix",
             "items": [
-              "Accuracy = (TP + TN)/(TP + TN + FP + FN). Precision = TP/(TP + FP). Recall = TP/(TP + FN).",
-              "Specificity = TN/(TN + FP). FPR = FP/(FP + TN). F1 = 2TP/(2TP + FP + FN)."
+              {"title":"Accuracy","lines":[["Accuracy =",["TP + TN","TP + TN + FP + FN"]]]},
+              {"title":"Precision và recall","lines":[["Precision =",["TP","TP + FP"]],["Recall =",["TP","TP + FN"]]],"note":"Precision xét các dự đoán dương. Recall xét các ca thực sự dương."},
+              {"title":"Specificity và false-positive rate","lines":[["Specificity =",["TN","TN + FP"]],["FPR =",["FP","FP + TN"]]]},
+              {"title":"F1-score","lines":[["F1 =",["2TP","2TP + FP + FN"]]]}
             ]
           }
         ],
@@ -315,8 +322,10 @@
           {
             "title": "Biên, kernel và chất lượng luật",
             "items": [
-              "Với hai biên chuẩn w·x + b = ±1, bề rộng toàn bộ margin = 2/‖w‖₂. Linear kernel K(x,y) = x·y. Polynomial kernel có thể viết (1 + x·y)ᵖ.",
-              "Coverage = số mẫu thỏa vế điều kiện / tổng số mẫu. Rule accuracy = số mẫu thỏa vế điều kiện và đúng lớp / số mẫu thỏa vế điều kiện."
+              {"title":"SVM margin","lines":["w · x + b = ±1",["Margin width =",["2","‖w‖₂"]]],"note":"Đây là độ rộng giữa hai biên chuẩn."},
+              {"title":"Linear và polynomial kernel","lines":["Kₗᵢₙ(x, y) = x · y","Kₚₒₗᵧ(x, y) = (1 + x · y)ᵖ"]},
+              {"title":"Rule coverage","lines":[["Coverage =",["số mẫu thỏa điều kiện","tổng số mẫu"]]]},
+              {"title":"Rule accuracy","lines":[["Rule accuracy =",["số mẫu thỏa điều kiện và đúng lớp","số mẫu thỏa điều kiện"]]]}
             ]
           }
         ],
@@ -350,9 +359,9 @@
           {
             "title": "Tâm cụm, mật độ và đánh giá",
             "items": [
-              "Centroid μₖ = Σx/|Cₖ| với x thuộc cụm Cₖ. SSE = ΣₖΣₓ∈Cₖ ‖x − μₖ‖².",
-              "DBSCAN: core nếu |Nε(p)| ≥ MinPts, thường tính cả p. Border ở gần core nhưng không đủ MinPts. Những điểm còn lại là noise.",
-              "Silhouette s = (b − a)/max(a,b), với a là khoảng cách trung bình trong cụm và b là khoảng cách trung bình nhỏ nhất đến một cụm khác."
+              {"title":"Centroid và SSE","lines":[["μₖ =",["Σ x","|Cₖ|"]],"SSE = Σₖ Σₓ∈Cₖ ‖x − μₖ‖²"],"note":"Tính centroid từ các điểm x thuộc cụm Cₖ."},
+              {"title":"DBSCAN","lines":["Điểm lõi: |Nε(p)| ≥ MinPts"],"note":"Thông thường tính cả p trong Nε(p). Điểm biên nằm trong lân cận của điểm lõi và không đủ MinPts. Các điểm còn lại là noise."},
+              {"title":"Silhouette","lines":[["s =",["b − a","max(a, b)"]]],"note":"a là khoảng cách trung bình trong cụm. b là khoảng cách trung bình nhỏ nhất đến một cụm khác."}
             ]
           }
         ],
@@ -388,8 +397,10 @@
           {
             "title": "Trọng số mixture và E-step",
             "items": [
-              "Với trọng số πⱼ và mật độ fⱼ(x), mật độ mixture p(x) = Σⱼπⱼfⱼ(x). Responsibility γᵢₖ = πₖfₖ(xᵢ)/Σⱼπⱼfⱼ(xᵢ).",
-              "Mean cập nhật ở M-step: μₖ = Σᵢγᵢₖxᵢ/Σᵢγᵢₖ. Laplacian không chuẩn hóa: L = D − W, với D là ma trận bậc và W là ma trận tương đồng."
+              {"title":"Gaussian mixture","lines":["p(x) = Σⱼ πⱼ fⱼ(x)"],"note":"πⱼ là trọng số và fⱼ(x) là mật độ của thành phần j."},
+              {"title":"E-step responsibility","lines":[["γᵢₖ =",["πₖ fₖ(xᵢ)","Σⱼ πⱼ fⱼ(xᵢ)"]]]},
+              {"title":"M-step cập nhật mean","lines":[["μₖ =",["Σᵢ γᵢₖ xᵢ","Σᵢ γᵢₖ"]]]},
+              {"title":"Graph Laplacian","lines":["L = D − W"],"note":"L là Laplacian không chuẩn hóa. D là ma trận bậc. W là ma trận tương đồng."}
             ]
           }
         ],
@@ -423,8 +434,8 @@
           {
             "title": "Neuron và bước cập nhật",
             "items": [
-              "z = w·x + b. ReLU(z) = max(0,z). Sigmoid(z) = 1/(1 + exp(−z)).",
-              "Gradient descent: θ_mới = θ_cũ − η∇L(θ_cũ). η là learning rate."
+              {"title":"Neuron và activation","lines":["z = w · x + b","ReLU(z) = max(0, z)",["Sigmoid(z) =",["1","1 + exp(−z)"]]]},
+              {"title":"Gradient descent","lines":["θ_mới = θ_cũ − η ∇L(θ_cũ)"],"note":"η là learning rate."}
             ]
           }
         ],
@@ -458,9 +469,10 @@
           {
             "title": "IQR, mật độ và sai số tái tạo",
             "items": [
-              "IQR = Q₃ − Q₁. Hai hàng rào boxplot là Q₁ − 1.5×IQR và Q₃ + 1.5×IQR.",
-              "Reach-distₖ(p,o) = max(k-distance(o), d(p,o)). lrdₖ(p) = 1/trung bình reach-dist đến các láng giềng của p.",
-              "LOFₖ(p) = trung bình của lrdₖ(o)/lrdₖ(p) qua các láng giềng o. LOF gần 1 nghĩa là mật độ tương đương. Lỗi tái tạo có thể tính bằng ‖x − x̂‖²."
+              {"title":"IQR và hàng rào boxplot","lines":["IQR = Q₃ − Q₁","Hàng rào dưới = Q₁ − 1.5 × IQR","Hàng rào trên = Q₃ + 1.5 × IQR"]},
+              {"title":"Reachability distance và LRD","lines":["reach-distₖ(p, o) = max(k-distance(o), d(p, o))",["lrdₖ(p) =",["1","trung bình reach-distₖ(p, o)"]]],"note":"Lấy trung bình qua các láng giềng o của p."},
+              {"title":"Local Outlier Factor","lines":[["LOFₖ(p) = trung bình của",["lrdₖ(o)","lrdₖ(p)"]]],"note":"Lấy trung bình qua các láng giềng o. LOF gần 1 nghĩa là mật độ địa phương tương đương."},
+              {"title":"Lỗi tái tạo","lines":["score(x) = ‖x − x̂‖²"],"note":"x̂ là bản tái tạo từ mô hình."}
             ]
           }
         ],
@@ -495,8 +507,8 @@
           {
             "title": "Tỷ lệ toàn cục và chỉ số theo nhóm",
             "items": [
-              "Global rate = Σ số ca đạt điều kiện ở mỗi phân vùng / Σ số ca được xét. Accuracy theo nhóm g = số dự đoán đúng trong g / số dự đoán trong g.",
-              "Để so sai số theo nhóm, dùng cùng định nghĩa chỉ số. Chẳng hạn FPR(g) = FP(g)/(FP(g) + TN(g))."
+              {"title":"Tỷ lệ toàn cục","lines":[["Global rate =",["Σ số ca đạt điều kiện","Σ số ca được xét"]]],"note":"Cộng tử số và mẫu số qua tất cả các phân vùng trước khi chia."},
+              {"title":"Chỉ số theo nhóm","lines":[["Accuracy(g) =",["số dự đoán đúng trong g","tổng số dự đoán trong g"]],["FPR(g) =",["FP(g)","FP(g) + TN(g)"]]],"note":"Dùng cùng định nghĩa chỉ số khi so sánh các nhóm."}
             ]
           }
         ],

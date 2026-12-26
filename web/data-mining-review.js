@@ -19,14 +19,56 @@ function lectureLink(text, slideUrl, className) {
   return link;
 }
 
+function mathNode(tag, value) {
+  const node = document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
+  if (value) node.textContent = value;
+  return node;
+}
+
+function renderFormulaLine(line) {
+  const row = mathNode('mrow');
+  const parts = typeof line === 'string' ? [line] : line;
+  for (const [index, part] of parts.entries()) {
+    if (index > 0) {
+      const space = mathNode('mspace');
+      space.setAttribute('width', '0.25em');
+      row.append(space);
+    }
+    if (typeof part === 'string') {
+      row.append(mathNode('mtext', part));
+    } else {
+      const fraction = mathNode('mfrac');
+      fraction.append(mathNode('mtext', part[0]), mathNode('mtext', part[1]));
+      row.append(fraction);
+    }
+  }
+  const math = mathNode('math');
+  math.append(row);
+  const expression = element('div', '', 'formula-expression');
+  expression.append(math);
+  return expression;
+}
+
+function renderFormulaGroup({ title, items }) {
+  const group = element('div', '', 'formula-group');
+  const cards = element('ul', '', 'formula-cards');
+  for (const { title: name, lines = [], note } of items) {
+    const card = element('li', '', 'formula-card');
+    card.append(element('h5', name));
+    for (const line of lines) card.append(renderFormulaLine(line));
+    if (note) card.append(element('p', note, 'formula-note'));
+    cards.append(card);
+  }
+  group.append(element('h4', title), cards);
+  return group;
+}
+
 function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = [], questionSlugs = [] }, chapterId, questionById) {
   const guide = element('div', '', 'chapter-study-guide');
   guide.lang = 'vi';
   guide.append(element('h3', 'Kiến thức cần nắm'), studyList(topics));
-  guide.append(element('h3', 'Công thức cần dùng'));
-  for (const { title, items } of formulaGroups) {
-    guide.append(element('h4', title), studyList(items));
-  }
+  const formulaHeading = chapterId === 1 ? 'Quy tắc nhận diện bài toán' : 'Công thức cần dùng';
+  guide.append(element('h3', formulaHeading), ...formulaGroups.map(renderFormulaGroup));
   const exampleTitle = element('h4', workedExample.title);
   const exampleQuestion = element('p', workedExample.question);
   exampleTitle.lang = exampleQuestion.lang = 'en';

@@ -266,6 +266,11 @@ for (const { id, studyGuide } of miningReview.chapters) {
       !topics?.length || !formulaGroups?.length || (!exercises.length && !questionSlugs.length)) {
     throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
   }
+  for (const { title, items } of formulaGroups) {
+    if (!title || !items?.length || items.some(item => !item.title || (!item.lines?.length && !item.note))) {
+      throw new Error(`Incomplete formula group for Chapter ${id}: ${title}`);
+    }
+  }
   for (const slug of questionSlugs) {
     if (!miningIds.has(`dm${id}-${slug}`)) {
       throw new Error(`Unknown study guide question dm${id}-${slug}`);
