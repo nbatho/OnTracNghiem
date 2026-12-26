@@ -5,20 +5,76 @@ function element(tag, text, className) {
   return node;
 }
 
-function renderGuide({ chapters, references }) {
+function studyList(entries) {
+  const list = element('ul');
+  for (const entry of entries) list.append(element('li', entry));
+  return list;
+}
+
+function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = [], questionSlugs = [] }, chapterId, questionById) {
+  const guide = element('div', '', 'chapter-study-guide');
+  guide.lang = 'vi';
+  guide.append(element('h3', 'Kiến thức cần nắm'), studyList(topics));
+  guide.append(element('h3', 'Công thức cần dùng'));
+  for (const { title, items } of formulaGroups) {
+    guide.append(element('h4', title), studyList(items));
+  }
+  const exampleTitle = element('h4', workedExample.title);
+  const exampleQuestion = element('p', workedExample.question);
+  exampleTitle.lang = exampleQuestion.lang = 'en';
+  guide.append(
+    element('h3', 'Ví dụ giải mẫu'),
+    exampleTitle,
+    exampleQuestion,
+    element('p', workedExample.solution),
+    element('p', workedExample.source, 'source'),
+  );
+  guide.append(element('h3', 'Bài tập tự luyện'));
+  guide.append(element('p', 'Tự giải câu hỏi tiếng Anh trước khi mở lời giải.'));
+  for (const [index, { title, pages, question, solution }] of exercises.entries()) {
+    const exercise = element('div', '', 'chapter-study-exercise');
+    const heading = element('h4', `${index + 1}. ${title}`);
+    const prompt = element('p', question);
+    heading.lang = prompt.lang = 'en';
+    const answer = element('details');
+    answer.append(element('summary', 'Xem lời giải'), element('p', solution));
+    exercise.append(heading, element('p', `Data.pdf · trang ${pages}`, 'source'), prompt, answer);
+    guide.append(exercise);
+  }
+  for (const [index, slug] of questionSlugs.entries()) {
+    const { text, choices, answer, explanationVi, basis } = questionById.get(`dm${chapterId}-${slug}`);
+    const exercise = element('div', '', 'chapter-study-exercise');
+    const prompt = element('p', text);
+    const options = studyList(choices.map(choice => `${choice.id}. ${choice.text}`));
+    prompt.lang = options.lang = 'en';
+    const correct = choices.find(choice => choice.id === answer);
+    const answerDetails = element('details');
+    const answerText = element('p', '', 'exam-answer');
+    const correctText = element('span', `${correct.id}. ${correct.text}`);
+    correctText.lang = 'en';
+    answerText.append('Đáp án ', correctText);
+    answerDetails.append(element('summary', 'Xem lời giải'), answerText, element('p', explanationVi));
+    exercise.append(element('h4', `Câu ${exercises.length + index + 1}`), prompt, options, answerDetails, element('p', basis, 'source'));
+    guide.append(exercise);
+  }
+  return guide;
+}
+
+function renderGuide({ chapters, references }, questions) {
   const container = document.getElementById('mining-review-content');
-  container.append(element('p', 'Use the six lecture chapters as your main review. The other chapters cover topics from the textbook. After a worked example, solve a similar question and explain your choice before checking the solution.'));
-  for (const { id, title, slides, points, example } of chapters) {
+  const questionById = new Map(questions.map(question => [question.id, question]));
+  const instructions = element('p', 'Ưu tiên sáu chương có slide riêng. Xem kiến thức, công thức và ví dụ giải mẫu trước khi làm câu tự luyện.');
+  instructions.lang = 'vi';
+  container.append(instructions);
+  for (const { id, title, slides, points, example, studyGuide } of chapters) {
     const section = element('details');
-    const items = element('ul');
-    for (const point of points) items.append(element('li', point));
-    section.append(
-      element('summary', `${id}. ${title}`),
-      items,
-      element('h3', 'Worked example'),
-      element('p', example),
-      element('p', [slides, `Han, Pei & Tong (4th ed.), Chapter ${id}`].filter(Boolean).join(' · '), 'source'),
-    );
+    section.append(element('summary', `${id}. ${title}`));
+    if (studyGuide) {
+      section.append(renderChapterGuide(studyGuide, id, questionById));
+    } else {
+      section.append(studyList(points), element('h3', 'Worked example'), element('p', example));
+    }
+    section.append(element('p', [slides, `Han, Pei & Tong (4th ed.), Chapter ${id}`].filter(Boolean).join(' · '), 'source'));
     container.append(section);
   }
   const sources = element('ul');
@@ -118,7 +174,7 @@ function initializeExams(questions, mockExams) {
 }
 
 export function initializeMining({ questions, review, mockExams }) {
-  renderGuide(review);
+  renderGuide(review, questions);
   document.getElementById('open-mining-review').addEventListener('click', () => {
     document.getElementById('mining-review').showModal();
   });

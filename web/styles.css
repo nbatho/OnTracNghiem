@@ -289,6 +289,13 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .mining-dialog h3 { margin-bottom: 0; font-size: 1rem; }
 .mining-dialog li { margin-block: 6px; line-height: 1.5; }
 .mining-dialog ul { padding-inline-start: 1.4rem; }
+.chapter-study-guide { overflow-wrap: anywhere; }
+.chapter-study-guide h3 { margin-top: 18px; }
+.chapter-study-guide h4 { margin: 12px 0 4px; font-size: .94rem; }
+.chapter-study-exercise { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.chapter-study-exercise h4 { margin-top: 0; }
+.chapter-study-exercise .source { margin-top: 0; }
+.chapter-study-exercise details { padding: 6px 10px; }
 #mining-exam > p { margin-bottom: 12px; }
 .exam-score { font-weight: 700; }
 .exam-question { min-inline-size: 0; margin: 17px 0 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; }

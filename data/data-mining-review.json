@@ -5,7 +5,35 @@
   ],
   "chapters": [
     {
-      "id": 1, "title": "Introduction", "slides": "Introduction.pptx",
+      "id": 1, "title": "Introduction", "slides": "Introduction.pdf",
+      "studyGuide": {
+        "topics": [
+          "Tách các bước KDD: làm sạch (cleaning), tích hợp (integration), chọn dữ liệu (selection), biến đổi (transformation), khai phá (mining), đánh giá mẫu (pattern evaluation) và trình bày kết quả.",
+          "Nhận diện dữ liệu có cấu trúc, bán cấu trúc, phi cấu trúc, giao dịch, đồ thị và chuỗi có thứ tự. Nhiệm vụ khai phá phụ thuộc mục tiêu và dạng dữ liệu.",
+          "Đánh giá mẫu theo độ bao phủ, độ chính xác, tính mới và khả năng sử dụng. Một luật có confidence cao vẫn cần được so với tần suất thông thường của vế phải."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Chọn nhiệm vụ khai phá",
+            "items": [
+              "Dự đoán nhãn → classification. Dự đoán giá trị số → regression.",
+              "Tìm nhóm chưa có nhãn → clustering. Tìm mục hay xuất hiện cùng nhau → association mining. Nếu thứ tự sự kiện quan trọng → sequential pattern mining.",
+              "Tìm đối tượng bất thường so với dữ liệu → outlier detection."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Classification or clustering?",
+          "source": "Introduction.pdf · trang 9–10 · chuyển ví dụ phân loại ô tô thành câu hỏi",
+          "question": "Given labeled car categories and gas mileage, which task predicts the category of a new car? What if no categories are provided and we want to discover groups?",
+          "solution": "Có nhãn sẵn và cần đoán nhãn của xe mới, nên dùng classification. Khi cần tự tìm nhóm từ các xe chưa có nhãn, dùng clustering."
+        },
+        "questionSlugs": [
+          "task-pairing",
+          "selection-projection",
+          "evaluation-replication"
+        ]
+      },
       "points": [
         "KDD workflow — clean and integrate data, select and transform it, mine patterns, evaluate them, then present the findings.",
         "Match the objective to the task. Categorical target → classification. Numeric target → regression. Unlabeled groups → clustering. Co-occurrence → associations. Ordered events → sequential patterns. Unusual behavior → outlier detection.",
@@ -14,7 +42,7 @@
       "example": "Use labeled past renewals to learn a classifier for future renewals. Use unlabeled purchase histories to discover customer segments. Use transactions to estimate how often items co-occur."
     },
     {
-      "id": 2, "title": "Data & Preprocessing", "slides": "Data.pptx",
+      "id": 2, "title": "Data & Preprocessing", "slides": "Data.pdf",
       "points": [
         "Know nominal, ordinal, interval and ratio attributes. Use mean and variance for numerical summaries, median and quartiles when robustness to extreme values matters.",
         "Min–max to [0,1] uses (x − min)/(max − min). Standardization uses z = (x − μ)/σ. Estimate preprocessing parameters on training data.",
@@ -22,10 +50,127 @@
         "For a contingency cell, expected count = row total × column total / grand total. Sum (O − E)²/E over the cells for Pearson's chi-square statistic.",
         "Know cleaning, integration, discretization and reduction. Equal-width bins have equal numeric width. Equal-frequency bins target equal counts. PCA orders orthogonal components by captured variance."
       ],
-      "example": "For A = (1, 0, 1, 0) and B = (1, 1, 0, 0), shared 1s = 1 and the union contains 3 positions. Jaccard similarity is 1/3 and Jaccard distance is 2/3."
+      "example": "For A = (1, 0, 1, 0) and B = (1, 1, 0, 0), shared 1s = 1 and the union contains 3 positions. Jaccard similarity is 1/3 and Jaccard distance is 2/3.",
+      "studyGuide": {
+        "workedExample": {
+          "title": "Distance between ordinal ranks",
+          "source": "Data.pdf · trang 52 · dữ kiện từ slide",
+          "question": "Ranks 1 to 4 represent freshman, sophomore, junior, and senior. Normalize the ranks to [0,1] and compute the dissimilarities between freshman and senior and between junior and senior.",
+          "solution": "Dùng z = (r − 1)/(4 − 1), bốn hạng lần lượt thành 0, 1/3, 2/3, 1. Dùng độ lệch tuyệt đối, khoảng cách freshman–senior = 1 − 0 = 1, còn junior–senior = 1 − 2/3 = 1/3."
+        },
+        "topics": [
+          "Kiểu dữ liệu (attribute types). Nominal là tên nhóm, ordinal có thứ tự, interval có đơn vị chia đều nhưng mốc 0 quy ước, ratio có mốc 0 thực. Với nhị phân bất đối xứng, giá trị 1 biểu thị sự hiện diện cần quan tâm.",
+          "Thống kê mô tả (descriptive statistics). Mean nhạy với giá trị cực đoan hơn median. Boxplot tóm tắt dữ liệu bằng các tứ phân vị. Covariance cho biết chiều biến thiên cùng nhau. Pearson đo liên hệ tuyến tính giữa hai biến số, còn chi-square kiểm tra tính độc lập của hai biến phân loại.",
+          "Khoảng cách và độ tương đồng (distance and similarity). Dùng Minkowski cho tọa độ số, cosine để so hướng vector và Jaccard khi sự vắng mặt đồng thời không mang thông tin. Simple matching tính cả hai giá trị 0 trùng nhau.",
+          "Tiền xử lý (preprocessing). Phân biệt imputation (điền giá trị thiếu), integration (gộp nguồn), normalization (đưa về thang đo), discretization (chia khoảng) và smoothing (làm trơn). Equal-width chia đều độ rộng. Equal-frequency chia gần đều số điểm.",
+          "Giảm dữ liệu (data reduction). Stratified sampling lấy mẫu trong từng nhóm. Feature selection giữ các cột gốc được chọn. PCA tạo trục mới và ưu tiên trục giữ nhiều phương sai nhất."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Chuẩn hóa và chia khoảng",
+            "items": [
+              "Min–max normalization về [a, b]: x′ = a + (x − min)/(max − min) × (b − a). Với [0, 1], chỉ còn (x − min)/(max − min).",
+              "Z-score: z = (x − μ)/σ. Nếu đề có train/test, dùng tham số tính từ tập train để biến đổi cả hai tập.",
+              "Decimal scaling: x′ = x/10ʲ, chọn j nhỏ nhất sao cho max(|x′|) < 1.",
+              "Equal-width với k khoảng: độ rộng = (max − min)/k. Bin mean thay bằng trung bình trong bin. Bin boundary thay bằng biên gần nhất."
+            ]
+          },
+          {
+            "title": "Khoảng cách và độ tương đồng",
+            "items": [
+              "Manhattan (L₁): Σ|xᵢ − yᵢ|. Euclidean (L₂): √[Σ(xᵢ − yᵢ)²]. Supremum (L∞): max |xᵢ − yᵢ|.",
+              "Minkowski với p ≥ 1: [Σ|xᵢ − yᵢ|ᵖ]^(1/p). Thay p = 1 hoặc 2 để ra Manhattan hoặc Euclidean.",
+              "Cosine similarity: (x · y)/(‖x‖ × ‖y‖). Dot product x · y = Σxᵢyᵢ.",
+              "Jaccard similarity: n₁₁/(n₁₁ + n₁₀ + n₀₁). Jaccard distance = 1 − similarity. n₁₀ và n₀₁ đếm các vị trí lệch nhau.",
+              "Simple matching similarity: (n₁₁ + n₀₀)/(n₁₁ + n₀₀ + n₁₀ + n₀₁). Với thuộc tính thứ bậc có M mức, chuẩn hóa hạng r bằng (r − 1)/(M − 1)."
+            ]
+          },
+          {
+            "title": "Thống kê, chi-square và PCA",
+            "items": [
+              "Mean: x̄ = Σxᵢ/n. Weighted mean: Σwᵢxᵢ/Σwᵢ. IQR = Q₃ − Q₁.",
+              "Population variance: σ² = Σ(xᵢ − μ)²/N. Sample variance: s² = Σ(xᵢ − x̄)²/(n − 1). Độ lệch chuẩn là căn bậc hai của phương sai.",
+              "Covariance tổng thể: Cov(X,Y) = E[XY] − E[X]E[Y]. Sample covariance: Σ(xᵢ − x̄)(yᵢ − ȳ)/(n − 1). Pearson r = sample covariance/(sₓ × sᵧ).",
+              "Chi-square: E = tổng hàng × tổng cột / tổng toàn bảng. χ² = Σ(O − E)²/E. Bậc tự do df = (số hàng − 1)(số cột − 1).",
+              "PCA explained variance ratio của k thành phần đầu: tổng k trị riêng lớn nhất / tổng mọi trị riêng. Projection score lên hướng đơn vị v: (x − x̄) · v."
+            ]
+          }
+        ],
+        "exercises": [
+          {
+            "title": "Min–max and z-score normalization",
+            "pages": "74",
+            "question": "An income attribute ranges from $12,000 to $98,000. Map $73,600 to [0,1] using min–max normalization. Then compute its z-score given a mean of $54,000 and a standard deviation of $16,000.",
+            "solution": "Min–max = (73,600 − 12,000)/(98,000 − 12,000) ≈ 0.716. Z-score = (73,600 − 54,000)/16,000 = 1.225. Dòng mô tả min–max trên slide ghi $73,000, còn phép tính trên slide dùng $73,600. Bài này dùng $73,600."
+          },
+          {
+            "title": "Minkowski distance",
+            "pages": "48",
+            "question": "Given x₁ = (1,2), x₂ = (3,5), and x₄ = (4,5), compute the Manhattan, Euclidean, and supremum distances from x₁ to each of the other two points. Under which distance do x₂ and x₄ tie?",
+            "solution": "Từ x₁ đến x₂, độ lệch là (2,3), cho 5, √13 và 3. Đến x₄, độ lệch là (3,3), cho 6, √18 và 3. Theo supremum, hai điểm cùng cách x₁ một khoảng bằng 3."
+          },
+          {
+            "title": "Jaccard similarity and distance",
+            "pages": "49–50",
+            "question": "Jack’s encoded record is (1,0,1,0,0,0) and Mary’s is (1,0,1,0,1,0). Compute their Jaccard similarity and Jaccard distance.",
+            "solution": "Có 2 vị trí cùng bằng 1, 1 vị trí khác nhau và 3 vị trí cùng bằng 0. Jaccard bỏ 3 cặp 0–0. Similarity = 2/(2 + 1) = 2/3. Distance = 1 − 2/3 = 1/3."
+          },
+          {
+            "title": "Cosine similarity",
+            "pages": "55",
+            "question": "Compute the cosine similarity between d₁ = (5,0,3,0,2,0,0,2,0,0) and d₂ = (3,0,2,0,1,1,0,1,0,1).",
+            "solution": "Tích vô hướng = 5×3 + 3×2 + 2×1 + 2×1 = 25. Hai độ dài là √42 và √17. Cosine similarity = 25/(√42 × √17) ≈ 0.936."
+          },
+          {
+            "title": "Binning and smoothing",
+            "pages": "78",
+            "question": "Split the sorted prices 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 into three equal-frequency bins. Using the original bins for each method, smooth by bin means and by bin boundaries.",
+            "solution": "Ba bin là (4,8,9,15), (21,21,24,25), (26,28,29,34). Bin means thay mọi giá trị trong mỗi bin lần lượt bằng 9, 22.75 và 29.25. Bin boundaries cho (4,4,4,15), (21,21,25,25), (26,26,26,34). Slide làm tròn 22.75 và 29.25 thành 23 và 29."
+          },
+          {
+            "title": "Covariance",
+            "pages": "28",
+            "question": "Two stocks have paired observations (2,5), (3,8), (5,10), (4,11), and (6,14). Compute their covariance using E[XY] − E[X]E[Y]. Is it positive or negative?",
+            "solution": "E[X] = 4, E[Y] = 9.6 và E[XY] = 212/5 = 42.4. Covariance = 42.4 − 4 × 9.6 = 4, mang dấu dương. Nếu đề hỏi sample covariance, lấy tổng tích độ lệch 20 chia cho n − 1 = 4, được 5."
+          },
+          {
+            "title": "Chi-square test of independence",
+            "pages": "21–24",
+            "question": "Of those who like science fiction, 250 play chess and 200 do not. Of those who do not like science fiction, 50 play chess and 1,000 do not. Find the expected counts under independence, the chi-square statistic, and the degrees of freedom.",
+            "solution": "Tổng hàng là 450 và 1,050. Tổng cột là 300 và 1,200, tổng toàn bảng là 1,500. Ô đầu có E = 450 × 300/1,500 = 90. Bốn giá trị E theo hàng là 90, 360, 210 và 840. Cộng (O − E)²/E cho 4 ô được χ² ≈ 507.94. df = (2 − 1)(2 − 1) = 1."
+          }
+        ]
+      }
     },
     {
       "id": 3, "title": "Data Warehousing & OLAP",
+      "studyGuide": {
+        "topics": [
+          "Fact table lưu số đo và khóa chiều. Dimension table lưu thuộc tính để xem dữ liệu theo thời gian, sản phẩm, khu vực hoặc chiều khác.",
+          "Base cuboid ở mức chi tiết nhất. Apex cuboid tổng hợp tất cả chiều. Star schema nối bảng fact trực tiếp với các bảng dimension.",
+          "Roll-up tổng hợp lên mức cao hơn. Drill-down đi xuống chi tiết. Slice cố định một giá trị của một chiều. Dice chọn một khối con. Pivot xoay cách trình bày."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Tổng hợp trong data cube",
+            "items": [
+              "Với d chiều, mỗi chiều chỉ có hai lựa chọn là mức chi tiết hoặc ALL, số cuboid = 2ᵈ.",
+              "Khi gộp mean của các nhóm, dùng (tổng các giá trị)/(tổng số quan sát), hoặc Σ(nᵢ × meanᵢ)/Σnᵢ."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "From base cuboid to roll-up",
+          "source": "Data.pdf · trang 84 · áp dụng data cube aggregation với số liệu bổ sung",
+          "question": "A phone company stores individual calls. In January, a customer made 2 calls totaling 6 minutes. In February, the customer made 3 calls totaling 15 minutes. Roll up both months and find the mean call duration.",
+          "solution": "Tổng thời lượng là 6 + 15 = 21 phút trên 2 + 3 = 5 cuộc gọi. Mean = 21/5 = 4.2 phút. Mean tháng phải được gộp theo số cuộc gọi của mỗi tháng."
+        },
+        "questionSlugs": [
+          "cube",
+          "rollup",
+          "average"
+        ]
+      },
       "points": [
         "A fact table holds measures and dimension keys. Star schemas join the fact table directly to dimension tables.",
         "Roll-up aggregates up a hierarchy, drill-down shows finer detail, slice fixes one dimension, dice selects a subcube, and pivot reorients a view."
@@ -33,7 +178,42 @@
       "example": "With year, product and region dimensions, each either detailed or ALL, there are 2³ = 8 cuboids. To roll up averages, combine sums and counts before dividing."
     },
     {
-      "id": 4, "title": "Pattern Mining", "slides": "Pattern Mining.pptx",
+      "id": 4, "title": "Pattern Mining", "slides": "Pattern Mining.pdf",
+      "studyGuide": {
+        "topics": [
+          "Frequent itemset là tập mục đạt ngưỡng minsup. Luật A → B được sinh từ tập mục phổ biến và lọc theo minconf.",
+          "Apriori sinh ứng viên bằng join rồi prune theo tập con. ECLAT đếm support bằng giao các TID-set. FP-growth nén giao dịch vào FP-tree rồi khai phá conditional pattern base và conditional FP-tree.",
+          "Closed itemset không có tập cha thực sự cùng support. Maximal itemset không có tập cha thực sự còn phổ biến. Maximal luôn là closed.",
+          "Null transaction chứa cả hai vế đều vắng mặt. Confidence và Kulczynski giữ nguyên khi thêm null transactions."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Support, confidence và lift",
+            "items": [
+              "Support count = số giao dịch chứa tập mục. Support(A → B) = count(A ∪ B)/N.",
+              "Confidence(A → B) = count(A ∪ B)/count(A). Lift(A → B) = confidence(A → B)/support(B). Lift > 1 là đồng xuất hiện nhiều hơn mức kỳ vọng dưới độc lập.",
+              "Kulczynski(A,B) = [P(B|A) + P(A|B)]/2."
+            ]
+          },
+          {
+            "title": "Điều kiện prune",
+            "items": [
+              "Một tập mục có tập con không đạt minsup sẽ bị loại. Trong ECLAT, TID(A ∪ B) = TID(A) ∩ TID(B)."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Trace Apriori",
+          "source": "Pattern Mining.pdf · trang 20 · dữ kiện từ slide",
+          "question": "Transactions are T10 = {A,C,D}, T20 = {B,C,E}, T30 = {A,B,C,E}, and T40 = {B,E}. With minimum support count 2, find F₁, F₂, and F₃.",
+          "solution": "F₁ = {A, B, C, E} theo từng mục, với count lần lượt 2, 3, 3, 3. D có count 1 nên loại. F₂ gồm AC:2, BC:2, BE:3, CE:2. Chỉ BCE có cả ba tập con hai mục trong F₂. BCE xuất hiện ở T20 và T30 nên F₃ gồm BCE:2."
+        },
+        "questionSlugs": [
+          "rule",
+          "apriori-join",
+          "fp-separate-counts"
+        ]
+      },
       "points": [
         "For A → B, support = P(A ∩ B), confidence = P(B|A), and lift = confidence/P(B). Lift below 1 indicates negative association.",
         "Apriori joins frequent (k − 1)-itemsets, prunes candidates with any infrequent subset, then counts candidates. ECLAT intersects transaction ID sets. FP-growth mines weighted conditional pattern bases and conditional FP-trees.",
@@ -44,6 +224,32 @@
     },
     {
       "id": 5, "title": "Advanced Pattern Mining",
+      "studyGuide": {
+        "topics": [
+          "Sequential pattern giữ thứ tự giữa các sự kiện. Các mục trong cùng một sự kiện có thể mua cùng lúc. Một chuỗi chứa mẫu nhiều lần vẫn chỉ đóng góp một lần vào support.",
+          "PrefixSpan tìm mẫu bằng cách mở rộng prefix trong cơ sở dữ liệu chiếu. Với ràng buộc phản đơn điệu, một mẫu vi phạm cho phép bỏ toàn bộ các mở rộng của nó."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Support của mẫu tuần tự",
+            "items": [
+              "Support count(s) = số chuỗi chứa s ít nhất một lần. Support(s) = support count(s)/số chuỗi.",
+              "Phân biệt ⟨(A)(B)⟩, tức A rồi B, với ⟨(A B)⟩, tức A và B trong cùng sự kiện."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "From camera purchase to memory-card purchase",
+          "source": "Introduction.pdf · trang 13 · mở rộng ví dụ mua máy ảnh rồi mua thẻ nhớ",
+          "question": "Three customers have event sequences: Camera → Card → Card, Card → Camera, and Camera → Card. What is the support of Camera → Card?",
+          "solution": "Chuỗi thứ nhất và thứ ba có lần mua thẻ sau máy ảnh. Chuỗi thứ hai mua theo thứ tự ngược. Support = 2/3. Hai lần mua thẻ ở chuỗi thứ nhất vẫn tính là một khách."
+        },
+        "questionSlugs": [
+          "sequential-support",
+          "sequence-match",
+          "prefixspan"
+        ]
+      },
       "points": [
         "Sequential pattern support counts sequences containing the pattern. Multiple matches in one sequence contribute once.",
         "PrefixSpan projects databases onto suffixes to explore feasible prefix extensions. An anti-monotone constraint lets you prune all extensions of an itemset that violates it."
@@ -51,7 +257,43 @@
       "example": "⟨{a,b}, {c}⟩ occurs in ⟨{a,b}, {d}, {c}⟩. It requires a and b in the same element and c later."
     },
     {
-      "id": 6, "title": "Classification", "slides": "Classification.pptx",
+      "id": 6, "title": "Classification", "slides": "Classification.pdf",
+      "studyGuide": {
+        "topics": [
+          "Cây quyết định chọn phép chia làm giảm độ hỗn tạp. Gain ratio điều chỉnh xu hướng ưu tiên thuộc tính có quá nhiều giá trị.",
+          "Naive Bayes giả định các đặc trưng độc lập có điều kiện theo lớp. k-NN dùng láng giềng và nhạy với thang đo. Logistic regression biến logit thành xác suất.",
+          "Đọc confusion matrix theo TP, FP, TN, FN. Với lớp hiếm, so precision và recall bên cạnh accuracy. ROC so TPR với FPR khi thay đổi ngưỡng.",
+          "Holdout và cross-validation kiểm tra trên dữ liệu chưa dùng để huấn luyện. Bagging dùng bootstrap. Random forest còn chọn ngẫu nhiên đặc trưng. Boosting huấn luyện tuần tự."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Cây quyết định và bộ phân lớp",
+            "items": [
+              "Entropy H = −Σpᵢ log₂(pᵢ), quy ước 0 log₂(0) = 0. Information gain = H(nút cha) − Σ(|Dᵥ|/|D|)H(Dᵥ). Gain ratio = gain/split information nếu mẫu số khác 0.",
+              "Bayes: P(C|X) = P(X|C)P(C)/P(X). Naive Bayes so P(C)×∏P(xᵢ|C). Laplace smoothing cho thuộc tính có k giá trị: (count + 1)/(số mẫu của lớp + k).",
+              "Logistic: p = 1/(1 + exp(−z)), với z = w·x + b."
+            ]
+          },
+          {
+            "title": "Confusion matrix",
+            "items": [
+              "Accuracy = (TP + TN)/(TP + TN + FP + FN). Precision = TP/(TP + FP). Recall = TP/(TP + FN).",
+              "Specificity = TN/(TN + FP). FPR = FP/(FP + TN). F1 = 2TP/(2TP + FP + FN)."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Bayes on a picnic day",
+          "source": "Classification.pdf · trang 21 · dữ kiện từ slide",
+          "question": "A morning is cloudy. Half of all rainy days start cloudy, 40% of all days start cloudy, and 10% of all days are rainy. What is the probability of rain given a cloudy morning?",
+          "solution": "Đề hỏi P(Rain|Cloud). Dùng Bayes: P(Cloud|Rain) × P(Rain)/P(Cloud) = 0.50 × 0.10/0.40 = 0.125, tức 12.5%. P(Cloud|Rain) = 50% là xác suất theo chiều ngược lại."
+        },
+        "questionSlugs": [
+          "gain-compare",
+          "metrics",
+          "bayes-smoothing-rank"
+        ]
+      },
       "points": [
         "Decision trees choose splits by impurity reduction. H = −Σp log₂p. Information gain subtracts the weighted post-split entropy from the parent entropy. Gain ratio divides gain by split information when it is nonzero.",
         "Naive Bayes scores each class using its prior times the product of feature likelihoods conditional on that class. Add-one smoothing avoids zero estimates for unseen categories.",
@@ -63,6 +305,33 @@
     },
     {
       "id": 7, "title": "Advanced Classification",
+      "studyGuide": {
+        "topics": [
+          "SVM chọn siêu phẳng có biên rộng và được xác định bởi các support vectors. Soft-margin cho phép một số vi phạm. C lớn làm tăng chi phí của vi phạm trong cách viết chuẩn.",
+          "Kernel tính tích vô hướng trong không gian đặc trưng. Linear kernel cho biên tuyến tính trong không gian đầu vào. Polynomial và RBF hỗ trợ biên phi tuyến.",
+          "Với luật IF–THEN, coverage hỏi vế điều kiện bao phủ bao nhiêu mẫu. Rule accuracy hỏi trong các mẫu được bao phủ, có bao nhiêu mẫu đúng lớp dự đoán."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Biên, kernel và chất lượng luật",
+            "items": [
+              "Với hai biên chuẩn w·x + b = ±1, bề rộng toàn bộ margin = 2/‖w‖₂. Linear kernel K(x,y) = x·y. Polynomial kernel có thể viết (1 + x·y)ᵖ.",
+              "Coverage = số mẫu thỏa vế điều kiện / tổng số mẫu. Rule accuracy = số mẫu thỏa vế điều kiện và đúng lớp / số mẫu thỏa vế điều kiện."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Evaluate a polynomial kernel",
+          "source": "Cluster Analysis.pdf · trang 32 · áp dụng kernel trên slide với vector bổ sung",
+          "question": "Using K(x,y) = (1 + x·y)² with x = (1,2) and y = (2,1), compute K(x,y).",
+          "solution": "Tính tích vô hướng 1×2 + 2×1 = 4. Thay vào kernel, K(x,y) = (1 + 4)² = 25. Công thức kernel trên slide minh họa cho kernel K-means và cũng dùng được trong SVM dùng kernel."
+        },
+        "questionSlugs": [
+          "svm-margin",
+          "rule-quality",
+          "soft-margin"
+        ]
+      },
       "points": [
         "A support vector machine finds a large-margin separator. Kernels evaluate inner products in feature space. In the standard soft-margin objective, larger C increases the cost of violations.",
         "For a classification rule, coverage is the fraction of all records matching its antecedent, and accuracy is the fraction of covered records with the predicted class."
@@ -70,7 +339,35 @@
       "example": "With ‖w‖ = 5 and canonical SVM boundaries at ±1, the margin between the boundaries is 2/5 = 0.4."
     },
     {
-      "id": 8, "title": "Cluster Analysis", "slides": "Cluster Analysis.pptx",
+      "id": 8, "title": "Cluster Analysis", "slides": "Cluster Analysis.pdf",
+      "studyGuide": {
+        "topics": [
+          "K-means gán điểm theo tâm gần nhất rồi cập nhật tâm bằng mean. K-medoids dùng một điểm có thật làm đại diện. K-means nhạy với khởi tạo và ngoại lệ.",
+          "Phân cụm phân cấp gộp các cụm theo linkage. Single lấy khoảng cách nhỏ nhất, complete lấy lớn nhất, average lấy trung bình, Ward chọn mức tăng SSE nhỏ nhất.",
+          "DBSCAN dùng ε và MinPts để phân biệt core, border, noise. OPTICS giữ thứ tự reachability để xem cấu trúc cụm ở nhiều ngưỡng mật độ."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Tâm cụm, mật độ và đánh giá",
+            "items": [
+              "Centroid μₖ = Σx/|Cₖ| với x thuộc cụm Cₖ. SSE = ΣₖΣₓ∈Cₖ ‖x − μₖ‖².",
+              "DBSCAN: core nếu |Nε(p)| ≥ MinPts, thường tính cả p. Border ở gần core nhưng không đủ MinPts. Những điểm còn lại là noise.",
+              "Silhouette s = (b − a)/max(a,b), với a là khoảng cách trung bình trong cụm và b là khoảng cách trung bình nhỏ nhất đến một cụm khác."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "One K-means iteration",
+          "source": "Cluster Analysis.pdf · trang 20–21 · áp dụng quy trình trên slide cho dữ liệu một chiều",
+          "question": "Use Euclidean distance and initial centroids 0 and 10. Perform one assignment and update for points 0, 2, 8, 10, and 14.",
+          "solution": "Gán 0, 2 vào tâm 0, và 8, 10, 14 vào tâm 10. Tâm mới lần lượt là (0 + 2)/2 = 1 và (8 + 10 + 14)/3 = 32/3. Một iteration gồm cả gán điểm và cập nhật tâm."
+        },
+        "questionSlugs": [
+          "sse",
+          "dbscan-trace",
+          "silhouette-negative"
+        ]
+      },
       "points": [
         "K-means alternates nearest-centroid assignment and mean update to reduce within-cluster SSE. K-medoids uses actual objects as representatives. K-means is sensitive to initialization and extreme points.",
         "Hierarchical linkage compares clusters using minimum (single), maximum (complete), average, or Ward's increase in SSE. BIRCH summarizes clusters with count, linear sum and squared sum.",
@@ -81,6 +378,33 @@
     },
     {
       "id": 9, "title": "Advanced Cluster Analysis",
+      "studyGuide": {
+        "topics": [
+          "Gaussian mixture biểu diễn dữ liệu bằng nhiều thành phần xác suất. EM luân phiên E-step tính trách nhiệm mềm và M-step cập nhật tham số theo các trách nhiệm đó.",
+          "Spectral clustering tạo đồ thị tương đồng rồi dùng vector riêng của Laplacian để nhúng các điểm trước khi phân cụm.",
+          "Must-link yêu cầu hai điểm cùng cụm. Cannot-link yêu cầu hai điểm khác cụm."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Trọng số mixture và E-step",
+            "items": [
+              "Với trọng số πⱼ và mật độ fⱼ(x), mật độ mixture p(x) = Σⱼπⱼfⱼ(x). Responsibility γᵢₖ = πₖfₖ(xᵢ)/Σⱼπⱼfⱼ(xᵢ).",
+              "Mean cập nhật ở M-step: μₖ = Σᵢγᵢₖxᵢ/Σᵢγᵢₖ. Laplacian không chuẩn hóa: L = D − W, với D là ma trận bậc và W là ma trận tương đồng."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Soft membership in a Gaussian mixture",
+          "source": "Outlier detection.pdf · trang 29 · dùng mô hình hai thành phần trên slide với số liệu bổ sung",
+          "question": "For a point x, two components have weights 0.6 and 0.4, and densities 0.2 and 0.3 at x. What is the responsibility of the first component?",
+          "solution": "Hai đóng góp có trọng số là 0.6 × 0.2 = 0.12 và 0.4 × 0.3 = 0.12. Mật độ mixture tại x là 0.24. Responsibility của thành phần đầu = 0.12/0.24 = 0.5."
+        },
+        "questionSlugs": [
+          "responsibility",
+          "spectral",
+          "semi"
+        ]
+      },
       "points": [
         "For a Gaussian mixture, EM alternates computing soft component membership and updating model parameters using those memberships as weights.",
         "Spectral clustering embeds a similarity graph using Laplacian eigenvectors. Semi-supervised clustering can use must-link and cannot-link constraints."
@@ -89,6 +413,33 @@
     },
     {
       "id": 10, "title": "Deep Learning",
+      "studyGuide": {
+        "topics": [
+          "Feed-forward network xử lý lần lượt qua các tầng. Mỗi neuron tính tổng có trọng số cộng bias rồi áp dụng activation.",
+          "Forward pass tạo đầu ra và loss. Backpropagation tính gradient theo chain rule. Gradient descent dùng gradient để cập nhật tham số.",
+          "Convolution dùng cùng một bộ lọc tại nhiều vị trí. CNN, RNN và Transformer là các kiến trúc có cách xử lý đầu vào khác nhau."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Neuron và bước cập nhật",
+            "items": [
+              "z = w·x + b. ReLU(z) = max(0,z). Sigmoid(z) = 1/(1 + exp(−z)).",
+              "Gradient descent: θ_mới = θ_cũ − η∇L(θ_cũ). η là learning rate."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "A feed-forward unit",
+          "source": "Introduction.pdf · trang 11 · áp dụng sơ đồ mạng feed-forward với một neuron mẫu",
+          "question": "A hidden unit has inputs (2,1), weights (0.5,−1), and bias 0.4. Find its output with ReLU.",
+          "solution": "Tính z = 2 × 0.5 + 1 × (−1) + 0.4 = 0.4. ReLU(0.4) = max(0,0.4) = 0.4. Chỉ áp dụng activation sau khi cộng bias."
+        },
+        "questionSlugs": [
+          "relu",
+          "gradient",
+          "shared"
+        ]
+      },
       "points": [
         "A layer applies an affine map and then an activation. ReLU(z) = max(0,z). Backpropagation computes derivatives using the chain rule.",
         "Gradient descent updates θ ← θ − η∇L. Convolutions share learned filters across input locations."
@@ -96,7 +447,35 @@
       "example": "If θ = 1.5, the gradient is −0.4, and η = 0.2, the new parameter is 1.5 − 0.2 × (−0.4) = 1.58."
     },
     {
-      "id": 11, "title": "Outlier Detection", "slides": "Outlier detection.pptx",
+      "id": 11, "title": "Outlier Detection", "slides": "Outlier detection.pdf",
+      "studyGuide": {
+        "topics": [
+          "Global outlier khác với tổng thể. Contextual outlier bất thường trong bối cảnh cụ thể. Collective outlier là nhóm bất thường khi xét chung.",
+          "Phương pháp thống kê chấm điểm theo độ hiếm. Phương pháp khoảng cách đếm hoặc đo láng giềng. LOF so mật độ địa phương của điểm với mật độ láng giềng.",
+          "Phương pháp tái tạo đánh dấu điểm có sai số lớn. Trong dữ liệu nhiều chiều, ngoại lệ có thể chỉ hiện rõ ở một không gian con."
+        ],
+        "formulaGroups": [
+          {
+            "title": "IQR, mật độ và sai số tái tạo",
+            "items": [
+              "IQR = Q₃ − Q₁. Hai hàng rào boxplot là Q₁ − 1.5×IQR và Q₃ + 1.5×IQR.",
+              "Reach-distₖ(p,o) = max(k-distance(o), d(p,o)). lrdₖ(p) = 1/trung bình reach-dist đến các láng giềng của p.",
+              "LOFₖ(p) = trung bình của lrdₖ(o)/lrdₖ(p) qua các láng giềng o. LOF gần 1 nghĩa là mật độ tương đương. Lỗi tái tạo có thể tính bằng ‖x − x̂‖²."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Histogram-based anomaly score",
+          "source": "Outlier detection.pdf · trang 30 · dữ kiện từ slide",
+          "question": "A $7,500 transaction falls in a bin with frequency 0.2%, and a $385 transaction falls in a bin with frequency 60%. Using the reciprocal of bin frequency as an outlier score, which has the higher score?",
+          "solution": "Đổi phần trăm sang tỷ lệ trước khi lấy nghịch đảo. Điểm của $7,500 là 1/0.002 = 500. Điểm của $385 là 1/0.60 ≈ 1.67. Giao dịch $7,500 có điểm ngoại lệ cao hơn."
+        },
+        "questionSlugs": [
+          "iqr",
+          "lof-full-step",
+          "context-model"
+        ]
+      },
       "points": [
         "Global anomalies differ from the full dataset, contextual anomalies differ within a context, and collective anomalies are unusual as a group.",
         "Statistical approaches score rarity under a data model. Boxplot fences use Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. A reconstruction method uses residual size, such as ‖x − x̂‖².",
@@ -106,6 +485,33 @@
     },
     {
       "id": 12, "title": "Trends & Research Frontiers",
+      "studyGuide": {
+        "topics": [
+          "Mining data streams xử lý dữ liệu đến liên tục. Với dự báo và luồng thời gian, đánh giá trên dữ liệu đến sau dữ liệu huấn luyện.",
+          "Data drift là thay đổi phân phối đầu vào. Concept drift là thay đổi mối liên hệ giữa đầu vào và mục tiêu.",
+          "Khi chạy phân tán, tổng hợp tử số và mẫu số từ các phân vùng trước khi tính tỷ lệ toàn cục. Khi kiểm tra fairness, đối chiếu chỉ số phù hợp theo từng nhóm."
+        ],
+        "formulaGroups": [
+          {
+            "title": "Tỷ lệ toàn cục và chỉ số theo nhóm",
+            "items": [
+              "Global rate = Σ số ca đạt điều kiện ở mỗi phân vùng / Σ số ca được xét. Accuracy theo nhóm g = số dự đoán đúng trong g / số dự đoán trong g.",
+              "Để so sai số theo nhóm, dùng cùng định nghĩa chỉ số. Chẳng hạn FPR(g) = FP(g)/(FP(g) + TN(g))."
+            ]
+          }
+        ],
+        "workedExample": {
+          "title": "Evaluate a streaming model",
+          "source": "Introduction.pdf · trang 13, 17 · áp dụng mục data streams cho dữ liệu khi sự kiện đến theo thời gian",
+          "question": "A model is updated using January–March records. You can evaluate it on February or April records. Which month better simulates future use, and why?",
+          "solution": "Chọn tháng 4 vì xuất hiện sau toàn bộ giai đoạn huấn luyện. Tháng 2 nằm trong dữ liệu huấn luyện, dễ cho kết quả lạc quan. Sau khi triển khai, tiếp tục theo dõi sai số theo cửa sổ thời gian để nhận biết khi hiệu năng thay đổi."
+        },
+        "questionSlugs": [
+          "drift",
+          "temporal",
+          "distributed"
+        ]
+      },
       "points": [
         "Data mining on large or evolving datasets raises questions about distributed computation, streaming, model drift, privacy and fairness. PTIT's published course description also names distributed frameworks and unstructured data.",
         "Combine distributed counts before computing global rates. For forecasting, evaluate in time order. For fairness checks, inspect relevant error rates by group."

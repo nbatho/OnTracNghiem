@@ -246,6 +246,19 @@ if (slidePractice.length !== Object.keys(miningTopics).length) {
   throw new Error('A Data Mining topic refers to an unknown chapter');
 }
 
+for (const { id, studyGuide } of miningReview.chapters) {
+  const { workedExample, topics, formulaGroups, exercises = [], questionSlugs = [] } = studyGuide ?? {};
+  if (!workedExample?.title || !workedExample.source || !workedExample.question || !workedExample.solution ||
+      !topics?.length || !formulaGroups?.length || (!exercises.length && !questionSlugs.length)) {
+    throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
+  }
+  for (const slug of questionSlugs) {
+    if (!miningIds.has(`dm${id}-${slug}`)) {
+      throw new Error(`Unknown study guide question dm${id}-${slug}`);
+    }
+  }
+}
+
 for (const [index, question] of studocu.questions.entries()) {
   const [chapter, kind, text, choices, answer, explanation, details, figure] = question;
   const key = `dm${chapter}`;
