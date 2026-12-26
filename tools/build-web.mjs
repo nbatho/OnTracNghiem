@@ -220,6 +220,20 @@ for (const chapter of miningReview.chapters) {
   if (!chapter.title || !chapter.points?.length || !chapter.example || !rows || rows.length < perExam * 2) {
     throw new Error(`Incomplete Data Mining chapter ${chapter.id}`);
   }
+  if (chapter.slides) {
+    chapter.slideUrl = `data-mining-slides/${chapter.slides.toLowerCase().replaceAll(' ', '-')}`;
+    const slideFile = await readFile(new URL(`../web/${chapter.slideUrl}`, import.meta.url));
+    if (slideFile.toString('ascii', 0, 5) !== '%PDF-') {
+      throw new Error(`Invalid lecture PDF for Chapter ${chapter.id}: ${chapter.slides}`);
+    }
+  }
+  if (chapter.slides) {
+    chapter.slideUrl = `data-mining-slides/${chapter.slides.toLowerCase().replaceAll(' ', '-')}`;
+    const slideFile = await readFile(new URL(`../web/${chapter.slideUrl}`, import.meta.url));
+    if (slideFile.toString('ascii', 0, 5) !== '%PDF-') {
+      throw new Error(`Invalid lecture PDF for Chapter ${chapter.id}: ${chapter.slides}`);
+    }
+  }
   miningChapters[key] = `${chapter.id}. ${chapter.title}`;
   const source = `Han et al., Chapter ${chapter.id}`;
   const basis = chapter.slides ? `${chapter.slides} · ${source}` : source;

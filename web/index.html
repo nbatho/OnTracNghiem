@@ -42,7 +42,7 @@
         <h1 id="subject">Tư tưởng Hồ Chí Minh</h1>
         <p id="subject-summary">Đang tải ngân hàng câu hỏi…</p>
         <div id="mining-actions" class="subject-actions" hidden>
-          <button id="open-mining-review" class="bank-button" type="button" aria-haspopup="dialog">Tóm tắt ôn tập</button>
+          <a id="open-mining-review" class="bank-button" href="./data-mining-review.html" target="_blank" rel="noopener" aria-label="Tóm tắt ôn tập (mở tab mới)">Tóm tắt ôn tập <span aria-hidden="true">↗</span></a>
           <button id="open-mining-exam" class="bank-button" type="button" aria-haspopup="dialog">Thi thử</button>
         </div>
       </div>
@@ -163,13 +163,6 @@
     </details>
     <p id="bank-context">Phạm vi từng chương dựa trên bộ đề của chương đó. Ngân hàng đầy đủ có thêm câu từ LMS và GradePTIT, đã gộp các câu trùng. Phạm vi LMS dùng thứ tự và khóa đáp án của bản LMS riêng.</p>
     <div id="excluded"></div>
-  </dialog>
-  <dialog id="mining-review" class="mining-dialog" aria-labelledby="mining-review-title">
-    <div class="dialog-heading">
-      <h2 id="mining-review-title">Data Mining Study Guide</h2>
-      <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
-    </div>
-    <div id="mining-review-content" lang="en"></div>
   </dialog>
   <dialog id="mining-exam" class="mining-dialog" aria-labelledby="mining-exam-title" lang="en">
     <div class="dialog-heading">

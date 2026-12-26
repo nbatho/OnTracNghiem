@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="Kiến thức, công thức, ví dụ giải mẫu và bài tập tự luyện theo 12 chương Khai phá dữ liệu.">
+  <title>Ôn tập Khai phá dữ liệu · Ôn Trắc Nghiệm</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./data-mining-review.js"></script>
+</head>
+<body class="mining-review-page">
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><img src="./icon.svg" alt="" width="33" height="33"><span>Ôn Trắc Nghiệm</span></div>
+      <a class="bank-button" href="./?subject=data-mining">Về phần trắc nghiệm</a>
+    </div>
+  </header>
+  <main class="shell review-workspace">
+    <h1>Ôn tập Khai phá dữ liệu</h1>
+    <p id="review-status" class="load-status" role="status">Đang tải nội dung ôn tập…</p>
+    <noscript>Hãy bật JavaScript để xem phần ôn tập theo chương.</noscript>
+    <div id="review-layout" class="review-layout" hidden>
+      <nav class="panel review-chapters" aria-label="Các chương">
+        <h2>Các chương</h2>
+        <ul id="review-chapter-links"></ul>
+        <div class="review-chapter-picker">
+          <label class="field-label" for="review-chapter-select">Chọn chương</label>
+          <select id="review-chapter-select"></select>
+        </div>
+        <details class="review-slides">
+          <summary>Bài giảng PDF</summary>
+          <ul id="review-slide-links"></ul>
+        </details>
+      </nav>
+      <article id="mining-review-content" class="panel review-content" aria-labelledby="review-chapter-heading"></article>
+    </div>
+  </main>
+</body>
+</html>
