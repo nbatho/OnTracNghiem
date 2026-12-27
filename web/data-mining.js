@@ -5,6 +5,64 @@ function element(tag, text, className) {
   return node;
 }
 
+function renderData(details) {
+  const [heading, ...lines] = details.split('\n');
+  let headers, rows;
+  if (heading === 'Transactions') {
+    headers = ['Transaction', 'Items'];
+    rows = lines.map(line => line.split(': '));
+  } else if (heading.startsWith('Dissimilarity matrix in the order ')) {
+    headers = ['Point', ...heading.slice('Dissimilarity matrix in the order '.length).split(', ')];
+    rows = lines.map(line => line.split(/: |, /));
+  } else if (heading.includes(' | ')) {
+    headers = heading.split(' | ');
+    rows = lines.map(line => line.split(' | '));
+  }
+  if (!headers || rows.some(row => row.length !== headers.length)) {
+    return element('p', details, 'question-data');
+  }
+  const wrapper = element('div', '', 'mining-table');
+  const table = element('table');
+  table.lang = 'en';
+  const head = table.createTHead().insertRow();
+  for (const name of headers) head.append(element('th', name));
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) row.insertCell().textContent = value;
+  }
+  wrapper.append(table);
+  return wrapper;
+}
+
+export function appendContext(container, { details, figure }, onLoad) {
+  if (details) container.append(renderData(details));
+  if (figure) {
+    const image = element('img', '', 'question-figure');
+    image.alt = 'Hình minh họa cho câu hỏi';
+    if (onLoad) image.addEventListener('load', onLoad, { once: true });
+    image.src = figure;
+    container.append(image);
+  }
+}
+
+export function appendSolution(container, question) {
+  const solution = element('div', '', 'explanation-vi');
+  solution.lang = 'vi';
+  const steps = question.explanationVi.split('\n');
+  if (steps.length === 1) solution.append(element('p', steps[0]));
+  else {
+    const list = element('ol');
+    for (const step of steps) list.append(element('li', step));
+    solution.append(list);
+  }
+  const english = element('details', '', 'solution-en');
+  const text = element('p', question.explanation);
+  text.lang = 'en';
+  english.append(element('summary', 'Xem giải thích tiếng Anh'), text);
+  container.append(solution, english);
+}
+
 function initializeExams(questions, mockExams, chapters) {
   const dialog = document.getElementById('mining-exam');
   const selector = document.getElementById('mining-exam-select');
@@ -27,10 +85,10 @@ function initializeExams(questions, mockExams, chapters) {
     questionList.replaceChildren();
     for (const [index, question] of paper.entries()) {
       const item = element('fieldset', '', 'exam-question');
-      item.append(element('legend', `${index + 1}. ${question.text}`));
-      const questionTranslation = element('p', question.textVi, 'question-translation');
-      questionTranslation.lang = 'vi';
-      item.append(questionTranslation);
+      const prompt = element('legend', `${index + 1}. ${question.text}`);
+      prompt.lang = 'en';
+      item.append(prompt, element('p', question.textVi, 'question-translation'));
+      appendContext(item, question);
       for (const choice of question.choices) {
         const label = element('label');
         const input = element('input');
@@ -39,20 +97,17 @@ function initializeExams(questions, mockExams, chapters) {
         input.value = choice.id;
         input.disabled = submitted;
         input.checked = answers.get(question.id) === choice.id;
-        label.append(input, ` ${choice.id}. ${choice.text}`);
+        label.lang = 'en';
+        label.append(input, `${choice.id}. ${choice.text}`);
         item.append(label);
       }
       if (submitted) {
         const answer = question.choices.find(choice => choice.id === question.answer);
         const selected = answers.get(question.id);
         if (selected === question.answer) correct++;
-        const result = selected === question.answer ? 'Correct' : selected ? 'Incorrect' : 'Unanswered';
-        item.append(element('p', `${result} · Answer ${answer.id}. ${answer.text}`, 'exam-answer'));
-        item.append(element('p', question.explanation));
-        const translation = element('p', '', 'explanation-vi');
-        translation.lang = 'vi';
-        translation.append(element('strong', 'Giải thích tiếng Việt · '), question.explanationVi);
-        item.append(translation);
+        const result = selected === question.answer ? 'Đúng' : selected ? 'Sai' : 'Chưa trả lời';
+        item.append(element('p', `${result} · Đáp án ${answer.id}. ${answer.text}`, 'exam-answer'));
+        appendSolution(item, question);
         const chapter = chapters[Object.keys(question.chapters)[0]];
         const pages = question.pages.length ? ` · trang PDF ${question.pages.join(', ')}` : '';
         item.append(element('p', `Chương ${chapter} · ${question.basis}${pages}`, 'source'));
@@ -62,20 +117,20 @@ function initializeExams(questions, mockExams, chapters) {
     submit.hidden = submitted;
     restart.hidden = !submitted;
     score.textContent = submitted
-      ? `Score: ${correct}/${paper.length} · Unanswered: ${paper.length - answers.size}`
-      : `Answered: ${answers.size}/${paper.length}`;
+      ? `Điểm ${correct}/${paper.length} · Chưa trả lời ${paper.length - answers.size}`
+      : `Đã trả lời ${answers.size}/${paper.length}`;
   }
 
   for (const [index, paper] of papers.entries()) {
-    const title = paper.every(q => q.topic === 'final-review') ? 'Final Review · Ptweb' : `Mock Exam ${index + 1}`;
-    selector.add(new Option(`${title} · ${paper.length} questions`, index));
+    const title = paper.every(q => q.topic === 'final-review') ? 'Ôn tập cuối kỳ · Ptweb' : `Đề ${index + 1}`;
+    selector.add(new Option(`${title} · ${paper.length} câu`, index));
   }
   selector.addEventListener('change', renderExam);
   form.addEventListener('change', ({ target }) => {
     if (target.type !== 'radio') return;
     const { answers } = attempts[selector.value];
     answers.set(target.name, target.value);
-    score.textContent = `Answered: ${answers.size}/${papers[selector.value].length}`;
+    score.textContent = `Đã trả lời ${answers.size}/${papers[selector.value].length}`;
   });
   form.addEventListener('submit', event => {
     event.preventDefault();

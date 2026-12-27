@@ -1,122 +1,830 @@
 {
   "1": [
-    ["kdd", "concept", "A team resolves inconsistent customer IDs, finds co-purchase rules, then evaluates their usefulness. Which step is data mining in the KDD workflow?", ["Resolving customer IDs", "Finding co-purchase rules", "Evaluating usefulness", "Presenting the results"], 1, "The mining step extracts patterns. Resolving IDs is preprocessing and judging usefulness is pattern evaluation."],
-    ["task", "concept", "An analyst has unlabeled customer histories and wants groups with similar purchase behavior. Which task fits?", ["Classification", "Regression", "Sequential prediction", "Clustering"], 3, "Clustering forms groups from similarities without requiring predefined class labels."],
-    ["regression", "concept", "Which task predicts a house's sale price as a continuous number?", ["Regression", "Association rule mining", "Clustering", "Classification"], 0, "Regression predicts a numeric response. A discrete price band would instead be a class label."],
-    ["sequence", "concept", "A store wants to discover that customers commonly buy a printer and then order ink within a month. Which method retains the event order?", ["Frequent itemset mining", "Classification", "Sequential pattern mining", "Clustering by total spend"], 2, "Sequential patterns retain event order. An itemset records co-occurrence without order."],
-    ["supervised", "concept", "Which input makes training a supervised classifier possible?", ["A list of unlabeled groups", "A distance matrix alone", "Examples paired with target labels", "A support threshold alone"], 2, "Supervised learning uses known targets to learn a mapping from attributes to labels."],
-    ["evaluation", "concept", "A rule occurs often, but its consequent is even more common in the full dataset. Which check addresses whether the rule improves on that baseline?", ["Compare conditional and marginal consequent frequencies", "Increase support by duplicating every transaction", "Sort transactions by date", "Replace categorical values with integer IDs"], 0, "Compare P(B|A) with P(B). A large P(B|A) can still be below the baseline P(B)."],
-    ["integration", "concept", "Customer records in two sources use different IDs for the same person. Which KDD step reconciles those entities?", ["Pattern evaluation", "Model testing", "Knowledge presentation", "Data integration"], 3, "Data integration combines sources and resolves schema or entity differences before mining."],
-    ["base-count", "calculation", "A discovered pattern matches 45 of 300 records. On a fresh sample of 120 records, how many matches would you expect if the same rate holds?", ["12", "18", "27", "45"], 1, "The observed frequency is 45/300 = 0.15. The expected count is 120 × 0.15 = 18."],
-    ["characterization", "concept", "Which task summarizes the typical properties of customers who renewed a subscription?", ["Characterization", "Sequential rule mining", "Regression", "Outlier detection"], 0, "Characterization summarizes properties of a target group. Discrimination would compare it with another group."],
-    ["correlation", "concept", "A rule shows that two products are often bought together. Which claim follows from the rule alone?", ["One purchase causes the other", "Neither product can occur alone", "A promotion will always increase both sales", "The products co-occur in the observed data"], 3, "Observational co-occurrence establishes an association. A causal conclusion needs additional design or assumptions."],
-    ["leakage", "concept", "A model predicts whether a loan will default at the moment an application is filed. Which feature would leak future information?", ["Requested loan amount", "Income reported at application", "Days past due six months after approval", "Application month"], 2, "The future delinquency measure is unavailable at prediction time and encodes information about the outcome."],
-    ["graph", "concept", "Which representation preserves both people and their friendship relations for network mining?", ["An unordered bag of all names", "A graph with people as nodes and friendships as edges", "A histogram of name lengths", "A single average friend count"], 1, "A graph encodes entities as vertices and their relationships as edges."]
+    {
+      "slug": "focus-find-pattern",
+      "page": 2,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which task discovers a new pattern in sales data?",
+      "textVi": "Việc nào giúp cửa hàng phát hiện một quy luật mới từ các hóa đơn?",
+      "choices": [
+        "Sort by date",
+        "Find items often bought together",
+        "Look up a receipt",
+        "Copy the sales table"
+      ],
+      "answer": 1,
+      "explanation": "Frequent co-purchases reveal a relationship across receipts.",
+      "explanationVi": "Tra một hóa đơn chỉ cho biết khách đó đã mua gì. Khi so nhiều hóa đơn, ta có thể nhận ra khách mua cà phê thường mua thêm sữa. Quy luật mua kèm này là kết quả khai phá."
+    },
+    {
+      "slug": "focus-prepare",
+      "page": 3,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A shop combines online and in-store sales into one table. Which KDD step is this?",
+      "textVi": "Cửa hàng gộp đơn trên mạng và đơn tại quầy vào cùng một bảng để phân tích. Đây là bước nào trong quy trình khám phá tri thức (KDD)?",
+      "choices": [
+        "Data mining",
+        "Presentation",
+        "Data integration",
+        "Evaluation"
+      ],
+      "answer": 2,
+      "explanation": "Integration brings multiple sources together for analysis.",
+      "explanationVi": "Dấu hiệu là dữ liệu đến từ hai nguồn và được ghép thành một bảng chung. Đó là tích hợp dữ liệu. Tìm quy luật trong bảng này mới là bước khai phá."
+    },
+    {
+      "slug": "focus-target",
+      "page": 9,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A shop predicts how many loaves it will sell tomorrow. Which task fits?",
+      "textVi": "Tiệm bánh muốn dự đoán ngày mai sẽ bán được bao nhiêu ổ bánh. Nên dùng phương pháp nào?",
+      "choices": [
+        "Regression",
+        "Clustering",
+        "Classification",
+        "Association mining"
+      ],
+      "answer": 0,
+      "explanation": "The target is a numerical quantity, so use regression.",
+      "explanationVi": "Câu hỏi cần một con số, chẳng hạn 120 ổ. Hồi quy dự đoán đại lượng đó. Nếu chỉ cần chọn giữa hai nhãn “bán chạy” và “bán chậm”, ta sẽ dùng phân lớp."
+    },
+    {
+      "slug": "focus-unlabelled",
+      "page": 10,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Customers have no group labels. How can a shop discover groups with similar spending habits?",
+      "textVi": "Cửa hàng chưa chia nhóm khách hàng. Muốn tìm các nhóm có thói quen chi tiêu giống nhau thì dùng cách nào?",
+      "choices": [
+        "Regression",
+        "Classification",
+        "Outlier detection",
+        "Clustering"
+      ],
+      "answer": 3,
+      "explanation": "Clustering discovers groups from similarities without predefined labels.",
+      "explanationVi": "Ta có thể so số lần mua và số tiền mỗi lần mua của từng khách. Khách có thói quen gần nhau được xếp chung. Vì chưa có sẵn tên nhóm để học, đây là phân cụm."
+    },
+    {
+      "slug": "focus-event-order",
+      "page": 13,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Customers often buy a printer and later buy ink. Which pattern preserves that order?",
+      "textVi": "Khách thường mua máy in trước rồi mới mua mực. Dạng mẫu nào giữ được thông tin món nào được mua trước?",
+      "choices": [
+        "Itemset",
+        "Sequential pattern",
+        "Cluster",
+        "Mean"
+      ],
+      "answer": 1,
+      "explanation": "A sequence records the order of the purchases.",
+      "explanationVi": "Mẫu tuần tự ghi “máy in rồi đến mực”. Tập mục {máy in, mực} chỉ cho biết có cả hai món, nên khi đảo thứ tự ta vẫn được cùng một tập."
+    },
+    {
+      "slug": "focus-joint-count",
+      "page": 8,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A rule has 12% support in 250 baskets. How many baskets contain both sides?",
+      "textVi": "Luật bánh mì → sữa có độ hỗ trợ (support) 12% trong 250 giỏ. Có bao nhiêu giỏ chứa cả hai món?",
+      "choices": [
+        "12",
+        "25",
+        "30",
+        "120"
+      ],
+      "answer": 2,
+      "explanation": "Multiply the support by the total number of baskets.",
+      "explanationVi": "Support tính trên tất cả 250 giỏ. Đổi 12% thành 0,12 rồi nhân 250 × 0,12 = 30. Vậy có 30 giỏ mua cả bánh mì và sữa."
+    },
+    {
+      "slug": "focus-among-buyers",
+      "page": 8,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Of 80 baskets with tea, 60% also contain milk. How many contain both?",
+      "textVi": "Trong 80 giỏ đã có trà, 60% có thêm sữa. Hỏi có bao nhiêu giỏ chứa cả trà và sữa?",
+      "choices": [
+        "48",
+        "32",
+        "60",
+        "80"
+      ],
+      "answer": 0,
+      "explanation": "The 60% applies to the 80 tea baskets.",
+      "explanationVi": "Cụm “đã có trà” cho biết nhóm đang xét gồm 80 giỏ. Số giỏ có cả hai món là 80 × 0,60 = 48. Còn 32 giỏ có trà nhưng không có sữa."
+    },
+    {
+      "slug": "focus-recover-left",
+      "page": 8,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "Among 500 baskets, A → B has 6% support and 75% confidence. How many baskets contain A?",
+      "textVi": "Trong 500 giỏ, luật A → B có support 6% và confidence 75%. Có bao nhiêu giỏ chứa A, kể cả những giỏ có thêm B?",
+      "choices": [
+        "30",
+        "375",
+        "45",
+        "40"
+      ],
+      "answer": 3,
+      "explanation": "The 30 joint baskets account for 75% of the baskets with A.",
+      "explanationVi": "Support 6% cho biết có 500 × 0,06 = 30 giỏ chứa cả A và B.\nConfidence 75% nghĩa là 30 giỏ này chiếm 75% số giỏ có A. Vậy số giỏ có A là 30 ÷ 0,75 = 40."
+    }
   ],
   "2": [
-    ["minmax", "calculation", "Scale 35 from the original range [20, 80] to [0, 1] using min–max normalization.", ["0.25", "0.35", "0.50", "0.75"], 0, "Use (35 − 20)/(80 − 20) = 15/60 = 0.25."],
-    ["zscore", "calculation", "A feature has mean 60 and standard deviation 8. What is the z-score of 48?", ["1.50", "−0.67", "−1.50", "−12.00"], 2, "z = (x − μ)/σ = (48 − 60)/8 = −1.5."],
-    ["jaccard", "calculation", "Two binary vectors have 3 shared ones, 2 one–zero mismatches, 1 zero–one mismatch, and 8 shared zeros. What is their Jaccard similarity?", ["3/14", "1/2", "11/14", "2/3"], 1, "Jaccard similarity ignores shared zeros. Divide shared ones by shared ones plus mismatches, 3/(3 + 2 + 1) = 1/2."],
-    ["pca", "concept", "What does the first principal component maximize among unit-length directions in centered data?", ["The number of selected original columns", "The number of classes", "The arithmetic mean of projected values", "Projected variance"], 3, "The first component is the eigenvector of the covariance matrix with largest eigenvalue. Its projection has maximal variance."],
-    ["minkowski", "calculation", "What are the Manhattan, Euclidean, and Chebyshev distances, in that order, between (1, 2) and (4, 6)?", ["5, 7, 4", "7, 5, 4", "7, 25, 3", "4, 5, 7"], 1, "The absolute differences are 3 and 4. Sum them for L1, take √(9 + 16) for L2, and take the maximum for L∞."],
-    ["cosine", "calculation", "Compute the cosine similarity of (1, 2) and (2, 0). Round to three decimal places.", ["0.200", "0.894", "1.000", "0.447"], 3, "The dot product is 2 and the norms are √5 and 2. Therefore cosine similarity is 1/√5 ≈ 0.447."],
-    ["variance", "calculation", "What is the sample variance of {2, 4, 6}?", ["4", "8/3", "2", "8"], 0, "The mean is 4 and the sum of squared deviations is 8. Divide by n − 1 = 2 for sample variance."],
-    ["binning", "concept", "What does equal-frequency binning attempt to equalize?", ["The numeric width of intervals", "The mean within each bin", "The number of observations in each bin", "The number of missing values"], 2, "Equal-frequency bins aim for similar counts. Equal-width bins aim for similar numeric interval widths."],
-    ["chi-square", "calculation", "In a 100-row contingency table, a cell belongs to a row totaling 40 and a column totaling 30. If the observed count is 18, what is this cell's contribution to Pearson's chi-square statistic?", ["0.6", "2.0", "6.0", "3.0"], 3, "Under independence the expected count is 40 × 30/100 = 12. The contribution is (18 − 12)²/12 = 3."],
-    ["ordinal", "concept", "Which attribute is ordinal?", ["Priority recorded as low, medium, or high", "Postal code", "Temperature in Kelvin", "Duration in seconds"], 0, "Priority categories have an intrinsic order, but the numerical gaps between levels are unspecified."],
-    ["impute", "concept", "During five-fold validation, how should a median imputer be applied?", ["Fit a median independently on each validation fold", "Fit the median once on the full dataset", "Fit on each training partition and reuse it on that partition's validation fold", "Replace every missing numeric value with the target class"], 2, "Learning the median from the training partition avoids validation leakage and mirrors deployment."],
-    ["kl", "concept", "Which statement is true about KL divergence between probability distributions P and Q?", ["It is symmetric", "It can be infinite when P assigns positive probability where Q assigns zero", "It is always between 0 and 1", "It always satisfies the triangle inequality"], 1, "The corresponding term p log(p/q) diverges when p > 0 and q = 0. KL is generally asymmetric."]
-  ],
-  "3": [
-    ["cube", "calculation", "A sales cube has three dimensions. Each can be at its base level or ALL. How many cuboids are there, including the base and apex?", ["6", "8", "9", "27"], 1, "Each dimension contributes two independent choices, so there are 2³ = 8 cuboids."],
-    ["rollup", "concept", "A report changes from sales grouped by city to sales grouped by country. Which OLAP operation is this?", ["Slice", "Roll-up", "Pivot", "Drill-down"], 1, "Roll-up aggregates up a concept hierarchy from a finer level to a coarser one."],
-    ["average", "calculation", "Region A sold 2 units at an average of $10. Region B sold 8 units at an average of $20. What is the average price across all units?", ["$15", "$16", "$18", "$20"], 2, "Combine the underlying totals and counts. The weighted average is (2 × 10 + 8 × 20)/10 = $18."],
-    ["star", "concept", "Which design describes a star schema?", ["A separate fact table for every dimension attribute", "One dimension table containing all transactional measures", "Dimensions linked in a cyclic graph", "A central fact table joins directly to dimension tables"], 3, "The fact table stores measures and dimension keys. Direct joins to descriptive dimensions form the star."]
+    {
+      "slug": "focus-student-code",
+      "page": 9,
+      "level": "basic",
+      "kind": "concept",
+      "question": "A student ID is written as digits. What type of attribute is it?",
+      "textVi": "Mã sinh viên chỉ gồm chữ số. Nếu mã chỉ dùng để phân biệt sinh viên thì thuộc kiểu dữ liệu nào?",
+      "choices": [
+        "Ordinal",
+        "Ratio",
+        "Nominal",
+        "Interval"
+      ],
+      "answer": 2,
+      "explanation": "The digits are labels. Their order and differences have no quantitative meaning.",
+      "explanationVi": "Mã 102 không thể hiện sinh viên “nhiều hơn” mã 101 một đơn vị. Ta chỉ cần biết hai mã có trùng nhau không. Đây là thuộc tính định danh."
+    },
+    {
+      "slug": "focus-robust-price",
+      "page": 15,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "One luxury home raises the average price sharply. Which statistic describes the middle home by price?",
+      "textVi": "Có một căn nhà rất đắt làm giá trung bình tăng mạnh. Muốn biết giá của căn nằm giữa danh sách đã sắp theo giá thì dùng đại lượng nào?",
+      "choices": [
+        "Median",
+        "Mean",
+        "Range",
+        "Maximum"
+      ],
+      "answer": 0,
+      "explanation": "The median depends on rank, so an extreme price at the top has little effect.",
+      "explanationVi": "Với các mức giá 2, 3, 4, 5, 100 thì số ở giữa là 4. Dù giá cao nhất tăng lên 200, trung vị vẫn bằng 4, còn trung bình sẽ tăng."
+    },
+    {
+      "slug": "focus-bin-choice",
+      "page": 77,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A teacher wants each score group to have about the same number of students. Which method fits?",
+      "textVi": "Thầy muốn chia điểm thành các khoảng sao cho mỗi khoảng có số sinh viên gần bằng nhau. Nên chọn cách nào?",
+      "choices": [
+        "Min–max scaling",
+        "Equal width",
+        "PCA",
+        "Equal frequency"
+      ],
+      "answer": 3,
+      "explanation": "Equal-frequency bins aim for similar counts.",
+      "explanationVi": "Hãy xếp điểm từ thấp đến cao. Chẳng hạn với 30 điểm khác nhau và 3 khoảng, ta lấy 10 điểm mỗi khoảng. Chia đều độ rộng có thể dồn nhiều sinh viên vào một khoảng."
+    },
+    {
+      "slug": "focus-scale-price",
+      "page": 74,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Map 50 from [20, 100] to [0, 1] using min–max scaling.",
+      "textVi": "Giá thấp nhất là 20, cao nhất là 100. Chuẩn hóa giá 50 về đoạn [0, 1] bằng min–max thì được bao nhiêu?",
+      "choices": [
+        "0.30",
+        "0.375",
+        "0.50",
+        "0.625"
+      ],
+      "answer": 1,
+      "explanation": "Subtract the minimum, then divide by the original range.",
+      "explanationVi": "Giá 50 cách mức thấp nhất 50 − 20 = 30. Cả khoảng rộng 100 − 20 = 80. Vị trí tương đối của 50 là 30 ÷ 80 = 0,375. Chia trực tiếp cho 100 sẽ bỏ qua mốc đầu là 20."
+    },
+    {
+      "slug": "focus-below-mean",
+      "page": 74,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A score is 62. The mean is 70 and the standard deviation is 4. Find its z-score.",
+      "textVi": "Một bạn được 62 điểm. Cả lớp có điểm trung bình 70 và độ lệch chuẩn 4. Điểm chuẩn hóa z của bạn ấy bằng bao nhiêu?",
+      "choices": [
+        "2",
+        "−8",
+        "−2",
+        "0.5"
+      ],
+      "answer": 2,
+      "explanation": "The score is two standard deviations below the mean.",
+      "explanationVi": "Điểm của bạn thấp hơn trung bình 8 điểm nên z mang dấu âm. Mỗi độ lệch chuẩn ứng với 4 điểm. Ta có z = (62 − 70) ÷ 4 = −2."
+    },
+    {
+      "slug": "focus-binary-sets",
+      "page": 49,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Two people liked {A, B, C} and {B, C, D}. What is their Jaccard similarity?",
+      "textVi": "An thích các phim {A, B, C}, Bình thích {B, C, D}. Độ tương đồng Jaccard giữa hai danh sách là bao nhiêu?",
+      "choices": [
+        "0.50",
+        "0.33",
+        "0.67",
+        "0.75"
+      ],
+      "answer": 0,
+      "explanation": "Divide the intersection size by the union size.",
+      "explanationVi": "Cả hai cùng thích 2 phim B và C. Gộp hai danh sách và bỏ trùng được 4 phim A, B, C, D. Jaccard = 2/4 = 0,5. Mỗi phim chỉ được tính một lần trong mẫu số."
+    },
+    {
+      "slug": "focus-two-distances",
+      "page": 47,
+      "level": "application",
+      "kind": "calculation",
+      "question": "For (2, 1) and (5, 5), find the Manhattan and Euclidean distances, in that order.",
+      "textVi": "Hai điểm là (2, 1) và (5, 5). Khoảng cách Manhattan và Euclid lần lượt bằng bao nhiêu?",
+      "choices": [
+        "(5, 7)",
+        "(7, 25)",
+        "(4, 5)",
+        "(7, 5)"
+      ],
+      "answer": 3,
+      "explanation": "Sum absolute differences for Manhattan and take the square root of the sum of squares for Euclidean.",
+      "explanationVi": "Hai tọa độ chênh nhau 3 và 4. Manhattan cộng độ chênh theo từng trục nên bằng 3 + 4 = 7. Euclid đo đường thẳng nên bằng √(3² + 4²) = √25 = 5."
+    },
+    {
+      "slug": "focus-table-cell",
+      "page": 21,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "In a table of 200 people, 80 like tea and 50 like coffee. How many would like both under independence?",
+      "textVi": "Có 200 người, trong đó 80 người thích trà và 50 người thích cà phê. Nếu hai sở thích độc lập, dự kiến có bao nhiêu người thích cả hai?",
+      "choices": [
+        "40",
+        "20",
+        "50",
+        "130"
+      ],
+      "answer": 1,
+      "explanation": "Under independence, the overall coffee rate also applies to tea drinkers.",
+      "explanationVi": "Tỉ lệ thích cà phê là 50/200 = 25%. Nếu hai sở thích độc lập, nhóm thích trà cũng có tỉ lệ thích cà phê là 25%. Vậy số kỳ vọng là 80 × 25% = 20 người."
+    }
   ],
   "4": [
-    ["rule", "calculation", "Out of 200 baskets, 80 contain A, 50 contain B, and 30 contain both. What are support, confidence, and lift for A → B?", ["15%, 60%, 2.40", "40%, 37.5%, 0.67", "15%, 37.5%, 1.50", "25%, 60%, 1.50"], 2, "Support = 30/200 = 0.15. Confidence = 30/80 = 0.375. Lift = 0.375/(50/200) = 1.5."],
-    ["prune", "concept", "Apriori finds that {A, C} is infrequent. What does this imply about candidate {A, B, C}?", ["Its support must equal support({A, C})", "It is frequent if {A, B} and {B, C} are frequent", "Its confidence must be zero", "It can be pruned before counting"], 3, "Every transaction containing the triple also contains {A, C}. The triple cannot exceed the support of that infrequent subset."],
-    ["eclat", "calculation", "ECLAT stores T(A) = {1, 2, 4, 7} and T(B) = {2, 3, 4, 6}. What is the support count of {A, B}?", ["2", "4", "6", "8"], 0, "Intersect the two TID sets. T(A) ∩ T(B) = {2, 4}, giving count 2."],
-    ["fp-tree", "concept", "Why does FP-growth order the frequent items consistently before inserting each transaction into the FP-tree?", ["To increase item support", "To share common prefixes and store their counts together", "To prevent all singletons from becoming frequent", "To make every branch have the same length"], 1, "A common ordering enables transactions with the same prefix to reuse tree nodes, compressing the database."],
-    ["closed-max", "concept", "With minimum support count 3, {A, B} has support 5 and {A, B, C} has support 3. These are the only frequent supersets including {A, B}. What is {A, B}?", ["Maximal but not closed", "Neither closed nor maximal", "Both closed and maximal", "Closed but not maximal"], 3, "Its only proper frequent superset has lower support, so {A, B} is closed. The existence of that superset means it is not maximal."],
-    ["lift-baseline", "calculation", "P(B|A) = 0.72 and P(B) = 0.90. What is the lift of A → B, and what does it indicate?", ["0.80, negative association", "1.25, positive association", "0.72, independence", "0.18, negative association"], 0, "Lift = 0.72/0.90 = 0.8. Values below 1 mean B is less frequent when A is present."],
-    ["conditional-base", "calculation", "The conditional pattern base for X has prefix path {A, B} with count 2 and prefix path {A} with count 3. What are the supports of {A, X} and {B, X}?", ["2 and 3", "3 and 2", "5 and 2", "5 and 5"], 2, "Sum the path weights for each item. A appears in both paths for 2 + 3 = 5, while B appears only in the path counted twice."],
-    ["apriori-trace", "calculation", "T1 = {A,B,C}, T2 = {A,B}, T3 = {A,C}, T4 = {B,C}. With minimum support count 2, how many nonempty frequent itemsets are there?", ["3", "6", "7", "4"], 1, "Each singleton occurs three times and each pair occurs twice. The triple occurs once, giving 3 + 3 = 6 frequent itemsets."],
-    ["partition", "concept", "Why must a globally frequent itemset meet the same relative support threshold in at least one partition?", ["Partitions with the same size necessarily have the same counts", "An itemset appears in at most one partition", "Global support is a size-weighted average of partition supports", "The global support threshold is always zero"], 2, "If every partition support were below the threshold, their weighted average would also be below it."],
-    ["null", "concept", "Which measure stays unchanged when transactions containing neither A nor B are added?", ["Confidence of A → B", "Support of {A, B}", "Lift of A → B", "P(B)"], 0, "Confidence is count(A ∩ B)/count(A). Transactions containing neither item change neither count."],
-    ["chi", "calculation", "For A and B, all four expected cell counts are 25. The observed counts are 30, 20, 20, 30. What is Pearson's chi-square statistic?", ["0", "1", "2", "4"], 3, "Each cell contributes (±5)²/25 = 1. Sum the four contributions to get 4."],
-    ["kulc", "calculation", "If P(A|B) = 0.2 and P(B|A) = 0.8, what is the Kulczynski measure of A and B?", ["0.16", "0.50", "0.60", "1.00"], 1, "The measure averages the two directional confidences, (0.2 + 0.8)/2 = 0.5."]
-  ],
-  "5": [
-    ["sequential-support", "calculation", "A→B appears twice in customer sequence S1, once in S2, and never in S3. What is its support as a fraction of customer sequences?", ["1/3", "2/3", "1", "3/2"], 1, "Count sequences with at least one occurrence. Two of the three customers support the pattern."],
-    ["constraint", "concept", "All item prices are nonnegative. Which constraint is anti-monotone under adding items to an itemset?", ["Total price ≥ $50", "Cardinality ≥ 3", "Total price ≤ $50", "The itemset contains coffee"], 2, "Once an itemset exceeds $50, adding nonnegative prices cannot make it satisfy the upper bound."],
-    ["prefixspan", "concept", "What is the purpose of prefix projection in PrefixSpan?", ["Replace order with frequencies", "Keep only database sequences without the prefix", "Enumerate every possible full candidate sequence first", "Mine feasible extensions in suffixes following occurrences of the prefix"], 3, "The projected database preserves the possible continuations after the prefix so the algorithm can grow it locally."],
-    ["sequence-match", "concept", "Which sequence supports ⟨{a,b}, {c}⟩ under standard subsequence semantics?", ["⟨{a}, {b}, {c}⟩", "⟨{c}, {a,b}⟩", "⟨{a,b,d}, {x}, {c}⟩", "⟨{a,b,c}⟩"], 2, "a and b must appear in one element, and c must appear in a later element. Gaps between elements are allowed."]
+    {
+      "slug": "focus-count-base",
+      "page": 9,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which baskets form the denominator of confidence for tea → milk?",
+      "textVi": "Khi tính độ tin cậy (confidence) của luật trà → sữa, ta chia số giỏ có cả hai món cho số giỏ nào?",
+      "choices": [
+        "All baskets",
+        "Baskets with milk",
+        "Baskets with tea",
+        "Baskets with neither"
+      ],
+      "answer": 2,
+      "explanation": "Confidence asks how often milk appears among baskets with tea.",
+      "explanationVi": "Hãy đọc luật thành “Trong các giỏ có trà, bao nhiêu phần trăm có thêm sữa?”. Vì ta đã biết giỏ có trà, mẫu số là số giỏ có trà. Chia cho tổng số giỏ sẽ cho support."
+    },
+    {
+      "slug": "focus-missing-pair",
+      "page": 16,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "AB and AC are frequent, but BC is not. What should Apriori do with ABC?",
+      "textVi": "Hai cặp AB và AC đủ số lần xuất hiện, còn BC thì không. Apriori xử lý bộ ba ABC thế nào?",
+      "choices": [
+        "Prune it",
+        "Keep it as frequent",
+        "Remove A",
+        "Lower the threshold"
+      ],
+      "answer": 0,
+      "explanation": "Every basket with ABC must contain BC.",
+      "explanationVi": "Muốn có đủ A, B, C thì giỏ phải có B và C. Vì vậy số giỏ có ABC không thể nhiều hơn số giỏ có BC. BC đã dưới ngưỡng nên có thể loại ABC ngay."
+    },
+    {
+      "slug": "focus-shared-prefix",
+      "page": 28,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "An FP-tree already contains A → B → C. Insert A → B → D in this order. Which new node is needed?",
+      "textVi": "Cây FP chỉ có nhánh A → B → C. Khi thêm giao dịch đã sắp A → B → D, cần tạo nút mới ở đâu?",
+      "choices": [
+        "D under C",
+        "A under root",
+        "B under A",
+        "D under B"
+      ],
+      "answer": 3,
+      "explanation": "The paths share A and B and then branch.",
+      "explanationVi": "Hai giao dịch cùng bắt đầu bằng A rồi B nên dùng chung hai nút đó và tăng mỗi bộ đếm lên 1. Sau B, giao dịch mới đi tới D nên tạo D cạnh nút C, cùng có cha là B."
+    },
+    {
+      "slug": "focus-read-baskets",
+      "page": 9,
+      "level": "application",
+      "kind": "calculation",
+      "question": "The four baskets are AB, AC, ABC and B. Find the support of A → B.",
+      "textVi": "Có 4 giỏ là {A,B}, {A,C}, {A,B,C} và {B}. Độ hỗ trợ của luật A → B là bao nhiêu?",
+      "choices": [
+        "25%",
+        "50%",
+        "66.7%",
+        "75%"
+      ],
+      "answer": 1,
+      "explanation": "Two of the four baskets contain both A and B.",
+      "explanationVi": "Giỏ thứ nhất và thứ ba có đủ A và B. Giỏ thứ ba có thêm C vẫn được tính. Support dùng cả 4 giỏ làm mẫu số nên bằng 2/4 = 50%."
+    },
+    {
+      "slug": "focus-reverse",
+      "page": 9,
+      "level": "application",
+      "kind": "calculation",
+      "question": "30 baskets contain A, 20 contain B and 12 contain both. Find confidence for B → A.",
+      "textVi": "Có 30 giỏ chứa A, 20 giỏ chứa B và 12 giỏ chứa cả hai. Độ tin cậy của luật B → A bằng bao nhiêu?",
+      "choices": [
+        "40%",
+        "24%",
+        "60%",
+        "80%"
+      ],
+      "answer": 2,
+      "explanation": "Of the 20 baskets containing B, 12 also contain A.",
+      "explanationVi": "Luật bắt đầu bằng B nên chỉ xét 20 giỏ chứa B. Có 12 giỏ trong số đó chứa thêm A. Confidence = 12/20 = 60%. Kết quả 12/30 = 40% là của luật ngược lại."
+    },
+    {
+      "slug": "focus-min-count",
+      "page": 10,
+      "level": "application",
+      "kind": "calculation",
+      "question": "There are 23 transactions. What is the smallest support count that meets a 20% threshold?",
+      "textVi": "Có 23 giao dịch và ngưỡng hỗ trợ tối thiểu là 20%. Một tập mục phải xuất hiện trong ít nhất bao nhiêu giao dịch?",
+      "choices": [
+        "5",
+        "4",
+        "6",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "The count must be at least 4.6, so the smallest integer is 5.",
+      "explanationVi": "Ngưỡng tương ứng 23 × 0,20 = 4,6 giao dịch. Số giao dịch phải là số nguyên và không được thấp hơn ngưỡng. Lấy 5 vì 4/23 chỉ khoảng 17,4%."
+    },
+    {
+      "slug": "focus-id-overlap",
+      "page": 26,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A occurs in transactions 1, 3, 4, 6 and B in 2, 3, 4, 6, 7. Find the support count of AB.",
+      "textVi": "A xuất hiện trong các giao dịch 1, 3, 4, 6. B xuất hiện trong 2, 3, 4, 6, 7. Theo ECLAT, có bao nhiêu giao dịch chứa cả hai?",
+      "choices": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Intersect the transaction ID lists to get {3, 4, 6}.",
+      "explanationVi": "Tìm những mã giao dịch có mặt trong cả hai danh sách. Ta giữ lại 3, 4 và 6. Có 3 mã chung, nên số lần xuất hiện của {A,B} là 3."
+    },
+    {
+      "slug": "focus-lift-meaning",
+      "page": 39,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "60% of all baskets contain milk. Among tea baskets, 45% contain milk. Find lift for tea → milk.",
+      "textVi": "Có 60% tổng số giỏ chứa sữa. Trong nhóm giỏ có trà, chỉ 45% có sữa. Lift của luật trà → sữa là bao nhiêu?",
+      "choices": [
+        "1.33",
+        "0.75",
+        "0.15",
+        "0.27"
+      ],
+      "answer": 1,
+      "explanation": "Lift compares the conditional milk rate with its overall rate.",
+      "explanationVi": "Lấy tỉ lệ mua sữa khi có trà chia cho tỉ lệ mua sữa chung. Lift = 0,45/0,60 = 0,75.\nVì 0,75 nhỏ hơn 1, sữa xuất hiện ít hơn trong nhóm giỏ có trà so với mức chung."
+    }
   ],
   "6": [
-    ["entropy", "calculation", "A decision-tree node has six positive and two negative samples. What is its base-2 entropy, rounded to three decimal places?", ["0.250", "0.500", "1.000", "0.811"], 3, "Compute −0.75 log₂(0.75) − 0.25 log₂(0.25) ≈ 0.811 bits."],
-    ["gain", "calculation", "A balanced node with 10 samples splits into a pure child of 2 positives and a child with 3 positives and 5 negatives. The second child has entropy 0.9544 bits. What is the information gain, rounded to three decimals?", ["0.236", "0.046", "0.764", "0.523"], 0, "Parent entropy is 1 bit. Weighted child entropy is (2/10) × 0 + (8/10) × 0.9544 ≈ 0.764. The difference is 0.236."],
-    ["bayes", "calculation", "P(C₁)=0.4, P(C₂)=0.6. Likelihoods for observed x and y are 0.5 and 0.6 under C₁, and 0.2 and 0.5 under C₂. Under Naive Bayes, what is P(C₁|x,y)?", ["0.12", "1/3", "2/3", "0.60"], 2, "The unnormalized scores are 0.4 × 0.5 × 0.6 = 0.12 and 0.6 × 0.2 × 0.5 = 0.06. Normalize to get 0.12/0.18 = 2/3."],
-    ["knn", "calculation", "For 3-NN with Euclidean distance and unweighted voting, classify query (0,0) given A at (1,0) and (0,2), and B at (0,1) and (3,0).", ["B", "A", "Tie", "Cannot decide without retraining"], 1, "Distances are 1 (A), 2 (A), 1 (B), and 3 (B). The closest three vote A, B, A."],
-    ["metrics", "calculation", "A binary classifier has TP = 30, FP = 10, FN = 20, TN = 140. What are precision, recall, and F1, in that order?", ["0.60, 0.75, 0.85", "0.85, 0.60, 0.75", "0.75, 0.94, 0.83", "0.75, 0.60, 0.667"], 3, "Precision = 30/40 = 0.75. Recall = 30/50 = 0.60. F1 = 2TP/(2TP + FP + FN) = 60/90 ≈ 0.667."],
-    ["logistic", "calculation", "A logistic model uses logit z = −2 + 0.5x. For x = 4, what is the predicted probability of class 1?", ["0.500", "0.000", "0.250", "0.881"], 0, "The logit is −2 + 0.5 × 4 = 0. The sigmoid at zero is 1/(1 + 1) = 0.5."],
-    ["ensemble", "concept", "How does a typical random forest increase diversity beyond bootstrapping training rows?", ["It uses the same randomly chosen feature at every node in every tree", "It reweights misclassified examples after each tree", "It considers a random subset of features at each split", "It chooses the deepest tree as its only predictor"], 2, "Random feature subsets at splits reduce correlation among trees, which helps averaging reduce variance."],
-    ["validation", "concept", "Which workflow gives a final estimate after using cross-validation to select hyperparameters?", ["Tune on the held-out test set and report its best score", "Tune with cross-validation on training data, refit on training data, and evaluate once on an untouched test set", "Train only on the test set and report its accuracy", "Pick a hyperparameter using whichever fold scored highest and report that fold"], 1, "Keeping the test set outside selection avoids optimistic estimates caused by tuning on test results."],
-    ["laplace", "calculation", "For class C there are 8 training records and a categorical feature has 4 possible values. A value never occurs in class C. With add-one smoothing, what is its estimated conditional probability?", ["1/12", "0", "1/8", "1/4"], 0, "Add one to each of the four value counts, giving (0 + 1)/(8 + 4) = 1/12."],
-    ["threshold", "concept", "For a fixed set of scores, what can happen when the positive classification threshold is lowered?", ["Recall must decrease", "False-positive rate must decrease", "All scores must change", "Both true-positive and false-positive rates can increase"], 3, "The predicted-positive set grows or stays the same. The newly included records can contain both true positives and false positives."],
-    ["imbalance", "calculation", "A dataset has 990 negatives and 10 positives. A model always predicts negative. What are accuracy and positive-class recall?", ["1%, 0%", "99%, 100%", "99%, 0%", "100%, 99%"], 2, "It correctly labels 990/1000 records, but TP = 0 and recall is 0/10."],
-    ["boosting", "concept", "In AdaBoost, which samples receive increased relative emphasis after a useful weak classifier makes predictions?", ["Misclassified samples", "Only correctly classified samples", "Only samples from the majority class", "Only test samples"], 0, "AdaBoost increases the relative weights of misclassified training examples so the next learner focuses on them."]
-  ],
-  "7": [
-    ["svm-margin", "calculation", "An SVM uses canonical margin boundaries w·x + b = ±1 and ‖w‖₂ = 4. What is the distance between the two margin boundaries?", ["1/4", "1/2", "2", "4"], 1, "Each boundary is 1/‖w‖ from the separator. The full margin width is 2/4 = 1/2."],
-    ["kernel", "concept", "What does the kernel trick let an SVM compute?", ["Exact validation performance without validation data", "Class posteriors from distance alone", "Feature-space inner products without explicitly constructing transformed vectors", "A universal set of support vectors independent of the data"], 2, "A valid kernel evaluates ⟨φ(x), φ(y)⟩ directly, allowing nonlinear decision boundaries in input space."],
-    ["rule-quality", "calculation", "A class rule covers 20 of 100 records, with 16 covered records in its predicted class. What are coverage and rule accuracy?", ["20% and 80%", "16% and 20%", "80% and 16%", "20% and 16%"], 0, "Coverage uses all records as denominator, 20/100. Rule accuracy uses covered records, 16/20."],
-    ["soft-margin", "concept", "In the objective ½‖w‖² + CΣξᵢ, what is the direct effect of increasing C?", ["It reduces the cost of each margin violation", "It requires the model to remove all support vectors", "It changes a linear kernel into an RBF kernel", "It increases the penalty for margin violations"], 3, "C multiplies the slack penalty. Larger C places more weight on satisfying training margin constraints."]
+    {
+      "slug": "focus-labelled",
+      "page": 2,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Past emails are marked spam or normal. What task predicts the label of a new email?",
+      "textVi": "Các thư cũ đã được đánh dấu “rác” hoặc “bình thường”. Dùng chúng để dự đoán nhãn cho thư mới là bài toán gì?",
+      "choices": [
+        "Clustering",
+        "Regression",
+        "Association",
+        "Classification"
+      ],
+      "answer": 3,
+      "explanation": "Training labels are known and the output is a category.",
+      "explanationVi": "Mỗi thư cũ đã có đáp án để mô hình học. Thư mới cần được xếp vào một trong hai loại đã biết. Đó là phân lớp có giám sát."
+    },
+    {
+      "slug": "focus-missed-spam",
+      "page": 53,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Spam is the positive class. A spam email reaches the inbox as normal. What is this error?",
+      "textVi": "Quy ước thư rác là lớp dương. Một thư rác bị hệ thống xếp thành thư bình thường. Đây là trường hợp nào?",
+      "choices": [
+        "FP",
+        "FN",
+        "TP",
+        "TN"
+      ],
+      "answer": 1,
+      "explanation": "A real positive was predicted negative, so this is a false negative.",
+      "explanationVi": "Thư thật sự là rác nên nhãn đúng là dương. Hệ thống lại đoán âm. Dự đoán âm bị sai gọi là âm giả (FN), cũng chính là một ca bị bỏ sót."
+    },
+    {
+      "slug": "focus-clean-split",
+      "page": 15,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which split gives the highest information gain for the same parent node?",
+      "textVi": "Cùng một nút cha của cây quyết định, phép chia nào cho độ lợi thông tin (information gain) lớn nhất?",
+      "choices": [
+        "Lowest weighted child entropy",
+        "Most records",
+        "Highest child entropy",
+        "Fewest attributes"
+      ],
+      "answer": 0,
+      "explanation": "The parent entropy is fixed. Subtract the weighted child entropy.",
+      "explanationVi": "Độ lợi cho biết sau khi chia ta bớt phân vân về nhãn bao nhiêu. Entropy ban đầu cố định, nên entropy còn lại càng thấp thì độ lợi càng lớn. Nhánh có nhiều mẫu phải được tính với trọng số lớn hơn."
+    },
+    {
+      "slug": "focus-flagged",
+      "page": 55,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A filter flags 50 emails as spam. Of these, 40 are spam. Another 20 spam emails are missed. Find precision.",
+      "textVi": "Hệ thống đánh dấu 50 thư là rác, trong đó có 40 thư rác thật. Hệ thống còn bỏ sót 20 thư rác. Precision bằng bao nhiêu?",
+      "choices": [
+        "66.7%",
+        "50%",
+        "80%",
+        "40%"
+      ],
+      "answer": 2,
+      "explanation": "Precision is the fraction of correct flags among all flags.",
+      "explanationVi": "Precision hỏi “Trong số thư bị đánh dấu, bao nhiêu thư là rác thật?”. Có 40 thư đúng trong 50 thư bị đánh dấu nên precision = 40/50 = 80%. Số thư bị bỏ sót dùng khi tính recall."
+    },
+    {
+      "slug": "focus-found",
+      "page": 55,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Of 60 actual spam messages, 45 are caught. The filter also flags 5 normal messages. Find recall.",
+      "textVi": "Trong 60 thư rác thật, bộ lọc phát hiện 45 thư. Nó cũng báo nhầm 5 thư bình thường. Recall bằng bao nhiêu?",
+      "choices": [
+        "90%",
+        "75%",
+        "25%",
+        "80%"
+      ],
+      "answer": 1,
+      "explanation": "Recall measures how many actual positives were caught.",
+      "explanationVi": "Recall hỏi “Trong tất cả thư rác thật, tìm được bao nhiêu?”. Ta tìm được 45 trong 60 thư nên recall = 45/60 = 75%. Năm thư báo nhầm không thuộc nhóm 60 thư rác thật."
+    },
+    {
+      "slug": "focus-vote",
+      "page": 35,
+      "level": "application",
+      "kind": "calculation",
+      "question": "The five nearest labels, from nearest to farthest, are A, B, B, A, A. How many votes does B get with unweighted 3-NN?",
+      "textVi": "Nhãn của 5 điểm từ gần đến xa là A, B, B, A, A. Với k-NN, k = 3 và mỗi điểm một phiếu, lớp B nhận mấy phiếu?",
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Only A, B, B take part in the vote.",
+      "explanationVi": "Vì k = 3, chỉ lấy ba điểm đầu là A, B, B. Lớp B nhận 2 phiếu và thắng lớp A có 1 phiếu. Hai điểm cuối không tham gia bỏ phiếu."
+    },
+    {
+      "slug": "focus-weighted-gain",
+      "page": 15,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "Parent entropy is 1 bit. A split gives 6 records with entropy 0 and 4 with entropy 1. Find the gain in bits.",
+      "textVi": "Nút cha có entropy 1 bit. Sau khi chia, nhánh 6 mẫu có entropy 0, nhánh 4 mẫu có entropy 1 bit. Độ lợi thông tin bằng bao nhiêu bit?",
+      "choices": [
+        "0.6",
+        "0.4",
+        "0.5",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The weighted entropy is 0.4 bit, so the reduction is 0.6 bit.",
+      "explanationVi": "Có 10 mẫu nên hai nhánh có trọng số 6/10 và 4/10. Entropy còn lại = (6/10) × 0 + (4/10) × 1 = 0,4 bit.\nLấy entropy ban đầu trừ phần còn lại, ta được 1 − 0,4 = 0,6 bit."
+    },
+    {
+      "slug": "focus-posterior",
+      "page": 21,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "20% of emails are spam. A keyword appears in 40% of spam and 10% of normal emails. Given the keyword, what is the probability of spam?",
+      "textVi": "Có 20% thư là rác. Từ “quà” xuất hiện trong 40% thư rác và 10% thư thường. Một thư có từ “quà” thì xác suất là thư rác bằng bao nhiêu?",
+      "choices": [
+        "40%",
+        "20%",
+        "50%",
+        "80%"
+      ],
+      "answer": 2,
+      "explanation": "Among 100 emails, expect 8 spam and 8 normal messages with the keyword.",
+      "explanationVi": "Hình dung 100 thư gồm 20 thư rác và 80 thư thường. Số thư có từ “quà” ở hai nhóm lần lượt là 20 × 40% = 8 và 80 × 10% = 8.\nTrong 8 + 8 = 16 thư có từ này, có 8 thư rác. Xác suất cần tìm là 8/16 = 50%."
+    }
   ],
   "8": [
-    ["kmeans", "calculation", "Run one K-means assignment and update on {0, 2, 8, 10, 14}, starting with centroids 0 and 10. Use Euclidean distance. What are the updated centroids?", ["0 and 10", "2 and 12", "1 and 32/3", "1 and 10"], 2, "The assignments are {0,2} and {8,10,14}. The new means are 1 and (8 + 10 + 14)/3 = 32/3."],
-    ["sse", "calculation", "For clusters {0, 2} and {6, 10}, what is the total within-cluster sum of squared distances to their respective centroids?", ["6", "10", "20", "30"], 1, "Centroids are 1 and 8. Their SSE contributions are 1² + 1² = 2 and 2² + 2² = 8. Total SSE is 10."],
-    ["linkage", "calculation", "For clusters A = {0, 4} and B = {7, 11} on the real line, what are their single-link and complete-link distances?", ["7 and 11", "3 and 7", "7 and 7", "3 and 11"], 3, "Cross-cluster distances are 7, 11, 3 and 7. Single link takes the minimum and complete link takes the maximum."],
-    ["dbscan", "calculation", "DBSCAN on {0, 1, 2, 5} uses ε = 1.1 and MinPts = 3, counting each point in its own neighborhood. Which roles are correct?", ["Core: 1. Border: 0, 2. Noise: 5.", "Core: 0, 1, 2. Noise: 5.", "Core: 1. Noise: 0, 2, 5.", "Border: 0, 1, 2, 5. No core."], 0, "Only point 1 has three neighbors including itself. Points 0 and 2 lie within ε of that core, and 5 is outside every core neighborhood."],
-    ["medoid", "calculation", "Which point is the medoid of {0, 1, 4, 10} under absolute distance, among the options that show all minimizing points?", ["1 only", "4 only", "1 and 4", "3.75 only"], 2, "Total absolute costs at 0, 1, 4 and 10 are 15, 13, 13, and 25. Both 1 and 4 minimize the cost among observed points."],
-    ["silhouette", "calculation", "A point has mean distance a = 2 to its own cluster and mean distance b = 5 to its nearest other cluster. What is its silhouette coefficient?", ["1.5", "0.6", "0.4", "−0.6"], 1, "s = (b − a)/max(a,b) = (5 − 2)/5 = 0.6."],
-    ["optics", "concept", "What does OPTICS produce to expose density-based clustering structure across neighborhood scales?", ["A tree of centroid locations from K-means", "A list of samples sorted by class label", "A single fixed partition for its maximum ε", "An ordering of points with reachability information"], 3, "Reachability values along the OPTICS ordering reveal valleys associated with clusters at different density levels."],
-    ["shape", "concept", "Two crescent-shaped groups are separated by a gap and have roughly similar within-group density. Which method can follow the shapes using a suitable neighborhood radius?", ["DBSCAN", "K-means with ordinary Euclidean centroids", "A one-level split at the global mean", "Regression"], 0, "DBSCAN links density-connected core neighborhoods, allowing nonconvex shapes and labeling sparse points as noise."],
-    ["ward", "calculation", "Two clusters have sizes 2 and 6 and their centroids are Euclidean distance 4 apart. By how much does Ward's merge increase SSE?", ["8", "16", "24", "48"], 2, "The increase is n₁n₂/(n₁ + n₂) times the squared centroid distance, 12/8 × 16 = 24."],
-    ["birch", "calculation", "For one-dimensional points {2, 4, 6}, what is the BIRCH clustering feature (N, LS, SS)?", ["(3, 12, 144)", "(3, 12, 56)", "(3, 4, 8)", "(3, 12, 8)"], 1, "N = 3, LS = 2 + 4 + 6 = 12, and SS = 2² + 4² + 6² = 56."],
-    ["clique", "concept", "Which technique looks for dense grid units in feature subspaces and uses an Apriori-style pruning principle?", ["PAM", "Ward linkage", "K-means++", "CLIQUE"], 3, "CLIQUE discretizes dimensions into grids and uses density in lower-dimensional projections to prune candidate subspaces."],
-    ["elbow", "concept", "Why is minimizing training SSE alone an inadequate way to choose the number of K-means clusters?", ["The best achievable SSE never increases as k grows and can reach zero with one cluster per point", "The best SSE always increases with k", "SSE requires class labels", "SSE cannot compare different partitions of the same points"], 0, "More clusters can preserve or improve the optimal fit. The elbow method looks for diminishing improvement as k increases."]
-  ],
-  "9": [
-    ["em", "concept", "What is computed in the E-step when fitting a Gaussian mixture by EM?", ["Soft membership probabilities under current parameters", "New means using known class labels", "A single hard assignment that cannot change", "A new number of components from silhouette scores"], 0, "The E-step estimates each component's posterior responsibility for each observation under current parameters."],
-    ["responsibility", "calculation", "At x, two mixture components have weighted densities π₁p₁(x) = 0.12 and π₂p₂(x) = 0.08. What is the first component's responsibility?", ["0.12", "0.40", "0.60", "1.50"], 2, "Normalize the weighted densities, 0.12/(0.12 + 0.08) = 0.60."],
-    ["spectral", "concept", "What does spectral clustering normally cluster after constructing a similarity graph?", ["The original row indices in order", "An embedding constructed from graph Laplacian eigenvectors", "The final classifier's predicted labels", "Only the shortest edges, without an embedding"], 1, "Laplacian eigenvectors encode graph connectivity in a lower-dimensional embedding, which can then be clustered."],
-    ["semi", "concept", "A constraint says two documents must be assigned to different clusters. What kind of constraint is it?", ["Must-link", "Balance", "Capacity", "Cannot-link"], 3, "A cannot-link constraint prohibits a pair from sharing a cluster."]
-  ],
-  "10": [
-    ["relu", "calculation", "For a unit with weights (2, −1), input (1, 3), and bias 0.5, what is its ReLU output?", ["−0.5", "0", "0.5", "1.5"], 1, "The affine input is 2 × 1 − 1 × 3 + 0.5 = −0.5. ReLU takes max(0, −0.5) = 0."],
-    ["shared", "concept", "Why can a convolutional layer detect a local feature in different regions of an image?", ["It stores a separate unrelated feature definition for every pixel", "It sorts input pixels by brightness", "It applies the same learned filter at different spatial locations", "It averages all input pixels before applying a filter"], 2, "Spatial weight sharing reuses one filter across locations, producing responses where its pattern is present."],
-    ["gradient", "calculation", "A neural network parameter is 2.0. Its loss gradient is 0.6 and the learning rate is 0.1. After one gradient descent step, what is it?", ["1.94", "2.06", "1.40", "2.60"], 0, "Subtract learning rate times gradient, 2.0 − 0.1 × 0.6 = 1.94."],
-    ["backprop", "concept", "Which mathematical principle enables backpropagation to compute gradients for early layers?", ["Bayes' rule", "Triangle inequality", "Apriori downward closure", "Chain rule"], 3, "Backpropagation composes local derivatives using the chain rule to propagate gradients through the network."]
+    {
+      "slug": "focus-first-action",
+      "page": 20,
+      "level": "basic",
+      "kind": "concept",
+      "question": "After choosing the initial centers, what does K-means do first?",
+      "textVi": "K-means đã chọn xong các tâm ban đầu. Bước tiếp theo là gì?",
+      "choices": [
+        "Assign each point to its nearest center",
+        "Merge centers",
+        "Discard distant points",
+        "Increase k"
+      ],
+      "answer": 0,
+      "explanation": "Assignments determine which points contribute to each new mean.",
+      "explanationVi": "Phải biết mỗi cụm gồm những điểm nào thì mới tính được trung bình của cụm. Vì vậy ta gán từng điểm cho tâm gần nhất trước, rồi mới cập nhật tâm."
+    },
+    {
+      "slug": "focus-real-center",
+      "page": 26,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A delivery hub must be one of the existing stores. Which method uses an actual object as each center?",
+      "textVi": "Một kho giao hàng phải đặt tại một trong các cửa hàng hiện có. Phương pháp nào chọn chính một điểm dữ liệu làm đại diện cụm?",
+      "choices": [
+        "K-means",
+        "K-medoids",
+        "DBSCAN",
+        "Single linkage"
+      ],
+      "answer": 1,
+      "explanation": "A medoid is a member of its cluster.",
+      "explanationVi": "Nếu hai cửa hàng ở vị trí 2 và 8 thì tâm trung bình là 5, nơi có thể không có cửa hàng. K-medoids chọn đại diện trong số các điểm có thật nên phù hợp với yêu cầu này."
+    },
+    {
+      "slug": "focus-border",
+      "page": 65,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A point has fewer than MinPts points in its neighborhood but lies within ε of a core point. What is it in DBSCAN?",
+      "textVi": "Trong DBSCAN, vùng bán kính ε quanh P có ít hơn MinPts điểm, kể cả P. P lại cách một điểm lõi không quá ε. P thuộc loại nào?",
+      "choices": [
+        "Core",
+        "Noise",
+        "Centroid",
+        "Border"
+      ],
+      "answer": 3,
+      "explanation": "It fails the core test but lies within reach of a core point.",
+      "explanationVi": "P không đủ láng giềng để tự làm điểm lõi. Tuy vậy, một điểm lõi ở gần vẫn kéo P vào cụm. Điểm như vậy nằm ở biên của cụm."
+    },
+    {
+      "slug": "focus-update-center",
+      "page": 20,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A cluster contains (1, 2), (3, 4) and (5, 9). What is its new K-means center?",
+      "textVi": "Một cụm có ba điểm (1, 2), (3, 4) và (5, 9). K-means cập nhật tâm cụm thành điểm nào?",
+      "choices": [
+        "(3, 4)",
+        "(9, 15)",
+        "(3, 5)",
+        "(5, 3)"
+      ],
+      "answer": 2,
+      "explanation": "Average each coordinate separately.",
+      "explanationVi": "Lấy trung bình từng tọa độ. Trục x cho (1 + 3 + 5)/3 = 3. Trục y cho (2 + 4 + 9)/3 = 5. Ghép theo thứ tự x, y được tâm (3, 5)."
+    },
+    {
+      "slug": "focus-closest-link",
+      "page": 42,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Clusters are {1, 4} and {8, 10} on a line. Find their single-link distance.",
+      "textVi": "Trên trục số có hai cụm {1, 4} và {8, 10}. Khoảng cách theo liên kết đơn (single linkage) là bao nhiêu?",
+      "choices": [
+        "4",
+        "6",
+        "7",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "Single linkage uses the closest pair across the two clusters.",
+      "explanationVi": "Chọn một điểm ở mỗi cụm. Bốn khoảng cách có thể là 8 − 1 = 7, 10 − 1 = 9, 8 − 4 = 4 và 10 − 4 = 6. Liên kết đơn lấy nhỏ nhất, tức 4."
+    },
+    {
+      "slug": "focus-farthest-link",
+      "page": 42,
+      "level": "application",
+      "kind": "calculation",
+      "question": "The distances between members of different clusters are 3, 8, 5 and 6. Find the complete-link distance.",
+      "textVi": "Có 4 cặp điểm mà mỗi cặp gồm một điểm từ mỗi cụm. Các khoảng cách là 3, 8, 5 và 6. Liên kết đầy đủ (complete linkage) cho kết quả nào?",
+      "choices": [
+        "3",
+        "5.5",
+        "6",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "Complete linkage takes the maximum cross-cluster distance.",
+      "explanationVi": "Liên kết đầy đủ dùng cặp xa nhất, nên lấy max(3, 8, 5, 6) = 8. Nếu lấy 3 là đang dùng liên kết đơn. Lấy 5,5 là đang dùng liên kết trung bình."
+    },
+    {
+      "slug": "focus-squared-error",
+      "page": 19,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A cluster contains 2, 5 and 8. Its center is 5. Find the sum of squared errors (SSE).",
+      "textVi": "Một cụm có các điểm 2, 5, 8 và tâm là 5. Tổng bình phương khoảng cách đến tâm (SSE) bằng bao nhiêu?",
+      "choices": [
+        "6",
+        "18",
+        "9",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Square each deviation before adding.",
+      "explanationVi": "Độ lệch so với tâm lần lượt là −3, 0 và 3. Bình phương từng độ lệch rồi cộng lại được (−3)² + 0² + 3² = 18. Nếu cộng trước thì hai độ lệch trái dấu sẽ triệt tiêu nhau."
+    },
+    {
+      "slug": "focus-count-cores",
+      "page": 64,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "On {0, 1, 2, 3, 8}, use DBSCAN with ε = 1 and MinPts = 3. Count the point itself. How many core points are there?",
+      "textVi": "Cho các điểm 0, 1, 2, 3, 8 trên một đường thẳng. DBSCAN dùng ε = 1 và MinPts = 3, tính cả chính điểm đang xét. Có mấy điểm lõi?",
+      "choices": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Only 1 and 2 have at least three points within distance one.",
+      "explanationVi": "Trong bán kính 1, điểm 1 có {0, 1, 2}, điểm 2 có {1, 2, 3}. Cả hai đủ 3 điểm.\nĐiểm 0 và 3 mỗi điểm chỉ đếm được 2, còn 8 chỉ đếm được chính nó. Vậy có 2 điểm lõi."
+    }
   ],
   "11": [
-    ["iqr", "calculation", "Q1 = 12 and Q3 = 20. Using the upper fence Q3 + 1.5 × IQR, what is the fence?", ["28", "30", "32", "38"], 2, "IQR = 20 − 12 = 8. The upper fence is 20 + 1.5 × 8 = 32."],
-    ["context", "concept", "A temperature of 30°C is common across a country's yearly records but unusual on a particular mountain in winter. What type of outlier is it relative to place and season?", ["Global", "Contextual", "Collective", "Noise by definition"], 1, "The temperature is atypical conditional on a location and season. Those attributes define the context."],
-    ["distance-score", "calculation", "A point's distances to its four nearest distinct neighbors are 1, 3, 3 and 8. What is its 3-distance?", ["3", "1", "8", "7/3"], 0, "The 3-distance is the distance to the third closest other point. The sorted list gives 3, even when distances are tied."],
-    ["lof", "calculation", "A point has local reachability density 2 and its neighbors have densities 4 and 6. What is its LOF?", ["0.4", "1.0", "2.0", "2.5"], 3, "LOF averages neighbor-to-point density ratios, ((4/2) + (6/2))/2 = 2.5. This point is locally sparser than its neighbors."],
-    ["reach", "calculation", "For LOF, d(p,o) = 2 and the k-distance of neighbor o is 5. What is reach-distₖ(p,o)?", ["2", "5", "7", "3"], 1, "Reachability distance takes max(k-distance(o), d(p,o)) = max(5, 2) = 5."],
-    ["residual", "calculation", "A reconstruction model maps x = (2, 5) to x̂ = (1, 3). What is its squared Euclidean reconstruction error?", ["3", "√5", "5", "9"], 2, "The residual is (1, 2). Squaring and summing gives 1² + 2² = 5."],
-    ["semi-supervised", "concept", "You have verified examples of normal behavior but few confirmed anomalies. Which approach suits this training setup?", ["Fit a normal-behavior model on verified normal data and score deviations", "Train a balanced binary classifier without obtaining any anomaly labels", "Label every unlabeled record normal and treat those labels as ground truth", "Use test anomaly labels to fit the detector first"], 0, "A one-class or semi-supervised setup can learn from available normal examples and flag instances that deviate."],
-    ["collective", "concept", "Each reading is plausible, but a run of 60 identical readings is highly abnormal for a sensor. What is the abnormal run?", ["A global point outlier", "A contextual point outlier", "A verified measurement error", "A collective outlier"], 3, "The sequence is abnormal as a group even though individual readings are ordinary."],
-    ["z", "calculation", "Under a rule that flags |z| > 3, data have mean 100 and standard deviation 5. Which value is flagged?", ["115", "84", "86", "110"], 1, "For 84, z = (84 − 100)/5 = −3.2. The other values have |z| ≤ 3, including 115 exactly at the boundary."],
-    ["local", "concept", "Why might LOF detect an anomaly that a single global distance cutoff misses?", ["It forces every point to have the same density", "It requires the anomaly's label", "It compares a point's local density with those of its neighbors", "It scores only the farthest point from the global mean"], 2, "Relative local density adapts to regions of different density and can flag a point that is sparse relative to its own neighborhood."],
-    ["lrd", "calculation", "A point has reachability distances 2, 3 and 4 to the points in its k-neighborhood. What is its local reachability density?", ["1/3", "1/9", "3", "9"], 0, "Local reachability density is the reciprocal of the mean reachability distance, 1/((2 + 3 + 4)/3) = 1/3."],
-    ["subspaces", "concept", "An anomaly is visible in two features but masked by many uninformative features. Which approach directly targets this problem?", ["Add all features with identical weight to a distance measure", "Fit the global mean and ignore all interactions", "Increase the number of redundant features", "Search for anomalies in informative feature subspaces"], 3, "Subspace detection can expose abnormal patterns that are diluted when distances combine many irrelevant dimensions."]
-  ],
-  "12": [
-    ["drift", "concept", "Over time, the relationship between customer features and renewal changes after a pricing policy change. What does this illustrate?", ["An unchanged conditional target distribution", "Concept drift", "A fixed data schema", "A deterministic train/test split"], 1, "Concept drift changes the relationship between predictors and the target, so a previously useful model can degrade."],
-    ["bias", "calculation", "For two groups with 100 actual positives each, a classifier correctly flags 80 in group X and 60 in group Y. What is the absolute true-positive-rate gap?", ["20 percentage points", "0 percentage points", "25 percentage points", "40 percentage points"], 0, "The true-positive rates are 0.80 and 0.60. Their absolute difference is 0.20, or 20 percentage points."],
-    ["temporal", "concept", "Which evaluation design best estimates performance for a model that predicts outcomes on future records?", ["Shuffle future outcomes into every training partition", "Fit and score on the last month only", "Shuffle all timestamps before constructing lags", "Train on earlier observations and test on later ones"], 3, "Forward validation respects the information available at prediction time and can reveal changes over time."],
-    ["distributed", "calculation", "Two disjoint transaction partitions contain 30 matches out of 100 and 20 matches out of 200 for the same itemset. What is the global support?", ["10.0%", "20.0%", "16.7%", "25.0%"], 2, "Sum match counts and transaction counts across partitions, giving (30 + 20)/(100 + 200) = 1/6 ≈ 16.7%."]
+    {
+      "slug": "focus-unusual-season",
+      "page": 12,
+      "level": "basic",
+      "kind": "concept",
+      "question": "A temperature is normal for summer but highly unusual in winter. Which type of outlier is it in winter?",
+      "textVi": "Nhiệt độ 32°C là bình thường vào mùa hè nhưng rất hiếm vào mùa đông ở cùng thành phố. Số đo 32°C vào mùa đông là ngoại lệ loại nào?",
+      "choices": [
+        "Global",
+        "Contextual",
+        "Collective",
+        "Measurement error"
+      ],
+      "answer": 1,
+      "explanation": "The observation becomes unusual when the season is taken into account.",
+      "explanationVi": "Mốc so sánh là các ngày mùa đông ở cùng thành phố. Nếu gộp cả năm, ta có thể gặp 32°C rất thường xuyên. Mùa chính là ngữ cảnh làm số đo trở nên bất thường."
+    },
+    {
+      "slug": "focus-sequence-alarm",
+      "page": 15,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "One login is routine. A hundred logins in one minute form an unusual sequence. What is unusual here?",
+      "textVi": "Từng lần đăng nhập đều hợp lệ, nhưng cả chuỗi 100 lần trong một phút lại rất lạ. Đây là dạng ngoại lệ nào?",
+      "choices": [
+        "Global",
+        "Missing data",
+        "Collective",
+        "Invalid format"
+      ],
+      "answer": 2,
+      "explanation": "The group is unusual even though each event looks normal alone.",
+      "explanationVi": "Nếu nhìn riêng một lần đăng nhập, ta không thấy vấn đề. Khi ghép các lần lại mới thấy chúng dồn dập bất thường. Vì cả nhóm tạo ra dấu hiệu, đây là ngoại lệ tập thể."
+    },
+    {
+      "slug": "focus-local-reading",
+      "page": 38,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A point has LOF close to 1. How does its density compare with its neighbors?",
+      "textVi": "Một điểm có hệ số ngoại lệ cục bộ LOF gần 1. Mật độ quanh điểm này thế nào so với mật độ của các điểm lân cận?",
+      "choices": [
+        "Similar",
+        "Much lower",
+        "Much higher",
+        "Always zero"
+      ],
+      "answer": 0,
+      "explanation": "LOF compares the mean neighbor density to the point’s own density.",
+      "explanationVi": "LOF là tỉ số giữa mật độ trung bình của các láng giềng và mật độ của điểm đang xét. Tỉ số gần 1 cho thấy hai mức gần nhau. Ta chưa có dấu hiệu rõ rằng điểm này nằm ở vùng thưa bất thường."
+    },
+    {
+      "slug": "focus-upper-fence",
+      "page": 25,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Q1 = 8 and Q3 = 16. What is the upper fence using the 1.5 × IQR rule?",
+      "textVi": "Tứ phân vị dưới Q₁ = 8 và tứ phân vị trên Q₃ = 16. Dùng quy tắc 1,5 × IQR thì ngưỡng trên bằng bao nhiêu?",
+      "choices": [
+        "20",
+        "24",
+        "12",
+        "28"
+      ],
+      "answer": 3,
+      "explanation": "The IQR is 8. Add 1.5 times this width to Q3.",
+      "explanationVi": "Độ rộng của nửa giữa dữ liệu là IQR = 16 − 8 = 8. Phần cộng thêm là 1,5 × 8 = 12. Ngưỡng trên bằng Q₃ + 12 = 28. Điểm đúng bằng 28 vẫn nằm trên biên."
+    },
+    {
+      "slug": "focus-hist-bin",
+      "page": 30,
+      "level": "application",
+      "kind": "calculation",
+      "question": "A histogram bin holds 4% of observations. Using 1 divided by relative frequency, what is its outlier score?",
+      "textVi": "Một khoảng trên biểu đồ tần suất chứa 4% số quan sát. Nếu điểm ngoại lệ bằng 1 chia cho tần suất tương đối, kết quả là bao nhiêu?",
+      "choices": [
+        "0.25",
+        "25",
+        "4",
+        "96"
+      ],
+      "answer": 1,
+      "explanation": "Convert 4% to 0.04 before taking the reciprocal.",
+      "explanationVi": "Cứ 100 quan sát có 4 quan sát rơi vào khoảng này, tức 4/100 = 0,04. Điểm ngoại lệ là 1/0,04 = 25. Khoảng càng hiếm thì điểm càng cao."
+    },
+    {
+      "slug": "focus-neighbor-tie",
+      "page": 37,
+      "level": "application",
+      "kind": "calculation",
+      "question": "Distances to all other points are 1, 2, 2, 5. For k = 2, include ties at the k-distance. How many neighbors are there?",
+      "textVi": "Khoảng cách từ P đến các điểm khác là 1, 2, 2, 5. Với k = 2, lấy cả các điểm bằng khoảng cách của láng giềng thứ k. P có bao nhiêu láng giềng?",
+      "choices": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "The second distance is 2 and three distances are at most 2.",
+      "explanationVi": "Khoảng cách nhỏ thứ hai là 2. Giữ mọi điểm cách P không quá 2, tức các điểm có khoảng cách 1, 2 và 2. Vì có hai điểm đồng hạng nên số láng giềng là 3 dù k = 2."
+    },
+    {
+      "slug": "focus-reach-floor",
+      "page": 38,
+      "level": "application",
+      "kind": "calculation",
+      "question": "d(P, Q) = 3, k-distance(P) = 7 and k-distance(Q) = 5. Find reach-dist(P, Q) using Q as the neighbor.",
+      "textVi": "P cách Q một đoạn 3. Khoảng cách đến láng giềng thứ k của P là 7, của Q là 5. Khi xét Q là láng giềng của P, reach-dist(P, Q) bằng bao nhiêu?",
+      "choices": [
+        "5",
+        "3",
+        "7",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Use the neighbor’s k-distance as the lower bound.",
+      "explanationVi": "Láng giềng đang xét là Q nên lấy mốc của Q là 5. So khoảng cách thực tế 3 với mốc này rồi chọn số lớn hơn. Ta được max(3, 5) = 5. Dùng 7 là đã đảo vai trò của P và Q."
+    },
+    {
+      "slug": "focus-local-ratio",
+      "page": 38,
+      "level": "advanced",
+      "kind": "calculation",
+      "question": "Reachability distances from P are 2 and 6. The two neighbors have local densities 0.5 and 1. Find LOF(P).",
+      "textVi": "P có hai láng giềng. Khoảng cách tiếp cận từ P tới chúng là 2 và 6. Mật độ cục bộ của hai láng giềng là 0,5 và 1. Tính LOF(P).",
+      "choices": [
+        "0.25",
+        "0.75",
+        "4",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "P has density 1/4. Divide the mean neighbor density 0.75 by 0.25.",
+      "explanationVi": "Khoảng cách tiếp cận trung bình là (2 + 6)/2 = 4 nên mật độ của P là 1/4 = 0,25.\nMật độ trung bình của hai láng giềng là (0,5 + 1)/2 = 0,75. LOF(P) = 0,75/0,25 = 3. Vùng quanh P thưa hơn vùng quanh các láng giềng."
+    }
   ]
 }

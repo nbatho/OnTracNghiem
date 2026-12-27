@@ -6,26 +6,19 @@ Ngân hàng **Tư tưởng Hồ Chí Minh** nằm tại [`data/tthcm-question-ba
 
 Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4173`. Khi sửa tệp giao diện hoặc ngân hàng, dừng và chạy lại lệnh để tạo bản mới.
 
-Chọn **Khai phá dữ liệu** trong bộ chọn môn hoặc mở `/?subject=data-mining`. Môn này có tóm tắt, ví dụ giải mẫu và câu hỏi tiếng Anh theo sáu chương có slide trong `docs/DataMining/`. Tiến độ luyện tập được lưu riêng theo môn. Nội dung nằm trong [ngân hàng Data Mining](data/data-mining-questions.json) và [hướng dẫn ôn tập](data/data-mining-review.json).
+### Khai phá dữ liệu
 
-Mục **Thi thử** có sáu đề tiếng Anh, mỗi đề 30 câu, kèm giải thích tiếng Việt sau khi nộp. Các đề 3–5 gồm 15 bài tính và 15 câu khái niệm hoặc thuật toán theo [cấu hình đề thi thử](data/data-mining-mock-exams.json). Đề **Final Review · Ptweb** lấy một câu từ mỗi mục trong 30 mục ôn cuối kỳ.
+Chọn **Khai phá dữ liệu** hoặc mở `/?subject=data-mining`. Lọc theo chương 1, 2, 4, 6, 8, 11 và mức độ từ cơ bản đến vận dụng cao. Tiến độ được lưu riêng theo môn. Đề chính bằng tiếng Anh, bản dịch tiếng Việt nằm bên dưới với cỡ chữ nhỏ hơn. Các phương án A, B, C, D chỉ dùng tiếng Anh. Lời giải tiếng Việt hiện sau khi trả lời, kèm phần tiếng Anh có thể mở rộng.
 
-Trong **Bộ câu hỏi**, chọn **Câu chuyên sâu theo slide** để luyện từng bước thuật toán, cách chọn tham số và phân tích tình huống. Lời giải ghi tên bộ slide và khoảng số slide liên quan. Các câu chuyên sâu nằm trong [ngân hàng luyện theo slide](data/data-mining-slide-practice.json).
+- **Hiểu bài theo chương** (`&set=focus`) gồm [48 câu](data/data-mining-questions.json), mỗi chương 8 câu từ nhận diện khái niệm đến bài toán nhiều bước.
+- **Đề trắc nghiệm · Studocu** (`&set=studocu`) gồm [100 câu](data/data-mining-studocu.json) kèm bảng hoặc hình khi cần. **Ôn tập cuối kỳ · Ptweb** (`&set=final-review`) gồm [30 câu theo mục và 6 câu vận dụng](data/data-mining-final-review.json) thuộc phần Khai phá dữ liệu, trang 2–20. Lời giải ghi số trang PDF.
+- **Câu chuyên sâu theo slide** dùng [bài theo chủ đề](data/data-mining-slide-practice.json). [Các câu theo mức độ](data/data-mining-levels.json) cũng lấy từ sáu bài giảng trong `web/data-mining-slides/`. Mỗi câu theo slide có liên kết mở trang liên quan.
+- **Bài tính toán** (`&set=calculation`) lọc các câu trắc nghiệm có tính toán. Mục **Luyện bài tính** mở [bài tự nhập đáp án](data/data-mining-calculations.json) có bài mẫu và các bước giải. **Tóm tắt ôn tập** mở [kiến thức và công thức theo chương](data/data-mining-review.json).
+- **Thi thử** gồm [năm đề tổng hợp](data/data-mining-mock-exams.json) và một đề Ptweb. Mỗi đề tổng hợp có 5 câu mỗi chương, tổng cộng 15 bài tính và 15 câu khái niệm. Đề Ptweb lấy một câu từ mỗi mục trong 30 mục ôn tập.
 
-Chọn **Bộ câu hỏi**, rồi lọc theo **Chương trong slide** và **Mức độ**. Mỗi câu thuộc đúng một chương trong các chương 1, 2, 4, 6, 8 và 11. Nội dung giáo trình bổ sung được xếp theo chủ đề trong [bước tạo ngân hàng](tools/build-web.mjs). ID gốc được giữ cho tiến độ, bản dịch và đề thi. [Tệp mức độ](data/data-mining-levels.json) chứa câu soạn theo mức trong `levels` và mức của các câu cũ trong `existingQuestions`.
+Bước build kiểm tra chương, mức độ, phạm vi trang slide, đề thi, [bản dịch](data/data-mining-questions-vi.json) và [lời giải tiếng Việt](data/data-mining-explanations-vi.json). Các câu trong bộ Hiểu bài và Ptweb lưu trực tiếp hai ngôn ngữ trong từng bản ghi.
 
-- **Cơ bản** hỏi định nghĩa, công thức và thành phần của thuật toán.
-- **Nhận biết** đưa ra mô tả hoặc ví dụ, yêu cầu gọi đúng khái niệm hay phương pháp.
-- **Vận dụng** yêu cầu tính một bước hoặc áp dụng trực tiếp công thức, thuật toán.
-- **Vận dụng cao** yêu cầu kết hợp nhiều bước, so sánh phương pháp hoặc phát hiện kết luận sai.
-
-Dưới mỗi câu hỏi Data Mining có bản dịch tiếng Việt, kể cả trong **Thi thử**. Các phương án giữ nguyên tiếng Anh. Bản dịch của các bộ cũ nằm trong [tệp dịch câu hỏi](data/data-mining-questions-vi.json), mỗi dòng ứng với một ID câu, và cũng được bước build kiểm tra đủ câu.
-
-Lời giải có phần tiếng Anh và **Giải thích tiếng Việt**. Các bộ cũ dùng [tệp giải thích tiếng Việt](data/data-mining-explanations-vi.json). Bước tạo ngân hàng kiểm tra mức độ, bản dịch và giải thích của từng câu.
-
-Trong **Bộ câu hỏi**, chọn **Đề trắc nghiệm · Studocu** (`/?subject=data-mining&set=studocu`) để luyện [100 câu theo đề](data/data-mining-studocu.json), kèm dữ kiện, hình minh họa và trang PDF. Chọn **Ôn tập cuối kỳ · Ptweb** (`/?subject=data-mining&set=final-review`) để luyện [30 câu theo mục và 6 câu vận dụng](data/data-mining-final-review.json). Mỗi bản ghi Ptweb có sẵn mức độ, bản dịch, giải thích và trang tham khảo.
-
-Trong **Bộ câu hỏi**, chọn **Câu luyện thêm (tiếng Anh)** để luyện các câu bổ sung theo chương. Mỗi lời giải có liên kết tài liệu tham khảo. Dữ liệu nằm trong [ngân hàng câu luyện thêm](data/data-mining-extra-practice.json).
+### Chế độ luyện tập và môn Tư tưởng Hồ Chí Minh
 
 - **Luyện tập tự do.** Web chấm ngay khi chọn. Câu trả lời sai được hỏi lại sau 3 câu khác, hoặc sớm hơn nếu lượt ôn còn ít câu. Mỗi lần trả lời sai, câu đó lại được xếp lịch hỏi lại. Lượt ôn hoàn thành khi bạn đã trả lời đúng tất cả các câu.
 - **Đúng mới qua.** Chọn lại đúng để mở nút **Câu tiếp theo**. Sau khi chọn phương án, lời giải hiện ngay dưới các lựa chọn. Nếu khung câu hỏi chưa hiện hết nội dung, bấm **Xem lời giải** trên thanh chuyển câu để đến phần này.

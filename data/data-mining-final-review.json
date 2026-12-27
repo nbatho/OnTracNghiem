@@ -366,7 +366,7 @@
     "level": "application",
     "kind": "calculation",
     "question": "A classifier makes 4 false positives and 3 false negatives. Each false positive costs 2 units and each false negative costs 10. Correct predictions cost zero. What is the total cost?",
-    "textVi": "Bộ phân lớp có 4 dương giả và 3 âm giả. Mỗi dương giả tốn 2 đơn vị, mỗi âm giả tốn 10. Dự đoán đúng tốn 0. Tổng chi phí là bao nhiêu?",
+    "textVi": "Mô hình báo nhầm 4 lần (FP) và bỏ sót 3 lần (FN). Mỗi lần báo nhầm tốn 2 đơn vị, mỗi lần bỏ sót tốn 10 đơn vị. Dự đoán đúng không mất phí. Tổng chi phí là bao nhiêu?",
     "choices": [
       "7",
       "38",
@@ -375,7 +375,7 @@
     ],
     "answer": 1,
     "explanation": "Multiply each error count by its corresponding cost.",
-    "explanationVi": "Ma trận nhầm lẫn cho số lỗi, ma trận chi phí cho mức phạt. Dương giả tốn 4 × 2 = 8, âm giả tốn 3 × 10 = 30. Tổng là 38."
+    "explanationVi": "Tách riêng hai loại lỗi vì mức phạt khác nhau. Bốn lần báo nhầm tốn 4 × 2 = 8. Ba lần bỏ sót tốn 3 × 10 = 30. Cộng lại được 38 đơn vị."
   },
   {
     "source": 22,
@@ -402,7 +402,7 @@
     "level": "application",
     "kind": "calculation",
     "question": "A rule has support 5% in 600 transactions. Its antecedent occurs in 120 transactions. What is its confidence?",
-    "textVi": "Một luật có support 5% trong 600 giao dịch. Vế trái xuất hiện trong 120 giao dịch. Confidence bằng bao nhiêu?",
+    "textVi": "Có 600 giao dịch. Luật A → B có độ hỗ trợ 5%. Nếu 120 giao dịch chứa A thì độ tin cậy của luật là bao nhiêu?",
     "choices": [
       "5%",
       "20%",
@@ -411,7 +411,7 @@
     ],
     "answer": 3,
     "explanation": "There are 30 joint occurrences among 120 antecedent occurrences.",
-    "explanationVi": "Hai vế cùng xuất hiện trong 600 × 5% = 30 giao dịch. Chia cho 120 giao dịch chứa vế trái được 25%."
+    "explanationVi": "Độ hỗ trợ 5% nghĩa là có 600 × 0,05 = 30 giao dịch chứa cả A lẫn B.\nTrong 120 giao dịch chứa A, có 30 giao dịch chứa thêm B. Độ tin cậy là 30/120 = 25%."
   },
   {
     "source": 24,
@@ -492,7 +492,7 @@
     "level": "advanced",
     "kind": "concept",
     "question": "With minimum support count 2, the frequent pairs are 12, 13, 15, 23, 24, and 25, where 12 means {I1, I2}. Which triples survive Apriori subset pruning?",
-    "textVi": "Với ngưỡng đếm 2, các cặp phổ biến là 12, 13, 15, 23, 24 và 25. Ký hiệu 12 là {I1, I2}. Những bộ ba nào qua bước cắt tỉa Apriori?",
+    "textVi": "Các cặp đạt ngưỡng 2 lần là 12, 13, 15, 23, 24 và 25. Mỗi chữ số là một mặt hàng, ví dụ 12 gồm I1 và I2. Apriori giữ lại những bộ ba nào sau khi kiểm tra các cặp con?",
     "choices": [
       "123 and 124",
       "123 and 125",
@@ -501,7 +501,7 @@
     ],
     "answer": 1,
     "explanation": "All three pairs of 123 and of 125 are frequent.",
-    "explanationVi": "Bộ 123 có 12, 13, 23. Bộ 125 có 12, 15, 25. Các bộ 124, 235 và 245 lần lượt thiếu 14, 35 và 45, nên bị loại."
+    "explanationVi": "Một bộ ba chỉ được giữ nếu cả ba cặp con đều có trong danh sách. Bộ 123 có 12, 13, 23. Bộ 125 có 12, 15, 25.\nBộ 124 thiếu 14, bộ 235 thiếu 35, bộ 245 thiếu 45. Chỉ 123 và 125 qua bước này. Sau đó vẫn cần đếm số lần xuất hiện của từng bộ ba."
   },
   {
     "source": 29,
@@ -527,8 +527,8 @@
     "chapter": 1,
     "level": "application",
     "kind": "concept",
-    "question": "Before adding features to revive a mature product, a team mines past purchases to identify features customers will pay for. Which evaluation best tests the business value of the finding?",
-    "textVi": "Trước khi bổ sung tính năng để hồi sinh sản phẩm, nhóm khai phá lịch sử mua để tìm tính năng khách sẵn lòng trả tiền. Cách nào kiểm tra giá trị kinh doanh của kết quả?",
+    "question": "A team expects customers to pay for a new feature. How should it test whether the offer increases purchases?",
+    "textVi": "Nhóm phân tích dự đoán khách sẽ trả thêm tiền cho một tính năng mới. Cách nào kiểm tra xem đề xuất này có thực sự giúp bán được nhiều hàng hơn?",
     "choices": [
       "Count the number of patterns discovered",
       "Select the longest pattern",
@@ -537,7 +537,7 @@
     ],
     "answer": 2,
     "explanation": "A controlled pilot measures whether the finding improves the intended outcome.",
-    "explanationVi": "So sánh tỷ lệ mua giữa nhóm nhận đề xuất và nhóm đối chứng tương đương cho biết mức tăng gắn với thay đổi. Số mẫu tìm được chỉ phản ánh khối lượng kết quả."
+    "explanationVi": "Chia khách thành hai nhóm tương đương. Chỉ giới thiệu đề xuất mới cho một nhóm rồi so sánh tỉ lệ mua của hai nhóm. Chênh lệch cho biết đề xuất có giúp tăng lượng mua hay không. Đếm số quy luật tìm được không trả lời câu hỏi này."
   },
   {
     "source": 6,

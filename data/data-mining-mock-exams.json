@@ -1,32 +1,52 @@
 [
   [
-    "dm1-selection-projection", "dm2-pooled-mean", "dm3-average", "dm4-fp-prune",
-    "dm5-sequential-support", "dm6-gain-compare", "dm7-rule-quality", "dm8-kmeans-second",
-    "dm9-responsibility", "dm10-gradient", "dm11-lof-full-step", "dm12-temporal",
-    "dm1-representation-choice", "dm2-mixed-missing", "dm3-star", "dm4-null-lift",
-    "dm5-prefixspan", "dm6-logistic-update", "dm7-soft-margin", "dm8-dbscan-trace",
-    "dm9-spectral", "dm10-shared", "dm11-lof-neighbors-ties", "dm12-drift",
-    "dm1-task-pairing", "dm2-pca-selection", "dm4-apriori-four", "dm6-imbalance-sampling",
-    "dm8-dbscan-connected", "dm11-lof-density"
+    "dm6-focus-posterior", "dm1-focus-find-pattern", "dm6-focus-vote", "dm8-focus-closest-link",
+    "dm6-focus-flagged", "dm2-focus-two-distances", "dm11-focus-local-reading", "dm4-focus-min-count",
+    "dm11-focus-reach-floor", "dm8-focus-border", "dm11-focus-unusual-season", "dm1-focus-among-buyers",
+    "dm4-focus-read-baskets", "dm6-focus-labelled", "dm2-focus-below-mean", "dm4-focus-lift-meaning",
+    "dm8-focus-first-action", "dm8-focus-update-center", "dm1-focus-prepare", "dm2-focus-table-cell",
+    "dm11-focus-sequence-alarm", "dm2-focus-student-code", "dm1-focus-unlabelled", "dm8-focus-farthest-link",
+    "dm4-focus-shared-prefix", "dm11-focus-local-ratio", "dm2-focus-robust-price", "dm1-focus-event-order",
+    "dm6-focus-missed-spam", "dm4-focus-count-base"
   ],
   [
-    "dm1-record-order", "dm2-covariance", "dm3-cube", "dm4-fp-one-path",
-    "dm5-constraint", "dm6-bayes-base-rate", "dm7-svm-margin", "dm8-pam-swap",
-    "dm9-em", "dm10-relu", "dm11-mixture-outlier", "dm12-bias",
-    "dm1-sensitive-patterns", "dm2-simple-matching", "dm3-rollup", "dm4-imbalance-ratio",
-    "dm5-sequence-match", "dm6-knn-weight", "dm7-kernel", "dm8-dunn",
-    "dm9-semi", "dm10-backprop", "dm11-histogram-width", "dm12-distributed",
-    "dm1-summarization-level", "dm2-nonlinear-embedding", "dm4-confidence-prune", "dm6-forest-diversity",
-    "dm8-dbscan-bridge", "dm11-reconstruction-no-guarantee"
+    "dm4-studocu-de-22", "dm8-focus-real-center", "dm2-recognition-concept-hierarchy", "dm11-basic-context-attributes",
+    "dm2-application-covariance-n", "dm4-focus-missing-pair", "dm11-basic-definition", "dm6-focus-clean-split",
+    "dm6-focus-found", "dm8-focus-count-cores", "dm11-recognition-behavioral", "dm1-basic-rule-notation",
+    "dm6-studocu-de-91", "dm2-focus-bin-choice", "dm2-focus-binary-sets", "dm1-basic-cluster-principle",
+    "dm2-focus-scale-price", "dm6-focus-weighted-gain", "dm11-focus-hist-bin", "dm4-focus-reverse",
+    "dm8-focus-squared-error", "dm1-focus-recover-left", "dm1-focus-target", "dm8-basic-medoid-def",
+    "dm8-application-rbf-kernel", "dm11-focus-upper-fence", "dm1-basic-misnomer", "dm6-studocu-de-16",
+    "dm4-studocu-de-6", "dm4-focus-id-overlap"
   ],
   [
-    "dm1-base-count", "dm2-pca-variance", "dm3-rollup", "dm4-eclat-extension",
-    "dm5-sequence-match", "dm6-roc-point", "dm7-rule-quality", "dm8-optics-asymmetric",
-    "dm9-responsibility", "dm10-gradient", "dm11-pca-outlier", "dm12-temporal",
-    "dm1-class-or-cluster", "dm2-qq-plots", "dm3-average", "dm4-fp-separate-counts",
-    "dm5-prefixspan", "dm6-adaboost-error", "dm7-kernel", "dm8-agglomerative-merge",
-    "dm9-semi", "dm10-backprop", "dm11-chi-distance", "dm12-distributed",
-    "dm1-evaluation-replication", "dm2-stratum", "dm4-hash-collision", "dm6-gain-ratio-id",
-    "dm8-clique-projection", "dm11-kde-bandwidth"
+    "dm11-application-hilout", "dm8-studocu-de-93", "dm8-studocu-de-92", "dm1-recognition-discrimination",
+    "dm1-recognition-unstructured", "dm4-studocu-de-88", "dm11-focus-neighbor-tie", "dm4-studocu-de-90",
+    "dm1-focus-joint-count", "dm11-basic-kernel-conditions", "dm1-recognition-graph-mining", "dm2-recognition-calendar-interval",
+    "dm6-application-inverse-square-knn", "dm6-recognition-accuracy-misleading", "dm8-basic-grid-cells", "dm11-application-aggregate-scores",
+    "dm2-application-decimal-scaling", "dm8-recognition-reachability-valley", "dm8-studocu-de-97", "dm4-studocu-de-59",
+    "dm4-recognition-subjective", "dm6-studocu-de-37", "dm2-recognition-choose-qq", "dm11-recognition-code-table",
+    "dm2-application-grouped-median", "dm2-studocu-de-48", "dm6-recognition-cbr", "dm1-studocu-de-20",
+    "dm6-studocu-de-40", "dm4-studocu-de-7"
+  ],
+  [
+    "dm4-studocu-de-11", "dm2-basic-believability", "dm8-recognition-clara", "dm1-basic-stream-def",
+    "dm6-studocu-de-100", "dm6-recognition-threshold-moving", "dm2-recognition-positive-skew", "dm11-application-boxplot-flags",
+    "dm1-studocu-de-4", "dm4-studocu-de-13", "dm2-application-chi-square-full", "dm4-application-local-threshold",
+    "dm1-application-rule-to-count", "dm6-studocu-de-36", "dm4-studocu-de-60", "dm8-studocu-de-50",
+    "dm1-application-same-data-two-goals", "dm6-studocu-de-41", "dm11-basic-reconstruction-signal", "dm11-recognition-novelty",
+    "dm2-application-asymmetric-distance", "dm4-studocu-de-72", "dm1-studocu-de-1", "dm2-application-empirical-mode",
+    "dm11-application-sparsity-coefficient", "dm8-application-merged-centroid", "dm11-recognition-noise-example", "dm6-application-humidity-entropy",
+    "dm8-application-kmeans-2d", "dm8-studocu-de-84"
+  ],
+  [
+    "dm2-median-shift", "dm11-recognition-distance-based", "dm4-recognition-fp-memory", "dm4-studocu-de-33",
+    "dm8-studocu-de-56", "dm11-recognition-rotated-bagging", "dm11-application-histogram-score", "dm1-recognition-semi-structured",
+    "dm4-studocu-de-71", "dm2-range-novel", "dm6-studocu-de-45", "dm1-application-periodicity",
+    "dm1-studocu-de-15", "dm2-studocu-de-47", "dm2-application-mixed-types", "dm4-studocu-de-87",
+    "dm2-recognition-parametric-reduction", "dm8-application-silhouette-points", "dm8-studocu-de-49", "dm11-application-chi-square-object",
+    "dm8-recognition-cure", "dm11-application-db-outlier", "dm4-studocu-de-61", "dm6-recognition-small-k",
+    "dm6-application-least-squares", "dm1-application-high-dim", "dm1-studocu-de-2", "dm6-studocu-de-43",
+    "dm8-studocu-de-18", "dm6-studocu-de-46"
   ]
 ]

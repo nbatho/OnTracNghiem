@@ -20,12 +20,13 @@ const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
 const isMining = new URLSearchParams(location.search).get('subject') === 'data-mining';
 const storageKey = isMining ? 'on-trac-nghiem:data-mining:v1' : 'on-trac-nghiem:v1';
-const bankOrderVersion = isMining ? 3 : 1;
+const bankOrderVersion = isMining ? 4 : 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
 const scopes = new Map();
 
+let mining;
 let saved = readProgress();
 let scope = 'all';
 let level = '';
@@ -369,13 +370,8 @@ function renderExplanation(question, response, options) {
   if (question.textbookReview) {
     appendTextbookReview(content, question.textbookReview);
   } else {
-    content.append(element('p', '', question.explanation));
-    if (question.explanationVi) {
-      const translation = element('p', 'explanation-vi');
-      translation.lang = 'vi';
-      translation.append(element('strong', '', 'Giải thích tiếng Việt · '), question.explanationVi);
-      content.append(translation);
-    }
+    if (isMining) mining.appendSolution(content, question);
+    else content.append(element('p', '', question.explanation));
     const source = element('p', 'source');
     if (question.basisUrl) {
       const link = element('a', '', question.basis);
@@ -444,14 +440,7 @@ function render() {
   byId('question-translation').hidden = !question.textVi;
   const context = byId('question-context');
   context.replaceChildren();
-  if (question.details) context.append(element('p', 'question-data', question.details));
-  if (question.figure) {
-    const figure = element('img', 'question-figure');
-    figure.src = question.figure;
-    figure.alt = 'Figure for the question';
-    figure.addEventListener('load', updateQuizShortcuts, { once: true });
-    context.append(figure);
-  }
+  if (isMining) mining.appendContext(context, question, updateQuizShortcuts);
   const warning = byId('question-warning');
   warning.textContent = question.warning ?? (question.textbookReview?.status === 'insufficient_evidence'
     ? 'Chưa đủ căn cứ để chốt đáp án. Web chấm tạm theo khóa đề.'
@@ -527,9 +516,9 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     chapterFilter.add(new Option('', ''));
     for (const chapter of chapterIds) chapterFilter.add(new Option('', chapter));
     for (const [id, label] of [
+      ['focus', 'Hiểu bài theo chương'],
       ['final-review', 'Ôn tập cuối kỳ · Ptweb'],
       ['studocu', 'Đề trắc nghiệm · Studocu'],
-      ['extra-practice', 'Câu luyện thêm (tiếng Anh)'],
     ]) {
       const list = graded.filter(question => question.topic === id);
       if (!list.length) continue;
@@ -581,7 +570,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     const calculations = scopes.get('calculation').length;
     byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương theo slide · ${mockExams.length} đề mô phỏng`;
     byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
-    byId('bank-context').textContent = 'Chọn Bộ câu hỏi, sau đó lọc theo Chương trong slide và Mức độ. Mọi câu, kể cả kiến thức bổ sung, đều thuộc một trong sáu chương 1, 2, 4, 6, 8 và 11. Hai bộ Ptweb và Studocu có số trang PDF trong lời giải để đối chiếu.';
+    byId('bank-context').textContent = 'Chọn “Hiểu bài theo chương” để ôn từ ví dụ đơn giản, hoặc “Bài tính toán” để luyện áp dụng công thức. Có thể lọc tiếp theo chương và mức độ. Lời giải ghi trang slide hoặc trang PDF để bạn đối chiếu.';
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
@@ -718,7 +707,7 @@ subjectSelect.addEventListener('change', () => {
 if (isMining) {
   document.title = 'Data Mining · Ôn Trắc Nghiệm';
   byId('subject').textContent = 'Khai phá dữ liệu (Data Mining)';
-  for (const id of ['question', 'question-context', 'choices', 'explanation-content']) byId(id).lang = 'en';
+  for (const id of ['question', 'question-context', 'choices']) byId(id).lang = 'en';
 }
 
 try {
@@ -726,8 +715,8 @@ try {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   if (isMining) {
-    const { initializeMining } = await import('./data-mining.js');
-    initializeMining(data);
+    mining = await import('./data-mining.js');
+    mining.initializeMining(data);
   }
   initialize(data);
 } catch (error) {

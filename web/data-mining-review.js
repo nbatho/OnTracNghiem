@@ -13,7 +13,7 @@ function studyList(entries) {
 
 function lectureLink(text, slideUrl, className) {
   const link = element('a', text, className);
-  link.href = `./${slideUrl}`;
+  link.href = slideUrl;
   link.target = '_blank';
   link.rel = 'noopener';
   return link;
@@ -80,7 +80,7 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     element('p', workedExample.source, 'source'),
   );
   guide.append(element('h3', 'Bài tập tự luyện'));
-  guide.append(element('p', 'Tự giải câu hỏi tiếng Anh trước khi mở lời giải.'));
+  guide.append(element('p', 'Hãy tự làm trước khi mở lời giải.'));
   for (const [index, { title, pages, question, solution }] of exercises.entries()) {
     const exercise = element('div', '', 'chapter-study-exercise');
     const heading = element('h4', `${index + 1}. ${title}`);
@@ -92,7 +92,7 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     guide.append(exercise);
   }
   for (const [index, slug] of questionSlugs.entries()) {
-    const { text, choices, answer, explanationVi, basis } = questionById.get(`dm${chapterId}-${slug}`);
+    const { text, textVi, choices, answer, explanationVi, basis, basisUrl } = questionById.get(`dm${chapterId}-${slug}`);
     const exercise = element('div', '', 'chapter-study-exercise');
     const prompt = element('p', text);
     const options = studyList(choices.map(choice => `${choice.id}. ${choice.text}`));
@@ -104,7 +104,10 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     correctText.lang = 'en';
     answerText.append('Đáp án ', correctText);
     answerDetails.append(element('summary', 'Xem lời giải'), answerText, element('p', explanationVi));
-    exercise.append(element('h4', `Câu ${exercises.length + index + 1}`), prompt, options, answerDetails, element('p', basis, 'source'));
+    const source = element('p', '', 'source');
+    source.append(lectureLink(basis, basisUrl));
+    exercise.append(element('h4', `Câu ${exercises.length + index + 1}`), prompt,
+      element('p', textVi, 'question-translation'), options, answerDetails, source);
     guide.append(exercise);
   }
   return guide;
@@ -208,7 +211,7 @@ function renderCalculationForm(fields, problemId, solution) {
   return form;
 }
 
-function renderCalculationProblem({ title, page, question, steps, answer, adapted, fields }, slideUrl, chapterId, number, worked = false) {
+function renderCalculationProblem({ title, page, question, questionVi, steps, answer, adapted, fields }, slideUrl, chapterId, number, worked = false) {
   const problem = element('section', '', worked ? 'calculation-problem calculation-worked' : 'calculation-problem');
   const heading = element('h4', worked ? title : `${number}. ${title}`);
   const prompt = element('p', question, 'calculation-prompt');
@@ -224,7 +227,7 @@ function renderCalculationProblem({ title, page, question, steps, answer, adapte
   const finalAnswer = element('p', '', 'calculation-answer');
   finalAnswer.append(element('strong', 'Kết quả '), answer);
   solution.append(element('summary', 'Lời giải từng bước'), stepList, finalAnswer);
-  problem.append(heading, source, prompt);
+  problem.append(heading, source, prompt, element('p', questionVi, 'question-translation'));
   if (!worked) problem.append(renderCalculationForm(fields, `calc-${chapterId}-${number}`, solution));
   problem.append(solution);
   return problem;
@@ -237,7 +240,7 @@ function renderCalculationGuide({ id, calculations, slideUrl }) {
     element('h3', 'Bài mẫu giải từng bước'),
     renderCalculationProblem(worked, slideUrl, id, 0, true),
     element('h3', 'Bài tự luyện'),
-    element('p', 'Tự giải đề tiếng Anh, nhập kết quả rồi bấm Kiểm tra để xem đúng sai và mở lời giải.'),
+    element('p', 'Nhập kết quả rồi bấm Kiểm tra để xem từng bước giải.'),
     ...practice.map((problem, index) => renderCalculationProblem(problem, slideUrl, id, index + 1)),
   );
   return guide;
@@ -269,10 +272,6 @@ async function initializeReview() {
     const questionById = new Map(questions.map(question => [question.id, question]));
     const availableChapters = calculationsMode ? chapters.filter(chapter => chapter.calculations) : chapters;
     const chaptersByHash = new Map(availableChapters.map(chapter => [`#chuong-${chapter.id}`, chapter]));
-    const supplementParents = new Map();
-    for (const [hash, chapter] of chaptersByHash) {
-      for (const supplement of chapter.supplements ?? []) supplementParents.set(`#chuong-${supplement.id}`, hash);
-    }
     const links = new Map();
     const calculationGuides = new Map();
     const defaultHash = `#chuong-${availableChapters[0].id}`;
@@ -309,14 +308,14 @@ async function initializeReview() {
     sources.append(element('summary', 'Tài liệu tham khảo'), sourceList);
 
     function showChapter() {
-      const hash = chaptersByHash.has(location.hash) ? location.hash : supplementParents.get(location.hash) ?? defaultHash;
+      const hash = chaptersByHash.has(location.hash) ? location.hash : defaultHash;
       if (hash === activeHash) return;
       const chapter = chaptersByHash.get(hash);
       const { id, title, slides, slideUrl, studyGuide } = chapter;
       const heading = element('h2', `${id}. ${title}`);
       heading.id = 'review-chapter-heading';
       heading.lang = 'en';
-      const source = element('p', [slides, `Han, Pei & Tong (4th ed.), Chapter ${id}`].filter(Boolean).join(' · '), 'source');
+      const source = element('p', slides, 'source');
       sources.open = false;
       const chapterHeader = element('div', '', 'review-chapter-header');
       chapterHeader.append(heading);
@@ -325,15 +324,6 @@ async function initializeReview() {
         calculationGuides.set(id, renderCalculationGuide(chapter));
       }
       const body = calculationsMode ? calculationGuides.get(id) : renderChapterGuide(studyGuide, id, questionById);
-      if (!calculationsMode) {
-        for (const supplement of chapter.supplements ?? []) {
-          const section = element('details', '', 'chapter-supplement');
-          section.open = location.hash === `#chuong-${supplement.id}`;
-          section.append(element('summary', `Đọc thêm · ${supplement.title}`),
-            renderChapterGuide(supplement.studyGuide, supplement.id, questionById));
-          body.append(section);
-        }
-      }
       content.replaceChildren(chapterHeader, source, body, sources);
       summaryLink.href = `./data-mining-review.html${hash}`;
       calculationLink.href = `./data-mining-review.html?mode=calculations${chapter.calculations ? hash : ''}`;

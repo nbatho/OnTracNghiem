@@ -181,23 +181,35 @@ const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questi
 const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-slide-practice.json', import.meta.url), 'utf8'));
 const studocu = JSON.parse(await readFile(new URL('../data/data-mining-studocu.json', import.meta.url), 'utf8'));
 const finalReview = JSON.parse(await readFile(new URL('../data/data-mining-final-review.json', import.meta.url), 'utf8'));
-const extraPractice = JSON.parse(await readFile(new URL('../data/data-mining-extra-practice.json', import.meta.url), 'utf8'));
 const levelPractice = JSON.parse(await readFile(new URL('../data/data-mining-levels.json', import.meta.url), 'utf8'));
 const vietnameseQuestions = JSON.parse(await readFile(new URL('../data/data-mining-questions-vi.json', import.meta.url), 'utf8'));
 const vietnameseExplanations = JSON.parse(await readFile(new URL('../data/data-mining-explanations-vi.json', import.meta.url), 'utf8'));
-const additionalMockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
+const mockPapers = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
 const miningChapters = {};
 const miningQuestions = [];
 const miningTopics = {};
 const miningLevels = {};
-const mockExams = [[], []];
+const mockExams = [];
+const slidePages = new Map([[1, 20], [2, 108], [4, 52], [6, 83], [8, 103], [11, 72]]);
+
+function slideSource(chapter, range) {
+  const [first, last] = range ?? [];
+  if (range?.length !== 2 || !Number.isInteger(first) || !Number.isInteger(last) || first < 1 || last < first ||
+      last > slidePages.get(chapter.id)) {
+    throw new Error(`Invalid slide range for chapter ${chapter.id}: ${first}–${last}`);
+  }
+  return {
+    basis: `${chapter.slides} · trang ${first}${last === first ? '' : '–' + last}`,
+    basisUrl: `./${chapter.slideUrl}#page=${first}`,
+  };
+}
 
 function addMiningQuestion(chapter, position, row, basis, topic, context) {
   const [slug, kind, text, choices, answer, explanation] = row;
   const id = `${chapter}-${slug}`;
-  if (!slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
+  if (!Object.hasOwn(miningChapters, chapter) || !slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
       !text?.trim() || miningStems.has(text.trim()) || !explanation?.trim() || choices?.length !== 4 ||
       choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
       new Set(choices.map(choice => choice.trim())).size !== 4 || !Number.isInteger(answer) || !choices[answer]) {
@@ -218,36 +230,31 @@ function addMiningQuestion(chapter, position, row, basis, topic, context) {
 for (const chapter of miningReview.chapters) {
   const key = `dm${chapter.id}`;
   const rows = miningRows[chapter.id];
-  const perExam = chapter.slides ? 4 : 1;
-  if (!chapter.title || !chapter.points?.length || !chapter.example || !rows || rows.length < perExam * 2) {
-    throw new Error(`Incomplete Data Mining chapter ${chapter.id}`);
+  if (!slidePages.has(chapter.id) || miningChapters[key] || !chapter.slides || !chapter.title ||
+      !chapter.points?.length || !chapter.example || !rows?.length) {
+    throw new Error(`Incomplete or unexpected Data Mining chapter ${chapter.id}`);
   }
-  if (chapter.slides) {
-    chapter.slideUrl = `data-mining-slides/${chapter.slides.toLowerCase().replaceAll(' ', '-')}`;
-    const slideFile = await readFile(new URL(`../web/${chapter.slideUrl}`, import.meta.url));
-    if (slideFile.toString('ascii', 0, 5) !== '%PDF-') {
-      throw new Error(`Invalid lecture PDF for Chapter ${chapter.id}: ${chapter.slides}`);
-    }
+  chapter.slideUrl = `data-mining-slides/${chapter.slides.toLowerCase().replaceAll(' ', '-')}`;
+  const slideFile = await readFile(new URL(`../web/${chapter.slideUrl}`, import.meta.url));
+  if (slideFile.toString('ascii', 0, 5) !== '%PDF-') {
+    throw new Error(`Invalid lecture PDF for Chapter ${chapter.id}: ${chapter.slides}`);
   }
   miningChapters[key] = `${chapter.id}. ${chapter.title}`;
-  const source = `Han et al., Chapter ${chapter.id}`;
-  const basis = chapter.slides ? `${chapter.slides} · ${source}` : source;
-  for (const [index, row] of rows.entries()) {
-    const id = addMiningQuestion(key, index + 1, row, basis);
-    if (index < perExam * 2) mockExams[index % 2].push(id);
+  let position = 0;
+  for (const { slug, kind, question, choices, answer, explanation, level, page, textVi, explanationVi } of rows) {
+    const source = slideSource(chapter, [page, page]);
+    addMiningQuestion(key, ++position, [slug, kind, question, choices, answer, explanation],
+      source.basis, 'focus', { basisUrl: source.basisUrl, level: `level-${level}`, textVi, explanationVi });
   }
-  let position = rows.length;
   for (const topic of slidePractice.filter(topic => topic.chapter === chapter.id)) {
     const topicId = `topic-${topic.id}`;
-    if (!chapter.slides || !topic.id || Object.hasOwn(miningTopics, topicId) ||
-        !topic.title?.trim() || topic.slides?.length !== 2 ||
-        !topic.slides.every(slide => Number.isInteger(slide) && slide > 0) ||
-        topic.slides[0] > topic.slides[1] || !topic.questions?.length) {
+    if (!topic.id || Object.hasOwn(miningTopics, topicId) || !topic.title?.trim() || !topic.questions?.length) {
       throw new Error(`Invalid Data Mining topic ${topic.id}`);
     }
     miningTopics[topicId] = topic.title;
+    const source = slideSource(chapter, topic.slides);
     for (const row of topic.questions) {
-      addMiningQuestion(key, ++position, row, `${chapter.slides} · slides ${topic.slides.join('–')}`, topicId);
+      addMiningQuestion(key, ++position, row, source.basis, topicId, { basisUrl: source.basisUrl });
     }
   }
 }
@@ -267,7 +274,7 @@ for (const [chapterId, problems] of Object.entries(miningCalculations)) {
   const chapter = miningReview.chapters.find(({ id }) => String(id) === chapterId);
   if (!chapter?.slideUrl || !Array.isArray(problems) || problems.length < 2 || problems.some((problem, index) =>
     !problem.title?.trim() || !problem.question?.trim() || !problem.answer?.trim() ||
-    !Number.isInteger(problem.page) || problem.page < 1 ||
+    !Number.isInteger(problem.page) || problem.page < 1 || problem.page > slidePages.get(chapter.id) || !problem.questionVi?.trim() ||
     !Array.isArray(problem.steps) || problem.steps.length < 2 ||
     problem.steps.some(step => typeof step !== 'string' || !step.trim()) ||
     (index > 0 && (!problem.fields?.length || !problem.fields.every(validCalculationField)))
@@ -298,6 +305,7 @@ for (const { id, studyGuide } of miningReview.chapters) {
 // Last question starting on each PDF page, beginning on page 2 after the cover.
 const studocuPageEnds = [5, 9, 12, 16, 19, 23, 26, 30, 34, 36, 40, 44, 46, 51, 55,
   58, 63, 67, 70, 72, 73, 75, 80, 82, 85, 87, 90, 93, 97, 100];
+if (studocu.questions.length !== studocuPageEnds.at(-1)) throw new Error('Incomplete Studocu exam');
 for (const [index, question] of studocu.questions.entries()) {
   const [chapter, kind, text, choices, answer, explanation, details, figure] = question;
   const key = `dm${chapter}`;
@@ -307,27 +315,15 @@ for (const [index, question] of studocu.questions.entries()) {
   }
   addMiningQuestion(key, miningQuestions.length + 1,
     [`studocu-de-${sourceNumber}`, kind, text, choices, answer, explanation],
-    `Đề trắc nghiệm Data Mining · câu ${sourceNumber}`, 'studocu', {
+    `Studocu · Đề trắc nghiệm Data Mining · câu ${sourceNumber}`, 'studocu', {
       pages: sourceNumber === 100 ? [31, 32] : [2 + studocuPageEnds.findIndex(last => last >= sourceNumber)],
       ...(details && { details }),
       ...(figure && { figure: `data-mining-figures/${figure}.png` }),
     });
 }
 
-for (const [chapter, rows] of Object.entries(extraPractice.chapters)) {
-  const key = `dm${chapter}`;
-  for (const row of rows) {
-    const reference = extraPractice.references[row[6]];
-    if (!Object.hasOwn(miningChapters, key) || !reference?.title || !reference.url?.startsWith('https://')) {
-      throw new Error(`Invalid Data Mining practice reference for ${row[0]}`);
-    }
-    addMiningQuestion(key, miningQuestions.length + 1, row, reference.title, 'extra-practice', {
-      basisUrl: reference.url,
-    });
-  }
-}
-
-const levelSlideFiles = new Map(miningReview.chapters.map(({ id, slides }) => [String(id), slides]));
+const guides = new Map(miningReview.chapters.map(chapter => [String(chapter.id), chapter]));
+if (guides.size !== slidePages.size) throw new Error('Expected all six Data Mining lectures');
 for (const { id: levelId, title, chapters } of levelPractice.levels) {
   const level = `level-${levelId}`;
   if (!levelId || !title?.trim() || Object.hasOwn(miningLevels, level)) {
@@ -335,21 +331,13 @@ for (const { id: levelId, title, chapters } of levelPractice.levels) {
   }
   miningLevels[level] = title;
   for (const [chapter, rows] of Object.entries(chapters)) {
-    const slideFile = levelSlideFiles.get(chapter);
+    const guide = guides.get(chapter);
+    if (!guide) throw new Error(`Unknown lecture ${chapter}`);
     for (const row of rows) {
-      const [slug, , , , , , slides, referenceId, details] = row;
-      const reference = referenceId ? levelPractice.references[referenceId] : null;
-      if (!slideFile || slides?.length !== 2 || !slides.every(slide => Number.isInteger(slide) && slide > 0) ||
-          slides[0] > slides[1] || (referenceId && (!reference?.title || !reference.url?.startsWith('https://')))) {
-        throw new Error(`Invalid slides or reference for ${levelId} question ${slug}`);
-      }
-      const range = slides[0] === slides[1] ? `slide ${slides[0]}` : `slides ${slides.join('–')}`;
+      const [slug, , , , , , slides, details] = row;
+      const source = slideSource(guide, slides);
       addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1, [`${levelId}-${slug}`, ...row.slice(1, 6)],
-        [`${slideFile} · ${range}`, reference?.title].filter(Boolean).join(' · '), undefined, {
-          level,
-          ...(reference && { basisUrl: reference.url }),
-          ...(details && { details }),
-        });
+        source.basis, undefined, { level, basisUrl: source.basisUrl, ...(details && { details }) });
     }
   }
 }
@@ -358,11 +346,11 @@ const finalReviewExam = [];
 for (const [index, item] of finalReview.entries()) {
   const { source, page, chapter, kind, question, choices, answer, explanation, textVi, explanationVi, extension } = item;
   const level = `level-${item.level}`;
-  if (!Object.hasOwn(miningLevels, level) || !levelSlideFiles.get(String(chapter)) ||
+  if (!Object.hasOwn(miningLevels, level) || !guides.has(String(chapter)) ||
       !Number.isInteger(page) || page < 2 || page > 20 || !Number.isInteger(source) || source < 1 || source > 30) {
     throw new Error(`Invalid final review metadata at question ${index + 1}`);
   }
-  const basis = `Ôn tập cuối kỳ · mục ${source}${extension ? ' · vận dụng thêm' : ''}`;
+  const basis = `Ptweb · Ôn tập cuối kỳ · mục ${source}${extension ? ' · vận dụng thêm' : ''}`;
   const id = addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1,
     [`final-review-${index + 1}`, kind, question, choices, answer, explanation],
     basis, 'final-review', { level, textVi, explanationVi, pages: [page] });
@@ -384,7 +372,7 @@ for (const [levelId, ids] of Object.entries(levelPractice.existingQuestions)) {
     question.level = level;
   }
 }
-const unleveled = miningQuestions.filter(question => !question.level).map(question => question.id);
+const unleveled = miningQuestions.filter(question => !Object.hasOwn(miningLevels, question.level)).map(question => question.id);
 if (unleveled.length) throw new Error(`Data Mining questions without a level: ${unleveled.join(', ')}`);
 for (const [field, label, entries] of [
   ['textVi', 'translation', vietnameseQuestions],
@@ -395,10 +383,10 @@ for (const [field, label, entries] of [
     if (!question || !text?.trim()) throw new Error(`Invalid Vietnamese ${label} for Data Mining question ${id}`);
     question[field] = text;
   }
-  const missing = miningQuestions.filter(question => !question[field]).map(question => question.id);
+  const missing = miningQuestions.filter(question => !question[field]?.trim()).map(question => question.id);
   if (missing.length) throw new Error(`Data Mining questions without a Vietnamese ${label}: ${missing.join(', ')}`);
 }
-for (const paper of additionalMockExams) {
+for (const paper of mockPapers) {
   const examNumber = mockExams.length + 1;
   if (paper.length !== 30 || new Set(paper).size !== paper.length) {
     throw new Error(`Data Mining Mock Exam ${examNumber} must have 30 distinct questions`);
@@ -408,8 +396,8 @@ for (const paper of additionalMockExams) {
     if (!question) throw new Error(`Unknown question ${id} in Data Mining Mock Exam ${examNumber}`);
     return question;
   });
-  for (const { id, slides } of miningReview.chapters) {
-    const expected = slides ? 3 : 2;
+  for (const { id } of miningReview.chapters) {
+    const expected = 5;
     const count = selected.filter(question => Object.hasOwn(question.chapters, `dm${id}`)).length;
     if (count !== expected) {
       throw new Error(`Data Mining Mock Exam ${examNumber} needs ${expected} questions from chapter ${id}, found ${count}`);
@@ -425,41 +413,12 @@ for (const paper of additionalMockExams) {
 }
 mockExams.push(finalReviewExam);
 
-// Keep original IDs for saved attempts, translations and mock papers. Only the
-// six lecture chapters are exposed as study destinations.
-const slideGuides = miningReview.chapters.filter(chapter => chapter.slides);
-const guideById = new Map(slideGuides.map(chapter => [chapter.id, chapter]));
-const textbookToSlide = { 3: 2, 5: 4, 7: 6, 9: 8, 10: 6, 12: 1 };
-const byTopic = {
-  'dm12-bias': 6, 'dm12-group-false-positive': 6, 'dm12-prequential': 6,
-  'dm12-temporal': 6, 'dm12-reservoir-probability': 2, 'dm12-window-events': 2,
-  'dm12-distributed': 2,
-};
-for (const { id, title, studyGuide } of miningReview.chapters) {
-  if (guideById.has(id)) continue;
-  const parent = guideById.get(textbookToSlide[id]);
-  if (!parent) throw new Error(`No lecture for textbook chapter ${id}`);
-  // Keep the exercises aligned with their assigned slide chapter.
-  studyGuide.questionSlugs = studyGuide.questionSlugs.filter(slug =>
-    (byTopic[`dm${id}-${slug}`] ?? textbookToSlide[id]) === parent.id);
-  parent.supplements ??= [];
-  parent.supplements.push({ id, title, studyGuide });
-  delete miningChapters[`dm${id}`];
-}
-for (const question of miningQuestions) {
-  const [key] = Object.keys(question.chapters);
-  const original = Number(key.slice(2));
-  const target = byTopic[question.id] ?? textbookToSlide[original] ?? original;
-  if (!guideById.has(target)) throw new Error(`No slide chapter for ${question.id}`);
-  question.chapters = { [`dm${target}`]: question.chapters[key] };
-}
-
 await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
 await writeFile(new URL('data-mining.json', dist), JSON.stringify({
   questions: miningQuestions, chapters: miningChapters, topics: miningTopics, levels: miningLevels, mockExams,
-  review: { ...miningReview, chapters: slideGuides, references: [...miningReview.references, studocu.source] },
+  review: { ...miningReview, references: [...miningReview.references, studocu.source] },
 }));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);
 console.log(`Data Mining: ${miningQuestions.length} questions and ${mockExams.length} mock exams.`);

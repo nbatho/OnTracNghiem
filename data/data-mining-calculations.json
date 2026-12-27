@@ -1,9 +1,75 @@
 {
+  "1": [
+    {
+      "title": "Reading a purchase rule",
+      "page": 8,
+      "adapted": true,
+      "question": "In 200 orders, 50 include coffee and 30 include both coffee and milk. Find support and confidence for coffee → milk.",
+      "questionVi": "Cửa hàng có 200 đơn, trong đó 50 đơn có cà phê và 30 đơn có cả cà phê lẫn sữa. Tính độ hỗ trợ và độ tin cậy của luật cà phê → sữa.",
+      "steps": [
+        "Đọc luật theo chiều mũi tên. Ta muốn biết khách đã mua cà phê có thường mua thêm sữa không.",
+        "Độ hỗ trợ (support) xét tất cả đơn. Có 30 trong 200 đơn mua cả hai, tức 30/200 = 15%.",
+        "Độ tin cậy (confidence) chỉ xét 50 đơn có cà phê. Trong đó 30 đơn có thêm sữa, tức 30/50 = 60%."
+      ],
+      "answer": "Support bằng 15%. Confidence bằng 60%. Cùng đếm 30 đơn nhưng hai câu hỏi xét hai nhóm khác nhau."
+    },
+    {
+      "title": "From percentages to counts",
+      "page": 8,
+      "adapted": true,
+      "question": "In 6,000 baskets, the rule Diaper → Beer has 0.5% support and 75% confidence. How many baskets contain both items? How many contain diapers in total?",
+      "questionVi": "Trong 6.000 giỏ, luật tã → bia có support 0,5% và confidence 75%. Có bao nhiêu giỏ chứa cả hai món? Tổng cộng bao nhiêu giỏ chứa tã?",
+      "fields": [
+        {"label":"Số giỏ chứa cả hai món","value":30},
+        {"label":"Tổng số giỏ chứa tã","value":40}
+      ],
+      "steps": [
+        "Đổi 0,5% thành 0,005. Số giỏ có cả hai món bằng 6.000 × 0,005 = 30.",
+        "30 giỏ này chiếm 75% số giỏ chứa tã. Chia ngược lại được 30/0,75 = 40 giỏ.",
+        "Kiểm tra bằng cách lấy 30/40. Ta thu được đúng 75% như đề bài."
+      ],
+      "answer": "30 giỏ chứa cả hai món. 40 giỏ chứa tã, trong đó 10 giỏ không có bia."
+    },
+    {
+      "title": "Reversing a rule",
+      "page": 8,
+      "adapted": true,
+      "question": "60 orders include bread, 90 include milk and 36 include both. Find confidence in each direction.",
+      "questionVi": "Có 60 đơn mua bánh mì, 90 đơn mua sữa và 36 đơn mua cả hai. Tính độ tin cậy của từng chiều luật.",
+      "fields": [
+        {"label":"Bánh mì → sữa (%)","unit":"%","value":60},
+        {"label":"Sữa → bánh mì (%)","unit":"%","value":40}
+      ],
+      "steps": [
+        "Bánh mì → sữa xét 60 đơn đã mua bánh mì. Có 36 đơn mua thêm sữa nên tỉ lệ là 36/60 = 60%.",
+        "Sữa → bánh mì xét 90 đơn đã mua sữa. Có 36 đơn mua thêm bánh mì nên tỉ lệ là 36/90 = 40%."
+      ],
+      "answer": "Lần lượt là 60% và 40%. Đảo chiều luật làm thay đổi nhóm đơn dùng làm mẫu số."
+    },
+    {
+      "title": "Comparing two rules",
+      "page": 8,
+      "adapted": true,
+      "question": "In 500 orders, A → B has 8% support and 80% confidence. C → D has 12% support and 50% confidence. How many orders contain each pair?",
+      "questionVi": "Trong 500 đơn, luật A → B có support 8% và confidence 80%. Luật C → D có support 12% và confidence 50%. Tính số đơn mua cùng lúc từng cặp mặt hàng.",
+      "fields": [
+        {"label":"Số đơn có cả A và B","value":40},
+        {"label":"Số đơn có cả C và D","value":60}
+      ],
+      "steps": [
+        "Đề hỏi số đơn trong toàn bộ 500 đơn nên dùng support. Số đơn chứa A và B bằng 500 × 0,08 = 40.",
+        "Tương tự, số đơn chứa C và D bằng 500 × 0,12 = 60.",
+        "Luật A → B có độ tin cậy cao hơn nhưng cặp C và D xuất hiện cùng nhau nhiều hơn 20 đơn."
+      ],
+      "answer": "Có 40 đơn mua cả A và B, 60 đơn mua cả C và D."
+    }
+  ],
   "2": [
     {
       "title": "Min–max and z-score normalization",
       "page": 74,
       "question": "An income attribute ranges from $12,000 to $98,000. Normalize $73,600 to [0, 1] using min–max normalization. Then compute its z-score given a mean of $54,000 and a standard deviation of $16,000.",
+      "questionVi": "Thu nhập dao động từ 12.000 đến 98.000 USD. Đưa 73.600 USD về thang [0, 1] bằng min–max. Sau đó tính điểm z của cùng mức thu nhập nếu trung bình là 54.000 USD và độ lệch chuẩn là 16.000 USD.",
       "steps": [
         "Tách hai yêu cầu. Min–max dùng hai biên 12,000 và 98,000. Z-score dùng trung bình 54,000 và độ lệch chuẩn 16,000.",
         "Min–max về [0, 1]: (73,600 − 12,000)/(98,000 − 12,000) = 61,600/86,000 ≈ 0.7163.",
@@ -25,6 +91,7 @@
       ],
       "page": 48,
       "question": "Use x₁ = (1, 2), x₂ = (3, 5), and x₄ = (4, 5). Find the Manhattan, Euclidean, and supremum distances from x₁ to each of the other points. Under which measure do the two distances tie?",
+      "questionVi": "Cho x₁ = (1, 2), x₂ = (3, 5), x₄ = (4, 5). Tính khoảng cách từ x₁ đến x₂ và từ x₁ đến x₄ theo ba cách Manhattan, Euclid và supremum (độ lệch lớn nhất). Cách nào cho hai khoảng cách bằng nhau?",
       "steps": [
         "Độ lệch tuyệt đối theo từng chiều là (2, 3) cho cặp x₁–x₂ và (3, 3) cho cặp x₁–x₄.",
         "Manhattan cộng độ lệch. Hai kết quả là 2 + 3 = 5 và 3 + 3 = 6.",
@@ -41,6 +108,7 @@
       ],
       "page": 50,
       "question": "The six asymmetric binary attributes of Jack and Mary are (1, 0, 1, 0, 0, 0) and (1, 0, 1, 0, 1, 0). Compute their Jaccard similarity and Jaccard distance.",
+      "questionVi": "Jack có dãy (1, 0, 1, 0, 0, 0), Mary có dãy (1, 0, 1, 0, 1, 0). Với các thuộc tính nhị phân bất đối xứng này, hãy tính độ tương đồng Jaccard rồi tính khoảng cách Jaccard.",
       "steps": [
         "Đếm từng loại cặp. Có 2 cặp 1–1, 1 cặp khác nhau và 3 cặp 0–0.",
         "Bỏ cặp 0–0 vì hai thuộc tính cùng vắng mặt không đóng góp vào độ tương đồng Jaccard.",
@@ -56,6 +124,7 @@
       ],
       "page": 78,
       "question": "The sorted prices are 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34. Split them into three equal-frequency bins. For the second bin, show smoothing by bin mean and by bin boundaries. Do not round.",
+      "questionVi": "Chia 12 giá đã sắp xếp 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 thành 3 nhóm có số phần tử bằng nhau. Riêng nhóm thứ hai, hãy thay các giá gốc bằng trung bình nhóm, rồi làm lại từ giá gốc bằng cách thay mỗi giá bằng biên gần nhất. Giữ nguyên kết quả, không làm tròn.",
       "steps": [
         "Chia 12 điểm thành 3 bin liên tiếp, mỗi bin 4 điểm. Bin thứ hai là (21, 21, 24, 25).",
         "Bin mean: (21 + 21 + 24 + 25)/4 = 91/4 = 22.75. Thay cả bốn điểm bằng 22.75.",
@@ -69,6 +138,7 @@
       "title": "Apriori by hand",
       "page": 20,
       "question": "The database contains T10 = {A, C, D}, T20 = {B, C, E}, T30 = {A, B, C, E}, and T40 = {B, E}. With minimum support count 2, find the frequent 1-, 2-, and 3-itemsets.",
+      "questionVi": "Cho T10 = {A, C, D}, T20 = {B, C, E}, T30 = {A, B, C, E} và T40 = {B, E}. Hãy liệt kê các tập gồm 1, 2 và 3 mục có mặt trong ít nhất 2 giao dịch.",
       "steps": [
         "Quét lần một. Count của A, B, C, D, E lần lượt là 2, 3, 3, 1, 3. D dưới ngưỡng nên chỉ giữ A, B, C, E.",
         "Đếm các cặp từ bốn mục còn lại: AB = 1, AC = 2, AE = 1, BC = 2, BE = 3, CE = 2. Giữ AC, BC, BE, CE.",
@@ -86,6 +156,7 @@
       ],
       "page": 10,
       "question": "Out of 200 baskets, 80 contain A, 50 contain B, and 30 contain both. Compute support, confidence, and lift for A → B.",
+      "questionVi": "Trong 200 giỏ, có 80 giỏ chứa A, 50 giỏ chứa B và 30 giỏ chứa cả hai. Tính độ hỗ trợ (support), độ tin cậy (confidence) và lift của luật A → B.",
       "steps": [
         "Support của luật đếm giao dịch chứa cả A và B rồi chia toàn bộ giỏ: 30/200 = 0.15.",
         "Confidence coi A là điều kiện: chia 30 cho 80, được 0.375. Vì là A → B nên mẫu số là count(A).",
@@ -103,6 +174,7 @@
       ],
       "page": 26,
       "question": "The transaction ID lists are A = {1, 2, 5}, B = {2, 3, 5}, and C = {2, 4, 5}. Find the support counts for AB and ABC. With minimum support count 2, are both itemsets frequent?",
+      "questionVi": "Danh sách mã giao dịch chứa từng mục là A = {1, 2, 5}, B = {2, 3, 5}, C = {2, 4, 5}. Đếm số giao dịch chứa đủ AB và đủ ABC. Cả hai tập có đạt ngưỡng ít nhất 2 giao dịch không?",
       "steps": [
         "Giao TID(A) với TID(B). Cả hai danh sách đều có 2 và 5 nên TID(AB) = {2, 5}.",
         "Giao TID(AB) với TID(C). Hai mã 2 và 5 vẫn còn, nên TID(ABC) = {2, 5}.",
@@ -121,6 +193,7 @@
       ],
       "page": 29,
       "question": "Assume the frequent-item order is A, B, C. Insert the ordered transactions (A, B, C), (A, B), (A, C), and (B, C) into an empty FP-tree. What are the counts at the root children and at the two children of node A?",
+      "questionVi": "Thêm lần lượt (A, B, C), (A, B), (A, C) và (B, C) vào cây FP rỗng theo thứ tự mục A, B, C. Hãy đọc số đếm ở các nút con của gốc và các nút con trực tiếp của A.",
       "steps": [
         "Chèn (A, B, C). Tạo root → A:1 → B:1 → C:1.",
         "Chèn (A, B). Tăng A ở gốc và B dưới A lên 2. Nhánh dừng ở B nên C phía dưới B vẫn có count 1.",
@@ -136,6 +209,7 @@
       "title": "Bayes on a picnic day",
       "page": 21,
       "question": "Half of all rainy days start cloudy. A total of 40% of days start cloudy, and 10% of days are rainy. What is the probability of rain given a cloudy morning?",
+      "questionVi": "Trong số những ngày có mưa, một nửa có mây vào buổi sáng. Xét tất cả các ngày, 40% có mây vào buổi sáng và 10% có mưa. Biết sáng nay có mây, xác suất hôm nay có mưa là bao nhiêu?",
       "steps": [
         "Đề hỏi P(Rain | Cloud). Đề đã cho xác suất theo chiều ngược P(Cloud | Rain) = 0.50.",
         "Áp dụng Bayes: P(Rain | Cloud) = P(Cloud | Rain) × P(Rain) / P(Cloud).",
@@ -150,6 +224,7 @@
       ],
       "page": 16,
       "question": "A training set has 9 Yes and 5 No labels. A split on Outlook produces three groups with (Yes, No) counts (2, 3), (4, 0), and (3, 2). Compute the information gain in bits. Use base-2 logarithms.",
+      "questionVi": "Có 9 mẫu Yes và 5 mẫu No. Chia theo Outlook được 3 nhánh có số mẫu (Yes, No) lần lượt là (2, 3), (4, 0), (3, 2). Dùng log cơ số 2 để tính độ lợi thông tin của phép chia, đơn vị bit.",
       "steps": [
         "Tính entropy trước khi chia: −(9/14)log₂(9/14) − (5/14)log₂(5/14) ≈ 0.940 bit.",
         "Tính entropy các nhánh. Hai nhánh 2–3 và 3–2 có cùng entropy ≈ 0.971. Nhánh 4–0 thuần một lớp nên entropy = 0.",
@@ -167,6 +242,7 @@
       ],
       "page": 57,
       "question": "For a cancer classifier, 90 patients with cancer test positive and 210 test negative. Among patients without cancer, 140 test positive and 9,560 test negative. Compute precision, recall, and F1 for cancer as the positive class.",
+      "questionVi": "Quy ước có bệnh là lớp dương. Trong nhóm có bệnh, mô hình dự đoán 90 ca dương và 210 ca âm. Trong nhóm không bệnh, mô hình dự đoán 140 ca dương và 9.560 ca âm. Tính precision, recall và F1.",
       "steps": [
         "Ánh xạ số liệu: TP = 90, FN = 210, FP = 140 và TN = 9,560.",
         "Precision xem toàn bộ dự đoán dương: 90/(90 + 140) = 90/230 ≈ 39.13%.",
@@ -182,6 +258,7 @@
       ],
       "page": 22,
       "question": "Assume two features are conditionally independent given the class. P(C₁) = 0.60 and P(C₂) = 0.40. For the observed feature values, the likelihoods are (0.20, 0.50) under C₁ and (0.75, 0.40) under C₂. Which class does Naive Bayes predict?",
+      "questionVi": "Hai đặc trưng độc lập khi đã biết lớp. Xác suất ban đầu của C₁ và C₂ là 0,60 và 0,40. Xác suất gặp hai giá trị quan sát được lần lượt là (0,20 và 0,50) trong C₁, (0,75 và 0,40) trong C₂. Naive Bayes chọn lớp nào?",
       "steps": [
         "Với mỗi lớp, nhân prior của lớp với hai likelihood. Dùng điểm chưa chuẩn hóa vì hai lớp có chung mẫu số P(X).",
         "Điểm C₁ = 0.60 × 0.20 × 0.50 = 0.06.",
@@ -196,6 +273,7 @@
       "title": "One K-means iteration",
       "page": 21,
       "question": "Run one assignment-and-update iteration of K-means on the one-dimensional points 0, 2, 8, 10, and 14. Use initial centroids 0 and 10 and Euclidean distance.",
+      "questionVi": "Cho các điểm 0, 2, 8, 10, 14 trên trục số. Hai tâm ban đầu là 0 và 10. Thực hiện đúng một vòng K-means gồm gán điểm theo khoảng cách Euclid rồi cập nhật hai tâm.",
       "steps": [
         "Trong một chiều, khoảng cách Euclidean là độ lệch tuyệt đối. Ví dụ 2 cách tâm 0 là 2 và cách tâm 10 là 8, nên thuộc cụm tâm 0.",
         "So từng điểm với hai tâm cũ. Cụm thứ nhất có 0, 2. Cụm thứ hai có 8, 10, 14.",
@@ -213,6 +291,7 @@
       ],
       "page": 19,
       "question": "Two clusters are {1, 3, 5} and {8, 10}. Compute each centroid and the total within-cluster sum of squared errors.",
+      "questionVi": "Cho hai cụm {1, 3, 5} và {8, 10}. Tính tâm từng cụm rồi cộng bình phương khoảng cách từ mỗi điểm đến tâm của chính cụm đó để tìm tổng SSE.",
       "steps": [
         "Tâm của cụm đầu là (1 + 3 + 5)/3 = 3. Tâm của cụm thứ hai là (8 + 10)/2 = 9.",
         "SSE cụm đầu = (1 − 3)² + (3 − 3)² + (5 − 3)² = 4 + 0 + 4 = 8.",
@@ -230,6 +309,7 @@
       ],
       "page": 64,
       "question": "Consider the points 0, 0.4, 0.8, 1.2, and 3 on a line. Use ε = 0.5 and MinPts = 3, counting each point itself. Which points are core points, border points, and noise?",
+      "questionVi": "Có 5 điểm trên trục số là 0, 0.4, 0.8, 1.2 và 3. Dùng DBSCAN với ε = 0,5 và MinPts = 3, tính cả điểm đang xét. Hãy xác định các điểm lõi, điểm biên và điểm nhiễu.",
       "steps": [
         "Đếm điểm trong khoảng cách ≤ 0.5, kể cả bản thân. Các số đếm theo thứ tự đề cho là 2, 3, 3, 2, 1.",
         "Điểm 0.4 và 0.8 đạt MinPts nên là core.",
@@ -246,6 +326,7 @@
       ],
       "page": 103,
       "question": "A point has average dissimilarity 2 to the other points in its own cluster. Its average dissimilarities to two other clusters are 5 and 8. Calculate the point’s silhouette coefficient.",
+      "questionVi": "Một điểm cách các điểm còn lại trong cùng cụm trung bình 2 đơn vị. Khoảng cách trung bình từ điểm đó tới hai cụm khác là 5 và 8. Hệ số silhouette của điểm bằng bao nhiêu?",
       "steps": [
         "Khoảng cách trung bình trong cụm là a = 2.",
         "Lấy khoảng cách trung bình nhỏ nhất đến cụm khác, b = min(5, 8) = 5.",
@@ -260,6 +341,7 @@
       "title": "Histogram-based outlier score",
       "page": 30,
       "question": "A $7,500 transaction falls in a bin with frequency 0.2%, and a $385 transaction falls in a bin with frequency 60%. Use the reciprocal of bin frequency as the outlier score. Compute both scores and identify the larger one.",
+      "questionVi": "Giao dịch 7.500 USD thuộc khoảng có tần suất 0,2%. Giao dịch 385 USD thuộc khoảng có tần suất 60%. Lấy 1 chia cho tần suất của từng khoảng để tính điểm ngoại lệ. Giao dịch nào có điểm cao hơn?",
       "steps": [
         "Đổi 0.2% thành 0.002 và 60% thành 0.60.",
         "Điểm ngoại lệ của giao dịch $7,500 là 1/0.002 = 500.",
@@ -276,6 +358,7 @@
       ],
       "page": 25,
       "question": "The first quartile is 12 and the third quartile is 20. Compute the lower and upper 1.5 × IQR fences. Which of the observations 0, 26, and 33 lies outside the fences?",
+      "questionVi": "Cho Q₁ = 12 và Q₃ = 20. Dùng quy tắc 1,5 × IQR để tính ngưỡng dưới và ngưỡng trên. Trong các giá trị 0, 26 và 33, giá trị nào nằm ngoài hai ngưỡng?",
       "steps": [
         "Tính IQR = Q₃ − Q₁ = 20 − 12 = 8. Khoảng đệm là 1.5 × 8 = 12.",
         "Hàng rào dưới = 12 − 12 = 0. Hàng rào trên = 20 + 12 = 32.",
@@ -293,6 +376,7 @@
       ],
       "page": 38,
       "question": "For k = 2, p has neighbors o₁ and o₂. The distances from p to them are 2 and 5. Their k-distances are 4 and 3, respectively. Compute both reachability distances and lrd₂(p).",
+      "questionVi": "Với k = 2, p có hai láng giềng o₁ và o₂ cách p lần lượt 2 và 5 đơn vị. Khoảng cách đến láng giềng thứ k của o₁ là 4, của o₂ là 3. Tính hai khoảng cách tiếp cận từ p rồi tính mật độ cục bộ lrd₂(p).",
       "steps": [
         "Reachability distance lấy max giữa khoảng cách tới láng giềng và k-distance của chính láng giềng đó.",
         "Với o₁, reach-dist = max(2, 4) = 4. Với o₂, reach-dist = max(5, 3) = 5.",
@@ -308,6 +392,7 @@
       ],
       "page": 38,
       "question": "A point p has local reachability density 0.25. Its two neighbors have local reachability densities 0.75 and 0.50. Compute LOF(p) and explain what the score suggests.",
+      "questionVi": "Điểm p có mật độ cục bộ 0,25. Hai láng giềng có mật độ 0,75 và 0,50. Tính LOF(p) rồi so sánh mật độ quanh p với vùng lân cận.",
       "steps": [
         "Chia mật độ của từng láng giềng cho mật độ của p. Hai tỷ lệ là 0.75/0.25 = 3 và 0.50/0.25 = 2.",
         "LOF(p) là trung bình hai tỷ lệ: (3 + 2)/2 = 2.5.",
