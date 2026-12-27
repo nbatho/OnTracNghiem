@@ -21,13 +21,19 @@
     <h1>Ôn tập Khai phá dữ liệu</h1>
     <nav class="review-modes" aria-label="Chế độ ôn tập">
       <a id="review-mode-summary" class="bank-button" href="./data-mining-review.html" aria-current="page">Tóm tắt ôn tập</a>
+      <a id="review-mode-milestones" class="bank-button" href="./data-mining-review.html?mode=milestones">Ôn theo mốc</a>
       <a id="review-mode-calculations" class="bank-button" href="./data-mining-review.html?mode=calculations">Luyện bài tính</a>
     </nav>
     <p id="review-status" class="load-status" role="status">Đang tải nội dung ôn tập…</p>
     <noscript>Hãy bật JavaScript để xem phần ôn tập theo chương.</noscript>
     <div id="review-layout" class="review-layout" hidden>
-      <nav class="panel review-chapters" aria-label="Các chương">
-        <h2>Các chương</h2>
+      <nav class="panel review-chapters" aria-labelledby="review-chapters-title">
+        <h2 id="review-chapters-title">Các chương</h2>
+        <div id="milestone-progress" hidden>
+          <span role="status"></span>
+          <progress aria-label="Số chủ đề đã nắm"></progress>
+          <small hidden>Trình duyệt không cho lưu tiến độ. Kết quả chỉ còn trong lần mở trang này.</small>
+        </div>
         <ul id="review-chapter-links"></ul>
         <div class="review-chapter-picker">
           <label class="field-label" for="review-chapter-select">Chọn chương</label>

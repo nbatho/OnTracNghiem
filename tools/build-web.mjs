@@ -363,6 +363,23 @@ for (const [index, item] of finalReview.entries()) {
 if (finalReviewExam.length !== 30) throw new Error('Expected one exam question per final review topic');
 
 const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
+const { milestones } = miningReview;
+if (!Array.isArray(milestones) || milestones.length !== miningReview.chapters.length ||
+    !miningReview.chapters.every(chapter => milestones.includes(chapter.id))) {
+  throw new Error('Each Data Mining chapter must have one review milestone');
+}
+const checkpointIds = new Set();
+for (const { id, studyGuide } of miningReview.chapters) {
+  for (const { title, note, terms, questionId } of studyGuide.topics) {
+    const entries = Object.entries(terms ?? {});
+    if (!title?.trim() || !note?.trim() || !entries.length ||
+        entries.some(([term, explanation]) => !term.trim() || !explanation?.trim()) ||
+        !miningQuestionsById.has(questionId) || checkpointIds.has(questionId)) {
+      throw new Error(`Invalid Data Mining review topic in chapter ${id}: ${title}`);
+    }
+    checkpointIds.add(questionId);
+  }
+}
 for (const [levelId, ids] of Object.entries(levelPractice.existingQuestions)) {
   const level = `level-${levelId}`;
   for (const id of ids) {

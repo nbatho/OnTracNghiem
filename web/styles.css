@@ -410,6 +410,58 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .review-content li + li { margin-top: 6px; }
 .review-content details { margin-top: 10px; }
 .review-content summary { color: var(--accent-dark); font-weight: 650; cursor: pointer; }
+.review-jump {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d6d1e4;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+  font-size: .94rem;
+}
+.theory-topic { margin: 24px 0; }
+.theory-topic h4, .milestone-guide h3, .milestone-guide label { scroll-margin-top: 14px; }
+.review-content .theory-topic h4 { font-size: 1.04rem; color: var(--accent-dark); }
+.theory-terms {
+  display: grid;
+  grid-template-columns: minmax(9em, 30%) minmax(0, 1fr);
+  margin: 9px 0;
+  line-height: 1.55;
+  font-size: .94rem;
+}
+.theory-terms dt, .theory-terms dd { margin: 0; padding-block: 10px; border-top: 1px solid var(--line); }
+.theory-terms dt { font-weight: 650; padding-right: 16px; }
+.review-content .theory-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: #f7f5ff;
+  font-size: .92rem;
+}
+#milestone-progress { padding-inline: 8px; font-size: .83rem; color: var(--muted); }
+#milestone-progress small { display: block; margin-bottom: 10px; color: var(--bad); }
+.milestone-list a { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.milestone-list small { color: var(--muted); }
+.milestone-list strong { color: var(--accent-dark); font-size: .83rem; }
+.milestone-list span { grid-column: 1 / -1; }
+.milestone-guide { overflow-wrap: anywhere; }
+.milestone-guide > p { color: var(--muted); font-size: .9rem; }
+.milestone-guide label { margin-top: 18px; }
+.milestone-guide h3 { margin: 18px 0 8px; }
+.milestone-theory { margin-bottom: 16px; padding: 9px 12px; background: #fbfaff; border: 1px solid var(--line); border-radius: 9px; }
+.milestone-guide .choice { font-size: .96rem; }
+.milestone-feedback:not(:empty) { margin-top: 16px; line-height: 1.5; font-size: .94rem; }
+.milestone-complete { color: var(--good); font-weight: 650; }
+.milestone-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.milestone-actions .button-primary { margin-left: auto; }
+@media (max-width: 940px) {
+  .theory-terms { display: block; }
+  .theory-terms dt { padding: 10px 0 3px; }
+  .theory-terms dd { border-top: 0; padding-top: 0; }
+}
 .formula-group { margin-top: 16px; }
 .review-content .formula-cards {
   display: grid;

@@ -5,6 +5,7 @@
       "url": "./?subject=data-mining&set=final-review"
     }
   ],
+  "milestones": [4, 8, 6, 2, 11, 1],
   "chapters": [
     {
       "id": 1,
@@ -12,9 +13,76 @@
       "slides": "Introduction.pdf",
       "studyGuide": {
         "topics": [
-          "Tách các bước KDD: làm sạch (cleaning), tích hợp (integration), chọn dữ liệu (selection), biến đổi (transformation), khai phá (mining), đánh giá mẫu (pattern evaluation) và trình bày kết quả.",
-          "Nhận diện dữ liệu có cấu trúc, bán cấu trúc, phi cấu trúc, giao dịch, đồ thị và chuỗi có thứ tự. Nhiệm vụ khai phá phụ thuộc mục tiêu và dạng dữ liệu.",
-          "Đánh giá mẫu theo độ bao phủ, độ chính xác, tính mới và khả năng sử dụng. Một luật có confidence cao vẫn cần được so với tần suất thông thường của vế phải."
+          {
+            "title": "Khai phá dữ liệu và đánh giá mẫu",
+            "note": "Nếu quy luật chỉ xuất hiện trong đợt khuyến mãi tháng 1, hãy kiểm tra thêm các tháng khác trước khi dùng nó để dự báo cả năm.",
+            "terms": {
+              "Data Mining": "Tìm quy luật hữu ích còn ẩn trong dữ liệu. Ví dụ, đối chiếu nhiều hóa đơn để phát hiện khách mua máy ảnh thường mua thêm thẻ nhớ.",
+              "Pattern": "Mẫu là mối liên hệ hoặc cấu trúc lặp lại trong dữ liệu. Tra số tiền của một hóa đơn chỉ là truy vấn một dữ kiện đã biết.",
+              "Pattern Evaluation": "Đánh giá mẫu có đúng trên dữ liệu mới, bao phủ đủ trường hợp, đem lại thông tin mới và giúp ra quyết định hay không."
+            },
+            "questionId": "dm1-evaluation-replication"
+          },
+          {
+            "title": "Bảy bước khám phá tri thức",
+            "note": "KDD (Knowledge Discovery in Databases) là toàn bộ quá trình. Data Mining nằm ở bước 5. Nếu kết quả bất thường do bản ghi trùng, hãy quay lại bước làm sạch.",
+            "terms": {
+              "1. Data Cleaning": "Xử lý dữ liệu thiếu, sai hoặc trùng. Ví dụ, bỏ bản sao của một hóa đơn để tránh đếm hai lần.",
+              "2. Data Integration": "Ghép dữ liệu từ nhiều nguồn, chẳng hạn thống nhất mã sản phẩm giữa cửa hàng và website.",
+              "3. Data Selection": "Chọn đúng các hàng và cột cần cho câu hỏi đang xét, ví dụ chỉ lấy đơn hàng năm ngoái.",
+              "4. Data Transformation": "Đưa dữ liệu về dạng phù hợp để phân tích, ví dụ đổi đơn vị hoặc tổng hợp doanh thu theo tuần.",
+              "5. Data Mining": "Áp dụng thuật toán để tìm mẫu, chia nhóm hoặc xây dựng mô hình dự đoán.",
+              "6. Pattern Evaluation": "Kiểm tra độ tin cậy, tính ổn định và giá trị sử dụng của kết quả tìm được.",
+              "7. Knowledge Presentation": "Trình bày kết quả bằng biểu đồ, luật hoặc báo cáo để người dùng hiểu và hành động."
+            },
+            "questionId": "dm1-advanced-kdd-loop"
+          },
+          {
+            "title": "Nhận diện bài toán qua đầu ra",
+            "note": "Với cùng dữ liệu cửa hàng, dự đoán khách có mua là phân lớp, dự đoán số tiền sẽ chi là hồi quy, còn tự tìm các nhóm khách là phân cụm.",
+            "terms": {
+              "Classification": "Phân lớp vào nhãn đã biết, chẳng hạn thư rác hoặc thư thường. Nhãn viết bằng số như 0 và 1 vẫn có thể là nhãn phân loại.",
+              "Regression": "Dự đoán một đại lượng số có ý nghĩa về độ lớn, chẳng hạn giá nhà hoặc số ổ bánh sẽ bán ngày mai.",
+              "Clustering": "Tự tìm các nhóm có đặc điểm gần nhau khi chưa có sẵn nhãn nhóm.",
+              "Association Rule Mining": "Tìm các mục hay xuất hiện cùng nhau, chẳng hạn bánh mì và sữa trong cùng giỏ. Luật kết hợp không chứng minh quan hệ nhân quả.",
+              "Sequential Pattern Mining": "Tìm chuỗi sự kiện theo thứ tự, ví dụ mua máy in trước rồi mua mực vào lần ghé sau.",
+              "Outlier Detection": "Tìm đối tượng khác thường so với dữ liệu hoặc bối cảnh, chẳng hạn một khoản chi lớn bất thường với riêng khách hàng đó."
+            },
+            "questionId": "dm1-task-pairing"
+          },
+          {
+            "title": "Ba hình thức học",
+            "note": "Trước khi chọn thuật toán, xác định nhãn mục tiêu có sẵn cho tất cả, một phần hay chưa có cho bất kỳ mẫu huấn luyện nào.",
+            "terms": {
+              "Supervised Learning": "Học có giám sát từ các cặp đầu vào và đầu ra đã biết. Phân lớp và hồi quy là hai ví dụ thường gặp.",
+              "Unsupervised Learning": "Học không giám sát để phát hiện cấu trúc trong dữ liệu chưa có nhãn mục tiêu. Ví dụ điển hình là phân cụm.",
+              "Semi-supervised Learning": "Kết hợp một số mẫu có nhãn với nhiều mẫu chưa có nhãn để học cùng một nhiệm vụ dự đoán."
+            },
+            "questionId": "dm1-class-or-cluster"
+          },
+          {
+            "title": "Dạng dữ liệu và cách biểu diễn",
+            "note": "Chọn cách biểu diễn giữ được thông tin cần dùng. Chuyển lịch sử nhấp chuột thành tập sản phẩm sẽ làm mất thứ tự và các lần xem lặp lại.",
+            "terms": {
+              "Structured Data": "Dữ liệu có cấu trúc cố định, ví dụ bảng với mỗi hàng là một khách hàng và mỗi cột là một thuộc tính.",
+              "Semi-structured Data": "Dữ liệu có khóa hoặc thẻ nhưng các bản ghi có thể khác nhau về số trường, chẳng hạn tài liệu JSON.",
+              "Unstructured Data": "Văn bản tự do, ảnh hoặc âm thanh cần được trích xuất đặc trưng trước nhiều tác vụ phân tích.",
+              "Transaction, Sequence, Graph": "Giỏ hàng là tập mục, lịch sử truy cập là chuỗi có thứ tự, mạng bạn bè là đồ thị gồm đỉnh và cạnh.",
+              "Data Stream": "Dữ liệu đến liên tục, chẳng hạn số đo cảm biến. Nhiều bài toán phải xử lý từng phần vì khó lưu và quét lại toàn bộ luồng."
+            },
+            "questionId": "dm1-recognition-semi-structured"
+          },
+          {
+            "title": "Bốn đặc điểm của kho dữ liệu",
+            "note": "Data Warehouse tập hợp dữ liệu lịch sử để phân tích. Ví dụ, muốn tra địa chỉ lúc khách đặt đơn năm ngoái, cần giữ các phiên bản địa chỉ theo thời gian.",
+            "terms": {
+              "Subject-oriented": "Hướng chủ đề. Dữ liệu được tổ chức quanh các chủ đề như khách hàng, sản phẩm và doanh số.",
+              "Integrated": "Tích hợp nhiều nguồn bằng cách thống nhất tên, mã, đơn vị và quy tắc ghi nhận.",
+              "Time-variant": "Lưu lịch sử theo thời gian để có thể so sánh các kỳ hoặc tra lại giá trị tại một thời điểm.",
+              "Non-volatile": "Dữ liệu lịch sử tương đối ổn định. Kho chủ yếu phục vụ đọc, phân tích và nạp dữ liệu theo đợt, ít cập nhật từng giao dịch như hệ thống bán hàng."
+            },
+            "questionId": "dm2-final-review-9"
+          }
         ],
         "formulaGroups": [
           {
@@ -76,11 +144,89 @@
           "solution": "Thứ hạng thấp nhất là 1, cao nhất là 4. Trừ 1 để bắt đầu tại 0 rồi chia cho khoảng chênh 4 − 1 = 3. Công thức là z = (r − 1)/3.\nThay r lần lượt bằng 1, 2, 3, 4 được các giá trị 0, 1/3, 2/3, 1.\nLấy trị tuyệt đối của hiệu. Năm 4 cách năm 1 một khoảng ∣1 − 0∣ = 1.\nNăm 4 cách năm 3 một khoảng ∣1 − 2/3∣ = 1/3, đúng bằng một bậc trên thang mới."
         },
         "topics": [
-          "Kiểu dữ liệu (attribute types). Nominal là tên nhóm, ordinal có thứ tự, interval có đơn vị chia đều nhưng mốc 0 quy ước, ratio có mốc 0 thực. Với nhị phân bất đối xứng, giá trị 1 biểu thị sự hiện diện cần quan tâm.",
-          "Thống kê mô tả (descriptive statistics). Mean nhạy với giá trị cực đoan hơn median. Boxplot tóm tắt dữ liệu bằng các tứ phân vị. Covariance cho biết chiều biến thiên cùng nhau. Pearson đo liên hệ tuyến tính giữa hai biến số, còn chi-square kiểm tra tính độc lập của hai biến phân loại.",
-          "Khoảng cách và độ tương đồng (distance and similarity). Dùng Minkowski cho tọa độ số, cosine để so hướng vector và Jaccard khi sự vắng mặt đồng thời không mang thông tin. Simple matching tính cả hai giá trị 0 trùng nhau.",
-          "Tiền xử lý (preprocessing). Phân biệt imputation (điền giá trị thiếu), integration (gộp nguồn), normalization (đưa về thang đo), discretization (chia khoảng) và smoothing (làm trơn). Equal-width chia đều độ rộng. Equal-frequency chia gần đều số điểm.",
-          "Giảm dữ liệu (data reduction). Stratified sampling lấy mẫu trong từng nhóm. Feature selection giữ các cột gốc được chọn. PCA tạo trục mới và ưu tiên trục giữ nhiều phương sai nhất."
+          {
+            "title": "Các kiểu thuộc tính",
+            "note": "Đừng suy ra kiểu thuộc tính chỉ từ hình thức của giá trị. Mã sinh viên có thể gồm toàn chữ số nhưng cộng hai mã lại không có ý nghĩa.",
+            "terms": {
+              "Nominal": "Định danh hoặc phân nhóm, không có thứ tự tự nhiên. Ví dụ màu sắc, mã sinh viên.",
+              "Ordinal": "Có thứ tự nhưng khoảng cách giữa hai mức chưa chắc bằng nhau. Ví dụ kém, trung bình, khá, giỏi. Có thể đổi hạng r trong M mức về (r − 1)/(M − 1) khi M > 1.",
+              "Interval": "Các khoảng chênh có thể so sánh được, nhưng mốc 0 do quy ước. Nhiệt độ 20°C cao hơn 10°C đúng 10 độ, không thể nói nóng gấp đôi.",
+              "Ratio": "Có mốc 0 thực và so sánh tỷ lệ được. Vật nặng 10 kg có khối lượng gấp đôi vật nặng 5 kg.",
+              "Binary": "Chỉ có hai trạng thái. Với nhị phân bất đối xứng, sự hiện diện của đặc điểm được quan tâm hơn sự vắng mặt, chẳng hạn cùng mắc một triệu chứng."
+            },
+            "questionId": "dm2-focus-student-code"
+          },
+          {
+            "title": "Thống kê mô tả và độ phân tán",
+            "note": "Với dãy 2, 3, 4, 5, 100, trung bình là 22,8 còn trung vị là 4. Một số rất lớn có thể kéo trung bình ra xa phần lớn dữ liệu.",
+            "terms": {
+              "Mean & Weighted Mean": "Trung bình cộng bằng tổng chia số phần tử. Khi gộp nhiều nhóm có kích thước khác nhau, nhân trung bình từng nhóm với số phần tử rồi chia tổng cho tổng số phần tử.",
+              "Median & Mode": "Trung vị là giá trị ở giữa sau khi sắp xếp. Nếu số phần tử chẵn, lấy trung bình hai số giữa. Mode là giá trị xuất hiện nhiều nhất.",
+              "Range & IQR": "Khoảng biến thiên bằng max − min. Khoảng tứ phân vị IQR = Q₃ − Q₁ mô tả độ rộng của 50% dữ liệu ở giữa.",
+              "Variance & Standard Deviation": "Phương sai tổng thể là trung bình bình phương độ lệch so với trung bình. Ước lượng phương sai mẫu thường chia cho n − 1. Độ lệch chuẩn là căn phương sai, có cùng đơn vị với dữ liệu.",
+              "Five-number Summary & Boxplot": "Bộ năm số gồm min, Q₁, trung vị, Q₃, max. Hộp kéo từ Q₁ tới Q₃. Với quy tắc 1,5 × IQR, râu dừng ở điểm xa nhất còn trong hàng rào, có thể khác min và max."
+            },
+            "questionId": "dm2-basic-five-number"
+          },
+          {
+            "title": "Chuẩn hóa dữ liệu",
+            "note": "KNN và K-means dễ bị chi phối bởi cột có thang đo lớn. Khi đánh giá mô hình, tính các tham số chuẩn hóa trên tập huấn luyện rồi dùng lại cho tập kiểm tra.",
+            "terms": {
+              "Min–max Normalization": "Đổi về [0, 1] bằng (x − min)/(max − min) khi max > min. Giá trị 50 trong miền [20, 100] trở thành 30/80 = 0,375. Điểm mới ngoài miền có thể cho kết quả ngoài [0, 1].",
+              "Z-score Standardization": "Dùng z = (x − μ)/σ khi σ > 0. z = −2 nghĩa là giá trị thấp hơn trung bình hai độ lệch chuẩn. Z-score có thể âm hoặc lớn hơn 1.",
+              "Decimal Scaling": "Chia x cho 10ʲ. Chọn số nguyên không âm j nhỏ nhất để mọi trị tuyệt đối sau đổi đều dưới 1. Nếu trị tuyệt đối lớn nhất là 987 thì j = 3."
+            },
+            "questionId": "dm2-focus-below-mean"
+          },
+          {
+            "title": "Khoảng cách và độ tương đồng",
+            "note": "Từ (2, 1) đến (5, 5), hai độ lệch là 3 và 4. Manhattan bằng 7, Euclidean bằng 5, Supremum bằng 4.",
+            "terms": {
+              "Manhattan · L₁": "Cộng trị tuyệt đối của các chênh lệch theo từng chiều. Hình dung đi dọc các đoạn đường ngang và dọc.",
+              "Euclidean · L₂": "Lấy căn bậc hai của tổng bình phương các chênh lệch. Đây là độ dài đường thẳng nối hai điểm.",
+              "Supremum · L∞": "Lấy độ chênh tuyệt đối lớn nhất trong tất cả các chiều.",
+              "Minkowski": "Nâng từng độ lệch tuyệt đối lên lũy thừa p, cộng lại rồi lấy căn bậc p. p = 1 cho Manhattan, p = 2 cho Euclidean, giới hạn khi p tiến tới vô cực cho Supremum.",
+              "Cosine Similarity": "Lấy tích vô hướng chia cho tích độ dài hai vectơ khác 0. Hai vectơ cùng hướng có cosine bằng 1 dù độ dài khác nhau.",
+              "Jaccard Similarity": "Chia số mục chung cho số mục trong hợp. Với dữ liệu nhị phân, bỏ vị trí cả hai cùng bằng 0. Khoảng cách Jaccard bằng 1 trừ độ tương đồng.",
+              "Simple Matching Coefficient": "Chia số vị trí giống nhau cho tổng số vị trí. Tính cả cặp 1–1 và 0–0 khi hai trạng thái quan trọng như nhau."
+            },
+            "questionId": "dm2-simple-matching"
+          },
+          {
+            "title": "Làm sạch và chia khoảng",
+            "note": "Nếu chia điểm thi thành các khoảng rộng 10 điểm, đó là Equal-width. Nếu chia 30 sinh viên thành 3 nhóm khoảng 10 người thì đó là Equal-frequency.",
+            "terms": {
+              "Imputation": "Điền giá trị thiếu bằng quy tắc phù hợp, ví dụ dùng trung vị cho cột thu nhập bị lệch vì một số giá trị rất cao.",
+              "Data Integration": "Gộp nguồn sau khi đối chiếu đối tượng, đơn vị, mã định danh và các bản ghi trùng nhau.",
+              "Discretization": "Biến số liên tục thành các khoảng hoặc nhãn rời rạc, chẳng hạn chuyển thu nhập thành thấp, trung bình, cao.",
+              "Equal-width Binning": "Chia miền số thành k khoảng cùng độ rộng (max − min)/k. Số phần tử trong các khoảng có thể rất khác nhau.",
+              "Equal-frequency Binning": "Sắp xếp rồi chia để mỗi nhóm có gần n/k quan sát. Độ rộng mỗi khoảng có thể khác nhau.",
+              "Smoothing": "Giảm nhiễu bằng cách thay từng giá trị bằng trung bình, trung vị hoặc biên gần nhất trong nhóm của nó."
+            },
+            "questionId": "dm2-focus-bin-choice"
+          },
+          {
+            "title": "Lấy mẫu và giảm số chiều",
+            "note": "Nếu cần giữ tên và ý nghĩa các cột gốc, ưu tiên Feature Selection. Nếu có thể dùng tổ hợp mới của các cột, hãy cân nhắc PCA.",
+            "terms": {
+              "Stratified Sampling": "Chia thành các tầng như từng lớp rồi lấy mẫu trong mỗi tầng để các nhóm quan trọng đều được đại diện.",
+              "Feature Selection": "Giữ lại một phần thuộc tính gốc hữu ích. Ví dụ chỉ giữ tuổi và tần suất mua trong 20 cột của khách hàng.",
+              "Principal Component Analysis (PCA)": "Tạo các trục trực giao mới từ dữ liệu đã được trừ trung bình. Trục đầu giữ phương sai lớn nhất, các trục kế tiếp giữ nhiều phương sai còn lại nhất có thể.",
+              "Explained Variance Ratio": "Chia tổng trị riêng của các thành phần giữ lại cho tổng mọi trị riêng để biết tỷ lệ phương sai còn được bảo toàn."
+            },
+            "questionId": "dm2-pca-selection"
+          },
+          {
+            "title": "Tương quan và tính độc lập",
+            "note": "Pearson bằng 0 vẫn có thể tồn tại quan hệ phi tuyến. Ví dụ, với X đối xứng quanh 0 và Y = X², hai đầu của đồ thị cùng đi lên.",
+            "terms": {
+              "Covariance": "Hiệp phương sai dương cho thấy hai biến có xu hướng tăng giảm cùng chiều, âm cho thấy ngược chiều. Độ lớn phụ thuộc đơn vị đo.",
+              "Pearson Correlation": "Chuẩn hóa hiệp phương sai bằng tích hai độ lệch chuẩn khác 0. Hệ số thuộc [−1, 1] và đo liên hệ tuyến tính. Tương quan không đủ để kết luận nhân quả.",
+              "Chi-square Test of Independence": "Dùng bảng đếm để xét hai biến phân loại. Từng ô có kỳ vọng E = tổng hàng × tổng cột / tổng chung. Cộng (O − E)²/E trên các ô để được χ².",
+              "Degrees of Freedom": "Với bảng r hàng và c cột, bậc tự do bằng (r − 1)(c − 1). So sánh thống kê kiểm định với ngưỡng tới hạn tương ứng hoặc dùng p-value."
+            },
+            "questionId": "dm2-pearson-nonlinear"
+          }
         ],
         "formulaGroups": [
           {
@@ -386,10 +532,74 @@
       "slides": "Pattern Mining.pdf",
       "studyGuide": {
         "topics": [
-          "Một tập mục phổ biến là một nhóm mặt hàng xuất hiện đủ số lần yêu cầu. Với luật A → B, support xét tất cả giỏ hàng, còn confidence chỉ xét các giỏ có A.",
-          "Apriori ghép các tập nhỏ để tạo ứng viên lớn hơn. Chỉ cần một tập con không phổ biến là có thể loại ứng viên. ECLAT tìm các mã giao dịch chung. FP-growth dùng chung phần đầu của các giao dịch để tiết kiệm chỗ trên cây FP.",
-          "Thử thêm một mục vào tập phổ biến. Nếu không cách thêm nào giữ nguyên số lần xuất hiện, tập ban đầu là tập đóng (closed). Nếu không cách thêm nào còn đạt ngưỡng, đó là tập tối đại (maximal).",
-          "Thêm giỏ không có cả A lẫn B sẽ làm giảm tỉ lệ giỏ có A và B trong toàn bộ dữ liệu. Số giỏ có A hoặc có B vẫn như cũ nên confidence theo cả hai chiều và trung bình của chúng (Kulczynski) đều giữ nguyên."
+          {
+            "title": "Đọc tập mục và luật kết hợp",
+            "note": "Với luật {milk, bread} → {butter}, trước hết tìm giỏ có cả sữa lẫn bánh mì rồi kiểm tra xem có thêm bơ hay không.",
+            "terms": {
+              "Item & Itemset": "Item là một mục riêng, chẳng hạn sữa. Itemset là tập các mục. Một k-itemset có đúng k mục khác nhau.",
+              "Transaction": "Một giao dịch, ví dụ một giỏ hàng. Một giỏ có nhiều hộp sữa vẫn chỉ được đếm một lần khi xét giỏ có chứa sữa.",
+              "Support Count": "Số giao dịch chứa đủ các mục đang xét. Ký hiệu n(A) là số giỏ có A, n(AB) là số giỏ có cả A và B.",
+              "Frequent Itemset": "Tập mục có độ hỗ trợ đạt ngưỡng tối thiểu. Với 23 giỏ và ngưỡng 20%, cần ít nhất 5 giỏ vì 23 × 0,2 = 4,6 phải làm tròn lên.",
+              "Association Rule": "Luật A → B mô tả mức độ B thường xuất hiện khi có A. Antecedent là điều kiện bên trái, Consequent là kết quả bên phải."
+            },
+            "questionId": "dm4-basic-k-itemset"
+          },
+          {
+            "title": "Chọn đúng mẫu số của từng chỉ số",
+            "note": "Trong 100 giỏ, 40 giỏ có A, 30 giỏ có B và 20 giỏ có cả hai. Support = 20%, Confidence của A → B = 50%, Lift ≈ 1,67. Đảo chiều cho Confidence = 20/30 ≈ 66,7%.",
+            "terms": {
+              "Support": "Tỷ lệ giao dịch ủng hộ cả hai vế. Chia n(AB) cho tổng số giỏ N. Đảo chiều luật vẫn giữ nguyên đại lượng này.",
+              "Confidence": "Trong những giỏ có A, tỷ lệ có thêm B bằng n(AB)/n(A). Chỉ dùng vế trái làm điều kiện.",
+              "Lift": "Lấy Confidence của A → B chia cho n(B)/N. Lớn hơn 1 cho thấy liên hệ dương, bằng 1 tương ứng độc lập, nhỏ hơn 1 cho thấy liên hệ âm.",
+              "Baseline": "Tỷ lệ có B trong toàn bộ giỏ là mốc so sánh. Nếu 85% giỏ đã có B thì Confidence 80% vẫn thấp hơn mức chung, dù 80% nghe có vẻ cao."
+            },
+            "questionId": "dm4-focus-reverse"
+          },
+          {
+            "title": "Ghép và loại ứng viên trong Apriori",
+            "note": "AB và AC phổ biến mới chỉ cho phép ghép thành ABC. Phải kiểm tra thêm BC, rồi đếm số giỏ chứa đủ ABC trước khi kết luận.",
+            "terms": {
+              "Downward Closure": "Mọi tập con của một tập phổ biến đều phổ biến. Nếu AB dưới ngưỡng thì mọi tập lớn hơn chứa AB như ABC hoặc ABD cũng bị loại.",
+              "Candidate Generation": "Quét để tìm L₁ gồm các mục phổ biến. Ghép hai tập k − 1 mục có chung k − 2 mục đầu sau khi sắp xếp để sinh ứng viên k mục.",
+              "Pruning": "Loại ứng viên nếu có ít nhất một tập con k − 1 mục không thuộc Lₖ₋₁. Tiết kiệm được công đếm các tập chắc chắn dưới ngưỡng.",
+              "Support Counting": "Đếm các ứng viên còn lại trong Cₖ và giữ tập đạt ngưỡng vào Lₖ. Lặp lại đến khi không còn ứng viên cần đếm.",
+              "Rule Generation": "Từ mỗi tập phổ biến, chia thành hai vế khác rỗng rồi kiểm tra Confidence. Với k mục có 2ᵏ − 2 cách chia có hướng trước khi lọc."
+            },
+            "questionId": "dm4-apriori-join"
+          },
+          {
+            "title": "Dựng và khai phá cây FP",
+            "note": "Chèn A → B → D vào cây đang có A → B → C thì tăng số đếm tại A và B, rồi thêm D dưới B. Nút C giữ nguyên số đếm.",
+            "terms": {
+              "FP-Growth": "Đếm tần suất từng mục, bỏ mục dưới ngưỡng, sắp các mục còn lại theo tần suất giảm dần với quy tắc phá hòa nhất quán. Khai phá cây mà không cần liệt kê từng tầng ứng viên như Apriori.",
+              "FP-tree": "Chèn từng giao dịch đã sắp xếp từ gốc. Các đường có chung phần đầu dùng chung nút và tăng số đếm. Cùng một mục có thể xuất hiện ở nhiều nhánh.",
+              "Conditional Pattern Base": "Muốn khai phá mục x, tìm từng nút x rồi lấy đường dẫn đứng trước nó, bỏ gốc và chính x. Trọng số của mỗi đường là số đếm tại nút x tương ứng.",
+              "Conditional FP-tree": "Cộng số đếm có trọng số trong các đường tiền tố, bỏ mục không đạt ngưỡng rồi dựng cây nhỏ hơn. Ghép các mẫu tìm được với x."
+            },
+            "questionId": "dm4-focus-shared-prefix"
+          },
+          {
+            "title": "So sánh thuật toán khai phá tập mục",
+            "note": "Nếu đề cho TID(A) = {1, 3, 5} và TID(B) = {2, 3, 5}, ECLAT lấy giao {3, 5}. Cặp AB có số đếm hỗ trợ bằng 2.",
+            "terms": {
+              "Apriori": "Duyệt theo kích thước tập mục, sinh và cắt tỉa ứng viên. Thường quét dữ liệu nhiều lần khi có các tập phổ biến dài.",
+              "ECLAT": "Lưu danh sách mã giao dịch (TID) theo từng mục. Lấy giao các danh sách để tìm số lần xuất hiện cùng nhau.",
+              "DHP": "Dùng bảng băm để loại sớm ứng viên nằm trong ô có số đếm dưới ngưỡng. Ô đạt ngưỡng vẫn có thể chứa nhiều cặp khác nhau nên phải kiểm tra lại.",
+              "Partition": "Chia dữ liệu thành phần nhỏ, tìm tập phổ biến cục bộ rồi đếm lại các ứng viên trên toàn bộ dữ liệu. Cách chuẩn dùng hai lượt quét toàn bộ."
+            },
+            "questionId": "dm4-focus-id-overlap"
+          },
+          {
+            "title": "Tập đóng, tập tối đại và giao dịch rỗng",
+            "note": "Nếu AB và ABC đều xuất hiện 4 lần thì AB chưa đóng. Nếu AB xuất hiện 4 lần, ABC xuất hiện 3 lần và vẫn đạt ngưỡng, AB có thể đóng nhưng chắc chắn chưa tối đại.",
+            "terms": {
+              "Closed Frequent Itemset": "Tập phổ biến không có tập lớn hơn chứa nó với cùng số đếm hỗ trợ. Tập đóng giúp giữ thông tin về số lần xuất hiện.",
+              "Maximal Frequent Itemset": "Tập phổ biến không có tập lớn hơn chứa nó mà vẫn phổ biến. Mọi tập phổ biến tối đại đều đóng, chiều ngược lại có thể sai.",
+              "Null Transaction": "Giao dịch không chứa A lẫn B. Thêm các giao dịch này làm giảm Support tương đối khi AB có xuất hiện, giữ nguyên Confidence hai chiều và có thể làm đổi Lift.",
+              "Kulczynski & Imbalance Ratio": "Kulc là trung bình Confidence của hai chiều. IR lấy độ chênh tuyệt đối giữa n(A) và n(B) chia cho số giỏ có ít nhất một trong hai mục. IR gần 0 cho thấy tần suất hai vế gần nhau."
+            },
+            "questionId": "dm4-closed-equal"
+          }
         ],
         "formulaGroups": [
           {
@@ -492,10 +702,89 @@
       "slides": "Classification.pdf",
       "studyGuide": {
         "topics": [
-          "Cây quyết định chọn phép chia làm giảm độ hỗn tạp. Gain ratio điều chỉnh xu hướng ưu tiên thuộc tính có quá nhiều giá trị.",
-          "Naive Bayes giả định các đặc trưng độc lập có điều kiện theo lớp. k-NN dùng láng giềng và nhạy với thang đo. Logistic regression biến logit thành xác suất.",
-          "Trong bảng kết quả phân lớp, TP là phát hiện đúng ca dương, FP là báo nhầm, FN là bỏ sót, TN là nhận đúng ca âm. Precision hỏi trong các ca được báo có bao nhiêu ca đúng. Recall hỏi trong các ca dương thật có bao nhiêu ca được phát hiện.",
-          "Holdout và cross-validation kiểm tra trên dữ liệu chưa dùng để huấn luyện. Bagging dùng bootstrap. Random forest còn chọn ngẫu nhiên đặc trưng. Boosting huấn luyện tuần tự."
+          {
+            "title": "Đọc cây quyết định và chọn phép chia",
+            "note": "Khi so sánh các phép chia của cùng một nút cha, chọn Information Gain lớn nhất hoặc Gini có trọng số sau chia nhỏ nhất, tùy tiêu chí đề cho.",
+            "terms": {
+              "Decision Tree": "Cây quyết định bắt đầu ở Root Node (gốc), kiểm tra điều kiện tại mỗi Internal Node (nút trong) và đưa ra dự đoán ở Leaf Node (lá). Mỗi đường từ gốc tới một lá tạo thành một luật IF–THEN.",
+              "Entropy": "Đo độ hỗn tạp nhãn bằng H = −Σ pᵢ log₂(pᵢ). Quy ước 0 log₂(0) = 0. Nút thuần một lớp có H = 0. Hai lớp chia đều có H = 1 bit.",
+              "Information Gain": "Lấy entropy nút cha trừ tổng entropy từng nhánh nhân tỷ lệ mẫu của nhánh đó. Nếu hai nhánh có 6 và 4 mẫu, dùng trọng số 0,6 và 0,4.",
+              "Gain Ratio": "Chia Information Gain cho Split Information khi mẫu số khác 0. Cách này giảm xu hướng ưu tiên thuộc tính có rất nhiều giá trị như mã khách hàng.",
+              "Gini Index": "Độ không thuần của một nút bằng 1 − Σ pᵢ². Khi đánh giá một phép chia, tính Gini từng nút con rồi lấy trung bình có trọng số theo số mẫu.",
+              "Pruning": "Cắt nhánh ít giúp ích trên dữ liệu xác thực để giảm nguy cơ cây ghi nhớ các trường hợp cá biệt."
+            },
+            "questionId": "dm6-gain-ratio-id"
+          },
+          {
+            "title": "Phân lớp bằng xác suất",
+            "note": "Khi đề hỏi xác suất thư là spam nếu có từ X, nhóm cần xét là tất cả thư có X. Đừng nhầm với tỷ lệ có X trong các thư spam.",
+            "terms": {
+              "Bayes’ Theorem": "P(C khi biết X) = P(X khi biết C) × P(C) / P(X). Xác suất của bằng chứng X ở mẫu số dùng để chuẩn hóa.",
+              "Prior, Likelihood, Posterior": "Prior là xác suất lớp trước khi thấy dữ liệu mới. Likelihood đo khả năng quan sát bằng chứng nếu biết lớp. Posterior là xác suất lớp sau khi có bằng chứng.",
+              "Naive Bayes": "Giả định các thuộc tính độc lập với nhau khi đã biết lớp. Với từng lớp, nhân Prior với các xác suất thuộc tính có điều kiện rồi chọn điểm lớn nhất. Thuộc tính bị sao chép có thể làm một bằng chứng bị tính hai lần.",
+              "Laplace Smoothing": "Khi một giá trị chưa xuất hiện trong lớp, xác suất 0 có thể làm cả tích bằng 0. Với thuộc tính có k giá trị, làm trơn cộng một cho xác suất (số lần xuất hiện + 1)/(số mẫu của lớp + k)."
+            },
+            "questionId": "dm6-bayes-dependence"
+          },
+          {
+            "title": "Láng giềng và hồi quy logistic",
+            "note": "Trong KNN, đổi thu nhập từ đô la sang xu có thể làm đổi láng giềng gần nhất dù khách hàng vẫn như cũ. Hãy kiểm tra thang đo trước khi tính khoảng cách.",
+            "terms": {
+              "K-Nearest Neighbors (KNN)": "Chọn k, tính khoảng cách tới các mẫu huấn luyện, lấy k điểm gần nhất rồi bỏ phiếu theo nhãn. Với hồi quy KNN không trọng số, lấy trung bình giá trị mục tiêu.",
+              "Lazy Learning": "KNN lưu mẫu và thực hiện phần lớn phép tính khi có điểm cần dự đoán. k quá nhỏ dễ bị nhiễu, k quá lớn có thể làm mất cấu trúc cục bộ.",
+              "Weighted KNN": "Láng giềng gần có thể nhận trọng số lớn hơn, ví dụ theo nghịch đảo khoảng cách. Cộng trọng số từng lớp thay vì chỉ đếm phiếu.",
+              "Logistic Regression": "Tính z = w·x + b rồi đổi sang xác suất bằng Sigmoid, p = 1/(1 + exp(−z)). Với ngưỡng 0,5, biên quyết định ứng với z = 0."
+            },
+            "questionId": "dm6-knn-units"
+          },
+          {
+            "title": "Đọc bảng kết quả phân lớp",
+            "note": "Giả sử spam là lớp dương. Một thư thường bị đưa nhầm vào mục spam là FP. Thư rác lọt vào hộp thư đến là FN.",
+            "terms": {
+              "Confusion Matrix": "Đối chiếu nhãn thật với nhãn dự đoán. Luôn đọc tên hàng và cột vì mỗi đề có thể sắp hai trục khác nhau.",
+              "True Positive (TP)": "Ca dương thật được dự đoán dương, chẳng hạn thư rác bị phát hiện đúng.",
+              "True Negative (TN)": "Ca âm thật được dự đoán âm, chẳng hạn thư thường được để trong hộp thư đến.",
+              "False Positive (FP)": "Dự đoán dương nhưng thực tế âm. Đây là một lần báo nhầm.",
+              "False Negative (FN)": "Dự đoán âm nhưng thực tế dương. Đây là một lần bỏ sót.",
+              "Precision vs. Recall": "Precision = TP/(TP + FP) xét nhóm được dự đoán dương. Recall = TP/(TP + FN) xét nhóm dương thật. Muốn giảm bỏ sót, hãy chú ý Recall."
+            },
+            "questionId": "dm6-focus-found"
+          },
+          {
+            "title": "Chọn thước đo và đọc ROC",
+            "note": "Nếu chỉ có 1% giao dịch gian lận, dự đoán tất cả đều bình thường vẫn đạt Accuracy 99% nhưng bỏ sót toàn bộ gian lận.",
+            "terms": {
+              "Accuracy": "Tỷ lệ dự đoán đúng trên tất cả mẫu, bằng (TP + TN)/(TP + TN + FP + FN). Cần xem thêm chỉ số cho lớp hiếm khi dữ liệu lệch lớp.",
+              "Specificity & False Positive Rate": "Cả hai cùng xét nhóm âm thật. Specificity = TN/(TN + FP) là tỷ lệ nhận đúng âm. FPR = FP/(FP + TN) là tỷ lệ báo nhầm, bằng 1 − Specificity.",
+              "F1-score": "Trung bình điều hòa của Precision và Recall. Có thể tính trực tiếp bằng 2TP/(2TP + FP + FN). F1 giảm khi một trong hai chỉ số quá thấp.",
+              "ROC Curve & AUC": "Trục ngang là FPR, trục dọc là TPR tức Recall. Thay ngưỡng để có nhiều điểm trên đường cong. AUC gần 1 nghĩa là xếp hạng hai lớp tốt, gần 0,5 tương đương xếp hạng ngẫu nhiên về trung bình."
+            },
+            "questionId": "dm6-recognition-accuracy-misleading"
+          },
+          {
+            "title": "Đánh giá khả năng dự đoán dữ liệu mới",
+            "note": "Nếu cắt nhánh khiến độ chính xác huấn luyện giảm từ 99% xuống 93% nhưng độ chính xác xác thực tăng từ 68% lên 82%, mô hình có dấu hiệu bớt quá khớp.",
+            "terms": {
+              "Overfitting": "Quá khớp xảy ra khi mô hình học sát dữ liệu huấn luyện, kể cả nhiễu, nhưng dự đoán kém trên dữ liệu mới.",
+              "Underfitting": "Chưa khớp xảy ra khi mô hình không học được quy luật chính nên kết quả trên cả tập huấn luyện và tập mới đều kém.",
+              "Holdout": "Tách dữ liệu thành các phần riêng. Dùng tập huấn luyện để học, tập xác thực để chọn cấu hình và tập kiểm tra để đánh giá cuối cùng.",
+              "K-fold Cross-validation": "Chia dữ liệu thành k phần. Mỗi vòng giữ một phần để đánh giá và học trên k − 1 phần còn lại. Mỗi phần làm tập đánh giá một lần.",
+              "Stratified K-fold": "Chia các phần sao cho tỷ lệ nhãn xấp xỉ tỷ lệ toàn bộ dữ liệu. Hữu ích khi lớp dương rất ít mẫu."
+            },
+            "questionId": "dm6-variance-gap"
+          },
+          {
+            "title": "Kết hợp nhiều mô hình",
+            "note": "Nhiều cây chính xác nhưng thường sai ở cùng mẫu có thể ít bổ trợ cho nhau. Độ đa dạng giữa các cây cũng ảnh hưởng kết quả bỏ phiếu.",
+            "terms": {
+              "Bagging": "Lấy nhiều mẫu bootstrap bằng cách lấy có hoàn lại. Huấn luyện các mô hình độc lập rồi tổng hợp bằng bỏ phiếu hoặc lấy trung bình để giảm phương sai.",
+              "Random Forest": "Kết hợp nhiều cây quyết định và xét một tập con thuộc tính ngẫu nhiên tại từng lần chia nút để giảm tương quan giữa các cây.",
+              "Boosting": "Xây dựng các mô hình theo thứ tự, mỗi vòng tìm cách cải thiện sai sót của các vòng trước.",
+              "AdaBoost": "Tăng trọng số tương đối của các mẫu bị phân loại sai để mô hình tiếp theo chú ý hơn tới chúng. Khi dự đoán, các mô hình bỏ phiếu có trọng số.",
+              "Gradient Boosting": "Mỗi mô hình mới học hướng làm giảm hàm mất mát. Với mất mát bình phương, hướng đó tương ứng với phần dư còn lại."
+            },
+            "questionId": "dm6-forest-diversity"
+          }
         ],
         "formulaGroups": [
           {
@@ -668,9 +957,89 @@
       "slides": "Cluster Analysis.pdf",
       "studyGuide": {
         "topics": [
-          "K-means gán điểm theo tâm gần nhất rồi cập nhật tâm bằng mean. K-medoids dùng một điểm có thật làm đại diện. K-means nhạy với khởi tạo và ngoại lệ.",
-          "Phân cụm phân cấp gộp các cụm theo linkage. Single lấy khoảng cách nhỏ nhất, complete lấy lớn nhất, average lấy trung bình, Ward chọn mức tăng SSE nhỏ nhất.",
-          "DBSCAN đếm số điểm trong bán kính ε. Đủ MinPts thì là điểm lõi. Nếu chưa đủ nhưng gần một điểm lõi trong phạm vi ε thì là điểm biên. Các điểm còn lại là nhiễu. OPTICS giúp xem cụm ở nhiều mức mật độ."
+          {
+            "title": "Mục tiêu của phân cụm",
+            "note": "Nếu có nhãn khách hàng thân thiết và cần gán nhãn đó cho khách mới, dùng Classification. Nếu chỉ có lịch sử mua và muốn tìm nhóm tự nhiên, dùng Clustering.",
+            "terms": {
+              "Clustering": "Tìm nhóm dựa trên đặc điểm của các đối tượng. Phân cụm thông thường là học không giám sát, chưa biết trước nhãn của từng điểm.",
+              "Intra-cluster Similarity": "Các điểm trong cùng cụm nên giống nhau. Với thước đo khoảng cách phù hợp, điều này thường tương ứng khoảng cách trong cụm nhỏ.",
+              "Inter-cluster Similarity": "Các cụm khác nhau nên ít giống nhau. Khoảng cách giữa các cụm nên đủ lớn để tách chúng.",
+              "Cluster Tendency": "Kiểm tra dữ liệu có xu hướng tạo cụm hay không. Một thuật toán luôn chia được k nhóm chưa đủ để chứng minh dữ liệu có k nhóm tự nhiên."
+            },
+            "questionId": "dm8-basic-unsupervised"
+          },
+          {
+            "title": "Các bước của K-means",
+            "note": "Với dữ liệu 2, 4, 11, 15 và hai tâm ban đầu 2 và 15, ranh giới nằm ở 8,5. Sau một vòng, hai nhóm là {2, 4} và {11, 15}, tâm mới là 3 và 13.",
+            "terms": {
+              "Initialization": "Chọn trước số cụm k và khởi tạo k tâm. K-means++ ưu tiên chọn thêm tâm ở vùng xa các tâm đã có.",
+              "Assignment": "Tính khoảng cách từ từng điểm đến các tâm hiện tại và gán điểm cho tâm gần nhất. Dùng cùng một bộ tâm cho cả lượt gán.",
+              "Centroid Update": "Tính lại mỗi tâm bằng trung bình các điểm vừa được gán vào cụm. Với nhiều chiều, lấy trung bình riêng từng tọa độ.",
+              "Convergence": "Lặp bước gán và cập nhật cho tới khi việc gán không đổi, tâm dịch chuyển rất ít hoặc đạt giới hạn số vòng. Một vòng bao gồm cả gán và cập nhật.",
+              "Limitations": "Kết quả phụ thuộc khởi tạo, thang đo và ngoại lệ. Biên quyết định theo tâm gần nhất khiến thuật toán khó nhận ra cụm hình vành tròn hoặc lưỡi liềm."
+            },
+            "questionId": "dm8-focus-first-action"
+          },
+          {
+            "title": "Chọn đại diện của cụm",
+            "note": "Nếu điểm đặt kho bắt buộc phải là một cửa hàng hiện có, hãy chọn phương pháp dùng Medoid. Trung bình tọa độ có thể rơi vào vị trí chưa có cửa hàng.",
+            "terms": {
+              "K-means": "Dùng tâm trung bình. Tâm có thể không trùng điểm dữ liệu nào. Tính toán thường nhanh nhưng điểm rất xa có thể kéo lệch tâm.",
+              "K-medoids": "Dùng một điểm thật làm đại diện, thường chọn để tổng khoảng cách đến các điểm trong cụm nhỏ. Thường ít bị ảnh hưởng bởi ngoại lệ hơn K-means nhưng tốn công tìm đại diện hơn.",
+              "PAM": "Partitioning Around Medoids thử hoán đổi một medoid với một điểm khác. Chấp nhận thay đổi khi tổng chi phí gán điểm vào medoid gần nhất giảm.",
+              "K-modes": "Dùng giá trị phổ biến nhất theo từng thuộc tính phân loại. Ví dụ, đại diện của nhóm có thể gồm màu và loại sản phẩm xuất hiện nhiều nhất."
+            },
+            "questionId": "dm8-basic-medoid-def"
+          },
+          {
+            "title": "Phân cụm phân cấp và cách gộp cụm",
+            "note": "Với Complete Linkage, lấy MAX bên trong từng cặp cụm rồi chọn cặp có giá trị nhỏ nhất để gộp. Nếu ba khoảng cách cụm là 9, 7 và 10, hãy gộp cặp có khoảng cách 7.",
+            "terms": {
+              "Agglomerative & Divisive": "AGNES đi từ dưới lên, mỗi điểm ban đầu là một cụm rồi gộp dần. DIANA đi từ trên xuống, bắt đầu bằng một cụm lớn rồi chia nhỏ.",
+              "Single Linkage": "Lấy khoảng cách nhỏ nhất giữa hai điểm thuộc hai cụm. Dễ nối các nhóm qua một chuỗi điểm gần nhau.",
+              "Complete Linkage": "Lấy khoảng cách lớn nhất giữa hai điểm thuộc hai cụm. Cặp xa nhất quyết định khoảng cách của hai cụm.",
+              "Average Linkage": "Lấy trung bình khoảng cách của mọi cặp nối hai cụm. Cụm 2 điểm và cụm 3 điểm tạo ra 2 × 3 = 6 cặp.",
+              "Centroid Linkage": "Tính tâm từng cụm rồi lấy khoảng cách giữa hai tâm. Kết quả có thể khác trung bình khoảng cách của mọi cặp điểm.",
+              "Ward’s Method": "Chọn cặp có mức tăng tổng bình phương sai số trong cụm nhỏ nhất sau khi gộp.",
+              "Dendrogram": "Cắt ngang cây phân cấp tại mức đề cho. Mỗi nhánh riêng đi qua đường cắt tương ứng một cụm, các lần gộp cao hơn chưa xảy ra."
+            },
+            "questionId": "dm8-focus-farthest-link"
+          },
+          {
+            "title": "Phân cụm theo mật độ với DBSCAN",
+            "note": "Nếu MinPts = 4 và một điểm chỉ có 3 điểm trong lân cận kể cả chính nó, hãy kiểm tra có điểm lõi trong bán kính ε hay không trước khi kết luận đó là nhiễu.",
+            "terms": {
+              "Epsilon (ε) & MinPts": "ε là bán kính lân cận. MinPts là số điểm tối thiểu để trở thành lõi. Quy ước thông thường tính cả điểm đang xét và điểm đúng trên biên ε.",
+              "Core Point": "Điểm lõi có ít nhất MinPts điểm trong lân cận ε. Thuật toán có thể mở rộng cụm từ điểm này.",
+              "Border Point": "Điểm biên chưa đủ điều kiện làm lõi nhưng nằm trong lân cận ε của ít nhất một điểm lõi. Nó thuộc cụm nhưng không dùng để mở rộng cụm.",
+              "Noise Point": "Điểm vừa không đủ điều kiện làm lõi vừa không nằm trong bán kính ε của lõi nào.",
+              "Density Connectivity": "Các điểm lõi nối tiếp nhau trong phạm vi ε có thể tạo cụm hình dạng phức tạp. DBSCAN không cần chọn trước k nhưng nhạy với ε và MinPts."
+            },
+            "questionId": "dm8-focus-border"
+          },
+          {
+            "title": "Nhận diện các thuật toán khác",
+            "note": "Khi đề nhắc đến thứ tự điểm và thung lũng trên biểu đồ khoảng cách tiếp cận, hãy nghĩ tới OPTICS. Khi đề nói đến ô lưới, phân biệt STING với CLIQUE.",
+            "terms": {
+              "OPTICS": "Sắp thứ tự điểm và ghi khoảng cách tiếp cận để quan sát cấu trúc ở nhiều mức mật độ. Một thung lũng thường gợi ý một nhóm điểm gần nhau.",
+              "BIRCH": "Tóm tắt cụm trong CF-tree bằng số điểm, tổng vectơ và tổng bình phương độ dài. Có thể cộng các thông tin này khi gộp cụm.",
+              "STING": "Chia không gian thành các ô lưới nhiều cấp rồi dùng thống kê của từng ô để phân tích nhanh.",
+              "CLIQUE": "Tìm các ô đông điểm trong những không gian con. Hữu ích khi cụm chỉ hiện rõ trên một số chiều."
+            },
+            "questionId": "dm8-recognition-reachability-valley"
+          },
+          {
+            "title": "Đánh giá chất lượng phân cụm",
+            "note": "Nếu a = 2 và b = 5 thì Silhouette = (5 − 2)/5 = 0,6. Dấu dương cho thấy điểm gần cụm đang thuộc hơn cụm thay thế gần nhất về khoảng cách trung bình.",
+            "terms": {
+              "Sum of Squared Errors (SSE)": "Cộng bình phương khoảng cách từ mỗi điểm tới tâm của cụm mình. SSE thấp thể hiện cụm gọn theo tiêu chí này, nhưng tăng k cũng có thể làm SSE giảm.",
+              "Elbow Method": "Vẽ SSE theo k và tìm chỗ đường cong bắt đầu giảm chậm rõ rệt. Đây là gợi ý chọn k, đôi khi không có một điểm gấp rõ ràng.",
+              "Silhouette Coefficient": "a là khoảng cách trung bình tới các điểm khác cùng cụm. b là giá trị nhỏ nhất trong các khoảng cách trung bình tới từng cụm khác. Tính s = (b − a)/max(a, b).",
+              "Silhouette Interpretation": "Gần 1 thường cho thấy điểm nằm đúng cụm. Gần 0 là sát ranh giới. Âm gợi ý điểm gần một cụm khác hơn. Cần xem thêm hình dạng dữ liệu.",
+              "Internal & External Evaluation": "Đánh giá nội tại như Silhouette chỉ dùng dữ liệu và phân cụm. Đánh giá bên ngoài như Purity hoặc NMI cần nhãn tham chiếu để so sánh."
+            },
+            "questionId": "dm8-intrinsic-extrinsic"
+          }
         ],
         "formulaGroups": [
           {
@@ -740,9 +1109,74 @@
       "slides": "Outlier detection.pdf",
       "studyGuide": {
         "topics": [
-          "Một giao dịch lớn bất thường so với mọi giao dịch là ngoại lệ toàn cục. Một khoản chi chỉ lạ so với thói quen riêng của khách là ngoại lệ theo ngữ cảnh. Nhiều khoản chi nhỏ dồn dập có thể tạo thành ngoại lệ tập thể.",
-          "Phương pháp thống kê chấm điểm theo độ hiếm. Phương pháp khoảng cách đếm hoặc đo láng giềng. LOF so mật độ địa phương của điểm với mật độ láng giềng.",
-          "Phương pháp tái tạo đánh dấu điểm có sai số lớn. Trong dữ liệu nhiều chiều, ngoại lệ có thể chỉ hiện rõ ở một không gian con."
+          {
+            "title": "Ba loại ngoại lệ",
+            "note": "Hãy hỏi điểm bất thường khi so với ai. So với toàn bộ dữ liệu là toàn cục, so trong điều kiện cụ thể là theo ngữ cảnh, còn nhiều sự kiện hợp lại mới bất thường là tập thể.",
+            "terms": {
+              "Global Outlier": "Một điểm khác biệt rõ rệt so với toàn bộ tập dữ liệu, chẳng hạn một khoản chi cao vượt xa tất cả các khoản còn lại.",
+              "Contextual Outlier": "Một giá trị chỉ lạ trong bối cảnh nhất định. Nhiệt độ 32°C có thể bình thường vào mùa hè nhưng rất hiếm vào mùa đông cùng địa điểm.",
+              "Collective Outlier": "Một nhóm hoặc chuỗi sự kiện bất thường khi xét chung. Từng lần đăng nhập có thể hợp lệ nhưng 100 lần trong một phút đáng để kiểm tra.",
+              "Contextual & Behavioral Attributes": "Thuộc tính ngữ cảnh xác định nhóm dùng để so sánh, như mùa hoặc thời điểm. Thuộc tính hành vi là giá trị được đánh giá, như nhiệt độ hoặc số tiền."
+            },
+            "questionId": "dm11-basic-three-types"
+          },
+          {
+            "title": "Nhận diện phương pháp phát hiện",
+            "note": "Một điểm xa cụm lớn có thể vẫn nằm giữa một nhóm nhỏ hợp lệ. Trước khi kết luận, hãy xác định thuật toán xét khoảng cách, mật độ, cụm hay mô hình xác suất.",
+            "terms": {
+              "Statistical-based Detection": "Đánh giá độ hiếm theo một phân phối hoặc mô hình thống kê. Điểm có xác suất rất thấp theo mô hình là ứng viên cần kiểm tra.",
+              "Distance-based Detection": "Đếm số láng giềng trong một bán kính hoặc đo khoảng cách tới láng giềng thứ k. Điểm xa hầu hết điểm khác thường có điểm bất thường cao.",
+              "Density-based Detection": "So sánh mật độ quanh điểm với vùng lân cận. Cách này giúp nhận ra điểm thưa ngay bên cạnh một nhóm rất đông.",
+              "Clustering-based Detection": "Xét điểm nằm ngoài các cụm, quá xa đại diện cụm hoặc thuộc cụm nhỏ đáng chú ý. Cụm nhỏ vẫn có thể là một nhóm hợp lệ.",
+              "Reconstruction-based Detection": "Học cấu trúc điển hình rồi thử tái tạo từng mẫu. Sai số lớn cho thấy mô hình mô tả mẫu đó kém."
+            },
+            "questionId": "dm11-recognition-cluster-based"
+          },
+          {
+            "title": "Ngưỡng thống kê và ngoại lệ bị che khuất",
+            "note": "Nếu Q₁ = 8 và Q₃ = 16 thì IQR = 8, biên dưới là −4 và biên trên là 28. Giá trị 28 nằm trên biên nên chưa bị đánh dấu, còn 29 đã vượt biên.",
+            "terms": {
+              "Interquartile Range (IQR)": "Tính Q₃ − Q₁ để đo độ rộng 50% quan sát ở giữa. IQR ít bị ảnh hưởng bởi một vài điểm cực đoan hơn khoảng max − min.",
+              "Boxplot Fences": "Hàng rào dưới bằng Q₁ − 1,5 × IQR. Hàng rào trên bằng Q₃ + 1,5 × IQR. Chỉ đánh dấu các điểm thấp hơn biên dưới hoặc cao hơn biên trên.",
+              "Z-score & Masking": "Điểm có độ lệch chuẩn hóa lớn có thể bất thường. Nhiều điểm cực đoan cùng kéo lệch trung bình và tăng độ lệch chuẩn, khiến chúng che khuất nhau. Hãy so sánh thêm với trung vị và IQR.",
+              "Histogram Score": "Nếu đề định nghĩa điểm bằng nghịch đảo tần suất tương đối, đổi 4% thành 0,04 rồi tính 1/0,04 = 25. Nếu cần so mật độ giữa các khoảng rộng khác nhau, phải xét cả độ rộng khoảng."
+            },
+            "questionId": "dm11-advanced-masking"
+          },
+          {
+            "title": "Năm bước tính Local Outlier Factor",
+            "note": "Khi tính từ P qua láng giềng Q, dùng k-distance của Q. Nếu d(P,Q) = 3 còn k-distance(Q) = 5 thì khoảng cách tiếp cận là max(3, 5) = 5.",
+            "terms": {
+              "1. k-distance": "Sắp khoảng cách từ P đến các điểm khác theo thứ tự tăng dần. Lấy giá trị ở vị trí thứ k, loại chính P khỏi danh sách.",
+              "2. k-neighborhood": "Giữ mọi điểm cách P không quá k-distance(P). Nếu có nhiều điểm bằng nhau tại ngưỡng, số láng giềng có thể lớn hơn k.",
+              "3. Reachability Distance": "Với mỗi láng giềng Q, tính reach-distₖ(P,Q) = max(k-distance(Q), d(P,Q)). Đảo chiều có thể cho kết quả khác.",
+              "4. Local Reachability Density (LRD)": "Lấy nghịch đảo của trung bình các khoảng cách tiếp cận từ P. Nếu hai khoảng cách là 2 và 6 thì trung bình bằng 4 và LRD(P) = 1/4.",
+              "5. Local Outlier Factor (LOF)": "Lấy mật độ trung bình của các láng giềng chia cho LRD(P). Nếu mật độ hai láng giềng là 0,5 và 1 còn LRD(P) = 0,25 thì LOF(P) = 0,75/0,25 = 3."
+            },
+            "questionId": "dm11-focus-reach-floor"
+          },
+          {
+            "title": "Diễn giải điểm bất thường",
+            "note": "Một điểm nằm trong cụm thưa vẫn có thể có LOF gần 1 nếu láng giềng cũng thưa tương tự. LOF so sánh cục bộ, không dùng một mức mật độ chung cho mọi cụm.",
+            "terms": {
+              "LOF ≈ 1": "Mật độ tại điểm đang xét tương đương mật độ trung bình của láng giềng. Điểm này ít nổi bật về độ thưa cục bộ.",
+              "LOF > 1": "Điểm thưa hơn các láng giềng về trung bình. Giá trị càng lớn càng đáng xem xét, nhưng chỉ lớn hơn 1 một chút chưa đủ để kết luận bất thường.",
+              "LOF < 1": "Mật độ tại điểm đang xét cao hơn trung bình của các láng giềng.",
+              "Noise vs. Outlier": "Nhiễu có thể do lỗi đo hay sai số ngẫu nhiên. Ngoại lệ có thể là một sự kiện thực sự có giá trị, chẳng hạn giao dịch gian lận. Cần kiểm tra nguyên nhân trước khi xóa."
+            },
+            "questionId": "dm11-lof-density"
+          },
+          {
+            "title": "Dữ liệu nhiều chiều và sai số tái tạo",
+            "note": "Một giao dịch có thể bình thường về số tiền và thời điểm khi xét riêng nhưng hiếm khi xét cả hai cùng nhau. Việc chọn đúng tập thuộc tính có thể làm lộ ra mẫu bất thường.",
+            "terms": {
+              "High-dimensional Outlier": "Trong không gian nhiều chiều, các chiều không liên quan có thể che mất sự khác biệt. Hãy tìm không gian con nơi điểm thật sự khác biệt.",
+              "Subspace & Feature Bagging": "Phân tích trên các tập con thuộc tính rồi tổng hợp điểm từ nhiều bộ phát hiện để giảm ảnh hưởng của các chiều nhiễu.",
+              "Reconstruction Error": "PCA hoặc SVD có thể tái tạo mẫu từ ít chiều hơn. Lấy từng giá trị gốc trừ giá trị tái tạo, bình phương rồi cộng để được ‖x − x̂‖².",
+              "Model Limitations": "Sai số tái tạo lớn gợi ý mẫu không khớp cấu trúc đã học. Mô hình quá linh hoạt có thể tái tạo tốt cả điểm bất thường nên sai số nhỏ chưa đảm bảo mẫu bình thường."
+            },
+            "questionId": "dm11-basic-reconstruction-signal"
+          }
         ],
         "formulaGroups": [
           {

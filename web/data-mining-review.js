@@ -1,4 +1,4 @@
-import { renderVietnameseSolution } from './data-mining.js';
+import { appendContext, renderVietnameseSolution } from './data-mining.js';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -65,10 +65,31 @@ function renderFormulaGroup({ title, items }) {
   return group;
 }
 
+function renderTheory({ terms, note }) {
+  const list = element('dl', '', 'theory-terms');
+  for (const [term, explanation] of Object.entries(terms)) {
+    const name = element('dt', term);
+    name.lang = 'en';
+    list.append(name, element('dd', explanation));
+  }
+  const example = element('p', note, 'theory-note');
+  const block = element('div');
+  block.append(list, example);
+  return block;
+}
+
 function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = [], questionSlugs = [] }, chapterId, questionById) {
   const guide = element('div', '', 'chapter-study-guide');
   guide.lang = 'vi';
-  guide.append(element('h3', 'Kiến thức cần nắm'), studyList(topics));
+  const jump = element('select', '', 'review-jump');
+  jump.setAttribute('aria-label', 'Đi đến nội dung trong chương');
+  jump.add(new Option('Đi đến nội dung trong chương…', ''));
+  guide.append(element('h3', 'Kiến thức cần nắm'), jump);
+  for (const [index, topic] of topics.entries()) {
+    const section = element('section', '', 'theory-topic');
+    section.append(element('h4', `${index + 1}. ${topic.title}`), renderTheory(topic));
+    guide.append(section);
+  }
   const formulaHeading = chapterId === 1 ? 'Quy tắc nhận diện bài toán' : 'Công thức cần dùng';
   guide.append(element('h3', formulaHeading), ...formulaGroups.map(renderFormulaGroup));
   const exampleTitle = element('h4', workedExample.title);
@@ -114,6 +135,16 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
       element('p', textVi, 'question-translation'), options, answerDetails, source);
     guide.append(exercise);
   }
+  const headings = [...guide.querySelectorAll('.theory-topic h4, :scope > h3')].slice(1);
+  for (const heading of headings) jump.add(new Option(heading.textContent));
+  jump.addEventListener('change', () => {
+    const heading = headings[jump.selectedIndex - 1];
+    if (!heading) return;
+    jump.selectedIndex = 0;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView();
+  });
   return guide;
 }
 
@@ -250,6 +281,151 @@ function renderCalculationGuide({ id, calculations, slideUrl }) {
   return guide;
 }
 
+function createMilestones(chapters, questionById, links, picker) {
+  const storageKey = 'on-trac-nghiem:data-mining:milestones:v1';
+  const progress = document.getElementById('milestone-progress');
+  progress.hidden = false;
+  const meter = progress.querySelector('progress');
+  const status = progress.querySelector('[role="status"]');
+  const warning = progress.querySelector('small');
+  const topics = chapters.flatMap(chapter => chapter.studyGuide.topics);
+  meter.max = topics.length;
+  const completed = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+    for (const { questionId } of topics) {
+      if (Array.isArray(saved) && saved.includes(questionId)) completed.add(questionId);
+    }
+  } catch {
+    warning.hidden = false;
+  }
+  const pending = topic => !completed.has(topic.questionId);
+  const firstIncomplete = () => chapters.find(chapter => chapter.studyGuide.topics.some(pending));
+
+  function updateProgress() {
+    let finished = 0;
+    for (const [index, { id, title, studyGuide }] of chapters.entries()) {
+      const total = studyGuide.topics.length;
+      const done = total - studyGuide.topics.filter(pending).length;
+      if (done === total) finished++;
+      const label = `Mốc ${index + 1} · Chương ${id}`;
+      const count = done === total ? '✓' : `${done}/${total}`;
+      const link = links.get(`#chuong-${id}`);
+      const name = element('span', title);
+      name.lang = 'en';
+      link.replaceChildren(element('small', label), element('strong', count), name);
+      picker.options[index].text = `${label}. ${title} (${count})`;
+    }
+    meter.value = completed.size;
+    status.textContent = `${finished}/${chapters.length} mốc · ${completed.size}/${topics.length} chủ đề`;
+  }
+  updateProgress();
+
+  function setComplete(questionId, done) {
+    if (done) completed.add(questionId);
+    else completed.delete(questionId);
+    updateProgress();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...completed]));
+    } catch {
+      warning.hidden = false;
+    }
+  }
+
+  function render(chapter) {
+    const stage = chapters.indexOf(chapter);
+    const group = chapter.studyGuide.topics;
+    const guide = element('div', '', 'milestone-guide');
+    const select = element('select', '', 'review-jump');
+    select.id = 'milestone-topic';
+    const label = element('label', 'Chủ đề tự kiểm tra', 'field-label');
+    label.htmlFor = select.id;
+    const panel = element('section');
+    guide.append(element('p', 'Mỗi chủ đề có một câu tự kiểm tra. Trả lời đúng để đánh dấu đã nắm. Tiến độ được lưu riêng trên trình duyệt này.'),
+      label, select, panel);
+    for (const [index, topic] of group.entries()) select.add(new Option(topic.title, index));
+
+    function showTopic(index, focus = false) {
+      const topic = group[index];
+      const question = questionById.get(topic.questionId);
+      const heading = element('h3', topic.title);
+      heading.tabIndex = -1;
+      const theory = element('details', '', 'milestone-theory');
+      theory.append(element('summary', 'Ôn lại lý thuyết'), renderTheory(topic));
+      const prompt = element('p', question.text);
+      prompt.lang = 'en';
+      const choices = element('div', '', 'choices');
+      choices.lang = 'en';
+      const feedback = element('div', '', 'milestone-feedback');
+      feedback.setAttribute('role', 'status');
+      const actions = element('div', '', 'milestone-actions');
+      const retry = element('button', 'Làm lại câu này', 'button button-secondary');
+      const next = element('button', '', 'button button-primary');
+      const buttons = question.choices.map(choice => {
+        const button = element('button', '', 'choice');
+        button.append(element('span', choice.id, 'choice-letter'), element('span', choice.text));
+        button.addEventListener('click', () => {
+          if (button.getAttribute('aria-disabled') === 'true') return;
+          if (choice.id === question.answer) setComplete(question.id, true);
+          showResult(choice.id);
+        });
+        choices.append(button);
+        return button;
+      });
+      function showResult(selected) {
+        for (const [i, item] of group.entries()) {
+          select.options[i].text = `${pending(item) ? '' : '✓ '}${i + 1}. ${item.title}`;
+        }
+        const answered = Boolean(selected);
+        const correct = selected === question.answer;
+        buttons.forEach((button, i) => {
+          const id = question.choices[i].id;
+          button.setAttribute('aria-disabled', String(answered));
+          button.classList.toggle('is-correct', answered && id === question.answer);
+          button.classList.toggle('is-wrong', !correct && id === selected);
+        });
+        feedback.replaceChildren();
+        if (answered) {
+          const result = correct ? 'Chính xác!' : `Bạn chọn ${selected}. Chưa đúng.`;
+          feedback.append(element('strong', `${result} Đáp án ${question.answer}.`), renderVietnameseSolution(question.explanationVi));
+          if (correct && !group.some(pending)) {
+            feedback.append(element('p', firstIncomplete() ? `Bạn đã hoàn thành mốc ${stage + 1}.` : 'Bạn đã hoàn thành tất cả các mốc!', 'milestone-complete'));
+          }
+        }
+        retry.hidden = !answered;
+        const last = index === group.length - 1;
+        next.hidden = last && (!firstIncomplete() || group.findIndex(pending) === index);
+        next.textContent = !last ? 'Chủ đề tiếp theo' : group.some(pending) ? 'Ôn phần còn thiếu'
+          : stage < chapters.length - 1 ? 'Mốc tiếp theo' : 'Đến mốc chưa xong';
+      }
+      retry.addEventListener('click', () => {
+        if (completed.has(question.id)) setComplete(question.id, false);
+        showResult();
+        buttons[0].focus();
+      });
+      next.addEventListener('click', () => {
+        if (index + 1 < group.length) showTopic(index + 1, true);
+        else if (group.some(pending)) showTopic(group.findIndex(pending), true);
+        else location.hash = `chuong-${(chapters[stage + 1] ?? firstIncomplete()).id}`;
+      });
+      select.selectedIndex = index;
+      showResult(completed.has(question.id) ? question.answer : undefined);
+      actions.append(retry, next);
+      panel.replaceChildren(heading, theory, prompt, element('p', question.textVi, 'question-translation'));
+      appendContext(panel, question);
+      panel.append(choices, feedback, actions);
+      if (focus) {
+        heading.focus({ preventScroll: true });
+        label.scrollIntoView();
+      }
+    }
+    select.addEventListener('change', () => showTopic(select.selectedIndex));
+    showTopic(Math.max(0, group.findIndex(pending)));
+    return guide;
+  }
+  return { render, start: firstIncomplete() ?? chapters[0] };
+}
+
 async function initializeReview() {
   const status = document.getElementById('review-status');
   const layout = document.getElementById('review-layout');
@@ -259,39 +435,48 @@ async function initializeReview() {
   const picker = document.getElementById('review-chapter-select');
   const summaryLink = document.getElementById('review-mode-summary');
   const calculationLink = document.getElementById('review-mode-calculations');
-  const calculationsMode = new URLSearchParams(location.search).get('mode') === 'calculations';
+  const milestoneLink = document.getElementById('review-mode-milestones');
+  const mode = new URLSearchParams(location.search).get('mode');
+  const calculationsMode = mode === 'calculations';
+  const milestoneMode = mode === 'milestones';
 
-  if (calculationsMode) {
-    const heading = 'Luyện bài tính Khai phá dữ liệu';
+  if (calculationsMode || milestoneMode) {
+    const heading = calculationsMode ? 'Luyện bài tính Khai phá dữ liệu' : 'Ôn theo mốc · Khai phá dữ liệu';
     document.title = `${heading} · Ôn Trắc Nghiệm`;
     document.querySelector('main h1').textContent = heading;
     summaryLink.removeAttribute('aria-current');
-    calculationLink.setAttribute('aria-current', 'page');
+    const activeLink = calculationsMode ? calculationLink : milestoneLink;
+    activeLink.setAttribute('aria-current', 'page');
+  }
+  if (milestoneMode) {
+    document.getElementById('review-chapters-title').textContent = 'Lộ trình ôn tập';
+    document.querySelector('label[for="review-chapter-select"]').textContent = 'Chọn mốc';
+    chapterList.classList.add('milestone-list');
   }
 
   try {
     const response = await fetch('./data-mining.json');
     if (!response.ok) throw new Error(`Data Mining review returned HTTP ${response.status}`);
-    const { questions, review: { chapters, references } } = await response.json();
+    const { questions, review: { chapters, references, milestones } } = await response.json();
     const questionById = new Map(questions.map(question => [question.id, question]));
-    const availableChapters = calculationsMode ? chapters.filter(chapter => chapter.calculations) : chapters;
+    const availableChapters = milestoneMode ? milestones.map(id => chapters.find(chapter => chapter.id === id))
+      : calculationsMode ? chapters.filter(chapter => chapter.calculations) : chapters;
     const chaptersByHash = new Map(availableChapters.map(chapter => [`#chuong-${chapter.id}`, chapter]));
     const links = new Map();
     const calculationGuides = new Map();
-    const defaultHash = `#chuong-${availableChapters[0].id}`;
     let activeHash;
 
     for (const [hash, { id, title, slideUrl }] of chaptersByHash) {
       const label = `${id}. ${title}`;
       const link = element('a', label);
       link.href = hash;
-      link.lang = 'en';
+      if (!milestoneMode) link.lang = 'en';
       const item = element('li');
       item.append(link);
       chapterList.append(item);
       links.set(hash, link);
       const option = new Option(label, hash);
-      option.lang = 'en';
+      if (!milestoneMode) option.lang = 'en';
       picker.add(option);
       if (slideUrl) {
         const lecture = element('li');
@@ -300,6 +485,8 @@ async function initializeReview() {
       }
     }
 
+    const path = milestoneMode ? createMilestones(availableChapters, questionById, links, picker) : null;
+    const defaultHash = `#chuong-${(path?.start ?? availableChapters[0]).id}`;
     const sources = element('details', '', 'review-sources');
     const sourceList = element('ul');
     for (const { title, url } of references) {
@@ -319,7 +506,7 @@ async function initializeReview() {
       const heading = element('h2', `${id}. ${title}`);
       heading.id = 'review-chapter-heading';
       heading.lang = 'en';
-      const source = element('p', slides, 'source');
+      const source = element('p', milestoneMode ? `Mốc ${milestones.indexOf(id) + 1} / ${milestones.length} · ${slides}` : slides, 'source');
       sources.open = false;
       const chapterHeader = element('div', '', 'review-chapter-header');
       chapterHeader.append(heading);
@@ -327,9 +514,11 @@ async function initializeReview() {
       if (calculationsMode && !calculationGuides.has(id)) {
         calculationGuides.set(id, renderCalculationGuide(chapter));
       }
-      const body = calculationsMode ? calculationGuides.get(id) : renderChapterGuide(studyGuide, id, questionById);
+      const body = milestoneMode ? path.render(chapter)
+        : calculationsMode ? calculationGuides.get(id) : renderChapterGuide(studyGuide, id, questionById);
       content.replaceChildren(chapterHeader, source, body, sources);
       summaryLink.href = `./data-mining-review.html${hash}`;
+      milestoneLink.href = `./data-mining-review.html?mode=milestones${location.hash ? hash : ''}`;
       calculationLink.href = `./data-mining-review.html?mode=calculations${chapter.calculations ? hash : ''}`;
       links.get(activeHash)?.removeAttribute('aria-current');
       links.get(hash).setAttribute('aria-current', 'location');
