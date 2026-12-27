@@ -302,6 +302,78 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .mining-dialog h3 { margin-bottom: 0; font-size: 1rem; }
 .mining-dialog li { margin-block: 6px; line-height: 1.5; }
 .mining-dialog ul { padding-inline-start: 1.4rem; }
+.mining-bank[open] {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  width: min(980px, calc(100% - 24px));
+  height: min(94dvh, 1100px);
+  padding: 0;
+  --bank-inset: clamp(12px, 3vw, 24px);
+}
+.mining-bank .dialog-heading { margin: 0; padding: 14px var(--bank-inset) 12px; }
+#bank-filters {
+  display: grid;
+  grid-template-columns: 2fr 1.35fr 1fr 1fr auto;
+  gap: 8px;
+  padding-inline: var(--bank-inset);
+  font-size: .875rem;
+}
+#bank-filters input, #bank-filters select {
+  min-width: 0;
+  padding: 9px 8px;
+  border: 1px solid #d6d1e4;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+#bank-filters button { color: var(--accent-dark); justify-content: center; }
+.mining-bank #bank-summary { margin: 0; padding: 10px var(--bank-inset); font-size: .83rem; }
+#bank-questions {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--bank-inset) 14px;
+  border-top: 1px solid var(--line);
+  background: #f7f7fc;
+}
+#bank-questions:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.bank-entry {
+  margin-top: 14px;
+  padding: var(--bank-inset);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 320px;
+}
+.bank-meta { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: .82rem; }
+.bank-meta .question-index { flex: none; }
+.bank-entry h3 { margin: 12px 0 0; font-size: 1.06rem; line-height: 1.45; }
+.bank-choices { list-style: none; padding: 0; margin: 14px 0; line-height: 1.5; }
+.bank-choices li { display: grid; grid-template-columns: 1.65em 1fr; margin-block: 5px; }
+.bank-choices strong, .bank-entry summary, .bank-entry a { color: var(--accent-dark); }
+.bank-entry details { background: #faf9ff; font-size: .94rem; }
+.bank-entry .bank-answer { color: var(--good); font-weight: 700; }
+.bank-entry .explanation-vi p { color: var(--ink); }
+.bank-entry .source { font-size: .84rem; }
+.bank-empty { text-align: center; padding: 30px 0; }
+@media (max-width: 800px) {
+  #bank-filters { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
+  #bank-filters input { grid-column: span 2; font-size: 1rem; }
+  #bank-filters button { grid-area: 1 / 3; padding-inline: 4px; }
+  #bank-filters select { padding-inline: 3px; }
+}
+@media (max-width: 520px) {
+  .mining-bank[open] { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
+  .mining-bank .dialog-heading h2 { font-size: 1.06rem; }
+  #bank-filters select { font-size: .8rem; }
+}
+@media (max-height: 450px) {
+  .mining-bank[open] { display: block; }
+  #bank-questions { overflow: visible; }
+}
 .chapter-study-guide { overflow-wrap: anywhere; }
 .chapter-study-guide h3 { margin-top: 18px; }
 .chapter-study-guide h4 { margin: 12px 0 4px; font-size: .94rem; }

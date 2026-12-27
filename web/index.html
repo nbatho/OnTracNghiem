@@ -30,7 +30,7 @@
         <option value="tthcm">Tư tưởng Hồ Chí Minh</option>
         <option value="data-mining">Khai phá dữ liệu</option>
       </select>
-      <button id="open-bank" class="bank-button" type="button" disabled>
+      <button id="open-bank" class="bank-button" type="button" aria-haspopup="dialog" disabled>
         <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
         <span>Ngân hàng câu hỏi</span>
       </button>
@@ -164,13 +164,25 @@
       <h2 id="bank-title">Ngân hàng câu hỏi</h2>
       <form method="dialog"><button class="close-button" type="submit" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
     </div>
-    <p id="bank-summary"></p>
+    <form id="bank-filters" role="search" aria-label="Lọc ngân hàng câu hỏi" hidden>
+      <input name="query" type="search" aria-label="Tìm câu hỏi" placeholder="Tìm câu hỏi Anh / Việt" autocomplete="off">
+      <select name="chapter" aria-label="Chương"><option value="">Tất cả chương</option></select>
+      <select name="kind" aria-label="Dạng câu hỏi">
+        <option value="">Mọi dạng câu</option>
+        <option value="concept">Lý thuyết</option>
+        <option value="calculation">Bài tính</option>
+      </select>
+      <select name="level" aria-label="Mức độ"><option value="">Mọi mức độ</option></select>
+      <button type="button" class="bank-button">Xóa bộ lọc</button>
+    </form>
+    <p id="bank-summary" role="status"></p>
     <details id="unconfirmed" hidden>
       <summary id="unconfirmed-summary"></summary>
       <div id="unconfirmed-items"></div>
     </details>
     <p id="bank-context">Phạm vi từng chương dựa trên bộ đề của chương đó. Ngân hàng đầy đủ có thêm câu từ LMS và GradePTIT, đã gộp các câu trùng. Phạm vi LMS dùng thứ tự và khóa đáp án của bản LMS riêng.</p>
     <div id="excluded"></div>
+    <div id="bank-questions" role="region" aria-label="Danh sách câu hỏi" tabindex="0" hidden></div>
   </dialog>
   <dialog id="mining-exam" class="mining-dialog" aria-labelledby="mining-exam-title">
     <div class="dialog-heading">

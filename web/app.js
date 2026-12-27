@@ -567,14 +567,16 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
       url.searchParams.delete('set');
       window.history.replaceState(null, '', url);
     }
-    const calculations = scopes.get('calculation').length;
     byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương theo slide · ${mockExams.length} đề mô phỏng`;
-    byId('bank-summary').textContent = `${calculations} câu tính toán và ${graded.length - calculations} câu về khái niệm, thuật toán, đều có lời giải.`;
-    byId('bank-context').textContent = 'Chọn “Hiểu bài theo chương” để ôn từ ví dụ đơn giản, hoặc “Bài tính toán” để luyện áp dụng công thức. Có thể lọc tiếp theo chương và mức độ. Lời giải ghi trang slide hoặc trang PDF để bạn đối chiếu.';
+    byId('open-bank').querySelector('span').textContent = 'Xem tất cả câu hỏi';
+    byId('open-bank').addEventListener('click', () => {
+      mining.initializeQuestionBank(scopes.get('all'), labels, levels);
+    }, { once: true });
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
     showBank(graded, excluded);
   }
+  byId('open-bank').addEventListener('click', () => bankDialog.showModal());
   startSession();
   byId('load-status').hidden = true;
   byId('study').hidden = false;
@@ -679,7 +681,6 @@ document.addEventListener('keydown', event => {
   }
 });
 byId('review').addEventListener('click', () => showQuestion(0));
-byId('open-bank').addEventListener('click', () => bankDialog.showModal());
 for (const id of ['open-reset', 'result-reset']) {
   byId(id).addEventListener('click', () => {
     const note = byId('reshuffle-note');
