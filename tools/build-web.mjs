@@ -275,7 +275,7 @@ for (const [chapterId, problems] of Object.entries(miningCalculations)) {
   if (!chapter?.slideUrl || !Array.isArray(problems) || problems.length < 2 || problems.some((problem, index) =>
     !problem.title?.trim() || !problem.question?.trim() || !problem.answer?.trim() ||
     !Number.isInteger(problem.page) || problem.page < 1 || problem.page > slidePages.get(chapter.id) || !problem.questionVi?.trim() ||
-    !Array.isArray(problem.steps) || problem.steps.length < 2 ||
+    !Array.isArray(problem.steps) || problem.steps.length < 3 ||
     problem.steps.some(step => typeof step !== 'string' || !step.trim()) ||
     (index > 0 && (!problem.fields?.length || !problem.fields.every(validCalculationField)))
   )) {
@@ -286,7 +286,8 @@ for (const [chapterId, problems] of Object.entries(miningCalculations)) {
 
 for (const { id, studyGuide } of miningReview.chapters) {
   const { workedExample, topics, formulaGroups, exercises = [], questionSlugs = [] } = studyGuide ?? {};
-  if (!workedExample?.title || !workedExample.source || !workedExample.question || !workedExample.solution ||
+  if (!workedExample?.title || !workedExample.source ||
+      [workedExample, ...exercises].some(item => !item.question || !item.questionVi || !item.solution) ||
       !topics?.length || !formulaGroups?.length || (!exercises.length && !questionSlugs.length)) {
     throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
   }
@@ -385,6 +386,13 @@ for (const [field, label, entries] of [
   }
   const missing = miningQuestions.filter(question => !question[field]?.trim()).map(question => question.id);
   if (missing.length) throw new Error(`Data Mining questions without a Vietnamese ${label}: ${missing.join(', ')}`);
+}
+for (const { id, kind, explanationVi } of miningQuestions) {
+  if (kind !== 'calculation') continue;
+  const steps = explanationVi.split('\n');
+  if (steps.length < 3 || steps.some(step => !step.trim())) {
+    throw new Error(`Data Mining calculation ${id} needs at least three nonempty solution steps`);
+  }
 }
 for (const paper of mockPapers) {
   const examNumber = mockExams.length + 1;

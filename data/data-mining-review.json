@@ -38,8 +38,9 @@
         "workedExample": {
           "title": "Classification or clustering?",
           "source": "Introduction.pdf · trang 9–10 · chuyển ví dụ phân loại ô tô thành câu hỏi",
-          "question": "Given labeled car categories and gas mileage, which task predicts the category of a new car? What if no categories are provided and we want to discover groups?",
-          "solution": "Có nhãn sẵn và cần đoán nhãn của xe mới, nên dùng classification. Khi cần tự tìm nhóm từ các xe chưa có nhãn, dùng clustering."
+          "question": "Each car has a fuel economy rating. If earlier cars have category labels, how can you predict the category of a new one? How would you discover groups without labels?",
+          "questionVi": "Mỗi xe có thông tin về mức tiết kiệm nhiên liệu. Khi xe cũ đã có nhãn loại xe, dùng cách nào để đoán loại của xe mới? Nếu chưa có nhãn thì tìm nhóm bằng cách nào?",
+          "solution": "Xác định đầu ra mong muốn. Nếu có sẵn các loại xe, mô hình cần học cách gán xe mới vào một trong các loại đó. Đây là phân lớp (classification).\nNếu chưa có loại xe nào được đặt tên, hãy so sánh đặc điểm của các xe và gom những xe tương tự nhau. Đây là phân cụm (clustering)."
         },
         "questionSlugs": [
           "focus-prepare",
@@ -70,8 +71,9 @@
         "workedExample": {
           "title": "Distance between ordinal ranks",
           "source": "Data.pdf · trang 52 · dữ kiện từ slide",
-          "question": "Ranks 1 to 4 represent freshman, sophomore, junior, and senior. Normalize the ranks to [0,1] and compute the dissimilarities between freshman and senior and between junior and senior.",
-          "solution": "Dùng z = (r − 1)/(4 − 1), bốn hạng lần lượt thành 0, 1/3, 2/3, 1. Dùng độ lệch tuyệt đối, khoảng cách freshman–senior = 1 − 0 = 1, còn junior–senior = 1 − 2/3 = 1/3."
+          "question": "Students in years 1 to 4 are ranked freshman, sophomore, junior and senior. Scale these ranks to [0, 1]. How far is a senior from a freshman and from a junior on this scale?",
+          "questionVi": "Sinh viên năm 1 đến năm 4 lần lượt là freshman, sophomore, junior và senior. Chuẩn hóa thứ hạng về [0, 1]. Trên thang mới, năm 4 cách năm 1 và năm 3 bao nhiêu?",
+          "solution": "Thứ hạng thấp nhất là 1, cao nhất là 4. Trừ 1 để bắt đầu tại 0 rồi chia cho khoảng chênh 4 − 1 = 3. Công thức là z = (r − 1)/3.\nThay r lần lượt bằng 1, 2, 3, 4 được các giá trị 0, 1/3, 2/3, 1.\nLấy trị tuyệt đối của hiệu. Năm 4 cách năm 1 một khoảng ∣1 − 0∣ = 1.\nNăm 4 cách năm 3 một khoảng ∣1 − 2/3∣ = 1/3, đúng bằng một bậc trên thang mới."
         },
         "topics": [
           "Kiểu dữ liệu (attribute types). Nominal là tên nhóm, ordinal có thứ tự, interval có đơn vị chia đều nhưng mốc 0 quy ước, ratio có mốc 0 thực. Với nhị phân bất đối xứng, giá trị 1 biểu thị sự hiện diện cần quan tâm.",
@@ -324,44 +326,51 @@
           {
             "title": "Min–max and z-score normalization",
             "pages": "74",
-            "question": "An income attribute ranges from $12,000 to $98,000. Map $73,600 to [0,1] using min–max normalization. Then compute its z-score given a mean of $54,000 and a standard deviation of $16,000.",
-            "solution": "Min–max = (73,600 − 12,000)/(98,000 − 12,000) ≈ 0.716. Z-score = (73,600 − 54,000)/16,000 = 1.225. Dòng mô tả min–max trên slide ghi $73,000, còn phép tính trên slide dùng $73,600. Bài này dùng $73,600."
+            "question": "Incomes range from $12,000 to $98,000, with mean $54,000 and standard deviation $16,000. For $73,600, find both the min–max value on [0, 1] and the z-score.",
+            "questionVi": "Thu nhập từ 12.000 đến 98.000 USD, trung bình 54.000 USD và độ lệch chuẩn 16.000 USD. Tính giá trị min–max trên [0, 1] và z-score cho mức 73.600 USD.",
+            "solution": "Dùng 73.600 USD theo phép tính trên slide. Phần mô tả trên slide ghi 73.000 USD nên cần phân biệt hai số này.\nMin–max lấy độ lệch so với cận dưới chia cho độ rộng miền. Ta có (73.600 − 12.000)/(98.000 − 12.000) = 61.600/86.000 ≈ 0,7163.\nZ-score lấy độ lệch so với trung bình chia cho độ lệch chuẩn. Ta có (73.600 − 54.000)/16.000 = 19.600/16.000 = 1,225.\nGiá trị thứ nhất nằm trong khoảng [0, 1]. Giá trị thứ hai cho thấy thu nhập này cao hơn trung bình 1,225 độ lệch chuẩn."
           },
           {
             "title": "Minkowski distance",
             "pages": "48",
-            "question": "Given x₁ = (1,2), x₂ = (3,5), and x₄ = (4,5), compute the Manhattan, Euclidean, and supremum distances from x₁ to each of the other two points. Under which distance do x₂ and x₄ tie?",
-            "solution": "Từ x₁ đến x₂, độ lệch là (2,3), cho 5, √13 và 3. Đến x₄, độ lệch là (3,3), cho 6, √18 và 3. Theo supremum, hai điểm cùng cách x₁ một khoảng bằng 3."
+            "question": "Starting at x₁ = (1, 2), measure the distance to x₂ = (3, 5) and x₄ = (4, 5). Use Manhattan, Euclidean and supremum distances. Which measure gives a tie?",
+            "questionVi": "Từ x₁ = (1, 2), tính khoảng cách đến x₂ = (3, 5) và x₄ = (4, 5) theo Manhattan, Euclid và supremum. Với cách nào hai khoảng cách bằng nhau?",
+            "solution": "Tính chênh lệch tuyệt đối theo từng trục. Tới x₂ được (3 − 1, 5 − 2) = (2, 3). Tới x₄ được (4 − 1, 5 − 2) = (3, 3).\nManhattan cộng hai chênh lệch, lần lượt được 2 + 3 = 5 và 3 + 3 = 6.\nEuclid lấy căn tổng bình phương, lần lượt được √(2² + 3²) = √13 và √(3² + 3²) = √18.\nSupremum lấy chênh lệch lớn nhất. Vì max(2, 3) = max(3, 3) = 3 nên chỉ cách này cho kết quả bằng nhau."
           },
           {
             "title": "Jaccard similarity and distance",
             "pages": "49–50",
-            "question": "Jack’s encoded record is (1,0,1,0,0,0) and Mary’s is (1,0,1,0,1,0). Compute their Jaccard similarity and Jaccard distance.",
-            "solution": "Có 2 vị trí cùng bằng 1, 1 vị trí khác nhau và 3 vị trí cùng bằng 0. Jaccard bỏ 3 cặp 0–0. Similarity = 2/(2 + 1) = 2/3. Distance = 1 − 2/3 = 1/3."
+            "question": "Jack has the binary vector (1, 0, 1, 0, 0, 0) and Mary has (1, 0, 1, 0, 1, 0). Find their Jaccard similarity and then their Jaccard distance.",
+            "questionVi": "Jack có vectơ (1, 0, 1, 0, 0, 0), Mary có (1, 0, 1, 0, 1, 0). Tính độ tương đồng rồi tính khoảng cách Jaccard.",
+            "solution": "Các vị trí có giá trị 1 của Jack là {1, 3}, của Mary là {1, 3, 5}. Bỏ qua vị trí cả hai cùng bằng 0.\nPhần giao có 2 vị trí là 1 và 3. Phần hợp có 3 vị trí là 1, 3 và 5.\nĐộ tương đồng bằng số phần tử giao chia số phần tử hợp, tức 2/3. Khoảng cách bằng 1 trừ độ tương đồng, tức 1 − 2/3 = 1/3."
           },
           {
             "title": "Cosine similarity",
             "pages": "55",
-            "question": "Compute the cosine similarity between d₁ = (5,0,3,0,2,0,0,2,0,0) and d₂ = (3,0,2,0,1,1,0,1,0,1).",
-            "solution": "Tích vô hướng = 5×3 + 3×2 + 2×1 + 2×1 = 25. Hai độ dài là √42 và √17. Cosine similarity = 25/(√42 × √17) ≈ 0.936."
+            "question": "Two documents have vectors d₁ = (5, 0, 3, 0, 2, 0, 0, 2, 0, 0) and d₂ = (3, 0, 2, 0, 1, 1, 0, 1, 0, 1). What is their cosine similarity?",
+            "questionVi": "Hai tài liệu có vectơ d₁ = (5, 0, 3, 0, 2, 0, 0, 2, 0, 0) và d₂ = (3, 0, 2, 0, 1, 1, 0, 1, 0, 1). Độ tương đồng cosine bằng bao nhiêu?",
+            "solution": "Nhân các phần tử cùng vị trí rồi cộng. Chỉ các vị trí 1, 3, 5, 8 có tích khác 0. Tích vô hướng bằng 5 × 3 + 3 × 2 + 2 × 1 + 2 × 1 = 25.\nĐộ dài d₁ là √(5² + 3² + 2² + 2²) = √42.\nĐộ dài d₂ là √(3² + 2² + 1² + 1² + 1² + 1²) = √17. Khi tính độ dài phải dùng cả vị trí có số 0 bên vectơ kia.\nChia tích vô hướng cho tích hai độ dài. Cosine = 25/(√42 × √17) ≈ 0,936."
           },
           {
             "title": "Binning and smoothing",
             "pages": "78",
-            "question": "Split the sorted prices 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 into three equal-frequency bins. Using the original bins for each method, smooth by bin means and by bin boundaries.",
-            "solution": "Ba bin là (4,8,9,15), (21,21,24,25), (26,28,29,34). Bin means thay mọi giá trị trong mỗi bin lần lượt bằng 9, 22.75 và 29.25. Bin boundaries cho (4,4,4,15), (21,21,25,25), (26,26,26,34). Slide làm tròn 22.75 và 29.25 thành 23 và 29."
+            "question": "Divide the sorted prices 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 into three equal-frequency bins. Smooth the original prices twice, first using bin means and then using nearest bin boundaries.",
+            "questionVi": "Chia dãy giá đã sắp xếp 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 thành ba nhóm có số phần tử bằng nhau. Dùng dãy ban đầu để làm trơn theo hai cách, thay bằng trung bình nhóm và thay bằng biên gần nhất.",
+            "solution": "Mỗi nhóm có 12/3 = 4 số. Chia liên tiếp thành (4, 8, 9, 15), (21, 21, 24, 25) và (26, 28, 29, 34).\nCộng từng nhóm rồi chia 4. Ba trung bình là 36/4 = 9, 91/4 = 22,75 và 117/4 = 29,25. Thay cả bốn số trong từng nhóm bằng trung bình tương ứng. Slide làm tròn hai số cuối thành 23 và 29.\nQuay lại ba nhóm gốc. Mỗi nhóm lấy số đầu và cuối làm hai biên. Ví dụ 9 cách 4 là 5 và cách 15 là 6 nên thay bằng 4.\nÁp dụng cho từng giá trị được (4, 4, 4, 15), (21, 21, 25, 25) và (26, 26, 26, 34)."
           },
           {
             "title": "Covariance",
             "pages": "28",
-            "question": "Two stocks have paired observations (2,5), (3,8), (5,10), (4,11), and (6,14). Compute their covariance using E[XY] − E[X]E[Y]. Is it positive or negative?",
-            "solution": "E[X] = 4, E[Y] = 9.6 và E[XY] = 212/5 = 42.4. Covariance = 42.4 − 4 × 9.6 = 4, mang dấu dương. Nếu đề hỏi sample covariance, lấy tổng tích độ lệch 20 chia cho n − 1 = 4, được 5."
+            "question": "The paired prices of stocks X and Y are (2, 5), (3, 8), (5, 10), (4, 11) and (6, 14). Use E[XY] − E[X]E[Y] to find the covariance. What is its sign?",
+            "questionVi": "Giá hai cổ phiếu X và Y theo từng cặp là (2, 5), (3, 8), (5, 10), (4, 11) và (6, 14). Dùng E[XY] − E[X]E[Y] để tính hiệp phương sai và xác định dấu.",
+            "solution": "Tính trung bình từng cột. E[X] = (2 + 3 + 5 + 4 + 6)/5 = 4 và E[Y] = (5 + 8 + 10 + 11 + 14)/5 = 9,6.\nNhân các số trong từng cặp rồi lấy trung bình. E[XY] = (10 + 24 + 50 + 44 + 84)/5 = 212/5 = 42,4.\nLấy trung bình tích trừ tích hai trung bình, ta có 42,4 − 4 × 9,6 = 4. Hiệp phương sai dương nên hai biến có xu hướng tăng cùng nhau."
           },
           {
             "title": "Chi-square test of independence",
             "pages": "21–24",
-            "question": "Of those who like science fiction, 250 play chess and 200 do not. Of those who do not like science fiction, 50 play chess and 1,000 do not. Find the expected counts under independence, the chi-square statistic, and the degrees of freedom.",
-            "solution": "Tổng hàng là 450 và 1,050. Tổng cột là 300 và 1,200, tổng toàn bảng là 1,500. Ô đầu có E = 450 × 300/1,500 = 90. Bốn giá trị E theo hàng là 90, 360, 210 và 840. Cộng (O − E)²/E cho 4 ô được χ² ≈ 507.94. df = (2 − 1)(2 − 1) = 1."
+            "question": "Among science fiction fans, 250 play chess and 200 do not. Among nonfans, 50 play chess and 1,000 do not. Assuming independence, find the four expected counts. Then calculate χ² and the degrees of freedom.",
+            "questionVi": "Trong nhóm thích khoa học viễn tưởng, 250 người chơi cờ và 200 người không chơi. Ở nhóm còn lại, hai số tương ứng là 50 và 1.000. Giả sử hai sở thích độc lập, hãy tính bốn số đếm kỳ vọng, χ² và bậc tự do.",
+            "solution": "Xếp mỗi nhóm thành một hàng, hai cột là chơi và không chơi cờ. Tổng hàng là 450 và 1.050, tổng cột là 300 và 1.200. Tổng cộng 1.500 người.\nMỗi ô có E = tổng hàng × tổng cột/1.500. Hàng đầu được 450 × 300/1.500 = 90 và 450 × 1.200/1.500 = 360.\nHàng sau được 1.050 × 300/1.500 = 210 và 1.050 × 1.200/1.500 = 840.\nLấy số quan sát trừ kỳ vọng ở từng ô được 160, −160, −160, 160. Vì vậy χ² = Σ(O − E)²/E = 25.600/90 + 25.600/360 + 25.600/210 + 25.600/840 ≈ 507,94.\nBảng có 2 hàng và 2 cột nên bậc tự do df = (2 − 1) × (2 − 1) = 1."
           }
         ],
         "questionSlugs": [
@@ -459,8 +468,9 @@
         "workedExample": {
           "title": "Trace Apriori",
           "source": "Pattern Mining.pdf · trang 20 · dữ kiện từ slide",
-          "question": "Transactions are T10 = {A,C,D}, T20 = {B,C,E}, T30 = {A,B,C,E}, and T40 = {B,E}. With minimum support count 2, find F₁, F₂, and F₃.",
-          "solution": "F₁ = {A, B, C, E} theo từng mục, với count lần lượt 2, 3, 3, 3. D có count 1 nên loại. F₂ gồm AC:2, BC:2, BE:3, CE:2. Chỉ BCE có cả ba tập con hai mục trong F₂. BCE xuất hiện ở T20 và T30 nên F₃ gồm BCE:2."
+          "question": "The baskets are T10 = {A,C,D}, T20 = {B,C,E}, T30 = {A,B,C,E} and T40 = {B,E}. Which single items, pairs and triples appear in at least two baskets?",
+          "questionVi": "Cho T10 = {A,C,D}, T20 = {B,C,E}, T30 = {A,B,C,E} và T40 = {B,E}. Những mục đơn, cặp và bộ ba nào xuất hiện trong ít nhất 2 giỏ?",
+          "solution": "Đếm số giỏ chứa từng mục. A có 2, B có 3, C có 3, D có 1 và E có 3. Loại D nên F₁ gồm A, B, C và E.\nLập 6 cặp rồi đếm. AB = 1, AC = 2, AE = 1, BC = 2, BE = 3 và CE = 2. F₂ giữ AC, BC, BE, CE.\nBộ ba cần đủ 3 cặp con phổ biến. Chỉ BCE đạt vì BC, BE, CE đều thuộc F₂.\nT20 và T30 chứa đủ BCE. Số đếm là 2 nên F₃ chỉ có BCE."
         },
         "questionSlugs": [
           "focus-missing-pair",
@@ -633,8 +643,9 @@
         "workedExample": {
           "title": "Bayes on a picnic day",
           "source": "Classification.pdf · trang 21 · dữ kiện từ slide",
-          "question": "A morning is cloudy. Half of all rainy days start cloudy, 40% of all days start cloudy, and 10% of all days are rainy. What is the probability of rain given a cloudy morning?",
-          "solution": "Đề hỏi P(Rain|Cloud). Dùng Bayes: P(Cloud|Rain) × P(Rain)/P(Cloud) = 0.50 × 0.10/0.40 = 0.125, tức 12.5%. P(Cloud|Rain) = 50% là xác suất theo chiều ngược lại."
+          "question": "On 10% of days it rains. Half of rainy days start cloudy, and 40% of all days start cloudy. If the morning is cloudy, what is the chance of rain?",
+          "questionVi": "Có 10% số ngày trời mưa. Một nửa số ngày mưa có mây buổi sáng. Trong tất cả các ngày, 40% có mây buổi sáng. Biết sáng nay có mây, khả năng hôm nay mưa là bao nhiêu?",
+          "solution": "Hình dung 100 ngày. Có 10 ngày mưa và 40 ngày có mây buổi sáng.\nTrong 10 ngày mưa, một nửa có mây buổi sáng. Vậy 10 × 0,5 = 5 ngày thỏa cả hai điều kiện.\nĐã biết sáng có mây nên chỉ xét 40 ngày đó. Xác suất mưa là 5/40 = 12,5%. Tính theo Bayes cũng được 0,5 × 0,1/0,4 = 0,125."
         },
         "questionSlugs": [
           "focus-missed-spam",
@@ -705,8 +716,9 @@
         "workedExample": {
           "title": "One K-means iteration",
           "source": "Cluster Analysis.pdf · trang 20–21 · áp dụng quy trình trên slide cho dữ liệu một chiều",
-          "question": "Use Euclidean distance and initial centroids 0 and 10. Perform one assignment and update for points 0, 2, 8, 10, and 14.",
-          "solution": "Gán 0, 2 vào tâm 0, và 8, 10, 14 vào tâm 10. Tâm mới lần lượt là (0 + 2)/2 = 1 và (8 + 10 + 14)/3 = 32/3. Một iteration gồm cả gán điểm và cập nhật tâm."
+          "question": "K-means starts with centers 0 and 10 on a number line. Assign 0, 2, 8, 10 and 14 to the closer center and find the two new centers after one update.",
+          "questionVi": "K-means bắt đầu với tâm 0 và 10 trên trục số. Gán các điểm 0, 2, 8, 10 và 14 cho tâm gần hơn rồi tìm hai tâm mới sau một lần cập nhật.",
+          "solution": "Ranh giới giữa hai tâm là (0 + 10)/2 = 5. Các điểm nhỏ hơn 5 gần tâm 0 hơn.\nCụm đầu gồm 0, 2. Cụm sau gồm 8, 10, 14. Ví dụ 14 cách 10 là 4 nhưng cách 0 tới 14.\nCập nhật tâm bằng trung bình từng cụm. Tâm đầu là (0 + 2)/2 = 1, tâm sau là (8 + 10 + 14)/3 = 32/3 ≈ 10,67."
         },
         "questionSlugs": [
           "focus-real-center",
@@ -784,8 +796,9 @@
         "workedExample": {
           "title": "Histogram-based anomaly score",
           "source": "Outlier detection.pdf · trang 30 · dữ kiện từ slide",
-          "question": "A $7,500 transaction falls in a bin with frequency 0.2%, and a $385 transaction falls in a bin with frequency 60%. Using the reciprocal of bin frequency as an outlier score, which has the higher score?",
-          "solution": "Đổi phần trăm sang tỷ lệ trước khi lấy nghịch đảo. Điểm của $7,500 là 1/0.002 = 500. Điểm của $385 là 1/0.60 ≈ 1.67. Giao dịch $7,500 có điểm ngoại lệ cao hơn."
+          "question": "A $7,500 payment falls in a bin containing 0.2% of payments. A $385 payment falls in a bin containing 60%. Score each by dividing 1 by its bin's relative frequency. Which score is higher?",
+          "questionVi": "Giao dịch 7.500 USD thuộc nhóm chiếm 0,2% tổng số giao dịch, còn giao dịch 385 USD thuộc nhóm chiếm 60%. Lấy 1 chia cho tần suất tương đối của từng nhóm. Giao dịch nào có điểm cao hơn?",
+          "solution": "Đổi tần suất sang tỷ lệ thập phân. Ta có 0,2% = 0,002 và 60% = 0,6.\nGiao dịch 7.500 USD có điểm 1/0,002 = 500. Giao dịch 385 USD có điểm 1/0,6 ≈ 1,67.\nVì 500 > 1,67, giao dịch 7.500 USD có điểm cao hơn. Lý do là nhóm chứa nó hiếm gặp hơn."
         },
         "questionSlugs": [
           "focus-sequence-alarm",

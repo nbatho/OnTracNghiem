@@ -41,6 +41,7 @@
         {"label":"Sữa → bánh mì (%)","unit":"%","value":40}
       ],
       "steps": [
+        "Độ tin cậy bằng số đơn có cả hai món chia cho số đơn có món ở vế trái. Đảo chiều luật vẫn giữ nguyên tử số là 36.",
         "Bánh mì → sữa xét 60 đơn đã mua bánh mì. Có 36 đơn mua thêm sữa nên tỉ lệ là 36/60 = 60%.",
         "Sữa → bánh mì xét 90 đơn đã mua sữa. Có 36 đơn mua thêm bánh mì nên tỉ lệ là 36/90 = 40%."
       ],

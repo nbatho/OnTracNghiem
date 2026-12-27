@@ -46,21 +46,25 @@ export function appendContext(container, { details, figure }, onLoad) {
   }
 }
 
-export function appendSolution(container, question) {
+export function renderVietnameseSolution(explanationVi) {
   const solution = element('div', '', 'explanation-vi');
   solution.lang = 'vi';
-  const steps = question.explanationVi.split('\n');
+  const steps = explanationVi.split('\n');
   if (steps.length === 1) solution.append(element('p', steps[0]));
   else {
     const list = element('ol');
     for (const step of steps) list.append(element('li', step));
     solution.append(list);
   }
+  return solution;
+}
+
+export function appendSolution(container, question) {
   const english = element('details', '', 'solution-en');
   const text = element('p', question.explanation);
   text.lang = 'en';
   english.append(element('summary', 'Xem giải thích tiếng Anh'), text);
-  container.append(solution, english);
+  container.append(renderVietnameseSolution(question.explanationVi), english);
 }
 
 function initializeExams(questions, mockExams, chapters) {

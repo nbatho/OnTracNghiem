@@ -5,8 +5,8 @@
       "page": 2,
       "level": "basic",
       "kind": "concept",
-      "question": "Which task discovers a new pattern in sales data?",
-      "textVi": "Việc nào giúp cửa hàng phát hiện một quy luật mới từ các hóa đơn?",
+      "question": "A cashier can search past receipts. Which task goes further and uncovers a buying pattern?",
+      "textVi": "Từ các hóa đơn cũ, thao tác nào giúp phát hiện một quy luật mua sắm?",
       "choices": [
         "Sort by date",
         "Find items often bought together",
@@ -15,15 +15,15 @@
       ],
       "answer": 1,
       "explanation": "Frequent co-purchases reveal a relationship across receipts.",
-      "explanationVi": "Tra một hóa đơn chỉ cho biết khách đó đã mua gì. Khi so nhiều hóa đơn, ta có thể nhận ra khách mua cà phê thường mua thêm sữa. Quy luật mua kèm này là kết quả khai phá."
+      "explanationVi": "Tìm những mặt hàng hay xuất hiện cùng nhau giúp nhận ra thói quen mua hàng qua nhiều hóa đơn. Ví dụ khách mua mì thường mua thêm trứng. Tra một hóa đơn chỉ cho ta biết một lần mua riêng lẻ."
     },
     {
       "slug": "focus-prepare",
       "page": 3,
       "level": "recognition",
       "kind": "concept",
-      "question": "A shop combines online and in-store sales into one table. Which KDD step is this?",
-      "textVi": "Cửa hàng gộp đơn trên mạng và đơn tại quầy vào cùng một bảng để phân tích. Đây là bước nào trong quy trình khám phá tri thức (KDD)?",
+      "question": "A retailer merges web orders and store receipts into one dataset. Which step of knowledge discovery (KDD) is this?",
+      "textVi": "Nhà bán lẻ gộp đơn hàng trực tuyến và hóa đơn tại cửa hàng vào một bộ dữ liệu. Đây là bước nào trong quy trình khám phá tri thức (KDD)?",
       "choices": [
         "Data mining",
         "Presentation",
@@ -32,15 +32,15 @@
       ],
       "answer": 2,
       "explanation": "Integration brings multiple sources together for analysis.",
-      "explanationVi": "Dấu hiệu là dữ liệu đến từ hai nguồn và được ghép thành một bảng chung. Đó là tích hợp dữ liệu. Tìm quy luật trong bảng này mới là bước khai phá."
+      "explanationVi": "Tích hợp dữ liệu là đưa các nguồn khác nhau về cùng một bộ dữ liệu nhất quán. Ví dụ trước khi gộp đơn, cần thống nhất cách ghi mã sản phẩm ở cả hai nguồn."
     },
     {
       "slug": "focus-target",
       "page": 9,
       "level": "recognition",
       "kind": "concept",
-      "question": "A shop predicts how many loaves it will sell tomorrow. Which task fits?",
-      "textVi": "Tiệm bánh muốn dự đoán ngày mai sẽ bán được bao nhiêu ổ bánh. Nên dùng phương pháp nào?",
+      "question": "A bakery needs a numerical estimate of tomorrow's bread sales in loaves. Which prediction task fits?",
+      "textVi": "Tiệm bánh muốn ước tính ngày mai sẽ bán được bao nhiêu ổ bánh mì. Bài toán dự đoán nào phù hợp?",
       "choices": [
         "Regression",
         "Clustering",
@@ -49,15 +49,15 @@
       ],
       "answer": 0,
       "explanation": "The target is a numerical quantity, so use regression.",
-      "explanationVi": "Câu hỏi cần một con số, chẳng hạn 120 ổ. Hồi quy dự đoán đại lượng đó. Nếu chỉ cần chọn giữa hai nhãn “bán chạy” và “bán chậm”, ta sẽ dùng phân lớp."
+      "explanationVi": "Đầu ra cần tìm là một số lượng, chẳng hạn 120 ổ. Hồi quy có thể ước tính con số này từ dữ liệu bán hàng cũ. Nếu chỉ cần chọn giữa mức bán cao và thấp thì mới dùng phân lớp."
     },
     {
       "slug": "focus-unlabelled",
       "page": 10,
       "level": "basic",
       "kind": "concept",
-      "question": "Customers have no group labels. How can a shop discover groups with similar spending habits?",
-      "textVi": "Cửa hàng chưa chia nhóm khách hàng. Muốn tìm các nhóm có thói quen chi tiêu giống nhau thì dùng cách nào?",
+      "question": "A shop has spending records but no customer categories. Which method can discover groups with similar spending patterns?",
+      "textVi": "Cửa hàng có lịch sử chi tiêu nhưng chưa chia khách thành nhóm. Phương pháp nào giúp tìm các nhóm có mức chi tiêu giống nhau?",
       "choices": [
         "Regression",
         "Classification",
@@ -66,15 +66,15 @@
       ],
       "answer": 3,
       "explanation": "Clustering discovers groups from similarities without predefined labels.",
-      "explanationVi": "Ta có thể so số lần mua và số tiền mỗi lần mua của từng khách. Khách có thói quen gần nhau được xếp chung. Vì chưa có sẵn tên nhóm để học, đây là phân cụm."
+      "explanationVi": "Phân cụm dựa vào mức độ giống nhau giữa các khách, chẳng hạn số lần mua và giá trị trung bình mỗi đơn. Các nhóm hình thành từ dữ liệu mà không cần nhãn nhóm có sẵn."
     },
     {
       "slug": "focus-event-order",
       "page": 13,
       "level": "recognition",
       "kind": "concept",
-      "question": "Customers often buy a printer and later buy ink. Which pattern preserves that order?",
-      "textVi": "Khách thường mua máy in trước rồi mới mua mực. Dạng mẫu nào giữ được thông tin món nào được mua trước?",
+      "question": "Many customers buy a printer first and ink on a later visit. Which pattern captures the order of these purchases?",
+      "textVi": "Nhiều khách mua máy in trước rồi mua mực ở lần ghé sau. Loại mẫu nào thể hiện đúng thứ tự mua này?",
       "choices": [
         "Itemset",
         "Sequential pattern",
@@ -83,15 +83,15 @@
       ],
       "answer": 1,
       "explanation": "A sequence records the order of the purchases.",
-      "explanationVi": "Mẫu tuần tự ghi “máy in rồi đến mực”. Tập mục {máy in, mực} chỉ cho biết có cả hai món, nên khi đảo thứ tự ta vẫn được cùng một tập."
+      "explanationVi": "Mẫu tuần tự giữ lại thứ tự các sự kiện theo thời gian. Ở đây cần biết máy in được mua trước mực, kể cả khi hai món nằm trên hai hóa đơn khác nhau."
     },
     {
       "slug": "focus-joint-count",
       "page": 8,
       "level": "application",
       "kind": "calculation",
-      "question": "A rule has 12% support in 250 baskets. How many baskets contain both sides?",
-      "textVi": "Luật bánh mì → sữa có độ hỗ trợ (support) 12% trong 250 giỏ. Có bao nhiêu giỏ chứa cả hai món?",
+      "question": "A rule has 12% support in a set of 250 baskets. How many baskets contain every item in the rule?",
+      "textVi": "Một luật có độ hỗ trợ 12% trong 250 giỏ. Có bao nhiêu giỏ chứa đủ các mục của cả hai vế?",
       "choices": [
         "12",
         "25",
@@ -100,15 +100,15 @@
       ],
       "answer": 2,
       "explanation": "Multiply the support by the total number of baskets.",
-      "explanationVi": "Support tính trên tất cả 250 giỏ. Đổi 12% thành 0,12 rồi nhân 250 × 0,12 = 30. Vậy có 30 giỏ mua cả bánh mì và sữa."
+      "explanationVi": "Độ hỗ trợ bằng số giỏ có đủ hai vế chia cho tổng số giỏ. Muốn tìm số giỏ, nhân độ hỗ trợ với tổng số.\nĐổi 12% thành 12/100 = 0,12.\nTính 0,12 × 250 = 30 giỏ. Kiểm tra lại 30/250 = 12%."
     },
     {
       "slug": "focus-among-buyers",
       "page": 8,
       "level": "application",
       "kind": "calculation",
-      "question": "Of 80 baskets with tea, 60% also contain milk. How many contain both?",
-      "textVi": "Trong 80 giỏ đã có trà, 60% có thêm sữa. Hỏi có bao nhiêu giỏ chứa cả trà và sữa?",
+      "question": "Of the 80 baskets that contain tea, 60% also contain milk. How many contain tea and milk together?",
+      "textVi": "Trong 80 giỏ đã có trà, 60% có thêm sữa. Có bao nhiêu giỏ chứa cả hai món?",
       "choices": [
         "48",
         "32",
@@ -117,15 +117,15 @@
       ],
       "answer": 0,
       "explanation": "The 60% applies to the 80 tea baskets.",
-      "explanationVi": "Cụm “đã có trà” cho biết nhóm đang xét gồm 80 giỏ. Số giỏ có cả hai món là 80 × 0,60 = 48. Còn 32 giỏ có trà nhưng không có sữa."
+      "explanationVi": "Tỷ lệ 60% áp dụng cho nhóm có trà nên lấy 80 làm số giỏ ban đầu.\nĐổi tỷ lệ thành 60/100 = 0,6 rồi nhân với 80.\nCó 0,6 × 80 = 48 giỏ có cả trà và sữa. Còn 80 − 48 = 32 giỏ có trà nhưng thiếu sữa."
     },
     {
       "slug": "focus-recover-left",
       "page": 8,
       "level": "advanced",
       "kind": "calculation",
-      "question": "Among 500 baskets, A → B has 6% support and 75% confidence. How many baskets contain A?",
-      "textVi": "Trong 500 giỏ, luật A → B có support 6% và confidence 75%. Có bao nhiêu giỏ chứa A, kể cả những giỏ có thêm B?",
+      "question": "In 500 baskets, the rule A → B has support 6% and confidence 75%. How many baskets contain A, including those that also contain B?",
+      "textVi": "Trong 500 giỏ, luật A → B có độ hỗ trợ 6% và độ tin cậy 75%. Tổng cộng bao nhiêu giỏ có A, kể cả những giỏ có thêm B?",
       "choices": [
         "30",
         "375",
@@ -134,7 +134,7 @@
       ],
       "answer": 3,
       "explanation": "The 30 joint baskets account for 75% of the baskets with A.",
-      "explanationVi": "Support 6% cho biết có 500 × 0,06 = 30 giỏ chứa cả A và B.\nConfidence 75% nghĩa là 30 giỏ này chiếm 75% số giỏ có A. Vậy số giỏ có A là 30 ÷ 0,75 = 40."
+      "explanationVi": "Dùng độ hỗ trợ để tìm số giỏ có cả A và B, bằng 500 × 0,06 = 30.\nGọi số giỏ có A là n. Độ tin cậy của A → B bằng 30/n = 0,75.\nSuy ra n = 30/0,75 = 40 giỏ. Trong đó 30 giỏ có thêm B, còn 10 giỏ chỉ thỏa vế trái."
     }
   ],
   "2": [
@@ -143,8 +143,8 @@
       "page": 9,
       "level": "basic",
       "kind": "concept",
-      "question": "A student ID is written as digits. What type of attribute is it?",
-      "textVi": "Mã sinh viên chỉ gồm chữ số. Nếu mã chỉ dùng để phân biệt sinh viên thì thuộc kiểu dữ liệu nào?",
+      "question": "A student number identifies a student. It does not measure a quantity or rank. What type of attribute is it?",
+      "textVi": "Mã sinh viên dùng để phân biệt từng người, không đo số lượng hay thứ hạng. Đây là loại thuộc tính gì?",
       "choices": [
         "Ordinal",
         "Ratio",
@@ -153,15 +153,15 @@
       ],
       "answer": 2,
       "explanation": "The digits are labels. Their order and differences have no quantitative meaning.",
-      "explanationVi": "Mã 102 không thể hiện sinh viên “nhiều hơn” mã 101 một đơn vị. Ta chỉ cần biết hai mã có trùng nhau không. Đây là thuộc tính định danh."
+      "explanationVi": "Mã sinh viên là thuộc tính định danh. Dù mã viết bằng chữ số, mã lớn hơn không có nghĩa là sinh viên giỏi hơn. Phép so sánh có ý nghĩa ở đây là hai mã có trùng nhau hay không."
     },
     {
       "slug": "focus-robust-price",
       "page": 15,
       "level": "recognition",
       "kind": "concept",
-      "question": "One luxury home raises the average price sharply. Which statistic describes the middle home by price?",
-      "textVi": "Có một căn nhà rất đắt làm giá trung bình tăng mạnh. Muốn biết giá của căn nằm giữa danh sách đã sắp theo giá thì dùng đại lượng nào?",
+      "question": "One mansion makes the mean house price unusually high. Which statistic gives the middle price after you sort the homes?",
+      "textVi": "Một căn biệt thự đẩy giá trung bình lên cao. Đại lượng nào cho biết mức giá ở giữa khi sắp các căn nhà theo giá?",
       "choices": [
         "Median",
         "Mean",
@@ -170,15 +170,15 @@
       ],
       "answer": 0,
       "explanation": "The median depends on rank, so an extreme price at the top has little effect.",
-      "explanationVi": "Với các mức giá 2, 3, 4, 5, 100 thì số ở giữa là 4. Dù giá cao nhất tăng lên 200, trung vị vẫn bằng 4, còn trung bình sẽ tăng."
+      "explanationVi": "Trung vị dựa vào vị trí sau khi sắp xếp. Với các giá 2, 3 và 25 tỷ đồng, giá ở giữa vẫn là 3 tỷ dù căn đắt nhất tăng lên 50 tỷ. Nếu số căn chẵn, lấy trung bình hai giá ở giữa."
     },
     {
       "slug": "focus-bin-choice",
       "page": 77,
       "level": "recognition",
       "kind": "concept",
-      "question": "A teacher wants each score group to have about the same number of students. Which method fits?",
-      "textVi": "Thầy muốn chia điểm thành các khoảng sao cho mỗi khoảng có số sinh viên gần bằng nhau. Nên chọn cách nào?",
+      "question": "A teacher sorts test scores and wants roughly the same number of students in each bin. Which binning method should she use?",
+      "textVi": "Sau khi sắp điểm, giáo viên muốn mỗi nhóm có số học sinh gần bằng nhau. Nên dùng cách chia khoảng nào?",
       "choices": [
         "Min–max scaling",
         "Equal width",
@@ -187,15 +187,15 @@
       ],
       "answer": 3,
       "explanation": "Equal-frequency bins aim for similar counts.",
-      "explanationVi": "Hãy xếp điểm từ thấp đến cao. Chẳng hạn với 30 điểm khác nhau và 3 khoảng, ta lấy 10 điểm mỗi khoảng. Chia đều độ rộng có thể dồn nhiều sinh viên vào một khoảng."
+      "explanationVi": "Chia theo tần suất bằng nhau ưu tiên số quan sát mỗi nhóm. Ví dụ với 30 học sinh chia 3 nhóm, mục tiêu là khoảng 10 em mỗi nhóm. Độ rộng khoảng điểm có thể khác nhau."
     },
     {
       "slug": "focus-scale-price",
       "page": 74,
       "level": "application",
       "kind": "calculation",
-      "question": "Map 50 from [20, 100] to [0, 1] using min–max scaling.",
-      "textVi": "Giá thấp nhất là 20, cao nhất là 100. Chuẩn hóa giá 50 về đoạn [0, 1] bằng min–max thì được bao nhiêu?",
+      "question": "The minimum value is 20 and the maximum is 100. What does 50 become after min–max scaling to [0, 1]?",
+      "textVi": "Giá trị nhỏ nhất là 20, lớn nhất là 100. Chuẩn hóa min–max về [0, 1] biến 50 thành bao nhiêu?",
       "choices": [
         "0.30",
         "0.375",
@@ -204,15 +204,15 @@
       ],
       "answer": 1,
       "explanation": "Subtract the minimum, then divide by the original range.",
-      "explanationVi": "Giá 50 cách mức thấp nhất 50 − 20 = 30. Cả khoảng rộng 100 − 20 = 80. Vị trí tương đối của 50 là 30 ÷ 80 = 0,375. Chia trực tiếp cho 100 sẽ bỏ qua mốc đầu là 20."
+      "explanationVi": "Dùng công thức x′ = (x − min)/(max − min) cho khoảng đích [0, 1].\nGiá trị 50 cách cận dưới 50 − 20 = 30. Độ rộng khoảng ban đầu là 100 − 20 = 80.\nChia hai số được 30/80 = 0,375. Kết quả nhỏ hơn 0,5 vì 50 nằm dưới trung điểm 60."
     },
     {
       "slug": "focus-below-mean",
       "page": 74,
       "level": "application",
       "kind": "calculation",
-      "question": "A score is 62. The mean is 70 and the standard deviation is 4. Find its z-score.",
-      "textVi": "Một bạn được 62 điểm. Cả lớp có điểm trung bình 70 và độ lệch chuẩn 4. Điểm chuẩn hóa z của bạn ấy bằng bao nhiêu?",
+      "question": "A class has a mean score of 70 and a standard deviation of 4. What is the z-score for a student who scored 62?",
+      "textVi": "Điểm trung bình của lớp là 70, độ lệch chuẩn là 4. Học sinh được 62 điểm có z-score bằng bao nhiêu?",
       "choices": [
         "2",
         "−8",
@@ -221,15 +221,15 @@
       ],
       "answer": 2,
       "explanation": "The score is two standard deviations below the mean.",
-      "explanationVi": "Điểm của bạn thấp hơn trung bình 8 điểm nên z mang dấu âm. Mỗi độ lệch chuẩn ứng với 4 điểm. Ta có z = (62 − 70) ÷ 4 = −2."
+      "explanationVi": "Dùng z = (x − μ)/σ, trong đó μ là trung bình và σ là độ lệch chuẩn.\nĐiểm 62 lệch so với trung bình một lượng 62 − 70 = −8.\nChia cho độ lệch chuẩn được −8/4 = −2. Dấu âm cho biết điểm này thấp hơn trung bình 2 độ lệch chuẩn."
     },
     {
       "slug": "focus-binary-sets",
       "page": 49,
       "level": "application",
       "kind": "calculation",
-      "question": "Two people liked {A, B, C} and {B, C, D}. What is their Jaccard similarity?",
-      "textVi": "An thích các phim {A, B, C}, Bình thích {B, C, D}. Độ tương đồng Jaccard giữa hai danh sách là bao nhiêu?",
+      "question": "One person likes {A, B, C} and another likes {B, C, D}. What is the Jaccard similarity of their two sets?",
+      "textVi": "Một người thích {A, B, C}, người kia thích {B, C, D}. Độ tương đồng Jaccard giữa hai tập bằng bao nhiêu?",
       "choices": [
         "0.50",
         "0.33",
@@ -238,15 +238,15 @@
       ],
       "answer": 0,
       "explanation": "Divide the intersection size by the union size.",
-      "explanationVi": "Cả hai cùng thích 2 phim B và C. Gộp hai danh sách và bỏ trùng được 4 phim A, B, C, D. Jaccard = 2/4 = 0,5. Mỗi phim chỉ được tính một lần trong mẫu số."
+      "explanationVi": "Tử số là số mục cả hai người cùng thích. Phần giao {B, C} có 2 mục.\nMẫu số là số mục khác nhau được ít nhất một người thích. Phần hợp {A, B, C, D} có 4 mục.\nLấy kích thước giao chia kích thước hợp, ta được J = 2/4 = 0,50. Không đếm B và C hai lần trong phần hợp."
     },
     {
       "slug": "focus-two-distances",
       "page": 47,
       "level": "application",
       "kind": "calculation",
-      "question": "For (2, 1) and (5, 5), find the Manhattan and Euclidean distances, in that order.",
-      "textVi": "Hai điểm là (2, 1) và (5, 5). Khoảng cách Manhattan và Euclid lần lượt bằng bao nhiêu?",
+      "question": "From (2, 1) to (5, 5), what are the Manhattan distance and then the Euclidean distance?",
+      "textVi": "Từ (2, 1) đến (5, 5), khoảng cách Manhattan và khoảng cách Euclid lần lượt bằng bao nhiêu?",
       "choices": [
         "(5, 7)",
         "(7, 25)",
@@ -255,15 +255,15 @@
       ],
       "answer": 3,
       "explanation": "Sum absolute differences for Manhattan and take the square root of the sum of squares for Euclidean.",
-      "explanationVi": "Hai tọa độ chênh nhau 3 và 4. Manhattan cộng độ chênh theo từng trục nên bằng 3 + 4 = 7. Euclid đo đường thẳng nên bằng √(3² + 4²) = √25 = 5."
+      "explanationVi": "Độ chênh tuyệt đối theo hai trục là ∣5 − 2∣ = 3 và ∣5 − 1∣ = 4.\nManhattan cộng độ dài đi theo từng trục nên được 3 + 4 = 7.\nEuclid đo đường thẳng nối hai điểm nên được √(3² + 4²) = √25 = 5. Theo thứ tự đề hỏi, chọn (7, 5)."
     },
     {
       "slug": "focus-table-cell",
       "page": 21,
       "level": "advanced",
       "kind": "calculation",
-      "question": "In a table of 200 people, 80 like tea and 50 like coffee. How many would like both under independence?",
-      "textVi": "Có 200 người, trong đó 80 người thích trà và 50 người thích cà phê. Nếu hai sở thích độc lập, dự kiến có bao nhiêu người thích cả hai?",
+      "question": "Of 200 people, 80 like tea and 50 like coffee. If the two preferences are independent, how many people would you expect to like both?",
+      "textVi": "Trong 200 người có 80 người thích trà và 50 người thích cà phê. Nếu hai sở thích độc lập, số người kỳ vọng thích cả hai là bao nhiêu?",
       "choices": [
         "40",
         "20",
@@ -272,7 +272,7 @@
       ],
       "answer": 1,
       "explanation": "Under independence, the overall coffee rate also applies to tea drinkers.",
-      "explanationVi": "Tỉ lệ thích cà phê là 50/200 = 25%. Nếu hai sở thích độc lập, nhóm thích trà cũng có tỉ lệ thích cà phê là 25%. Vậy số kỳ vọng là 80 × 25% = 20 người."
+      "explanationVi": "Tỷ lệ thích cà phê trong toàn bộ mẫu là 50/200 = 0,25.\nKhi hai sở thích độc lập, trong nhóm 80 người thích trà, tỷ lệ kỳ vọng thích cà phê vẫn là 0,25.\nNhân 80 × 0,25 = 20 người. Đây là số kỳ vọng theo giả thiết độc lập, số quan sát thực tế có thể khác."
     }
   ],
   "4": [
@@ -281,8 +281,8 @@
       "page": 9,
       "level": "basic",
       "kind": "concept",
-      "question": "Which baskets form the denominator of confidence for tea → milk?",
-      "textVi": "Khi tính độ tin cậy (confidence) của luật trà → sữa, ta chia số giỏ có cả hai món cho số giỏ nào?",
+      "question": "For the rule tea → milk, which baskets should you count in the denominator of confidence?",
+      "textVi": "Khi tính độ tin cậy của luật trà → sữa, cần đếm những giỏ nào ở mẫu số?",
       "choices": [
         "All baskets",
         "Baskets with milk",
@@ -291,15 +291,15 @@
       ],
       "answer": 2,
       "explanation": "Confidence asks how often milk appears among baskets with tea.",
-      "explanationVi": "Hãy đọc luật thành “Trong các giỏ có trà, bao nhiêu phần trăm có thêm sữa?”. Vì ta đã biết giỏ có trà, mẫu số là số giỏ có trà. Chia cho tổng số giỏ sẽ cho support."
+      "explanationVi": "Đọc luật thành câu hỏi “Trong các giỏ có trà, bao nhiêu phần cũng có sữa?”. Vì vậy mẫu số gồm tất cả giỏ có trà. Tử số chỉ gồm những giỏ có cả trà lẫn sữa."
     },
     {
       "slug": "focus-missing-pair",
       "page": 16,
       "level": "recognition",
       "kind": "concept",
-      "question": "AB and AC are frequent, but BC is not. What should Apriori do with ABC?",
-      "textVi": "Hai cặp AB và AC đủ số lần xuất hiện, còn BC thì không. Apriori xử lý bộ ba ABC thế nào?",
+      "question": "Apriori finds that AB and AC meet minimum support but BC does not. What should happen to candidate ABC?",
+      "textVi": "Apriori thấy AB và AC đạt ngưỡng hỗ trợ nhưng BC thì chưa đạt. Nên xử lý ứng viên ABC thế nào?",
       "choices": [
         "Prune it",
         "Keep it as frequent",
@@ -308,15 +308,15 @@
       ],
       "answer": 0,
       "explanation": "Every basket with ABC must contain BC.",
-      "explanationVi": "Muốn có đủ A, B, C thì giỏ phải có B và C. Vì vậy số giỏ có ABC không thể nhiều hơn số giỏ có BC. BC đã dưới ngưỡng nên có thể loại ABC ngay."
+      "explanationVi": "Mọi giỏ có ABC đều chứa BC, nên số lần xuất hiện của ABC không thể vượt BC. BC đã dưới ngưỡng thì loại luôn ABC, tránh phải quét dữ liệu để đếm lại."
     },
     {
       "slug": "focus-shared-prefix",
       "page": 28,
       "level": "recognition",
       "kind": "concept",
-      "question": "An FP-tree already contains A → B → C. Insert A → B → D in this order. Which new node is needed?",
-      "textVi": "Cây FP chỉ có nhánh A → B → C. Khi thêm giao dịch đã sắp A → B → D, cần tạo nút mới ở đâu?",
+      "question": "An FP-tree has the path A → B → C. You insert A → B → D. Which node must be added if the tree has no other paths?",
+      "textVi": "Cây FP chỉ có đường A → B → C. Khi chèn A → B → D, cần tạo thêm nút nào?",
       "choices": [
         "D under C",
         "A under root",
@@ -325,15 +325,15 @@
       ],
       "answer": 3,
       "explanation": "The paths share A and B and then branch.",
-      "explanationVi": "Hai giao dịch cùng bắt đầu bằng A rồi B nên dùng chung hai nút đó và tăng mỗi bộ đếm lên 1. Sau B, giao dịch mới đi tới D nên tạo D cạnh nút C, cùng có cha là B."
+      "explanationVi": "Hai đường có chung đoạn đầu A → B, vì vậy chỉ tăng số đếm tại A và B. Tới B, đường cũ đi sang C còn đường mới cần D. Tạo D làm con của B, cùng cấp với C."
     },
     {
       "slug": "focus-read-baskets",
       "page": 9,
       "level": "application",
       "kind": "calculation",
-      "question": "The four baskets are AB, AC, ABC and B. Find the support of A → B.",
-      "textVi": "Có 4 giỏ là {A,B}, {A,C}, {A,B,C} và {B}. Độ hỗ trợ của luật A → B là bao nhiêu?",
+      "question": "The baskets are AB, AC, ABC and B. What fraction of all four baskets supports the rule A → B?",
+      "textVi": "Bốn giỏ là AB, AC, ABC và B. Bao nhiêu phần trăm trong cả 4 giỏ ủng hộ luật A → B?",
       "choices": [
         "25%",
         "50%",
@@ -342,15 +342,15 @@
       ],
       "answer": 1,
       "explanation": "Two of the four baskets contain both A and B.",
-      "explanationVi": "Giỏ thứ nhất và thứ ba có đủ A và B. Giỏ thứ ba có thêm C vẫn được tính. Support dùng cả 4 giỏ làm mẫu số nên bằng 2/4 = 50%."
+      "explanationVi": "Để tính độ hỗ trợ, tìm các giỏ có đồng thời A và B, kể cả khi giỏ còn chứa mục khác.\nAB và ABC thỏa mãn. AC thiếu B, còn giỏ B thiếu A. Tử số là 2.\nChia cho toàn bộ 4 giỏ, ta được 2/4 = 50%. Nếu chia cho 3 giỏ có A thì đó là độ tin cậy."
     },
     {
       "slug": "focus-reverse",
       "page": 9,
       "level": "application",
       "kind": "calculation",
-      "question": "30 baskets contain A, 20 contain B and 12 contain both. Find confidence for B → A.",
-      "textVi": "Có 30 giỏ chứa A, 20 giỏ chứa B và 12 giỏ chứa cả hai. Độ tin cậy của luật B → A bằng bao nhiêu?",
+      "question": "There are 30 baskets with A, 20 with B and 12 with both. What is the confidence of the rule B → A?",
+      "textVi": "Có 30 giỏ có A, 20 giỏ có B và 12 giỏ có cả hai. Độ tin cậy của luật B → A bằng bao nhiêu?",
       "choices": [
         "40%",
         "24%",
@@ -359,15 +359,15 @@
       ],
       "answer": 2,
       "explanation": "Of the 20 baskets containing B, 12 also contain A.",
-      "explanationVi": "Luật bắt đầu bằng B nên chỉ xét 20 giỏ chứa B. Có 12 giỏ trong số đó chứa thêm A. Confidence = 12/20 = 60%. Kết quả 12/30 = 40% là của luật ngược lại."
+      "explanationVi": "B nằm bên trái mũi tên, nên chỉ xét 20 giỏ chứa B.\nTrong nhóm này có 12 giỏ chứa thêm A. Đây là số giỏ thỏa cả hai vế.\nTính 12/20 = 0,60 = 60%. Dùng 30 làm mẫu số sẽ cho kết quả của chiều ngược lại."
     },
     {
       "slug": "focus-min-count",
       "page": 10,
       "level": "application",
       "kind": "calculation",
-      "question": "There are 23 transactions. What is the smallest support count that meets a 20% threshold?",
-      "textVi": "Có 23 giao dịch và ngưỡng hỗ trợ tối thiểu là 20%. Một tập mục phải xuất hiện trong ít nhất bao nhiêu giao dịch?",
+      "question": "An itemset needs at least 20% support in 23 transactions. What is the fewest transactions it must appear in?",
+      "textVi": "Một tập mục cần độ hỗ trợ ít nhất 20% trong 23 giao dịch. Tập đó phải xuất hiện trong tối thiểu bao nhiêu giao dịch?",
       "choices": [
         "5",
         "4",
@@ -376,15 +376,15 @@
       ],
       "answer": 0,
       "explanation": "The count must be at least 4.6, so the smallest integer is 5.",
-      "explanationVi": "Ngưỡng tương ứng 23 × 0,20 = 4,6 giao dịch. Số giao dịch phải là số nguyên và không được thấp hơn ngưỡng. Lấy 5 vì 4/23 chỉ khoảng 17,4%."
+      "explanationVi": "Nhân tỷ lệ yêu cầu với tổng số giao dịch, được 0,20 × 23 = 4,6.\nSố giao dịch phải là số nguyên. Vì cần đạt ít nhất 4,6 nên lấy số nguyên kế tiếp là 5.\nKiểm tra 4/23 ≈ 17,39% vẫn thiếu, còn 5/23 ≈ 21,74% đã đạt. Vậy tối thiểu là 5."
     },
     {
       "slug": "focus-id-overlap",
       "page": 26,
       "level": "application",
       "kind": "calculation",
-      "question": "A occurs in transactions 1, 3, 4, 6 and B in 2, 3, 4, 6, 7. Find the support count of AB.",
-      "textVi": "A xuất hiện trong các giao dịch 1, 3, 4, 6. B xuất hiện trong 2, 3, 4, 6, 7. Theo ECLAT, có bao nhiêu giao dịch chứa cả hai?",
+      "question": "A appears in transactions {1, 3, 4, 6} and B in {2, 3, 4, 6, 7}. How many transactions support the pair AB?",
+      "textVi": "A có trong các giao dịch {1, 3, 4, 6}, B có trong {2, 3, 4, 6, 7}. Số giao dịch hỗ trợ cặp AB bằng bao nhiêu?",
       "choices": [
         "2",
         "4",
@@ -393,15 +393,15 @@
       ],
       "answer": 3,
       "explanation": "Intersect the transaction ID lists to get {3, 4, 6}.",
-      "explanationVi": "Tìm những mã giao dịch có mặt trong cả hai danh sách. Ta giữ lại 3, 4 và 6. Có 3 mã chung, nên số lần xuất hiện của {A,B} là 3."
+      "explanationVi": "Cặp AB cần cả hai mục trong cùng giao dịch, nên lấy giao của hai tập mã giao dịch.\nĐối chiếu danh sách A với B. Mã 1 không có ở B, còn 3, 4 và 6 xuất hiện trong cả hai danh sách.\nTập giao là {3, 4, 6}, có 3 phần tử. Đề hỏi số đếm nên kết quả là 3, không cần đổi thành phần trăm."
     },
     {
       "slug": "focus-lift-meaning",
       "page": 39,
       "level": "advanced",
       "kind": "calculation",
-      "question": "60% of all baskets contain milk. Among tea baskets, 45% contain milk. Find lift for tea → milk.",
-      "textVi": "Có 60% tổng số giỏ chứa sữa. Trong nhóm giỏ có trà, chỉ 45% có sữa. Lift của luật trà → sữa là bao nhiêu?",
+      "question": "Milk appears in 60% of all baskets and 45% of baskets with tea. What is the lift of tea → milk?",
+      "textVi": "Sữa có trong 60% tổng số giỏ và trong 45% số giỏ có trà. Lift của luật trà → sữa bằng bao nhiêu?",
       "choices": [
         "1.33",
         "0.75",
@@ -410,7 +410,7 @@
       ],
       "answer": 1,
       "explanation": "Lift compares the conditional milk rate with its overall rate.",
-      "explanationVi": "Lấy tỉ lệ mua sữa khi có trà chia cho tỉ lệ mua sữa chung. Lift = 0,45/0,60 = 0,75.\nVì 0,75 nhỏ hơn 1, sữa xuất hiện ít hơn trong nhóm giỏ có trà so với mức chung."
+      "explanationVi": "Lift so sánh tỷ lệ có sữa trong nhóm có trà với tỷ lệ có sữa nói chung, theo công thức P(sữa khi có trà)/P(sữa).\nThay số được 0,45/0,60 = 0,75.\nVì 0,75 < 1 nên tỷ lệ có sữa trong nhóm có trà thấp hơn mức chung. Tỷ lệ này bằng 75% mức chung."
     }
   ],
   "6": [
@@ -419,8 +419,8 @@
       "page": 2,
       "level": "basic",
       "kind": "concept",
-      "question": "Past emails are marked spam or normal. What task predicts the label of a new email?",
-      "textVi": "Các thư cũ đã được đánh dấu “rác” hoặc “bình thường”. Dùng chúng để dự đoán nhãn cho thư mới là bài toán gì?",
+      "question": "You have examples of emails labeled spam or normal. Which task assigns one of these labels to a new email?",
+      "textVi": "Bạn có các email mẫu đã gắn nhãn thư rác hoặc thư thường. Việc chọn một trong hai nhãn cho email mới thuộc bài toán nào?",
       "choices": [
         "Clustering",
         "Regression",
@@ -429,15 +429,15 @@
       ],
       "answer": 3,
       "explanation": "Training labels are known and the output is a category.",
-      "explanationVi": "Mỗi thư cũ đã có đáp án để mô hình học. Thư mới cần được xếp vào một trong hai loại đã biết. Đó là phân lớp có giám sát."
+      "explanationVi": "Đây là phân lớp vì mô hình học từ các nhãn có sẵn và dự đoán một nhãn cho thư mới. Trong ví dụ này chỉ có hai nhãn nên đây cũng là trường hợp phân lớp nhị phân."
     },
     {
       "slug": "focus-missed-spam",
       "page": 53,
       "level": "recognition",
       "kind": "concept",
-      "question": "Spam is the positive class. A spam email reaches the inbox as normal. What is this error?",
-      "textVi": "Quy ước thư rác là lớp dương. Một thư rác bị hệ thống xếp thành thư bình thường. Đây là trường hợp nào?",
+      "question": "Treat spam as positive. The filter lets a real spam message into the inbox as normal mail. Which error did it make?",
+      "textVi": "Quy ước thư rác là lớp dương. Bộ lọc để một thư rác thật lọt vào hộp thư đến vì cho là thư thường. Đây là lỗi nào?",
       "choices": [
         "FP",
         "FN",
@@ -446,15 +446,15 @@
       ],
       "answer": 1,
       "explanation": "A real positive was predicted negative, so this is a false negative.",
-      "explanationVi": "Thư thật sự là rác nên nhãn đúng là dương. Hệ thống lại đoán âm. Dự đoán âm bị sai gọi là âm giả (FN), cũng chính là một ca bị bỏ sót."
+      "explanationVi": "Thực tế thư thuộc lớp dương, nhưng bộ lọc dự đoán âm. Dự đoán âm này sai nên gọi là âm tính giả (FN). Có thể nhớ theo nghĩa bộ lọc đã bỏ sót thư rác."
     },
     {
       "slug": "focus-clean-split",
       "page": 15,
       "level": "recognition",
       "kind": "concept",
-      "question": "Which split gives the highest information gain for the same parent node?",
-      "textVi": "Cùng một nút cha của cây quyết định, phép chia nào cho độ lợi thông tin (information gain) lớn nhất?",
+      "question": "You are comparing several splits of one decision-tree node. Which split produces the largest information gain?",
+      "textVi": "Khi so sánh nhiều cách chia cùng một nút của cây quyết định, cách nào cho độ lợi thông tin lớn nhất?",
       "choices": [
         "Lowest weighted child entropy",
         "Most records",
@@ -463,15 +463,15 @@
       ],
       "answer": 0,
       "explanation": "The parent entropy is fixed. Subtract the weighted child entropy.",
-      "explanationVi": "Độ lợi cho biết sau khi chia ta bớt phân vân về nhãn bao nhiêu. Entropy ban đầu cố định, nên entropy còn lại càng thấp thì độ lợi càng lớn. Nhánh có nhiều mẫu phải được tính với trọng số lớn hơn."
+      "explanationVi": "Độ lợi bằng entropy của nút cha trừ entropy trung bình có trọng số của các nút con. Các cách chia có cùng nút cha nên số bị trừ cố định. Muốn hiệu lớn nhất, chọn cách có entropy sau chia nhỏ nhất, có xét số mẫu từng nhánh."
     },
     {
       "slug": "focus-flagged",
       "page": 55,
       "level": "application",
       "kind": "calculation",
-      "question": "A filter flags 50 emails as spam. Of these, 40 are spam. Another 20 spam emails are missed. Find precision.",
-      "textVi": "Hệ thống đánh dấu 50 thư là rác, trong đó có 40 thư rác thật. Hệ thống còn bỏ sót 20 thư rác. Precision bằng bao nhiêu?",
+      "question": "A filter marks 50 emails as spam. Only 40 of those are spam, and it misses 20 other spam emails. What is its precision?",
+      "textVi": "Bộ lọc đánh dấu 50 thư là thư rác, trong đó có 40 thư rác thật. Nó còn bỏ sót 20 thư rác khác. Precision bằng bao nhiêu?",
       "choices": [
         "66.7%",
         "50%",
@@ -480,15 +480,15 @@
       ],
       "answer": 2,
       "explanation": "Precision is the fraction of correct flags among all flags.",
-      "explanationVi": "Precision hỏi “Trong số thư bị đánh dấu, bao nhiêu thư là rác thật?”. Có 40 thư đúng trong 50 thư bị đánh dấu nên precision = 40/50 = 80%. Số thư bị bỏ sót dùng khi tính recall."
+      "explanationVi": "Precision hỏi trong số thư bị đánh dấu, có bao nhiêu thư đúng là rác. Mẫu số là 50 thư đã đánh dấu.\nTrong số này có TP = 40 thư rác thật và FP = 50 − 40 = 10 thư bị báo nhầm.\nPrecision = TP/(TP + FP) = 40/(40 + 10) = 80%. Hai mươi thư bị bỏ sót nằm ngoài nhóm đã đánh dấu."
     },
     {
       "slug": "focus-found",
       "page": 55,
       "level": "application",
       "kind": "calculation",
-      "question": "Of 60 actual spam messages, 45 are caught. The filter also flags 5 normal messages. Find recall.",
-      "textVi": "Trong 60 thư rác thật, bộ lọc phát hiện 45 thư. Nó cũng báo nhầm 5 thư bình thường. Recall bằng bao nhiêu?",
+      "question": "There are 60 spam emails in total. A filter catches 45 and wrongly flags 5 normal emails. What is its recall?",
+      "textVi": "Có tất cả 60 thư rác. Bộ lọc phát hiện 45 thư rác và báo nhầm 5 thư thường. Recall bằng bao nhiêu?",
       "choices": [
         "90%",
         "75%",
@@ -497,15 +497,15 @@
       ],
       "answer": 1,
       "explanation": "Recall measures how many actual positives were caught.",
-      "explanationVi": "Recall hỏi “Trong tất cả thư rác thật, tìm được bao nhiêu?”. Ta tìm được 45 trong 60 thư nên recall = 45/60 = 75%. Năm thư báo nhầm không thuộc nhóm 60 thư rác thật."
+      "explanationVi": "Recall hỏi bộ lọc bắt được bao nhiêu trong toàn bộ thư rác thật. Mẫu số là 60.\nBắt đúng TP = 45 thư nên số bỏ sót FN = 60 − 45 = 15.\nRecall = TP/(TP + FN) = 45/(45 + 15) = 75%. Năm thư thường bị báo nhầm thuộc FP nên không tính vào mẫu số."
     },
     {
       "slug": "focus-vote",
       "page": 35,
       "level": "application",
       "kind": "calculation",
-      "question": "The five nearest labels, from nearest to farthest, are A, B, B, A, A. How many votes does B get with unweighted 3-NN?",
-      "textVi": "Nhãn của 5 điểm từ gần đến xa là A, B, B, A, A. Với k-NN, k = 3 và mỗi điểm một phiếu, lớp B nhận mấy phiếu?",
+      "question": "The nearest neighbors have labels A, B, B, A, A in order of increasing distance. In unweighted 3-NN, how many votes go to class B?",
+      "textVi": "Các láng giềng theo thứ tự từ gần đến xa có nhãn A, B, B, A, A. Với 3-NN không trọng số, lớp B nhận bao nhiêu phiếu?",
       "choices": [
         "0",
         "1",
@@ -514,15 +514,15 @@
       ],
       "answer": 3,
       "explanation": "Only A, B, B take part in the vote.",
-      "explanationVi": "Vì k = 3, chỉ lấy ba điểm đầu là A, B, B. Lớp B nhận 2 phiếu và thắng lớp A có 1 phiếu. Hai điểm cuối không tham gia bỏ phiếu."
+      "explanationVi": "Số 3 trong 3-NN cho biết chỉ dùng 3 điểm gần nhất.\nLấy 3 nhãn đầu là A, B, B. Bỏ qua hai điểm A ở vị trí 4 và 5.\nMỗi điểm có 1 phiếu. Lớp B nhận 1 + 1 = 2 phiếu, lớp A nhận 1 phiếu."
     },
     {
       "slug": "focus-weighted-gain",
       "page": 15,
       "level": "advanced",
       "kind": "calculation",
-      "question": "Parent entropy is 1 bit. A split gives 6 records with entropy 0 and 4 with entropy 1. Find the gain in bits.",
-      "textVi": "Nút cha có entropy 1 bit. Sau khi chia, nhánh 6 mẫu có entropy 0, nhánh 4 mẫu có entropy 1 bit. Độ lợi thông tin bằng bao nhiêu bit?",
+      "question": "A node has entropy 1 bit. After a split, 6 records go to a child with entropy 0 and 4 to a child with entropy 1. How many bits of information are gained?",
+      "textVi": "Một nút có entropy 1 bit. Sau khi chia, nhánh 6 mẫu có entropy 0, nhánh 4 mẫu có entropy 1. Độ lợi thông tin bằng bao nhiêu bit?",
       "choices": [
         "0.6",
         "0.4",
@@ -531,15 +531,15 @@
       ],
       "answer": 0,
       "explanation": "The weighted entropy is 0.4 bit, so the reduction is 0.6 bit.",
-      "explanationVi": "Có 10 mẫu nên hai nhánh có trọng số 6/10 và 4/10. Entropy còn lại = (6/10) × 0 + (4/10) × 1 = 0,4 bit.\nLấy entropy ban đầu trừ phần còn lại, ta được 1 − 0,4 = 0,6 bit."
+      "explanationVi": "Tổng có 6 + 4 = 10 mẫu, nên trọng số hai nhánh là 6/10 và 4/10.\nEntropy còn lại sau chia là (6/10) × 0 + (4/10) × 1 = 0,4 bit.\nLấy entropy ban đầu trừ phần còn lại, được Gain = 1 − 0,4 = 0,6 bit."
     },
     {
       "slug": "focus-posterior",
       "page": 21,
       "level": "advanced",
       "kind": "calculation",
-      "question": "20% of emails are spam. A keyword appears in 40% of spam and 10% of normal emails. Given the keyword, what is the probability of spam?",
-      "textVi": "Có 20% thư là rác. Từ “quà” xuất hiện trong 40% thư rác và 10% thư thường. Một thư có từ “quà” thì xác suất là thư rác bằng bao nhiêu?",
+      "question": "Spam makes up 20% of all email. A word occurs in 40% of spam and 10% of normal email. If a message contains that word, how likely is it to be spam?",
+      "textVi": "Thư rác chiếm 20% tổng số thư. Một từ xuất hiện trong 40% thư rác và 10% thư thường. Nếu một thư có từ đó, xác suất nó là thư rác bằng bao nhiêu?",
       "choices": [
         "40%",
         "20%",
@@ -548,7 +548,7 @@
       ],
       "answer": 2,
       "explanation": "Among 100 emails, expect 8 spam and 8 normal messages with the keyword.",
-      "explanationVi": "Hình dung 100 thư gồm 20 thư rác và 80 thư thường. Số thư có từ “quà” ở hai nhóm lần lượt là 20 × 40% = 8 và 80 × 10% = 8.\nTrong 8 + 8 = 16 thư có từ này, có 8 thư rác. Xác suất cần tìm là 8/16 = 50%."
+      "explanationVi": "Giả sử có 100 thư để dễ đếm. Có 20 thư rác và 80 thư thường.\nTrong 20 thư rác, có 20 × 0,4 = 8 thư chứa từ đó. Trong 80 thư thường, có 80 × 0,1 = 8 thư cũng chứa từ đó.\nKhi biết thư chứa từ này, chỉ còn xét 8 + 8 = 16 thư. Trong đó 8 thư là rác nên xác suất cần tìm là 8/16 = 50%."
     }
   ],
   "8": [
@@ -557,8 +557,8 @@
       "page": 20,
       "level": "basic",
       "kind": "concept",
-      "question": "After choosing the initial centers, what does K-means do first?",
-      "textVi": "K-means đã chọn xong các tâm ban đầu. Bước tiếp theo là gì?",
+      "question": "K-means has picked its starting centers. What does it do before computing new centers?",
+      "textVi": "K-means vừa chọn các tâm ban đầu. Trước khi tính tâm mới, thuật toán làm gì?",
       "choices": [
         "Assign each point to its nearest center",
         "Merge centers",
@@ -567,15 +567,15 @@
       ],
       "answer": 0,
       "explanation": "Assignments determine which points contribute to each new mean.",
-      "explanationVi": "Phải biết mỗi cụm gồm những điểm nào thì mới tính được trung bình của cụm. Vì vậy ta gán từng điểm cho tâm gần nhất trước, rồi mới cập nhật tâm."
+      "explanationVi": "Với từng điểm, so sánh khoảng cách tới các tâm rồi gán điểm vào tâm gần nhất. Khi đã biết thành viên của từng cụm, thuật toán mới lấy trung bình tọa độ để cập nhật tâm."
     },
     {
       "slug": "focus-real-center",
       "page": 26,
       "level": "recognition",
       "kind": "concept",
-      "question": "A delivery hub must be one of the existing stores. Which method uses an actual object as each center?",
-      "textVi": "Một kho giao hàng phải đặt tại một trong các cửa hàng hiện có. Phương pháp nào chọn chính một điểm dữ liệu làm đại diện cụm?",
+      "question": "A delivery company must choose each hub from its existing stores. Which clustering method guarantees that every center is a data point?",
+      "textVi": "Công ty giao hàng phải chọn các điểm trung chuyển trong số cửa hàng đang có. Phương pháp phân cụm nào luôn dùng điểm dữ liệu thật làm tâm?",
       "choices": [
         "K-means",
         "K-medoids",
@@ -584,15 +584,15 @@
       ],
       "answer": 1,
       "explanation": "A medoid is a member of its cluster.",
-      "explanationVi": "Nếu hai cửa hàng ở vị trí 2 và 8 thì tâm trung bình là 5, nơi có thể không có cửa hàng. K-medoids chọn đại diện trong số các điểm có thật nên phù hợp với yêu cầu này."
+      "explanationVi": "K-medoids chọn một thành viên trong cụm làm đại diện. Điều này phù hợp vì tâm cần trùng với một cửa hàng đang hoạt động. Trung bình tọa độ của nhiều cửa hàng có thể rơi vào nơi chưa có cửa hàng."
     },
     {
       "slug": "focus-border",
       "page": 65,
       "level": "recognition",
       "kind": "concept",
-      "question": "A point has fewer than MinPts points in its neighborhood but lies within ε of a core point. What is it in DBSCAN?",
-      "textVi": "Trong DBSCAN, vùng bán kính ε quanh P có ít hơn MinPts điểm, kể cả P. P lại cách một điểm lõi không quá ε. P thuộc loại nào?",
+      "question": "In DBSCAN, a point has fewer than MinPts points in its ε-neighborhood, including itself. It is within ε of a core point. What is its role?",
+      "textVi": "Trong DBSCAN, lân cận ε của một điểm có ít hơn MinPts điểm kể cả chính nó. Điểm đó nằm trong bán kính ε của một điểm lõi. Nó thuộc loại nào?",
       "choices": [
         "Core",
         "Noise",
@@ -601,15 +601,15 @@
       ],
       "answer": 3,
       "explanation": "It fails the core test but lies within reach of a core point.",
-      "explanationVi": "P không đủ láng giềng để tự làm điểm lõi. Tuy vậy, một điểm lõi ở gần vẫn kéo P vào cụm. Điểm như vậy nằm ở biên của cụm."
+      "explanationVi": "Lân cận chưa đủ đông để điểm này làm lõi. Tuy vậy, một điểm lõi ở đủ gần để đưa nó vào cụm. Điểm thuộc cụm theo cách này được gọi là điểm biên."
     },
     {
       "slug": "focus-update-center",
       "page": 20,
       "level": "application",
       "kind": "calculation",
-      "question": "A cluster contains (1, 2), (3, 4) and (5, 9). What is its new K-means center?",
-      "textVi": "Một cụm có ba điểm (1, 2), (3, 4) và (5, 9). K-means cập nhật tâm cụm thành điểm nào?",
+      "question": "K-means puts (1, 2), (3, 4) and (5, 9) in the same cluster. What centroid should it use next?",
+      "textVi": "K-means đưa (1, 2), (3, 4) và (5, 9) vào cùng một cụm. Tâm cụm ở vòng kế tiếp là điểm nào?",
       "choices": [
         "(3, 4)",
         "(9, 15)",
@@ -618,15 +618,15 @@
       ],
       "answer": 2,
       "explanation": "Average each coordinate separately.",
-      "explanationVi": "Lấy trung bình từng tọa độ. Trục x cho (1 + 3 + 5)/3 = 3. Trục y cho (2 + 4 + 9)/3 = 5. Ghép theo thứ tự x, y được tâm (3, 5)."
+      "explanationVi": "Có 3 điểm nên cộng riêng từng tọa độ rồi chia mỗi tổng cho 3.\nHoành độ mới là (1 + 3 + 5)/3 = 9/3 = 3.\nTung độ mới là (2 + 4 + 9)/3 = 15/3 = 5. Tâm mới là (3, 5)."
     },
     {
       "slug": "focus-closest-link",
       "page": 42,
       "level": "application",
       "kind": "calculation",
-      "question": "Clusters are {1, 4} and {8, 10} on a line. Find their single-link distance.",
-      "textVi": "Trên trục số có hai cụm {1, 4} và {8, 10}. Khoảng cách theo liên kết đơn (single linkage) là bao nhiêu?",
+      "question": "On a number line, one cluster is {1, 4} and another is {8, 10}. What is the distance between them under single linkage?",
+      "textVi": "Trên trục số có hai cụm {1, 4} và {8, 10}. Khoảng cách giữa chúng theo liên kết đơn bằng bao nhiêu?",
       "choices": [
         "4",
         "6",
@@ -635,15 +635,15 @@
       ],
       "answer": 0,
       "explanation": "Single linkage uses the closest pair across the two clusters.",
-      "explanationVi": "Chọn một điểm ở mỗi cụm. Bốn khoảng cách có thể là 8 − 1 = 7, 10 − 1 = 9, 8 − 4 = 4 và 10 − 4 = 6. Liên kết đơn lấy nhỏ nhất, tức 4."
+      "explanationVi": "Chọn một điểm ở mỗi cụm. Có 2 × 2 = 4 cặp, mỗi khoảng cách là trị tuyệt đối của hiệu hai số.\nTừ 1 đến 8 và 10 được 7 và 9. Từ 4 đến 8 và 10 được 4 và 6.\nLiên kết đơn chọn cặp gần nhất, nên min(7, 9, 4, 6) = 4, ứng với hai điểm 4 và 8."
     },
     {
       "slug": "focus-farthest-link",
       "page": 42,
       "level": "application",
       "kind": "calculation",
-      "question": "The distances between members of different clusters are 3, 8, 5 and 6. Find the complete-link distance.",
-      "textVi": "Có 4 cặp điểm mà mỗi cặp gồm một điểm từ mỗi cụm. Các khoảng cách là 3, 8, 5 và 6. Liên kết đầy đủ (complete linkage) cho kết quả nào?",
+      "question": "The four distances from points in one cluster to points in another are 3, 8, 5 and 6. What distance does complete linkage assign to the clusters?",
+      "textVi": "Bốn khoảng cách giữa các cặp điểm thuộc hai cụm khác nhau là 3, 8, 5 và 6. Theo liên kết đầy đủ, hai cụm cách nhau bao nhiêu?",
       "choices": [
         "3",
         "5.5",
@@ -652,15 +652,15 @@
       ],
       "answer": 3,
       "explanation": "Complete linkage takes the maximum cross-cluster distance.",
-      "explanationVi": "Liên kết đầy đủ dùng cặp xa nhất, nên lấy max(3, 8, 5, 6) = 8. Nếu lấy 3 là đang dùng liên kết đơn. Lấy 5,5 là đang dùng liên kết trung bình."
+      "explanationVi": "Liên kết đầy đủ lấy khoảng cách của cặp xa nhất, với mỗi điểm thuộc một cụm.\nSắp bốn khoảng cách theo thứ tự tăng dần được 3, 5, 6, 8.\nLấy giá trị cuối, tức max(3, 8, 5, 6) = 8. Giá trị 3 sẽ ứng với liên kết đơn."
     },
     {
       "slug": "focus-squared-error",
       "page": 19,
       "level": "application",
       "kind": "calculation",
-      "question": "A cluster contains 2, 5 and 8. Its center is 5. Find the sum of squared errors (SSE).",
-      "textVi": "Một cụm có các điểm 2, 5, 8 và tâm là 5. Tổng bình phương khoảng cách đến tâm (SSE) bằng bao nhiêu?",
+      "question": "The points 2, 5 and 8 share a centroid at 5. What is their total squared distance from the centroid (SSE)?",
+      "textVi": "Ba điểm 2, 5, 8 có tâm là 5. Tổng bình phương khoảng cách từ các điểm tới tâm (SSE) bằng bao nhiêu?",
       "choices": [
         "6",
         "18",
@@ -669,15 +669,15 @@
       ],
       "answer": 1,
       "explanation": "Square each deviation before adding.",
-      "explanationVi": "Độ lệch so với tâm lần lượt là −3, 0 và 3. Bình phương từng độ lệch rồi cộng lại được (−3)² + 0² + 3² = 18. Nếu cộng trước thì hai độ lệch trái dấu sẽ triệt tiêu nhau."
+      "explanationVi": "Trừ tâm khỏi từng điểm để được các độ lệch 2 − 5 = −3, 5 − 5 = 0 và 8 − 5 = 3.\nBình phương từng độ lệch trước khi cộng, được 9, 0 và 9. Như vậy hai độ lệch trái dấu không triệt tiêu nhau.\nSSE = 9 + 0 + 9 = 18. Đề hỏi tổng nên không chia cho 3."
     },
     {
       "slug": "focus-count-cores",
       "page": 64,
       "level": "advanced",
       "kind": "calculation",
-      "question": "On {0, 1, 2, 3, 8}, use DBSCAN with ε = 1 and MinPts = 3. Count the point itself. How many core points are there?",
-      "textVi": "Cho các điểm 0, 1, 2, 3, 8 trên một đường thẳng. DBSCAN dùng ε = 1 và MinPts = 3, tính cả chính điểm đang xét. Có mấy điểm lõi?",
+      "question": "Run DBSCAN on the numbers {0, 1, 2, 3, 8} with ε = 1 and MinPts = 3. Include each point in its own neighborhood. How many points are core points?",
+      "textVi": "Chạy DBSCAN trên {0, 1, 2, 3, 8} với ε = 1 và MinPts = 3. Tính cả chính điểm đang xét. Có bao nhiêu điểm lõi?",
       "choices": [
         "1",
         "3",
@@ -686,7 +686,7 @@
       ],
       "answer": 2,
       "explanation": "Only 1 and 2 have at least three points within distance one.",
-      "explanationVi": "Trong bán kính 1, điểm 1 có {0, 1, 2}, điểm 2 có {1, 2, 3}. Cả hai đủ 3 điểm.\nĐiểm 0 và 3 mỗi điểm chỉ đếm được 2, còn 8 chỉ đếm được chính nó. Vậy có 2 điểm lõi."
+      "explanationVi": "Điểm lõi cần ít nhất 3 điểm ở khoảng cách không quá 1, kể cả chính nó.\nĐiểm 0 có {0, 1}, điểm 3 có {2, 3}, điểm 8 chỉ có {8}. Cả ba đều thiếu điểm.\nĐiểm 1 có {0, 1, 2} và điểm 2 có {1, 2, 3}. Mỗi lân cận đủ 3 điểm nên có 2 điểm lõi là 1 và 2."
     }
   ],
   "11": [
@@ -695,8 +695,8 @@
       "page": 12,
       "level": "basic",
       "kind": "concept",
-      "question": "A temperature is normal for summer but highly unusual in winter. Which type of outlier is it in winter?",
-      "textVi": "Nhiệt độ 32°C là bình thường vào mùa hè nhưng rất hiếm vào mùa đông ở cùng thành phố. Số đo 32°C vào mùa đông là ngoại lệ loại nào?",
+      "question": "A reading of 32°C is common in summer but very rare in winter at the same site. What kind of outlier is a winter reading of 32°C?",
+      "textVi": "Ở cùng một nơi, 32°C là bình thường vào mùa hè nhưng rất hiếm vào mùa đông. Số đo 32°C vào mùa đông là loại ngoại lệ nào?",
       "choices": [
         "Global",
         "Contextual",
@@ -705,15 +705,15 @@
       ],
       "answer": 1,
       "explanation": "The observation becomes unusual when the season is taken into account.",
-      "explanationVi": "Mốc so sánh là các ngày mùa đông ở cùng thành phố. Nếu gộp cả năm, ta có thể gặp 32°C rất thường xuyên. Mùa chính là ngữ cảnh làm số đo trở nên bất thường."
+      "explanationVi": "Giá trị nhiệt độ giữ nguyên nhưng kết luận thay đổi khi xét mùa. Mùa là yếu tố ngữ cảnh, vì vậy số đo này là ngoại lệ theo ngữ cảnh."
     },
     {
       "slug": "focus-sequence-alarm",
       "page": 15,
       "level": "recognition",
       "kind": "concept",
-      "question": "One login is routine. A hundred logins in one minute form an unusual sequence. What is unusual here?",
-      "textVi": "Từng lần đăng nhập đều hợp lệ, nhưng cả chuỗi 100 lần trong một phút lại rất lạ. Đây là dạng ngoại lệ nào?",
+      "question": "Each login looks normal on its own, but 100 logins in one minute are unusual as a group. Which outlier type fits?",
+      "textVi": "Mỗi lần đăng nhập riêng lẻ trông bình thường nhưng 100 lần trong một phút lại bất thường khi xét chung. Đây là loại ngoại lệ nào?",
       "choices": [
         "Global",
         "Missing data",
@@ -722,15 +722,15 @@
       ],
       "answer": 2,
       "explanation": "The group is unusual even though each event looks normal alone.",
-      "explanationVi": "Nếu nhìn riêng một lần đăng nhập, ta không thấy vấn đề. Khi ghép các lần lại mới thấy chúng dồn dập bất thường. Vì cả nhóm tạo ra dấu hiệu, đây là ngoại lệ tập thể."
+      "explanationVi": "Dấu hiệu đáng chú ý nằm ở cả chuỗi đăng nhập dồn dập. Từng sự kiện đứng riêng có thể hoàn toàn hợp lệ. Khi cả nhóm mới cho thấy sự bất thường, ta gọi đó là ngoại lệ tập thể."
     },
     {
       "slug": "focus-local-reading",
       "page": 38,
       "level": "recognition",
       "kind": "concept",
-      "question": "A point has LOF close to 1. How does its density compare with its neighbors?",
-      "textVi": "Một điểm có hệ số ngoại lệ cục bộ LOF gần 1. Mật độ quanh điểm này thế nào so với mật độ của các điểm lân cận?",
+      "question": "A point has a Local Outlier Factor close to 1. What does this suggest about its density relative to nearby points?",
+      "textVi": "Một điểm có hệ số ngoại lệ cục bộ LOF gần 1. Mật độ tại điểm này so với các điểm lân cận ra sao?",
       "choices": [
         "Similar",
         "Much lower",
@@ -739,15 +739,15 @@
       ],
       "answer": 0,
       "explanation": "LOF compares the mean neighbor density to the point’s own density.",
-      "explanationVi": "LOF là tỉ số giữa mật độ trung bình của các láng giềng và mật độ của điểm đang xét. Tỉ số gần 1 cho thấy hai mức gần nhau. Ta chưa có dấu hiệu rõ rằng điểm này nằm ở vùng thưa bất thường."
+      "explanationVi": "LOF so sánh mật độ trung bình của các láng giềng với mật độ của điểm đang xét. Tỷ số gần 1 nghĩa là hai mật độ xấp xỉ nhau, nên điểm này không nổi bật về độ thưa so với vùng xung quanh."
     },
     {
       "slug": "focus-upper-fence",
       "page": 25,
       "level": "application",
       "kind": "calculation",
-      "question": "Q1 = 8 and Q3 = 16. What is the upper fence using the 1.5 × IQR rule?",
-      "textVi": "Tứ phân vị dưới Q₁ = 8 và tứ phân vị trên Q₃ = 16. Dùng quy tắc 1,5 × IQR thì ngưỡng trên bằng bao nhiêu?",
+      "question": "The first quartile is 8 and the third is 16. Where is the upper outlier fence under the 1.5 × IQR rule?",
+      "textVi": "Tứ phân vị thứ nhất bằng 8 và thứ ba bằng 16. Theo quy tắc 1,5 × IQR, hàng rào trên để phát hiện ngoại lệ bằng bao nhiêu?",
       "choices": [
         "20",
         "24",
@@ -756,15 +756,15 @@
       ],
       "answer": 3,
       "explanation": "The IQR is 8. Add 1.5 times this width to Q3.",
-      "explanationVi": "Độ rộng của nửa giữa dữ liệu là IQR = 16 − 8 = 8. Phần cộng thêm là 1,5 × 8 = 12. Ngưỡng trên bằng Q₃ + 12 = 28. Điểm đúng bằng 28 vẫn nằm trên biên."
+      "explanationVi": "Khoảng tứ phân vị là IQR = Q3 − Q1 = 16 − 8 = 8.\nTính phần cần cộng thêm vào Q3, được 1,5 × 8 = 12.\nHàng rào trên là Q3 + 1,5 × IQR = 16 + 12 = 28. Giá trị lớn hơn 28 mới vượt hàng rào trên."
     },
     {
       "slug": "focus-hist-bin",
       "page": 30,
       "level": "application",
       "kind": "calculation",
-      "question": "A histogram bin holds 4% of observations. Using 1 divided by relative frequency, what is its outlier score?",
-      "textVi": "Một khoảng trên biểu đồ tần suất chứa 4% số quan sát. Nếu điểm ngoại lệ bằng 1 chia cho tần suất tương đối, kết quả là bao nhiêu?",
+      "question": "A histogram bin contains 4% of the data. If the outlier score is the reciprocal of the bin's relative frequency, what is the score?",
+      "textVi": "Một khoảng của biểu đồ tần suất chứa 4% số quan sát. Nếu điểm ngoại lệ bằng nghịch đảo tần suất tương đối của khoảng thì điểm đó bằng bao nhiêu?",
       "choices": [
         "0.25",
         "25",
@@ -773,15 +773,15 @@
       ],
       "answer": 1,
       "explanation": "Convert 4% to 0.04 before taking the reciprocal.",
-      "explanationVi": "Cứ 100 quan sát có 4 quan sát rơi vào khoảng này, tức 4/100 = 0,04. Điểm ngoại lệ là 1/0,04 = 25. Khoảng càng hiếm thì điểm càng cao."
+      "explanationVi": "Đặt f là tỷ lệ quan sát trong khoảng. Công thức đề cho là điểm = 1/f.\nĐổi 4% sang số thập phân, được 4/100 = 0,04.\nThay vào công thức được 1/0,04 = 25. Kiểm tra 25 × 0,04 = 1."
     },
     {
       "slug": "focus-neighbor-tie",
       "page": 37,
       "level": "application",
       "kind": "calculation",
-      "question": "Distances to all other points are 1, 2, 2, 5. For k = 2, include ties at the k-distance. How many neighbors are there?",
-      "textVi": "Khoảng cách từ P đến các điểm khác là 1, 2, 2, 5. Với k = 2, lấy cả các điểm bằng khoảng cách của láng giềng thứ k. P có bao nhiêu láng giềng?",
+      "question": "The distances to other points are 1, 2, 2 and 5. For k = 2, include all points tied at the second-smallest distance. How many neighbors qualify?",
+      "textVi": "Khoảng cách tới các điểm khác là 1, 2, 2 và 5. Với k = 2, tính cả các điểm bằng khoảng cách nhỏ thứ hai. Có bao nhiêu láng giềng?",
       "choices": [
         "2",
         "4",
@@ -790,15 +790,15 @@
       ],
       "answer": 2,
       "explanation": "The second distance is 2 and three distances are at most 2.",
-      "explanationVi": "Khoảng cách nhỏ thứ hai là 2. Giữ mọi điểm cách P không quá 2, tức các điểm có khoảng cách 1, 2 và 2. Vì có hai điểm đồng hạng nên số láng giềng là 3 dù k = 2."
+      "explanationVi": "Dãy đã tăng dần. Khoảng cách ở vị trí thứ 2 là 2, nên k-distance = 2.\nGiữ mọi điểm có khoảng cách không quá 2. Có một điểm ở khoảng cách 1 và hai điểm ở khoảng cách 2.\nTổng cộng 1 + 2 = 3 láng giềng. Số này lớn hơn k vì có hai điểm cùng nằm trên biên."
     },
     {
       "slug": "focus-reach-floor",
       "page": 38,
       "level": "application",
       "kind": "calculation",
-      "question": "d(P, Q) = 3, k-distance(P) = 7 and k-distance(Q) = 5. Find reach-dist(P, Q) using Q as the neighbor.",
-      "textVi": "P cách Q một đoạn 3. Khoảng cách đến láng giềng thứ k của P là 7, của Q là 5. Khi xét Q là láng giềng của P, reach-dist(P, Q) bằng bao nhiêu?",
+      "question": "P and Q are 3 units apart. Their k-distances are 7 for P and 5 for Q. What is reach-dist(P, Q) when Q is the neighbor?",
+      "textVi": "P và Q cách nhau 3 đơn vị. k-distance của P là 7, của Q là 5. Khi Q là láng giềng, reach-dist(P, Q) bằng bao nhiêu?",
       "choices": [
         "5",
         "3",
@@ -807,15 +807,15 @@
       ],
       "answer": 0,
       "explanation": "Use the neighbor’s k-distance as the lower bound.",
-      "explanationVi": "Láng giềng đang xét là Q nên lấy mốc của Q là 5. So khoảng cách thực tế 3 với mốc này rồi chọn số lớn hơn. Ta được max(3, 5) = 5. Dùng 7 là đã đảo vai trò của P và Q."
+      "explanationVi": "Khoảng cách tiếp cận từ P qua Q được tính bằng max(k-distance(Q), d(P,Q)).\nDùng k-distance của láng giềng Q là 5. Số 7 thuộc P nên không dùng trong chiều tính này.\nSo sánh 5 với khoảng cách thực 3, được max(5, 3) = 5."
     },
     {
       "slug": "focus-local-ratio",
       "page": 38,
       "level": "advanced",
       "kind": "calculation",
-      "question": "Reachability distances from P are 2 and 6. The two neighbors have local densities 0.5 and 1. Find LOF(P).",
-      "textVi": "P có hai láng giềng. Khoảng cách tiếp cận từ P tới chúng là 2 và 6. Mật độ cục bộ của hai láng giềng là 0,5 và 1. Tính LOF(P).",
+      "question": "P has two neighbors. Its reachability distances to them are 2 and 6, and their local reachability densities are 0.5 and 1. What is LOF(P)?",
+      "textVi": "P có hai láng giềng. Khoảng cách tiếp cận từ P tới hai điểm này là 2 và 6. Mật độ tiếp cận cục bộ của chúng là 0,5 và 1. LOF(P) bằng bao nhiêu?",
       "choices": [
         "0.25",
         "0.75",
@@ -824,7 +824,7 @@
       ],
       "answer": 3,
       "explanation": "P has density 1/4. Divide the mean neighbor density 0.75 by 0.25.",
-      "explanationVi": "Khoảng cách tiếp cận trung bình là (2 + 6)/2 = 4 nên mật độ của P là 1/4 = 0,25.\nMật độ trung bình của hai láng giềng là (0,5 + 1)/2 = 0,75. LOF(P) = 0,75/0,25 = 3. Vùng quanh P thưa hơn vùng quanh các láng giềng."
+      "explanationVi": "Tính khoảng cách tiếp cận trung bình từ P, được (2 + 6)/2 = 4.\nMật độ tiếp cận cục bộ của P là nghịch đảo của trung bình đó, nên LRD(P) = 1/4 = 0,25.\nMật độ trung bình của hai láng giềng bằng (0,5 + 1)/2 = 0,75.\nLOF(P) = 0,75/0,25 = 3. Các láng giềng có mật độ trung bình gấp 3 lần tại P."
     }
   ]
 }

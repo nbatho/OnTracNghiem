@@ -1,3 +1,5 @@
+import { renderVietnameseSolution } from './data-mining.js';
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -76,19 +78,21 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     element('h3', 'Ví dụ giải mẫu'),
     exampleTitle,
     exampleQuestion,
-    element('p', workedExample.solution),
+    element('p', workedExample.questionVi, 'question-translation'),
+    renderVietnameseSolution(workedExample.solution),
     element('p', workedExample.source, 'source'),
   );
   guide.append(element('h3', 'Bài tập tự luyện'));
   guide.append(element('p', 'Hãy tự làm trước khi mở lời giải.'));
-  for (const [index, { title, pages, question, solution }] of exercises.entries()) {
+  for (const [index, { title, pages, question, questionVi, solution }] of exercises.entries()) {
     const exercise = element('div', '', 'chapter-study-exercise');
     const heading = element('h4', `${index + 1}. ${title}`);
     const prompt = element('p', question);
     heading.lang = prompt.lang = 'en';
     const answer = element('details');
-    answer.append(element('summary', 'Xem lời giải'), element('p', solution));
-    exercise.append(heading, element('p', `Data.pdf · trang ${pages}`, 'source'), prompt, answer);
+    answer.append(element('summary', 'Xem lời giải'), renderVietnameseSolution(solution));
+    exercise.append(heading, element('p', `Data.pdf · trang ${pages}`, 'source'), prompt,
+      element('p', questionVi, 'question-translation'), answer);
     guide.append(exercise);
   }
   for (const [index, slug] of questionSlugs.entries()) {
@@ -103,7 +107,7 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     const correctText = element('span', `${correct.id}. ${correct.text}`);
     correctText.lang = 'en';
     answerText.append('Đáp án ', correctText);
-    answerDetails.append(element('summary', 'Xem lời giải'), answerText, element('p', explanationVi));
+    answerDetails.append(element('summary', 'Xem lời giải'), answerText, renderVietnameseSolution(explanationVi));
     const source = element('p', '', 'source');
     source.append(lectureLink(basis, basisUrl));
     exercise.append(element('h4', `Câu ${exercises.length + index + 1}`), prompt,
