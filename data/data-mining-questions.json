@@ -84,6 +84,91 @@
       "answer": 1,
       "explanation": "A sequence records the order of the purchases.",
       "explanationVi": "Mẫu tuần tự giữ lại thứ tự các sự kiện theo thời gian. Ở đây cần biết máy in được mua trước mực, kể cả khi hai món nằm trên hai hóa đơn khác nhau."
+    },
+    {
+      "slug": "focus-fix-records",
+      "page": 3,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Some customer records have empty phone numbers and misspelled city names. Which KDD step fixes them?",
+      "textVi": "Một số hồ sơ khách hàng thiếu số điện thoại và viết sai tên thành phố. Bước nào của KDD xử lý việc này?",
+      "choices": [
+        "Knowledge presentation",
+        "Data cleaning",
+        "Pattern evaluation",
+        "Data integration"
+      ],
+      "answer": 1,
+      "explanation": "Cleaning handles missing, noisy and inconsistent values before mining begins.",
+      "explanationVi": "Làm sạch dữ liệu xử lý giá trị thiếu, sai hoặc mâu thuẫn. Tích hợp là ghép nhiều nguồn lại với nhau, không phải sửa lỗi bên trong một bản ghi."
+    },
+    {
+      "slug": "focus-two-loan-models",
+      "page": 9,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "One model predicts \"approve\" or \"reject\" for a loan. Another predicts how much money to lend. Which tasks are these, in order?",
+      "textVi": "Một mô hình dự đoán \"duyệt\" hoặc \"từ chối\" khoản vay. Mô hình khác dự đoán số tiền nên cho vay. Đây lần lượt là hai nhiệm vụ nào?",
+      "choices": [
+        "Classification and regression",
+        "Regression and classification",
+        "Classification and clustering",
+        "Clustering and regression"
+      ],
+      "answer": 0,
+      "explanation": "The first output is a category. The second output is a numerical amount.",
+      "explanationVi": "Hãy nhìn vào đầu ra. \"Duyệt\" hay \"từ chối\" là nhãn nên là phân lớp. Số tiền là đại lượng số nên là hồi quy. Dữ liệu đầu vào của hai mô hình có thể giống hệt nhau."
+    },
+    {
+      "slug": "focus-weekend-coffee",
+      "page": 15,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A report says that 40% of last month's weekend visitors bought coffee. What kind of result is this?",
+      "textVi": "Báo cáo cho biết 40% khách đến cuối tuần trong tháng trước đã mua cà phê. Đây là loại kết quả nào?",
+      "choices": [
+        "Neither, because no model was trained",
+        "Predictive, because it contains a percentage",
+        "Descriptive, because it summarizes past data",
+        "Predictive, because it concerns customers"
+      ],
+      "answer": 2,
+      "explanation": "The report describes what has already happened. A predictive result would estimate an unknown or future value.",
+      "explanationVi": "Con số 40% tóm tắt việc đã xảy ra nên là mô tả. Nếu nói \"tháng sau dự kiến 45% khách sẽ mua\" thì mới là dự đoán. Có phần trăm hay không không quyết định điều này."
+    },
+    {
+      "slug": "focus-umbrella-raincoat",
+      "page": 8,
+      "level": "application",
+      "kind": "concept",
+      "question": "Customers who buy umbrellas often buy raincoats in the same visit. What can you NOT conclude from this pattern alone?",
+      "textVi": "Khách mua ô thường mua thêm áo mưa trong cùng lần mua. Chỉ từ mẫu này, KHÔNG thể kết luận điều gì?",
+      "choices": [
+        "The pattern can be checked on newer sales data",
+        "The two products often appear in the same baskets",
+        "The two products could be displayed near each other",
+        "Buying an umbrella causes people to buy a raincoat"
+      ],
+      "answer": 3,
+      "explanation": "An association shows that items occur together. A common cause, such as rainy weather, may explain both purchases.",
+      "explanationVi": "Luật kết hợp chỉ cho biết hai món hay đi cùng nhau. Có thể trời mưa khiến khách mua cả hai. Muốn kết luận nguyên nhân phải có thêm bằng chứng khác."
+    },
+    {
+      "slug": "focus-hard-to-tabulate",
+      "page": 4,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which data need the most work before they fit into a table with fixed columns?",
+      "textVi": "Dữ liệu nào cần xử lý nhiều nhất trước khi đưa được vào bảng có các cột cố định?",
+      "choices": [
+        "Student records from a database",
+        "Customer reviews written as free text",
+        "A list of products with prices",
+        "Daily sales totals for each branch"
+      ],
+      "answer": 1,
+      "explanation": "Free text is unstructured. Features such as keywords or sentiment have to be extracted first.",
+      "explanationVi": "Đánh giá viết tự do là dữ liệu phi cấu trúc. Phải trích ra từ khóa, chủ đề hoặc thái độ khen chê rồi mới có cột để đưa vào bảng. Ba loại còn lại vốn đã có dạng bảng."
     }
   ],
   "2": [
@@ -137,6 +222,125 @@
       "answer": 3,
       "explanation": "Equal-frequency bins aim for similar counts.",
       "explanationVi": "Chia theo tần suất bằng nhau ưu tiên số quan sát mỗi nhóm. Ví dụ với 30 học sinh chia 3 nhóm, mục tiêu là khoảng 10 em mỗi nhóm. Độ rộng khoảng điểm có thể khác nhau."
+    },
+    {
+      "slug": "focus-twice-as-hot",
+      "page": 10,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Why is it wrong to say that 20°C is twice as hot as 10°C?",
+      "textVi": "Vì sao nói 20°C nóng gấp đôi 10°C là sai?",
+      "choices": [
+        "The Celsius scale has no true zero point",
+        "Celsius values cannot be put in order",
+        "Celsius values are only category names",
+        "The difference between them is unknown"
+      ],
+      "answer": 0,
+      "explanation": "Zero degrees Celsius is a chosen reference, not the absence of heat. Differences are meaningful, but ratios are not.",
+      "explanationVi": "0°C chỉ là mốc quy ước (nước đóng băng), không có nghĩa là không có nhiệt. Vì vậy so chênh lệch thì được: 20°C hơn 10°C là 10 độ. So gấp mấy lần thì không được. Độ Kelvin mới so được tỷ lệ."
+    },
+    {
+      "slug": "focus-income-dominates",
+      "page": 74,
+      "level": "application",
+      "kind": "concept",
+      "question": "Age runs from 18 to 70, and income runs from 5,000 to 500,000. Why should you normalize both before computing distances?",
+      "textVi": "Tuổi từ 18 đến 70, thu nhập từ 5.000 đến 500.000. Vì sao nên chuẩn hóa cả hai trước khi tính khoảng cách?",
+      "choices": [
+        "Distances can be computed only for values below 1",
+        "Otherwise the distance becomes a negative number",
+        "Normalization removes customers with high income",
+        "Otherwise income almost decides the distance alone"
+      ],
+      "answer": 3,
+      "explanation": "An income gap of 10,000 is far larger than any age gap. Scaling lets both attributes contribute.",
+      "explanationVi": "Hai người lệch nhau 50 tuổi chỉ thêm 50 đơn vị, còn lệch thu nhập thêm đến hàng nghìn. Khoảng cách gần như chỉ phụ thuộc thu nhập. Chuẩn hóa đưa hai cột về cùng thang để tuổi cũng có tiếng nói."
+    },
+    {
+      "slug": "focus-shared-absence",
+      "page": 49,
+      "level": "application",
+      "kind": "concept",
+      "question": "A shop sells 10,000 products, and most customers buy fewer than 20. Why is it misleading to count products that neither of two customers bought?",
+      "textVi": "Cửa hàng bán 10.000 sản phẩm và đa số khách mua dưới 20 món. Vì sao đếm cả những món mà hai khách cùng không mua lại gây hiểu nhầm?",
+      "choices": [
+        "Almost any two customers would look very different",
+        "The count would be different for each customer",
+        "Almost any two customers would look very similar",
+        "Products without sales have no attribute type"
+      ],
+      "answer": 2,
+      "explanation": "Shared absences are nearly the whole catalog. The Jaccard coefficient ignores them and compares only purchased items.",
+      "explanationVi": "Hai khách bất kỳ đều cùng không mua gần 10.000 món, nên ai trông cũng giống ai. Jaccard bỏ qua các món cùng vắng mặt và chỉ so những món có người mua."
+    },
+    {
+      "slug": "focus-price-and-sales",
+      "page": 29,
+      "level": "basic",
+      "kind": "concept",
+      "question": "When the price of a product rises, its sales usually fall. What sign should the correlation between price and sales have?",
+      "textVi": "Khi giá sản phẩm tăng, lượng bán thường giảm. Hệ số tương quan giữa giá và lượng bán mang dấu gì?",
+      "choices": [
+        "Zero",
+        "Always exactly −1",
+        "Negative",
+        "Positive"
+      ],
+      "answer": 2,
+      "explanation": "The two variables move in opposite directions. The value is −1 only when all points lie exactly on a falling line.",
+      "explanationVi": "Hai đại lượng thay đổi ngược chiều nên tương quan âm. Chỉ khi mọi điểm nằm đúng trên một đường thẳng dốc xuống thì hệ số mới bằng −1, còn dữ liệu thực tế thường nằm giữa −1 và 0."
+    },
+    {
+      "slug": "focus-negative-salary",
+      "page": 63,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A salary field contains the value −10. Which data problem is this?",
+      "textVi": "Ô lương chứa giá trị −10. Đây là vấn đề dữ liệu nào?",
+      "choices": [
+        "Sparse data",
+        "Redundant data",
+        "Incomplete data",
+        "Noisy data"
+      ],
+      "answer": 3,
+      "explanation": "The field is filled in, but the value is an error because a salary cannot be negative.",
+      "explanationVi": "Ô có giá trị nên không phải thiếu dữ liệu. Lương không thể âm nên đây là giá trị sai, thuộc loại dữ liệu nhiễu (noisy). Cần kiểm tra lại nguồn hoặc thay bằng giá trị hợp lý."
+    },
+    {
+      "slug": "focus-useless-column",
+      "page": 100,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "You want to predict final exam scores. Which attribute is most likely irrelevant?",
+      "textVi": "Bạn muốn dự đoán điểm thi cuối kỳ. Thuộc tính nào nhiều khả năng không liên quan?",
+      "choices": [
+        "Student ID number",
+        "Attendance rate",
+        "Hours of study per week",
+        "Midterm exam score"
+      ],
+      "answer": 0,
+      "explanation": "An ID only identifies a student. It carries no information that helps predict the score.",
+      "explanationVi": "Mã sinh viên chỉ để nhận diện, không phản ánh việc học tốt hay kém. Giữ lại cột này còn có thể khiến mô hình học thuộc từng người. Ba thuộc tính kia đều có liên hệ hợp lý với điểm."
+    },
+    {
+      "slug": "focus-age-groups",
+      "page": 81,
+      "level": "application",
+      "kind": "concept",
+      "question": "Exact ages are replaced by youth, adult and senior. What information is lost?",
+      "textVi": "Tuổi chính xác được thay bằng trẻ, trưởng thành và cao tuổi. Thông tin nào bị mất?",
+      "choices": [
+        "The order of the three age groups",
+        "Age differences between people in the same group",
+        "The fact that some people are older than others",
+        "The number of people in each group"
+      ],
+      "answer": 1,
+      "explanation": "Climbing a concept hierarchy gives a simpler view but less detail. The group order and group sizes are still available.",
+      "explanationVi": "Sau khi gộp, người 25 tuổi và người 50 tuổi cùng là \"trưởng thành\" nên không phân biệt được nữa. Thứ tự ba nhóm và số người mỗi nhóm vẫn còn. Đây là cái giá của việc làm dữ liệu gọn hơn."
     }
   ],
   "4": [
@@ -190,6 +394,125 @@
       "answer": 3,
       "explanation": "The paths share A and B and then branch.",
       "explanationVi": "Hai đường có chung đoạn đầu A → B, vì vậy chỉ tăng số đếm tại A và B. Tới B, đường cũ đi sang C còn đường mới cần D. Tạo D làm con của B, cùng cấp với C."
+    },
+    {
+      "slug": "focus-milk-at-least",
+      "page": 16,
+      "level": "basic",
+      "kind": "concept",
+      "question": "{milk, bread} appears in 30 baskets. What can you say about the number of baskets with milk?",
+      "textVi": "{sữa, bánh mì} xuất hiện trong 30 giỏ. Có thể nói gì về số giỏ có sữa?",
+      "choices": [
+        "It is at least 30",
+        "It is exactly 30",
+        "It is at most 30",
+        "It is exactly 60"
+      ],
+      "answer": 0,
+      "explanation": "Every basket with both items contains milk. Other baskets may contain milk without bread.",
+      "explanationVi": "Cả 30 giỏ đó đều có sữa, ngoài ra còn những giỏ có sữa mà không có bánh mì. Vì vậy số giỏ có sữa từ 30 trở lên. Đây chính là lý do tập con luôn phổ biến ít nhất bằng tập lớn."
+    },
+    {
+      "slug": "focus-threshold-too-high",
+      "page": 10,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What is the main risk of setting minimum support very high?",
+      "textVi": "Đặt ngưỡng hỗ trợ tối thiểu quá cao có rủi ro chính nào?",
+      "choices": [
+        "Far too many itemsets become frequent",
+        "The support of each itemset decreases",
+        "Useful but less common patterns may be missed",
+        "Every rule reaches 100% confidence"
+      ],
+      "answer": 2,
+      "explanation": "A high threshold keeps only very common itemsets. A low threshold has the opposite problem and returns too many.",
+      "explanationVi": "Ngưỡng cao chỉ giữ lại những tập rất phổ biến, nên mẫu hiếm mà có giá trị như mua máy ảnh kèm ống kính dễ bị bỏ qua. Ngưỡng quá thấp thì ngược lại, sinh ra quá nhiều tập."
+    },
+    {
+      "slug": "focus-lift-of-two",
+      "page": 39,
+      "level": "application",
+      "kind": "concept",
+      "question": "The lift of coffee → sugar is 2. What does this mean?",
+      "textVi": "Lift của cà phê → đường bằng 2. Điều này nghĩa là gì?",
+      "choices": [
+        "Half of all coffee buyers also buy sugar",
+        "Coffee buyers are twice as likely as average to buy sugar",
+        "Each coffee buyer takes two packs of sugar",
+        "Coffee and sugar appear together in 2% of baskets"
+      ],
+      "answer": 1,
+      "explanation": "Lift divides the confidence of the rule by the overall share of baskets with sugar.",
+      "explanationVi": "Lift so tỷ lệ mua đường của người mua cà phê với tỷ lệ mua đường chung. Ví dụ chung là 20%, còn người mua cà phê là 40% thì lift = 2. Số 2 không phải là số lượng hay phần trăm."
+    },
+    {
+      "slug": "focus-first-scan",
+      "page": 18,
+      "level": "basic",
+      "kind": "concept",
+      "question": "What does Apriori count during its first scan of the database?",
+      "textVi": "Trong lần quét đầu tiên, Apriori đếm gì?",
+      "choices": [
+        "The support of every possible pair",
+        "The length of each transaction",
+        "The confidence of each rule",
+        "The support of each single item"
+      ],
+      "answer": 3,
+      "explanation": "Apriori starts with 1-itemsets. Only the frequent ones are used to build candidate pairs.",
+      "explanationVi": "Apriori đi từ tập nhỏ đến tập lớn. Lần quét đầu đếm từng mục riêng lẻ, giữ lại mục phổ biến, rồi mới ghép thành cặp để đếm ở lần quét sau."
+    },
+    {
+      "slug": "focus-rare-item",
+      "page": 17,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Item x is infrequent. Which itemsets can Apriori skip without counting them?",
+      "textVi": "Mục x không phổ biến. Apriori có thể bỏ qua những tập mục nào mà không cần đếm?",
+      "choices": [
+        "Every itemset that contains x",
+        "Every itemset that does not contain x",
+        "Only the pairs that contain x",
+        "Only the itemset with all items"
+      ],
+      "answer": 0,
+      "explanation": "Any larger itemset with x occurs no more often than x itself, so it cannot be frequent.",
+      "explanationVi": "Tập nào chứa x cũng chỉ xuất hiện tối đa bằng số lần của x. Vì x đã dưới ngưỡng nên mọi tập chứa x, dù là cặp hay bộ ba, đều dưới ngưỡng. Nhờ vậy giảm được rất nhiều phép đếm."
+    },
+    {
+      "slug": "focus-compact-tree",
+      "page": 29,
+      "level": "application",
+      "kind": "concept",
+      "question": "When is an FP-tree much smaller than the original database?",
+      "textVi": "Khi nào cây FP nhỏ hơn nhiều so với cơ sở dữ liệu gốc?",
+      "choices": [
+        "When no item reaches the minimum support",
+        "When every transaction contains different items",
+        "When the items are stored in random order",
+        "When many transactions share the same leading items"
+      ],
+      "answer": 3,
+      "explanation": "Shared prefixes are stored once with a count. Transactions with nothing in common need separate paths.",
+      "explanationVi": "Các giao dịch có phần đầu giống nhau dùng chung một đường và chỉ tăng số đếm. Nếu giao dịch nào cũng khác nhau thì mỗi cái cần một nhánh riêng, nên cây không nén được bao nhiêu."
+    },
+    {
+      "slug": "focus-list-length",
+      "page": 26,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "In the vertical format, the transaction-ID list of item a has 40 entries. What does 40 tell you?",
+      "textVi": "Ở dạng dữ liệu dọc, danh sách mã giao dịch của mục a có 40 phần tử. Số 40 cho biết điều gì?",
+      "choices": [
+        "The confidence of item a",
+        "The size of the whole database",
+        "The support count of item a",
+        "The number of items sold with a"
+      ],
+      "answer": 2,
+      "explanation": "Each entry is one transaction that contains a, so the length of the list is its support count.",
+      "explanationVi": "Mỗi mã trong danh sách là một giao dịch có chứa a. Đếm số mã là biết ngay số lần xuất hiện mà không phải quét lại dữ liệu. Đây là lợi thế của ECLAT."
     }
   ],
   "6": [
@@ -243,6 +566,125 @@
       "answer": 0,
       "explanation": "The parent entropy is fixed. Subtract the weighted child entropy.",
       "explanationVi": "Độ lợi bằng entropy của nút cha trừ entropy trung bình có trọng số của các nút con. Các cách chia có cùng nút cha nên số bị trừ cố định. Muốn hiệu lớn nhất, chọn cách có entropy sau chia nhỏ nhất, có xét số mẫu từng nhánh."
+    },
+    {
+      "slug": "focus-unseen-data",
+      "page": 6,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Why should a classifier be tested on data that were not used for training?",
+      "textVi": "Vì sao nên kiểm tra bộ phân lớp trên dữ liệu không dùng để huấn luyện?",
+      "choices": [
+        "To remove noisy records from the model",
+        "To estimate how well it works on new cases",
+        "To make the training accuracy higher",
+        "To give the model more examples to learn from"
+      ],
+      "answer": 1,
+      "explanation": "Accuracy on the training set is often too optimistic because the model has already seen those cases.",
+      "explanationVi": "Mô hình đã thấy dữ liệu huấn luyện nên điểm trên đó thường cao hơn thực tế, giống như thi lại đúng đề đã làm. Dữ liệu mới cho biết mô hình có dùng được ngoài đời hay không."
+    },
+    {
+      "slug": "focus-follow-the-tree",
+      "page": 8,
+      "level": "basic",
+      "kind": "concept",
+      "question": "How do you classify a new customer with a finished decision tree?",
+      "textVi": "Dùng một cây quyết định đã xây xong để phân lớp khách hàng mới như thế nào?",
+      "choices": [
+        "Compare the customer with every training record",
+        "Start at a leaf and move up to the root",
+        "Rebuild the tree with the new customer",
+        "Follow the tests from the root to a leaf"
+      ],
+      "answer": 3,
+      "explanation": "Each internal node tests one attribute. The leaf at the end of the path gives the predicted class.",
+      "explanationVi": "Bắt đầu ở gốc, trả lời câu hỏi ở từng nút rồi rẽ theo nhánh tương ứng cho đến khi gặp lá. Nhãn ở lá là kết quả. So với từng bản ghi huấn luyện là cách làm của k-NN."
+    },
+    {
+      "slug": "focus-leaf-majority",
+      "page": 10,
+      "level": "basic",
+      "kind": "concept",
+      "question": "A leaf of a decision tree contains 8 \"yes\" and 2 \"no\" training examples. What does the tree predict there?",
+      "textVi": "Một lá của cây quyết định có 8 mẫu \"yes\" và 2 mẫu \"no\". Tại lá này cây dự đoán gì?",
+      "choices": [
+        "No",
+        "Yes",
+        "No prediction",
+        "Both classes"
+      ],
+      "answer": 1,
+      "explanation": "The leaf uses majority voting. Two of its own training examples are therefore misclassified.",
+      "explanationVi": "Lá lấy nhãn chiếm đa số nên dự đoán \"yes\". Hai mẫu \"no\" trong lá sẽ bị phân sai, và đó là điều chấp nhận được để cây không quá phức tạp."
+    },
+    {
+      "slug": "focus-before-reading",
+      "page": 20,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Before reading an email, you already know that 20% of all emails are spam. In Bayesian terms, what is this 20%?",
+      "textVi": "Trước khi đọc một email, bạn đã biết 20% số email là thư rác. Theo thuật ngữ Bayes, 20% này là gì?",
+      "choices": [
+        "The prior probability of spam",
+        "The evidence of the email text",
+        "The likelihood of a word in spam",
+        "The posterior probability of spam"
+      ],
+      "answer": 0,
+      "explanation": "The prior is known before looking at the features of the case. The posterior is obtained after using them.",
+      "explanationVi": "Xác suất tiên nghiệm (prior) là điều ta biết trước khi xem nội dung thư. Sau khi thấy từ \"trúng thưởng\" và cập nhật lại, kết quả mới là xác suất hậu nghiệm (posterior)."
+    },
+    {
+      "slug": "focus-miss-few-patients",
+      "page": 55,
+      "level": "application",
+      "kind": "concept",
+      "question": "A screening test should miss as few sick patients as possible. Sick is the positive class. Which metric matters most?",
+      "textVi": "Xét nghiệm sàng lọc cần bỏ sót càng ít người bệnh càng tốt. Lớp dương là người bệnh. Độ đo nào quan trọng nhất?",
+      "choices": [
+        "Specificity",
+        "Overall accuracy",
+        "Recall",
+        "Precision"
+      ],
+      "answer": 2,
+      "explanation": "Recall is the share of actual positives that are found. A missed patient is a false negative, which lowers recall.",
+      "explanationVi": "Recall = TP/(TP + FN) cho biết tìm được bao nhiêu phần người bệnh thật. Mỗi người bị bỏ sót là một FN nên recall giảm. Accuracy có thể vẫn cao vì đa số người được khám không bệnh."
+    },
+    {
+      "slug": "focus-good-mail-flagged",
+      "page": 55,
+      "level": "application",
+      "kind": "concept",
+      "question": "A spam filter often moves normal emails to the spam folder. Spam is the positive class. Which metric gets worse because of these errors?",
+      "textVi": "Bộ lọc hay chuyển nhầm thư thường vào mục spam. Spam là lớp dương. Độ đo nào giảm vì các lỗi này?",
+      "choices": [
+        "The number of false negatives",
+        "Precision",
+        "The number of true positives",
+        "Recall"
+      ],
+      "answer": 1,
+      "explanation": "These errors are false positives. They increase the denominator of precision, TP/(TP + FP).",
+      "explanationVi": "Thư thường bị coi là spam là false positive. FP tăng làm mẫu số của precision tăng nên precision giảm. Recall chỉ xét các thư spam thật nên không bị ảnh hưởng."
+    },
+    {
+      "slug": "focus-memorized-answers",
+      "page": 59,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A student memorizes old exam answers but fails when the questions change. Which model problem is this similar to?",
+      "textVi": "Sinh viên học thuộc đáp án đề cũ nhưng làm sai khi đề thay đổi. Điều này giống vấn đề nào của mô hình?",
+      "choices": [
+        "Overfitting",
+        "Missing values",
+        "Underfitting",
+        "Class imbalance"
+      ],
+      "answer": 0,
+      "explanation": "An overfitted model fits its training data very closely but performs poorly on new data.",
+      "explanationVi": "Quá khớp là học thuộc cả chi tiết riêng của dữ liệu huấn luyện nên điểm trên dữ liệu cũ rất cao mà dữ liệu mới lại kém. Underfitting thì kém ngay cả trên dữ liệu cũ."
     }
   ],
   "8": [
@@ -296,6 +738,125 @@
       "answer": 3,
       "explanation": "It fails the core test but lies within reach of a core point.",
       "explanationVi": "Lân cận chưa đủ đông để điểm này làm lõi. Tuy vậy, một điểm lõi ở đủ gần để đưa nó vào cụm. Điểm thuộc cụm theo cách này được gọi là điểm biên."
+    },
+    {
+      "slug": "focus-pulled-center",
+      "page": 26,
+      "level": "application",
+      "kind": "concept",
+      "question": "One customer in a K-means cluster spends 1,000 times more than the others. What happens to the cluster center?",
+      "textVi": "Trong một cụm K-means, có một khách chi tiêu gấp 1.000 lần những người khác. Tâm cụm thay đổi thế nào?",
+      "choices": [
+        "It moves away from that customer",
+        "It stays at the most typical customer",
+        "It becomes that customer's record",
+        "It is pulled toward that customer"
+      ],
+      "answer": 3,
+      "explanation": "The center is a mean, so one extreme value can move it far. K-medoids and K-medians are less sensitive.",
+      "explanationVi": "Tâm là trung bình cộng nên một giá trị cực lớn kéo lệch cả tâm, khiến tâm không còn đại diện cho nhóm. Khi có ngoại lệ, nên cân nhắc K-medoids hoặc K-medians."
+    },
+    {
+      "slug": "focus-curved-river",
+      "page": 63,
+      "level": "application",
+      "kind": "concept",
+      "question": "Houses form two long, curved bands along a river. Which method is most suitable for finding the two bands?",
+      "textVi": "Nhà cửa tạo thành hai dải dài, uốn cong dọc theo sông. Phương pháp nào phù hợp nhất để tìm ra hai dải này?",
+      "choices": [
+        "K-modes",
+        "K-medians",
+        "DBSCAN",
+        "K-means"
+      ],
+      "answer": 2,
+      "explanation": "DBSCAN follows dense neighborhoods and can find clusters of arbitrary shape. Center-based methods favor compact, convex groups.",
+      "explanationVi": "DBSCAN nối các điểm dày đặc kề nhau nên đi theo được dải cong. K-means và K-medians gán điểm theo tâm gần nhất nên dễ cắt ngang dải. K-modes dành cho dữ liệu phân loại."
+    },
+    {
+      "slug": "focus-lonely-point",
+      "page": 64,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "In DBSCAN with MinPts = 4, a point has no other point within ε. How is it labeled?",
+      "textVi": "Trong DBSCAN với MinPts = 4, một điểm không có điểm nào khác trong bán kính ε. Điểm này được gán nhãn gì?",
+      "choices": [
+        "Noise",
+        "Core point",
+        "A cluster of its own",
+        "Border point"
+      ],
+      "answer": 0,
+      "explanation": "It has too few neighbors to be a core point, and no core point is close enough to make it a border point.",
+      "explanationVi": "Điểm này không đủ 4 điểm trong lân cận nên không phải điểm lõi. Quanh nó cũng không có điểm lõi nào nên không phải điểm biên. Vì vậy nó là nhiễu và không thuộc cụm nào."
+    },
+    {
+      "slug": "focus-closest-merge",
+      "page": 40,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which two clusters does agglomerative clustering merge at each step?",
+      "textVi": "Ở mỗi bước, phân cụm gộp (agglomerative) gộp hai cụm nào?",
+      "choices": [
+        "The two that contain the most points",
+        "The two that are most similar",
+        "Any two chosen at random",
+        "The two that are farthest apart"
+      ],
+      "answer": 1,
+      "explanation": "The linkage defines how the distance between clusters is measured. The pair with the least dissimilarity is merged.",
+      "explanationVi": "Thuật toán luôn gộp hai cụm gần nhau nhất theo cách đo đã chọn, như single link hay complete link. Lặp lại cho đến khi chỉ còn một cụm lớn."
+    },
+    {
+      "slug": "focus-several-starts",
+      "page": 24,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why do people often run K-means several times with different starting centers?",
+      "textVi": "Vì sao người ta thường chạy K-means nhiều lần với các tâm ban đầu khác nhau?",
+      "choices": [
+        "The first run is needed to label the points",
+        "K-means stops working after one iteration",
+        "Each run must use a different value of K",
+        "One start may lead to a poor local optimum"
+      ],
+      "answer": 3,
+      "explanation": "The final clusters depend on the starting centers. The run with the lowest SSE is usually kept.",
+      "explanationVi": "Khởi tạo khác nhau có thể cho kết quả khác nhau, và có lần kết quả khá tệ. Chạy nhiều lần với cùng K rồi giữ lần có SSE nhỏ nhất sẽ an toàn hơn."
+    },
+    {
+      "slug": "focus-silhouette-high",
+      "page": 103,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Most points in a clustering have a silhouette coefficient close to 1. What does this suggest?",
+      "textVi": "Đa số điểm trong kết quả phân cụm có hệ số silhouette gần 1. Điều này gợi ý gì?",
+      "choices": [
+        "The clusters overlap almost completely",
+        "Most points are in the wrong cluster",
+        "The clusters are compact and well separated",
+        "Each cluster contains only noise"
+      ],
+      "answer": 2,
+      "explanation": "A value near 1 means that a point is much closer to its own cluster than to the nearest other cluster.",
+      "explanationVi": "Gần 1 nghĩa là điểm nằm gần các bạn cùng cụm và xa cụm khác. Gần 0 là nằm sát ranh giới. Âm là có thể đã bị xếp nhầm cụm."
+    },
+    {
+      "slug": "focus-name-the-groups",
+      "page": 7,
+      "level": "application",
+      "kind": "concept",
+      "question": "K-means finds three customer groups. How can the shop learn what each group means?",
+      "textVi": "K-means tìm ra ba nhóm khách hàng. Cửa hàng làm sao biết mỗi nhóm có ý nghĩa gì?",
+      "choices": [
+        "Read the group names produced by K-means",
+        "Examine the typical features of each group",
+        "Choose the group with the smallest number",
+        "Check the class labels used for training"
+      ],
+      "answer": 1,
+      "explanation": "Clustering returns unlabeled groups. People interpret them from features such as average spending and visit frequency.",
+      "explanationVi": "Phân cụm không dùng nhãn và cũng không đặt tên cho nhóm. Phải xem đặc điểm chung của từng nhóm, ví dụ chi nhiều nhưng ít ghé, rồi mới gọi là \"khách mua số lượng lớn\"."
     }
   ],
   "11": [
@@ -349,6 +910,125 @@
       "answer": 0,
       "explanation": "LOF compares the mean neighbor density to the point’s own density.",
       "explanationVi": "LOF so sánh mật độ trung bình của các láng giềng với mật độ của điểm đang xét. Tỷ số gần 1 nghĩa là hai mật độ xấp xỉ nhau, nên điểm này không nổi bật về độ thưa so với vùng xung quanh."
+    },
+    {
+      "slug": "focus-heating-context",
+      "page": 13,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "You want to know whether a home heating bill is unusual. Which attribute is most useful as context?",
+      "textVi": "Bạn muốn biết hóa đơn sưởi của một gia đình có bất thường không. Thuộc tính nào phù hợp nhất để làm ngữ cảnh?",
+      "choices": [
+        "The month of the year",
+        "The number printed on the bill",
+        "The amount of the bill",
+        "The final outlier score"
+      ],
+      "answer": 0,
+      "explanation": "The month defines what is normal. The amount is the behavioral attribute that is being judged.",
+      "explanationVi": "Hóa đơn cao vào tháng 1 là bình thường nhưng vào tháng 7 thì lạ, nên tháng là ngữ cảnh. Số tiền là thứ đang được đánh giá, tức thuộc tính hành vi."
+    },
+    {
+      "slug": "focus-near-dense-group",
+      "page": 36,
+      "level": "advanced",
+      "kind": "concept",
+      "question": "A point lies slightly outside a very dense group. In another group, points are normally that far apart. Why might one global distance limit miss this point?",
+      "textVi": "Một điểm nằm hơi ngoài một nhóm rất dày. Ở nhóm khác, các điểm vốn cách nhau khoảng đó. Vì sao một ngưỡng khoảng cách chung có thể bỏ sót điểm này?",
+      "choices": [
+        "It belongs to the center of the dense group",
+        "Its distance to every point is exactly zero",
+        "Its distance looks normal for the sparse group",
+        "Its density is higher than that of its neighbors"
+      ],
+      "answer": 2,
+      "explanation": "A limit that accepts the sparse group also accepts this point. LOF compares the point with its own neighborhood instead.",
+      "explanationVi": "Ngưỡng phải đủ rộng để không báo nhầm cả nhóm thưa, nhưng như vậy lại bỏ qua điểm lệch cạnh nhóm dày. LOF so mật độ của điểm với chính các láng giềng của nó nên nhận ra được."
+    },
+    {
+      "slug": "focus-far-in-sigmas",
+      "page": 24,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Values roughly follow a normal distribution. Which observation looks most suspicious?",
+      "textVi": "Các giá trị gần theo phân phối chuẩn. Quan sát nào đáng nghi nhất?",
+      "choices": [
+        "One very close to the mean",
+        "One equal to the median",
+        "One that lies within one standard deviation",
+        "One many standard deviations from the mean"
+      ],
+      "answer": 3,
+      "explanation": "Under a normal distribution, values far from the mean have a very low probability.",
+      "explanationVi": "Trong phân phối chuẩn, giá trị càng xa trung bình càng hiếm. Khoảng 99,7% dữ liệu nằm trong 3 độ lệch chuẩn, nên điểm ngoài khoảng đó đáng để kiểm tra."
+    },
+    {
+      "slug": "focus-broken-machine",
+      "page": 43,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A model learns to rebuild the sounds of healthy machines. How will it usually react to the sound of a broken machine?",
+      "textVi": "Một mô hình học cách tái tạo âm thanh của máy chạy tốt. Khi gặp âm thanh của máy hỏng, thường sẽ thế nào?",
+      "choices": [
+        "It labels the sound as the most typical one",
+        "It rebuilds the sound with a large error",
+        "It rebuilds the sound with no error at all",
+        "It changes the sound of healthy machines"
+      ],
+      "answer": 1,
+      "explanation": "The learned structure describes normal sounds. A sound with another structure has a high reconstruction error.",
+      "explanationVi": "Mô hình chỉ quen với âm thanh bình thường nên dựng lại âm thanh lạ rất kém. Sai số tái tạo lớn chính là tín hiệu báo bất thường."
+    },
+    {
+      "slug": "focus-too-many-alarms",
+      "page": 20,
+      "level": "application",
+      "kind": "concept",
+      "question": "A detector finds every fraud but also flags half of all normal payments. What is the main problem?",
+      "textVi": "Bộ phát hiện tìm ra mọi vụ gian lận nhưng cũng đánh dấu một nửa số giao dịch bình thường. Vấn đề chính là gì?",
+      "choices": [
+        "It raises too many false alarms",
+        "It gives every payment the same label",
+        "It has too few normal payments",
+        "It misses too many fraud cases"
+      ],
+      "answer": 0,
+      "explanation": "Investigators would have to check a huge number of normal payments. Good detectors also need few false positives.",
+      "explanationVi": "Không bỏ sót vụ nào nhưng nhân viên phải kiểm tra vô số giao dịch bình thường, nên hệ thống gần như không dùng được. Phát hiện ngoại lệ phải cân bằng giữa bỏ sót và báo nhầm."
+    },
+    {
+      "slug": "focus-explain-alert",
+      "page": 18,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why should an outlier detector also show which attributes made a case unusual?",
+      "textVi": "Vì sao bộ phát hiện ngoại lệ nên chỉ ra thuộc tính nào khiến một trường hợp trở nên bất thường?",
+      "choices": [
+        "So that normal cases can be deleted",
+        "So that the detector needs no input data",
+        "So that every alert is proved to be fraud",
+        "So that users can understand and check the alert"
+      ],
+      "answer": 3,
+      "explanation": "Interpretability is one of the challenges of outlier detection. An explanation helps a person decide what to do next.",
+      "explanationVi": "Người dùng cần biết vì sao bị cảnh báo, ví dụ số tiền quá lớn hay địa điểm lạ, thì mới kiểm tra và xử lý đúng. Đây là yêu cầu về khả năng giải thích (interpretability)."
+    },
+    {
+      "slug": "focus-only-normal-examples",
+      "page": 51,
+      "level": "application",
+      "kind": "concept",
+      "question": "You have thousands of recordings of normal engines but no recordings of failures. Which approach fits best?",
+      "textVi": "Bạn có hàng nghìn bản ghi động cơ bình thường nhưng không có bản ghi hỏng hóc nào. Cách tiếp cận nào phù hợp nhất?",
+      "choices": [
+        "Wait until both classes have equal size",
+        "Find association rules between the recordings",
+        "Train a one-class model on the normal data",
+        "Train a classifier to separate normal and failed engines"
+      ],
+      "answer": 2,
+      "explanation": "A one-class model describes the normal class and flags whatever falls outside it. An ordinary classifier needs examples of both classes.",
+      "explanationVi": "Mô hình một lớp chỉ cần dữ liệu bình thường, bản ghi nào nằm ngoài lớp này bị coi là bất thường. Bộ phân lớp hai lớp thì phải có cả mẫu hỏng để học."
     }
   ]
 }

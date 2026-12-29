@@ -8,13 +8,13 @@ Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4
 
 ### Khai phá dữ liệu
 
-Chọn **Khai phá dữ liệu** hoặc mở `/?subject=data-mining`. Ngân hàng gồm **383 câu trắc nghiệm lý thuyết** và **205 bài tính toán** bằng tiếng Anh, mỗi câu có bốn phương án và một đáp án đúng. Có thể lọc theo chương, dạng câu và mức độ. Bản dịch và lời giải tiếng Việt hiện sau khi chọn đáp án trong chế độ luyện tập.
+Chọn **Khai phá dữ liệu** hoặc mở `/?subject=data-mining`. Ngân hàng gồm **423 câu trắc nghiệm lý thuyết** và **205 bài tính toán** bằng tiếng Anh, mỗi câu có bốn phương án và một đáp án đúng. Có thể lọc theo chương, dạng câu và mức độ. Bản dịch và lời giải tiếng Việt hiện sau khi chọn đáp án trong chế độ luyện tập.
 
 - **Thi thử** có [7 đề](data/data-mining-mock-exams.json), mỗi đề 50 câu trong 45 phút. Các đề không trùng câu. Đề 6 và Đề 7 gồm các câu soạn thêm cho những phần slide trước đó chưa có câu hỏi. Mỗi chủ đề có 8–9 câu để luyện đều vì thông báo thi chưa quy định tỷ lệ.
 - Bấm **Bắt đầu làm bài** để tính giờ. Đóng hộp thoại, đổi đề hay tải lại trang trong cùng tab vẫn giữ hạn nộp và câu đã chọn nếu trình duyệt cho phép lưu phiên. Hết giờ, bài tự nộp. Sau khi nộp, xem điểm từng chương, bản dịch và lời giải hoặc bấm **Làm lại** để bắt đầu 45 phút mới.
 - **Tóm tắt ôn tập** và **Ôn theo mốc** dùng [54 chủ đề](data/data-mining-review.json) theo sáu nội dung trong thông báo thi. Trang tóm tắt mở đầu bằng cấu trúc đề thi. Mỗi chương có thêm bảng từ khóa tiếng Anh, các cặp dễ nhầm, công thức và câu luyện nhanh.
 - **Bài tính toán** (`&set=calculation`) gồm [205 câu](data/data-mining-calculations.json), tách khỏi phần lý thuyết và không có trong đề thi thử.
-- **Lý thuyết cuối kỳ** (`&set=final-theory`) gồm [170 câu](data/data-mining-final-theory.json). **Hiểu bài theo chương** (`&set=focus`) gồm [20 câu](data/data-mining-questions.json). Các bộ [chuyên sâu](data/data-mining-slide-practice.json) và [theo mức độ](data/data-mining-levels.json) có liên kết đến slide.
+- **Lý thuyết cuối kỳ** (`&set=final-theory`) gồm [170 câu](data/data-mining-final-theory.json). **Hiểu bài theo chương** (`&set=focus`) gồm [60 câu](data/data-mining-questions.json). Các bộ [chuyên sâu](data/data-mining-slide-practice.json) và [theo mức độ](data/data-mining-levels.json) có liên kết đến slide.
 - **Lý thuyết · Studocu** (`&set=studocu`) gồm [31 câu](data/data-mining-studocu.json). **Lý thuyết · Ptweb** (`&set=final-review`) gồm [20 câu](data/data-mining-final-review.json). Số câu và trang tham chiếu theo tài liệu gốc.
 
 Bước build kiểm tra loại câu, chương, mức độ, trang slide, mốc ôn tập, cấu trúc đề thi, [bản dịch](data/data-mining-questions-vi.json) và [lời giải tiếng Việt](data/data-mining-explanations-vi.json). Các câu trong bộ Hiểu bài, Lý thuyết cuối kỳ và Ptweb lưu trực tiếp hai ngôn ngữ trong từng bản ghi.
