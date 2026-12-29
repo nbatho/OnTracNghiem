@@ -1,5 +1,6 @@
 [
   {
+    "number": 1,
     "source": 1,
     "page": 2,
     "chapter": 1,
@@ -18,6 +19,7 @@
     "explanationVi": "Nếu phát hiện khách mua máy ảnh thường mua thêm thẻ nhớ, cửa hàng có thể dự trù lượng thẻ cần nhập. Giá trị của khai phá nằm ở việc tìm ra quy luật hữu ích như vậy. Sắp xếp hay tra cứu hóa đơn chỉ lấy lại thông tin đã biết."
   },
   {
+    "number": 2,
     "source": 2,
     "page": 2,
     "chapter": 4,
@@ -36,6 +38,7 @@
     "explanationVi": "Xem từng đơn có máy ảnh rồi đếm số đơn cũng có từng phụ kiện. Một phụ kiện bán chạy nói chung vẫn có thể ít khi xuất hiện cùng máy ảnh, nên cần đếm các lần mua chung."
   },
   {
+    "number": 3,
     "source": 3,
     "page": 2,
     "chapter": 1,
@@ -54,6 +57,7 @@
     "explanationVi": "Trước tiên cần quy định thế nào là đơn bị hủy, chẳng hạn khách hủy trước lúc giao, và đặt mục tiêu đo được như giảm tỷ lệ hủy từ 8% xuống 6%. Nhờ đó mọi người gán nhãn nhất quán và biết cách đánh giá kết quả."
   },
   {
+    "number": 4,
     "source": 4,
     "page": 3,
     "chapter": 1,
@@ -72,6 +76,7 @@
     "explanationVi": "Tóm tắt mỗi nhóm thường mua gì và mua bao nhiêu lần giúp mô tả dữ liệu đã quan sát. Ước tính nhóm nào sẽ mua tháng sau là một bài toán dự đoán."
   },
   {
+    "number": 5,
     "source": 5,
     "page": 3,
     "chapter": 2,
@@ -90,6 +95,7 @@
     "explanationVi": "Đối tượng dữ liệu là đơn vị đang được mô tả. Ở đây mỗi công ty là một đối tượng, còn doanh thu năm 2024 hay năm 2025 là các thuộc tính của công ty đó."
   },
   {
+    "number": 6,
     "source": 6,
     "page": 4,
     "chapter": 2,
@@ -108,6 +114,7 @@
     "explanationVi": "Rời rạc hóa chia một miền giá trị số thành các khoảng rồi gán nhãn cho từng khoảng. Ví dụ hai mức thu nhập khác nhau có thể cùng được xếp vào nhóm trung bình."
   },
   {
+    "number": 7,
     "source": 7,
     "page": 4,
     "chapter": 1,
@@ -126,42 +133,7 @@
     "explanationVi": "Khả năng mở rộng cho biết hệ thống có đáp ứng được khi khối lượng dữ liệu tăng hay không. Ở đây phép thử là xử lý lượng giao dịch lớn gấp 10 trong cùng khoảng thời gian."
   },
   {
-    "source": 8,
-    "page": 4,
-    "chapter": 2,
-    "level": "basic",
-    "kind": "concept",
-    "question": "A retailer needs to compare several years of sales from multiple systems in one place. Where should it keep the combined data for analysis?",
-    "textVi": "Nhà bán lẻ muốn so sánh doanh số nhiều năm từ nhiều hệ thống tại một nơi. Nên lưu dữ liệu đã tổng hợp ở đâu để phân tích?",
-    "choices": [
-      "A session cache",
-      "A single checkout queue",
-      "A data warehouse",
-      "A temporary transaction lock"
-    ],
-    "answer": 2,
-    "explanation": "Warehouses integrate historical records for analysis.",
-    "explanationVi": "Kho dữ liệu tích hợp thông tin từ nhiều hệ thống và lưu lịch sử. Nhờ vậy có thể so sánh cùng một mặt hàng giữa các năm dù mỗi chi nhánh dùng phần mềm bán hàng riêng."
-  },
-  {
-    "source": 9,
-    "page": 4,
-    "chapter": 2,
-    "level": "recognition",
-    "kind": "concept",
-    "question": "A data warehouse groups information by business topics such as customers, products and sales. Which property does this show?",
-    "textVi": "Kho dữ liệu sắp xếp thông tin theo các chủ đề nghiệp vụ như khách hàng, sản phẩm và doanh số. Đây là đặc điểm nào?",
-    "choices": [
-      "Volatility",
-      "Subject orientation",
-      "Random sampling",
-      "Time ordering alone"
-    ],
-    "answer": 1,
-    "explanation": "The organizing principle is the business subject.",
-    "explanationVi": "Đó là tính hướng chủ đề. Chẳng hạn, khi phân tích khách hàng, ta có thể xem cả thông tin đăng ký lẫn lịch sử mua hàng dưới cùng một chủ đề dù chúng đến từ hai hệ thống."
-  },
-  {
+    "number": 10,
     "source": 10,
     "page": 5,
     "chapter": 2,
@@ -180,24 +152,7 @@
     "explanationVi": "Lập bảng ánh xạ cả hai mã về một mã sản phẩm chung trước khi cộng doanh số. Nếu giữ hai mã như hai sản phẩm độc lập, doanh số sẽ bị tách thành hai dòng."
   },
   {
-    "source": 11,
-    "page": 5,
-    "chapter": 2,
-    "level": "recognition",
-    "kind": "concept",
-    "question": "A customer moved twice. How should a warehouse store addresses so an analyst can look up the address used on any past date?",
-    "textVi": "Khách hàng đã chuyển nhà hai lần. Kho dữ liệu nên lưu địa chỉ thế nào để có thể tra lại nơi ở tại một ngày bất kỳ trong quá khứ?",
-    "choices": [
-      "Keep only the latest address",
-      "Store one address with no dates",
-      "Store each version with its effective dates",
-      "Replace all dates with a customer ID"
-    ],
-    "answer": 2,
-    "explanation": "Dated versions support historical queries.",
-    "explanationVi": "Giữ từng phiên bản địa chỉ cùng ngày bắt đầu và kết thúc hiệu lực. Khi tra một ngày, chọn phiên bản có khoảng hiệu lực chứa ngày đó. Ghi đè bằng địa chỉ mới nhất sẽ làm mất lịch sử."
-  },
-  {
+    "number": 12,
     "source": 12,
     "page": 5,
     "chapter": 6,
@@ -216,6 +171,7 @@
     "explanationVi": "Mô hình học từ các ví dụ đã có nhãn và phải chọn đúng một trong hai kết quả. Vì vậy đây là phân lớp nhị phân. Nếu dự đoán số tiền còn nợ thì đầu ra mới là một đại lượng liên tục."
   },
   {
+    "number": 13,
     "source": 13,
     "page": 6,
     "chapter": 8,
@@ -234,6 +190,7 @@
     "explanationVi": "Biểu diễn mỗi khách bằng hai số là tần suất ghé và mức chi tiêu. Sau khi đưa chúng về thang đo phù hợp, dùng phân cụm để gom các khách có đặc điểm gần nhau. Không cần cho trước nhãn của từng khách."
   },
   {
+    "number": 14,
     "source": 14,
     "page": 7,
     "chapter": 4,
@@ -252,6 +209,7 @@
     "explanationVi": "Đọc luật theo hướng mũi tên. Trước hết tìm giỏ có cả sữa và bánh mì. Đó là tiền đề ở vế trái. Sau đó mới kiểm tra giỏ có thêm bơ ở vế phải hay không."
   },
   {
+    "number": 15,
     "source": 15,
     "page": 7,
     "chapter": 4,
@@ -270,24 +228,7 @@
     "explanationVi": "Trước hết tìm các tập mục xuất hiện đủ thường xuyên theo ngưỡng hỗ trợ. Sau đó tách từng tập thành hai vế và giữ các luật đạt ngưỡng tin cậy. Cùng một tập mục có thể tạo ra hai chiều luật với độ tin cậy khác nhau."
   },
   {
-    "source": 16,
-    "page": 8,
-    "chapter": 1,
-    "level": "recognition",
-    "kind": "concept",
-    "question": "Which campaign uses a prediction about a customer's future behavior to choose an offer?",
-    "textVi": "Chiến dịch nào dùng dự đoán về hành vi sắp tới của khách hàng để chọn ưu đãi?",
-    "choices": [
-      "Selecting offers using estimated future response probabilities",
-      "Reporting last month’s total sales",
-      "Counting emails already sent",
-      "Listing product codes alphabetically"
-    ],
-    "answer": 0,
-    "explanation": "The decision uses an estimate of a future response.",
-    "explanationVi": "Tiếp thị dự đoán dùng dữ liệu cũ để ước tính khả năng khách sẽ phản hồi từng ưu đãi. Chẳng hạn, hệ thống có thể chọn mã miễn phí giao hàng nếu khách được dự đoán dễ phản hồi ưu đãi đó nhất."
-  },
-  {
+    "number": 17,
     "source": 17,
     "page": 8,
     "chapter": 6,
@@ -306,6 +247,7 @@
     "explanationVi": "Với mỗi lần gửi thư trước đây, kiểm tra 7 ngày tiếp theo. Gán Có nếu khách mua trong thời hạn đó và Không nếu không mua. Lịch sử trước lúc gửi có thể làm đầu vào, còn nhãn chính là kết quả cần dự đoán."
   },
   {
+    "number": 18,
     "source": 18,
     "page": 8,
     "chapter": 2,
@@ -324,6 +266,7 @@
     "explanationVi": "Lưu chuỗi lượt xem theo thời gian để giữ cả thứ tự lẫn lần lặp, chẳng hạn điện thoại → ốp → điện thoại. Một tập sản phẩm chỉ cho biết khách từng xem hai mặt hàng nào."
   },
   {
+    "number": 19,
     "source": 19,
     "page": 9,
     "chapter": 11,
@@ -342,6 +285,7 @@
     "explanationVi": "Giao dịch chỉ nổi bật khi xét thêm bối cảnh là người thanh toán và thời điểm thanh toán. Vì vậy đây là ngoại lệ theo ngữ cảnh. Xét riêng số tiền trên toàn ngân hàng có thể bỏ sót nó."
   },
   {
+    "number": 20,
     "source": 20,
     "page": 10,
     "chapter": 6,
@@ -360,60 +304,7 @@
     "explanationVi": "Một nhánh sâu có thể chỉ ghi nhớ vài mẫu đặc biệt. Thử cắt nhánh đó và đo lại kết quả trên tập xác thực. Nếu chất lượng được giữ hoặc cải thiện, có thể giữ cây gọn hơn để giảm quá khớp."
   },
   {
-    "source": 21,
-    "page": 10,
-    "chapter": 6,
-    "level": "application",
-    "kind": "calculation",
-    "question": "A model raises 4 false alarms at 2 units each and misses 3 positive cases at 10 units each. Correct predictions are free. What is the total cost?",
-    "textVi": "Mô hình báo nhầm 4 lần, mỗi lần tốn 2 đơn vị, và bỏ sót 3 ca dương tính, mỗi ca tốn 10 đơn vị. Dự đoán đúng không mất phí. Tổng chi phí là bao nhiêu?",
-    "choices": [
-      "7",
-      "38",
-      "46",
-      "84"
-    ],
-    "answer": 1,
-    "explanation": "Multiply each error count by its corresponding cost.",
-    "explanationVi": "Báo nhầm là dương tính giả (FP). Chi phí của 4 lần là 4 × 2 = 8.\nBỏ sót là âm tính giả (FN). Chi phí của 3 lần là 3 × 10 = 30.\nCộng chi phí hai loại lỗi, ta được 8 + 30 = 38 đơn vị. Các dự đoán đúng đóng góp 0."
-  },
-  {
-    "source": 22,
-    "page": 11,
-    "chapter": 6,
-    "level": "application",
-    "kind": "calculation",
-    "question": "You split 200 records into five equal folds. In each round of cross-validation, how many records train the model and how many test it, in that order?",
-    "textVi": "Chia đều 200 bản ghi thành 5 phần để kiểm định chéo. Trong mỗi vòng, số bản ghi huấn luyện và kiểm tra lần lượt là bao nhiêu?",
-    "choices": [
-      "40 and 160",
-      "100 and 100",
-      "160 and 40",
-      "200 and 40"
-    ],
-    "answer": 2,
-    "explanation": "One fold of 40 is held out while the other four are used for training.",
-    "explanationVi": "Mỗi phần có 200/5 = 40 bản ghi.\nMỗi vòng giữ lại 1 phần để kiểm tra, tức 40 bản ghi. Bốn phần còn lại dùng để học.\nSố mẫu huấn luyện là 4 × 40 = 160. Theo thứ tự đề hỏi, kết quả là 160 và 40."
-  },
-  {
-    "source": 23,
-    "page": 11,
-    "chapter": 4,
-    "level": "application",
-    "kind": "calculation",
-    "question": "A rule has 5% support across 600 baskets. Its left side appears in 120 baskets. What percentage of those 120 baskets also contain the right side?",
-    "textVi": "Một luật có độ hỗ trợ 5% trên 600 giỏ. Vế trái xuất hiện trong 120 giỏ. Bao nhiêu phần trăm trong 120 giỏ đó cũng có vế phải?",
-    "choices": [
-      "5%",
-      "20%",
-      "30%",
-      "25%"
-    ],
-    "answer": 3,
-    "explanation": "There are 30 joint occurrences among 120 antecedent occurrences.",
-    "explanationVi": "Từ độ hỗ trợ, suy ra số giỏ có đủ hai vế là 0,05 × 600 = 30.\nĐộ tin cậy chỉ xét những giỏ có vế trái, nên mẫu số là 120.\nChia số giỏ có đủ hai vế cho số giỏ có vế trái, ta được 30/120 = 0,25 = 25%."
-  },
-  {
+    "number": 24,
     "source": 24,
     "page": 11,
     "chapter": 8,
@@ -432,24 +323,7 @@
     "explanationVi": "Các điểm cùng cụm nên ở gần nhau để nhóm có tính đồng nhất. Các cụm khác nhau nên cách xa nhau để ít bị lẫn. Vì vậy ta tìm khoảng cách nhỏ trong cụm và lớn giữa các cụm."
   },
   {
-    "source": 25,
-    "page": 12,
-    "chapter": 8,
-    "level": "application",
-    "kind": "calculation",
-    "question": "Start K-means with centers 2 and 15 for the values 2, 4, 11 and 15. What are the two centers after one assignment and one update?",
-    "textVi": "Chạy K-means cho 2, 4, 11 và 15 với tâm ban đầu là 2 và 15. Sau một lần gán điểm và cập nhật, hai tâm mới bằng bao nhiêu?",
-    "choices": [
-      "3 and 13",
-      "2 and 15",
-      "4 and 11",
-      "6 and 10"
-    ],
-    "answer": 0,
-    "explanation": "The two assigned groups are {2,4} and {11,15}.",
-    "explanationVi": "Trên trục số, ranh giới giữa hai tâm là trung điểm (2 + 15)/2 = 8,5.\nCác giá trị 2 và 4 nằm bên trái nên gần tâm 2 hơn. Các giá trị 11 và 15 nằm bên phải nên gần tâm 15 hơn.\nLấy trung bình từng nhóm. Hai tâm mới là (2 + 4)/2 = 3 và (11 + 15)/2 = 13."
-  },
-  {
+    "number": 26,
     "source": 26,
     "page": 12,
     "chapter": 8,
@@ -468,42 +342,7 @@
     "explanationVi": "K-means gán mỗi điểm cho tâm gần nhất. Biên giữa hai tâm là đường thẳng trong mặt phẳng, nên các vùng thu được có dạng lồi. Một vành tròn có phần giữa rỗng, vì thế các tâm khác nhau có thể hút các cung khác nhau của cùng một vành."
   },
   {
-    "source": 27,
-    "page": 13,
-    "chapter": 4,
-    "level": "application",
-    "kind": "calculation",
-    "question": "Of all baskets, 60 contain A, 40 contain B and 24 contain both. What are the confidences of A → B and B → A, in that order?",
-    "textVi": "Có 60 giỏ chứa A, 40 giỏ chứa B và 24 giỏ chứa cả hai. Độ tin cậy của A → B và B → A lần lượt là bao nhiêu?",
-    "choices": [
-      "60% and 40%",
-      "40% and 40%",
-      "60% and 60%",
-      "40% and 60%"
-    ],
-    "answer": 3,
-    "explanation": "The numerator is shared but the antecedent count changes.",
-    "explanationVi": "Cả hai chiều đều có 24 giỏ chứa đủ hai mục. Mẫu số phụ thuộc mục nằm bên trái.\nVới A → B, xét 60 giỏ có A. Trong đó 24 giỏ có B nên được 24/60 = 40%.\nVới B → A, xét 40 giỏ có B. Trong đó 24 giỏ có A nên được 24/40 = 60%. Kết quả theo thứ tự là 40% và 60%."
-  },
-  {
-    "source": 28,
-    "page": 15,
-    "chapter": 4,
-    "level": "advanced",
-    "kind": "concept",
-    "question": "The only frequent pairs are 12, 13, 15, 23, 24 and 25. Each digit names an item. Which triples pass Apriori's check that every pair must be frequent?",
-    "textVi": "Các cặp phổ biến gồm 12, 13, 15, 23, 24 và 25. Mỗi chữ số là một mục. Những bộ ba nào qua điều kiện mọi cặp con đều phổ biến của Apriori?",
-    "choices": [
-      "123 and 124",
-      "123 and 125",
-      "125 and 235",
-      "123, 125, and 245"
-    ],
-    "answer": 1,
-    "explanation": "All three pairs of 123 and of 125 are frequent.",
-    "explanationVi": "Bộ 123 cần 12, 13, 23. Cả ba đều có trong danh sách nên giữ 123.\nBộ 125 cần 12, 15, 25. Cả ba cũng có mặt nên giữ 125.\nMục 4 chỉ có cặp 24 nên không thể tạo bộ ba hợp lệ. Các bộ chứa cả 3 và 5 thiếu cặp 35. Vậy chỉ 123 và 125 qua cắt tỉa, sau đó vẫn phải đếm hỗ trợ."
-  },
-  {
+    "number": 29,
     "source": 29,
     "page": 16,
     "chapter": 6,
@@ -522,43 +361,7 @@
     "explanationVi": "Năm ngành hàng là 5 nhãn rời rạc. Vì mỗi lần chỉ chọn một nhãn trong nhiều hơn hai khả năng, đây là phân lớp đa lớp. Nếu được chọn nhiều ngành cùng lúc thì đó là phân lớp đa nhãn."
   },
   {
-    "source": 30,
-    "page": 19,
-    "chapter": 1,
-    "level": "application",
-    "kind": "concept",
-    "question": "How can a team test whether offering a new paid feature actually increases purchases?",
-    "textVi": "Nhóm nên thử nghiệm thế nào để biết việc giới thiệu tính năng trả phí mới có làm tăng số lượt mua hay không?",
-    "choices": [
-      "Count the number of patterns discovered",
-      "Select the longest pattern",
-      "Test the offer with comparable groups and measure incremental purchases",
-      "Report the size of the input database"
-    ],
-    "answer": 2,
-    "explanation": "A controlled pilot measures whether the finding improves the intended outcome.",
-    "explanationVi": "Chia ngẫu nhiên khách đủ điều kiện thành hai nhóm tương đương, chỉ giới thiệu tính năng cho một nhóm. So sánh tỷ lệ mua của hai nhóm trong cùng thời gian để ước lượng phần tăng thêm do ưu đãi."
-  },
-  {
-    "source": 6,
-    "page": 4,
-    "chapter": 2,
-    "level": "application",
-    "kind": "calculation",
-    "question": "A dataset starts with 500 rows and 40 columns. You keep 60% of the rows and select 12 columns. What is its new size in rows × columns?",
-    "textVi": "Bảng ban đầu có 500 hàng và 40 cột. Bạn giữ 60% số hàng rồi chọn 12 cột. Kích thước mới theo thứ tự hàng × cột là bao nhiêu?",
-    "choices": [
-      "500 × 12",
-      "300 × 40",
-      "200 × 12",
-      "300 × 12"
-    ],
-    "answer": 3,
-    "explanation": "Sampling changes the row count and feature selection changes the column count.",
-    "explanationVi": "Lấy mẫu tác động lên hàng. Giữ 60% nghĩa là lấy 500 × 0,6 = 300 hàng.\nChọn thuộc tính tác động lên cột. Đề cho giữ 12 trong 40 cột, tức bỏ 28 cột.\nGhép theo thứ tự hàng × cột được 300 × 12. Không nhân 60% thêm lần nữa cho số cột.",
-    "extension": true
-  },
-  {
+    "number": 32,
     "source": 19,
     "page": 9,
     "chapter": 11,
@@ -575,82 +378,6 @@
     "answer": 1,
     "explanation": "Local density comparisons can score anomalies without class labels.",
     "explanationVi": "Thiếu nhãn nên cần một phương pháp không giám sát. Vì mốc so sánh là các giao dịch gần từng điểm, ta dùng điểm ngoại lệ cục bộ như LOF. Điểm cao cho biết cần xem xét thêm, chưa đủ để kết luận gian lận.",
-    "extension": true
-  },
-  {
-    "source": 19,
-    "page": 9,
-    "chapter": 11,
-    "level": "application",
-    "kind": "calculation",
-    "question": "A point has local reachability density 0.5. Its only two neighbors have densities 1 and 2. What is the point's Local Outlier Factor (LOF)?",
-    "textVi": "Một điểm có mật độ tiếp cận cục bộ bằng 0,5. Hai láng giềng duy nhất có mật độ 1 và 2. Hệ số ngoại lệ cục bộ LOF của điểm đó bằng bao nhiêu?",
-    "choices": [
-      "0.5",
-      "1.5",
-      "3",
-      "6"
-    ],
-    "answer": 2,
-    "explanation": "Average the two neighbor-to-point density ratios.",
-    "explanationVi": "LOF là trung bình các tỷ số mật độ của từng láng giềng chia cho mật độ của điểm đang xét.\nHai tỷ số là 1/0,5 = 2 và 2/0,5 = 4.\nLấy trung bình được (2 + 4)/2 = 3. Nghĩa là mật độ trung bình của láng giềng gấp 3 lần mật độ tại điểm này.",
-    "extension": true
-  },
-  {
-    "source": 28,
-    "page": 14,
-    "chapter": 4,
-    "level": "application",
-    "kind": "calculation",
-    "question": "Each digit in a basket code is an item. The codes are 125, 24, 23, 124, 13, 23, 13, 1235 and 123. How many baskets contain both 1 and 5?",
-    "textVi": "Mỗi chữ số trong mã giỏ là một mục. Các giỏ là 125, 24, 23, 124, 13, 23, 13, 1235 và 123. Có bao nhiêu giỏ chứa cả 1 và 5?",
-    "choices": [
-      "2",
-      "3",
-      "4",
-      "6"
-    ],
-    "answer": 0,
-    "explanation": "Only transactions 1 and 8 contain both items.",
-    "explanationVi": "Tìm các giỏ chứa mục 5 trước để thu hẹp danh sách. Chỉ có giỏ thứ 1 là 125 và giỏ thứ 8 là 1235.\nKiểm tra hai giỏ đó. Cả 125 lẫn 1235 đều có mục 1. Các mục khác đi kèm không làm mất điều kiện.\nMỗi giỏ hợp lệ đóng góp một lần nên số đếm hỗ trợ là 1 + 1 = 2.",
-    "extension": true
-  },
-  {
-    "source": 28,
-    "page": 16,
-    "chapter": 4,
-    "level": "advanced",
-    "kind": "calculation",
-    "question": "Four baskets contain I1 and I2. Two of those also contain I3. Does the rule {I1, I2} → I3 reach 60% confidence?",
-    "textVi": "Có 4 giỏ chứa cả I1 và I2. Trong số đó, 2 giỏ có thêm I3. Luật {I1, I2} → I3 có đạt độ tin cậy 60% không?",
-    "choices": [
-      "Yes, confidence is 100%",
-      "Yes, confidence is 60%",
-      "Yes, confidence is 50%",
-      "No, confidence is 50%"
-    ],
-    "answer": 3,
-    "explanation": "Two of the four antecedent occurrences include I3.",
-    "explanationVi": "Vế trái yêu cầu đồng thời I1 và I2. Có 4 giỏ thỏa điều kiện này nên mẫu số bằng 4.\nCó 2 giỏ thỏa cả hai vế, do đó độ tin cậy bằng 2/4 = 0,5 = 50%.\nSo sánh 50% với 60%. Luật thiếu 10 điểm phần trăm nên không đạt ngưỡng.",
-    "extension": true
-  },
-  {
-    "source": 26,
-    "page": 12,
-    "chapter": 8,
-    "level": "application",
-    "kind": "calculation",
-    "question": "A cluster on a number line contains 2, 3 and 4. After adding 31, how many units does its K-means centroid move?",
-    "textVi": "Một cụm trên trục số có các điểm 2, 3 và 4. Khi thêm 31, tâm K-means dịch chuyển bao nhiêu đơn vị?",
-    "choices": [
-      "3",
-      "7",
-      "10",
-      "28"
-    ],
-    "answer": 1,
-    "explanation": "The centroid changes from 3 to 10.",
-    "explanationVi": "Tâm cũ là trung bình của 3 điểm, bằng (2 + 3 + 4)/3 = 3.\nThêm 31 thì có 4 điểm. Tâm mới bằng (2 + 3 + 4 + 31)/4 = 40/4 = 10.\nĐề hỏi độ dịch chuyển nên lấy khoảng cách giữa hai tâm. Ta có ∣10 − 3∣ = 7 đơn vị.",
     "extension": true
   }
 ]

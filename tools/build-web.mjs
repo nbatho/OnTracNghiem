@@ -176,7 +176,6 @@ const history = historyBank.questions.map(({ id, text, choices, answer, explain,
 
 const dist = new URL('../dist/', import.meta.url);
 const miningReview = JSON.parse(await readFile(new URL('../data/data-mining-review.json', import.meta.url), 'utf8'));
-const miningCalculations = JSON.parse(await readFile(new URL('../data/data-mining-calculations.json', import.meta.url), 'utf8'));
 const miningRows = JSON.parse(await readFile(new URL('../data/data-mining-questions.json', import.meta.url), 'utf8'));
 const slidePractice = JSON.parse(await readFile(new URL('../data/data-mining-slide-practice.json', import.meta.url), 'utf8'));
 const studocu = JSON.parse(await readFile(new URL('../data/data-mining-studocu.json', import.meta.url), 'utf8'));
@@ -210,7 +209,7 @@ function slideSource(chapter, range) {
 function addMiningQuestion(chapter, position, row, basis, topic, context) {
   const [slug, kind, text, choices, answer, explanation] = row;
   const id = `${chapter}-${slug}`;
-  if (!Object.hasOwn(miningChapters, chapter) || !slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
+  if (!Object.hasOwn(miningChapters, chapter) || !slug || miningIds.has(id) || kind !== 'concept' ||
       !text?.trim() || miningStems.has(text.trim()) || !explanation?.trim() || choices?.length !== 4 ||
       choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
       new Set(choices.map(choice => choice.trim())).size !== 4 || !Number.isInteger(answer) || !choices[answer]) {
@@ -232,7 +231,7 @@ for (const chapter of miningReview.chapters) {
   const key = `dm${chapter.id}`;
   const rows = miningRows[chapter.id];
   if (!slidePages.has(chapter.id) || miningChapters[key] || !chapter.slides || !chapter.title ||
-      !chapter.points?.length || !chapter.example || !rows?.length) {
+      !rows?.length) {
     throw new Error(`Incomplete or unexpected Data Mining chapter ${chapter.id}`);
   }
   chapter.slideUrl = `data-mining-slides/${chapter.slides.toLowerCase().replaceAll(' ', '-')}`;
@@ -263,63 +262,20 @@ if (slidePractice.length !== Object.keys(miningTopics).length) {
   throw new Error('A Data Mining topic refers to an unknown chapter');
 }
 
-function validCalculationField({ label, kind = 'number', value, tolerance = 0, unit }) {
-  if (!label?.trim() || !Number.isFinite(tolerance) || tolerance < 0) return false;
-  if (kind === 'number') return Number.isFinite(value) && (unit === undefined || unit === '%');
-  if (!Array.isArray(value) || !value.length) return false;
-  if (kind === 'text') return value.every(term => typeof term === 'string' && term.trim());
-  return ['list', 'set'].includes(kind) && value.every(Number.isFinite);
-}
-
-for (const [chapterId, problems] of Object.entries(miningCalculations)) {
-  const chapter = miningReview.chapters.find(({ id }) => String(id) === chapterId);
-  if (!chapter?.slideUrl || !Array.isArray(problems) || problems.length < 2 || problems.some((problem, index) =>
-    !problem.title?.trim() || !problem.question?.trim() || !problem.answer?.trim() ||
-    !Number.isInteger(problem.page) || problem.page < 1 || problem.page > slidePages.get(chapter.id) || !problem.questionVi?.trim() ||
-    !Array.isArray(problem.steps) || problem.steps.length < 3 ||
-    problem.steps.some(step => typeof step !== 'string' || !step.trim()) ||
-    (index > 0 && (!problem.fields?.length || !problem.fields.every(validCalculationField)))
-  )) {
-    throw new Error(`Invalid calculation practice for Data Mining Chapter ${chapterId}`);
-  }
-  chapter.calculations = problems;
-}
-
-for (const { id, studyGuide } of miningReview.chapters) {
-  const { workedExample, topics, formulaGroups, exercises = [], questionSlugs = [] } = studyGuide ?? {};
-  if (!workedExample?.title || !workedExample.source ||
-      [workedExample, ...exercises].some(item => !item.question || !item.questionVi || !item.solution) ||
-      !topics?.length || !formulaGroups?.length || (!exercises.length && !questionSlugs.length)) {
-    throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
-  }
-  for (const { title, items } of formulaGroups) {
-    if (!title || !items?.length || items.some(item => !item.title || (!item.lines?.length && !item.note))) {
-      throw new Error(`Incomplete formula group for Chapter ${id}: ${title}`);
-    }
-  }
-  for (const slug of questionSlugs) {
-    if (!miningIds.has(`dm${id}-${slug}`)) {
-      throw new Error(`Unknown study guide question dm${id}-${slug}`);
-    }
-  }
-}
-
 // Last question starting on each PDF page, beginning on page 2 after the cover.
 const studocuPageEnds = [5, 9, 12, 16, 19, 23, 26, 30, 34, 36, 40, 44, 46, 51, 55,
   58, 63, 67, 70, 72, 73, 75, 80, 82, 85, 87, 90, 93, 97, 100];
-if (studocu.questions.length !== studocuPageEnds.at(-1)) throw new Error('Incomplete Studocu exam');
-for (const [index, question] of studocu.questions.entries()) {
-  const [chapter, kind, text, choices, answer, explanation, details, figure] = question;
+// Keep source numbering stable when the practice set skips questions.
+for (const [sourceNumber, chapter, kind, text, choices, answer, explanation, figure] of studocu.questions) {
   const key = `dm${chapter}`;
-  const sourceNumber = index + 1;
-  if (!Object.hasOwn(miningChapters, key) || (figure && !/^[a-z-]+$/.test(figure))) {
+  if (!Number.isInteger(sourceNumber) || sourceNumber < 1 || sourceNumber > studocuPageEnds.at(-1) ||
+      !Object.hasOwn(miningChapters, key) || (figure && !/^[a-z-]+$/.test(figure))) {
     throw new Error(`Invalid Studocu question ${sourceNumber}`);
   }
   addMiningQuestion(key, miningQuestions.length + 1,
     [`studocu-de-${sourceNumber}`, kind, text, choices, answer, explanation],
     `Studocu · Đề trắc nghiệm Data Mining · câu ${sourceNumber}`, 'studocu', {
       pages: sourceNumber === 100 ? [31, 32] : [2 + studocuPageEnds.findIndex(last => last >= sourceNumber)],
-      ...(details && { details }),
       ...(figure && { figure: `data-mining-figures/${figure}.png` }),
     });
 }
@@ -336,32 +292,27 @@ for (const { id: levelId, title, chapters } of levelPractice.levels) {
     const guide = guides.get(chapter);
     if (!guide) throw new Error(`Unknown lecture ${chapter}`);
     for (const row of rows) {
-      const [slug, , , , , , slides, details] = row;
+      const [slug, , , , , , slides] = row;
       const source = slideSource(guide, slides);
       addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1, [`${levelId}-${slug}`, ...row.slice(1, 6)],
-        source.basis, undefined, { level, basisUrl: source.basisUrl, ...(details && { details }) });
+        source.basis, undefined, { level, basisUrl: source.basisUrl });
     }
   }
 }
 
-let reviewTopicCount = 0;
 for (const [index, item] of finalReview.entries()) {
-  const { source, page, chapter, kind, question, choices, answer, explanation, textVi, explanationVi, extension } = item;
+  const { number, source, page, chapter, kind, question, choices, answer, explanation, textVi, explanationVi, extension } = item;
   const level = `level-${item.level}`;
-  if (!Object.hasOwn(miningLevels, level) || !guides.has(String(chapter)) ||
+  if (!Number.isInteger(number) || number < 1 || (!extension && number !== source) ||
+      !Object.hasOwn(miningLevels, level) || !guides.has(String(chapter)) ||
       !Number.isInteger(page) || page < 2 || page > 20 || !Number.isInteger(source) || source < 1 || source > 30) {
     throw new Error(`Invalid final review metadata at question ${index + 1}`);
   }
   const basis = `Ptweb · Ôn tập cuối kỳ · mục ${source}${extension ? ' · vận dụng thêm' : ''}`;
   addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1,
-    [`final-review-${index + 1}`, kind, question, choices, answer, explanation],
+    [`final-review-${number}`, kind, question, choices, answer, explanation],
     basis, 'final-review', { level, textVi, explanationVi, pages: [page] });
-  if (!extension) {
-    if (source !== reviewTopicCount + 1) throw new Error(`Unexpected review topic ${source}`);
-    reviewTopicCount++;
-  }
 }
-if (reviewTopicCount !== 30) throw new Error('Expected one question per final review topic');
 
 for (const { chapter, slug, level, page, question, choices, answer, explanation, textVi, explanationVi } of finalTheory) {
   const guide = guides.get(String(chapter));
@@ -380,11 +331,19 @@ if (!Array.isArray(milestones) || milestones.length !== miningReview.chapters.le
 }
 const checkpointIds = new Set();
 for (const { id, studyGuide } of miningReview.chapters) {
+  if (!studyGuide?.topics?.length || !studyGuide.questionSlugs?.length) {
+    throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
+  }
+  for (const slug of studyGuide.questionSlugs) {
+    if (!miningQuestionsById.get(`dm${id}-${slug}`)?.basisUrl) {
+      throw new Error(`Missing lecture reference for dm${id}-${slug}`);
+    }
+  }
   for (const { title, note, terms, questionId } of studyGuide.topics) {
     const entries = Object.entries(terms ?? {});
     if (!title?.trim() || !note?.trim() || !entries.length ||
         entries.some(([term, explanation]) => !term.trim() || !explanation?.trim()) ||
-        !miningQuestionsById.has(questionId) || checkpointIds.has(questionId)) {
+        !Object.hasOwn(miningQuestionsById.get(questionId)?.chapters ?? {}, `dm${id}`) || checkpointIds.has(questionId)) {
       throw new Error(`Invalid Data Mining review topic in chapter ${id}: ${title}`);
     }
     checkpointIds.add(questionId);
@@ -413,13 +372,6 @@ for (const [field, label, entries] of [
   }
   const missing = miningQuestions.filter(question => !question[field]?.trim()).map(question => question.id);
   if (missing.length) throw new Error(`Data Mining questions without a Vietnamese ${label}: ${missing.join(', ')}`);
-}
-for (const { id, kind, explanationVi } of miningQuestions) {
-  if (kind !== 'calculation') continue;
-  const steps = explanationVi.split('\n');
-  if (steps.length < 3 || steps.some(step => !step.trim())) {
-    throw new Error(`Data Mining calculation ${id} needs at least three nonempty solution steps`);
-  }
 }
 // The exam announcement specifies six subjects but no weights. Split the 50 slots evenly for practice.
 const examIds = new Set();

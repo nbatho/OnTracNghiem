@@ -172,13 +172,6 @@ progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
 .quiz-content { min-height: 0; overflow-y: auto; padding: 16px 22px; scrollbar-width: thin; }
 .question-translation { margin: 6px 0 10px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .review-content p[lang="en"] { font-weight: 600; }
-.question-data { margin: 10px 0; white-space: pre-line; }
-.mining-table { overflow-x: auto; margin-block: 12px; }
-.mining-table table { border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
-.mining-table th, .mining-table td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; }
-.mining-table th { background: var(--tint); color: var(--accent-dark); }
-.mining-table tr:nth-child(even) { background: #faf9fd; }
-.mining-table tbody tr:hover { background: #f3f0ff; }
 .question-figure { display: block; max-width: 100%; height: auto; margin: 12px 0; }
 .question-index { padding: 4px 9px; border-radius: 7px; background: var(--tint); color: var(--accent-dark); font-size: .875rem; font-weight: 750; }
 .quiz-scope { color: var(--muted); font-size: .875rem; font-weight: 650; }
@@ -314,7 +307,7 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .mining-bank .dialog-heading { margin: 0; padding: 14px var(--bank-inset) 12px; }
 #bank-filters {
   display: grid;
-  grid-template-columns: 2fr 1.35fr 1fr 1fr auto;
+  grid-template-columns: 2fr 1.35fr 1fr auto;
   gap: 8px;
   padding-inline: var(--bank-inset);
   font-size: .875rem;
@@ -360,9 +353,9 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .bank-entry .source { font-size: .84rem; }
 .bank-empty { text-align: center; padding: 30px 0; }
 @media (max-width: 800px) {
-  #bank-filters { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
-  #bank-filters input { grid-column: span 2; font-size: 1rem; }
-  #bank-filters button { grid-area: 1 / 3; padding-inline: 4px; }
+  #bank-filters { grid-template-columns: 1.4fr 1fr; gap: 6px; }
+  #bank-filters input { grid-column: 1; font-size: 1rem; }
+  #bank-filters button { grid-area: 1 / 2; padding-inline: 4px; }
   #bank-filters select { padding-inline: 3px; }
 }
 @media (max-width: 520px) {
@@ -462,61 +455,6 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
   .theory-terms dt { padding: 10px 0 3px; }
   .theory-terms dd { border-top: 0; padding-top: 0; }
 }
-.formula-group { margin-top: 16px; }
-.review-content .formula-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
-  gap: 10px;
-  margin: 9px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.review-content .formula-card {
-  min-width: 0;
-  margin: 0;
-  padding: 12px 13px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fbfaff;
-}
-.formula-card h5 { margin: 0 0 7px; color: var(--accent-dark); font-size: .94rem; line-height: 1.4; }
-.formula-expression { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 5px; color: var(--ink); }
-.formula-expression + .formula-expression { margin-top: 3px; }
-.formula-expression math { font-size: clamp(1rem, 1.7vw, 1.18rem); }
-.review-content .formula-note { margin: 8px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-.review-content .chapter-study-exercise { background: #fbfaff; }
-.calculation-problem {
-  margin-top: 14px;
-  padding: clamp(12px, 2vw, 18px);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  overflow-wrap: anywhere;
-}
-.calculation-worked { border-inline-start: 3px solid var(--accent); background: #fbfaff; }
-.calculation-problem h4 { margin: 0; font-size: 1.05rem; }
-.calculation-problem .source a { color: var(--accent-dark); text-underline-offset: 2px; }
-.review-content .calculation-prompt { margin-block: 10px; }
-.calculation-form { margin-top: 14px; }
-.calculation-form fieldset { margin: 0; }
-.calculation-form legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
-.calculation-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 14px; }
-.calculation-field { display: grid; align-content: start; gap: 4px; min-width: 0; }
-.calculation-field label { font-size: .9rem; font-weight: 650; }
-.calculation-field input { width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; border: 1px solid #d9d1e7; border-radius: 8px; color: var(--ink); background: #fff; font: inherit; }
-.calculation-field-hint { color: var(--muted); line-height: 1.4; }
-.calculation-field-feedback { font-size: .84rem; font-weight: 700; }
-.calculation-field[data-result="correct"] input { border-color: var(--good); background: #ecf8f2; }
-.calculation-field[data-result="correct"] .calculation-field-feedback { color: var(--good); }
-.calculation-field input[aria-invalid="true"] { border-color: var(--bad); background: #fff6f7; }
-.calculation-field[data-result="incorrect"] .calculation-field-feedback,
-.calculation-field[data-result="format"] .calculation-field-feedback { color: var(--bad); }
-.calculation-form .button { margin-top: 12px; }
-.review-content .calculation-feedback { margin-block: 6px 0; font-weight: 650; }
-.calculation-feedback:empty { margin: 0; }
-.calculation-solution { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-.calculation-solution ol { margin: 11px 0; padding-inline-start: 1.35rem; }
-.calculation-solution li::marker { color: var(--accent-dark); font-weight: 700; }
-.review-content .calculation-answer { margin: 10px 0 0; padding: 7px 10px; border-radius: 6px; background: #ecf8f2; color: var(--good); }
 .review-sources { padding-top: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 720px) {

@@ -5,38 +5,7 @@ function element(tag, text, className) {
   return node;
 }
 
-function renderData(details) {
-  const [heading, ...lines] = details.split('\n');
-  let headers, rows;
-  if (heading === 'Transactions') {
-    headers = ['Transaction', 'Items'];
-    rows = lines.map(line => line.split(': '));
-  } else if (heading.startsWith('Dissimilarity matrix in the order ')) {
-    headers = ['Point', ...heading.slice('Dissimilarity matrix in the order '.length).split(', ')];
-    rows = lines.map(line => line.split(/: |, /));
-  } else if (heading.includes(' | ')) {
-    headers = heading.split(' | ');
-    rows = lines.map(line => line.split(' | '));
-  }
-  if (!headers || rows.some(row => row.length !== headers.length)) {
-    return element('p', details, 'question-data');
-  }
-  const wrapper = element('div', '', 'mining-table');
-  const table = element('table');
-  table.lang = 'en';
-  const head = table.createTHead().insertRow();
-  for (const name of headers) head.append(element('th', name));
-  const body = table.createTBody();
-  for (const values of rows) {
-    const row = body.insertRow();
-    for (const value of values) row.insertCell().textContent = value;
-  }
-  wrapper.append(table);
-  return wrapper;
-}
-
-export function appendContext(container, { details, figure }, onLoad) {
-  if (details) container.append(renderData(details));
+export function appendContext(container, { figure }, onLoad) {
   if (figure) {
     const image = element('img', '', 'question-figure');
     image.alt = 'Hình minh họa cho câu hỏi';
@@ -70,11 +39,10 @@ export function appendSolution(container, question) {
 function bankEntry(question, number, chapter, level) {
   const item = element('article', '', 'bank-entry');
   const meta = element('div', '', 'bank-meta');
-  const kind = question.kind === 'calculation' ? 'Bài tính' : 'Lý thuyết';
-  meta.append(element('span', `Câu ${number}`, 'question-index'), `Chương ${chapter} · ${kind} · ${level}`);
+  meta.append(element('span', `Câu ${number}`, 'question-index'), `Chương ${chapter} · ${level}`);
   const prompt = element('h3', question.text);
   prompt.lang = 'en';
-  item.append(meta, prompt, element('p', question.textVi, 'question-translation'));
+  item.append(meta, prompt);
   appendContext(item, question);
 
   const choices = element('ul', '', 'bank-choices');
@@ -90,7 +58,8 @@ function bankEntry(question, number, chapter, level) {
   const answerText = element('span', `${answer.id}. ${answer.text}`);
   answerText.lang = 'en';
   key.append(answerText);
-  solution.append(element('summary', 'Xem đáp án và lời giải'), key, renderVietnameseSolution(question.explanationVi));
+  solution.append(element('summary', 'Xem bản dịch, đáp án và lời giải'),
+    element('p', question.textVi, 'question-translation'), key, renderVietnameseSolution(question.explanationVi));
   const pages = question.pages.length ? ` · trang PDF ${question.pages.join(', ')}` : '';
   const source = element('p', '', 'source');
   if (question.basisUrl) {
@@ -114,12 +83,12 @@ function searchText(text) {
 
 export function initializeQuestionBank(questions, chapters, levels) {
   const form = document.getElementById('bank-filters');
-  const { query, chapter, kind, level } = form.elements;
+  const { query, chapter, level } = form.elements;
   const summary = document.getElementById('bank-summary');
   const list = document.getElementById('bank-questions');
   document.getElementById('bank-dialog').classList.add('mining-bank');
   document.getElementById('bank-context').hidden = true;
-  document.getElementById('bank-title').textContent = 'Tất cả câu hỏi · Khai phá dữ liệu';
+  document.getElementById('bank-title').textContent = 'Câu hỏi lý thuyết · Khai phá dữ liệu';
   for (const [id, label] of Object.entries(chapters)) chapter.add(new Option(label, id));
   for (const [id, label] of Object.entries(levels)) level.add(new Option(label, id));
   form.hidden = list.hidden = false;
@@ -137,19 +106,16 @@ export function initializeQuestionBank(questions, chapters, levels) {
   function filterBank() {
     const terms = searchText(query.value.trim()).split(/\s+/);
     let count = 0;
-    let calculations = 0;
     for (const { question, item, text } of entries) {
       const match = (!chapter.value || Object.hasOwn(question.chapters, chapter.value))
-        && (!kind.value || question.kind === kind.value)
         && (!level.value || question.level === level.value)
         && terms.every(term => text.includes(term));
       item.hidden = !match;
       if (!match) continue;
       count++;
-      if (question.kind === 'calculation') calculations++;
     }
     empty.hidden = count > 0;
-    summary.textContent = `${count} / ${questions.length} câu · ${calculations} bài tính · ${count - calculations} câu lý thuyết`;
+    summary.textContent = `${count} / ${questions.length} câu lý thuyết`;
     list.scrollTop = 0;
   }
   form.addEventListener('input', filterBank);
@@ -174,7 +140,7 @@ function initializeExams({ questions, mockExams, chapters, examMinutes }) {
   const restart = document.getElementById('mining-exam-restart');
   const questionById = new Map(questions.map(question => [question.id, question]));
   const papers = mockExams.map(ids => ids.map(id => questionById.get(id)));
-  const storageKey = 'on-trac-nghiem:data-mining:exams:v1';
+  const storageKey = 'on-trac-nghiem:data-mining:exams:v2';
   const attempts = papers.map(() => null);
   let interval;
 

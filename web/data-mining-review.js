@@ -21,50 +21,6 @@ function lectureLink(text, slideUrl, className) {
   return link;
 }
 
-function mathNode(tag, value) {
-  const node = document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
-  if (value) node.textContent = value;
-  return node;
-}
-
-function renderFormulaLine(line) {
-  const row = mathNode('mrow');
-  const parts = typeof line === 'string' ? [line] : line;
-  for (const [index, part] of parts.entries()) {
-    if (index > 0) {
-      const space = mathNode('mspace');
-      space.setAttribute('width', '0.25em');
-      row.append(space);
-    }
-    if (typeof part === 'string') {
-      row.append(mathNode('mtext', part));
-    } else {
-      const fraction = mathNode('mfrac');
-      fraction.append(mathNode('mtext', part[0]), mathNode('mtext', part[1]));
-      row.append(fraction);
-    }
-  }
-  const math = mathNode('math');
-  math.append(row);
-  const expression = element('div', '', 'formula-expression');
-  expression.append(math);
-  return expression;
-}
-
-function renderFormulaGroup({ title, items }) {
-  const group = element('div', '', 'formula-group');
-  const cards = element('ul', '', 'formula-cards');
-  for (const { title: name, lines = [], note } of items) {
-    const card = element('li', '', 'formula-card');
-    card.append(element('h5', name));
-    for (const line of lines) card.append(renderFormulaLine(line));
-    if (note) card.append(element('p', note, 'formula-note'));
-    cards.append(card);
-  }
-  group.append(element('h4', title), cards);
-  return group;
-}
-
 function renderTheory({ terms, note }) {
   const list = element('dl', '', 'theory-terms');
   for (const [term, explanation] of Object.entries(terms)) {
@@ -78,7 +34,7 @@ function renderTheory({ terms, note }) {
   return block;
 }
 
-function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = [], questionSlugs = [] }, chapterId, questionById) {
+function renderChapterGuide({ topics, questionSlugs }, chapterId, questionById) {
   const guide = element('div', '', 'chapter-study-guide');
   guide.lang = 'vi';
   const jump = element('select', '', 'review-jump');
@@ -90,32 +46,7 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     section.append(element('h4', `${index + 1}. ${topic.title}`), renderTheory(topic));
     guide.append(section);
   }
-  const formulaHeading = chapterId === 1 ? 'Quy tắc nhận diện bài toán' : 'Công thức cần dùng';
-  guide.append(element('h3', formulaHeading), ...formulaGroups.map(renderFormulaGroup));
-  const exampleTitle = element('h4', workedExample.title);
-  const exampleQuestion = element('p', workedExample.question);
-  exampleTitle.lang = exampleQuestion.lang = 'en';
-  guide.append(
-    element('h3', 'Ví dụ giải mẫu'),
-    exampleTitle,
-    exampleQuestion,
-    element('p', workedExample.questionVi, 'question-translation'),
-    renderVietnameseSolution(workedExample.solution),
-    element('p', workedExample.source, 'source'),
-  );
-  guide.append(element('h3', 'Bài tập tự luyện'));
-  guide.append(element('p', 'Hãy tự làm trước khi mở lời giải.'));
-  for (const [index, { title, pages, question, questionVi, solution }] of exercises.entries()) {
-    const exercise = element('div', '', 'chapter-study-exercise');
-    const heading = element('h4', `${index + 1}. ${title}`);
-    const prompt = element('p', question);
-    heading.lang = prompt.lang = 'en';
-    const answer = element('details');
-    answer.append(element('summary', 'Xem lời giải'), renderVietnameseSolution(solution));
-    exercise.append(heading, element('p', `Data.pdf · trang ${pages}`, 'source'), prompt,
-      element('p', questionVi, 'question-translation'), answer);
-    guide.append(exercise);
-  }
+  guide.append(element('h3', 'Trắc nghiệm lý thuyết'));
   for (const [index, slug] of questionSlugs.entries()) {
     const { text, textVi, choices, answer, explanationVi, basis, basisUrl } = questionById.get(`dm${chapterId}-${slug}`);
     const exercise = element('div', '', 'chapter-study-exercise');
@@ -128,11 +59,11 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     const correctText = element('span', `${correct.id}. ${correct.text}`);
     correctText.lang = 'en';
     answerText.append('Đáp án ', correctText);
-    answerDetails.append(element('summary', 'Xem lời giải'), answerText, renderVietnameseSolution(explanationVi));
+    answerDetails.append(element('summary', 'Xem bản dịch và lời giải'),
+      element('p', textVi, 'question-translation'), answerText, renderVietnameseSolution(explanationVi));
     const source = element('p', '', 'source');
     source.append(lectureLink(basis, basisUrl));
-    exercise.append(element('h4', `Câu ${exercises.length + index + 1}`), prompt,
-      element('p', textVi, 'question-translation'), options, answerDetails, source);
+    exercise.append(element('h4', `Câu ${index + 1}`), prompt, options, answerDetails, source);
     guide.append(exercise);
   }
   const headings = [...guide.querySelectorAll('.theory-topic h4, :scope > h3')].slice(1);
@@ -145,139 +76,6 @@ function renderChapterGuide({ topics, formulaGroups, workedExample, exercises = 
     heading.focus({ preventScroll: true });
     heading.scrollIntoView();
   });
-  return guide;
-}
-
-const decimalPattern = '[+-]?(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)';
-const numericAnswerPattern = new RegExp('^(' + decimalPattern + ')(?:/(' + decimalPattern + '))?$');
-const rootAnswerPattern = new RegExp('^(?:√(' + decimalPattern + ')|(?:√|sqrt)\\((' + decimalPattern + ')\\))$', 'i');
-
-function parseCalculationNumber(text, percent = false) {
-  const normalized = text.normalize('NFKC').replaceAll('−', '-').replaceAll('⁄', '/')
-    .replace(/\s*([/√()%])\s*/g, '$1');
-  const number = value => Number(value.replace(',', '.'));
-  const root = rootAnswerPattern.exec(normalized);
-  if (root && !percent) return Math.sqrt(number(root[1] ?? root[2]));
-  const parts = numericAnswerPattern.exec(percent ? normalized.replace(/%$/, '') : normalized);
-  if (!parts) return NaN;
-  const value = number(parts[1]);
-  if (!parts[2]) return value;
-  return value / number(parts[2]) * (percent && !normalized.endsWith('%') ? 100 : 1);
-}
-
-function checkCalculationField(raw, { kind, value, unit, tolerance = 1e-9 }) {
-  const text = raw.trim();
-  if (!text) return 'empty';
-  if (kind === 'text') {
-    const comparable = input => input.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
-    return value.some(accepted => comparable(accepted) === comparable(text)) ? 'correct' : 'incorrect';
-  }
-  if (kind === 'list' || kind === 'set') {
-    const list = text.replace(/^\((.*)\)$|^\[(.*)\]$|^\{(.*)\}$/, '$1$2$3')
-      .split(/[\s,;]+/).filter(Boolean).map(item => parseCalculationNumber(item));
-    if (!list.length || list.some(item => !Number.isFinite(item))) return 'format';
-    const actual = kind === 'set' ? [...new Set(list)].sort((a, b) => a - b) : list;
-    const expected = kind === 'set' ? [...value].sort((a, b) => a - b) : value;
-    return actual.length === expected.length && actual.every((item, index) => Math.abs(item - expected[index]) <= tolerance)
-      ? 'correct' : 'incorrect';
-  }
-  const actual = parseCalculationNumber(text, unit === '%');
-  if (!Number.isFinite(actual)) return 'format';
-  return Math.abs(actual - value) <= tolerance ? 'correct' : 'incorrect';
-}
-
-function renderCalculationForm(fields, problemId, solution) {
-  const form = element('form', '', 'calculation-form');
-  const fieldset = element('fieldset');
-  const grid = element('div', '', 'calculation-fields');
-  const status = element('p', '', 'calculation-feedback');
-  status.setAttribute('role', 'status');
-  const messages = { correct: 'Đúng', incorrect: 'Chưa đúng', empty: 'Chưa nhập', format: 'Định dạng chưa hợp lệ' };
-  const inputs = fields.map((field, index) => {
-    const row = element('div', '', 'calculation-field');
-    const input = element('input');
-    input.type = 'text';
-    input.id = `${problemId}-${index + 1}`;
-    input.autocomplete = 'off';
-    input.spellcheck = false;
-    input.maxLength = 120;
-    const label = element('label', field.label);
-    label.htmlFor = input.id;
-    const feedback = element('span', '', 'calculation-field-feedback');
-    feedback.id = `${input.id}-feedback`;
-    const hintText = field.kind === 'list' || field.kind === 'set'
-      ? 'Cách nhau bằng dấu chấm phẩy hoặc dấu phẩy. Dùng dấu chấm cho phần thập phân.'
-      : field.unit === '%' ? 'Nhập theo thang 0–100, ví dụ 25 hoặc 25%.'
-      : field.tolerance ? `Có thể dùng phân số hoặc làm tròn đến ${field.tolerance < 0.005 ? 'ba' : 'hai'} chữ số thập phân.` : '';
-    const hint = element('small', hintText, 'calculation-field-hint');
-    hint.id = `${input.id}-hint`;
-    input.setAttribute('aria-describedby', hintText ? `${hint.id} ${feedback.id}` : feedback.id);
-    row.append(label, input);
-    if (hintText) row.append(hint);
-    row.append(feedback);
-    grid.append(row);
-    input.addEventListener('input', () => {
-      delete row.dataset.result;
-      input.removeAttribute('aria-invalid');
-      feedback.textContent = '';
-      status.textContent = '';
-    });
-    return { field, row, input, feedback };
-  });
-  fieldset.append(element('legend', 'Đáp án của bạn'), grid);
-  const submit = element('button', 'Kiểm tra', 'button button-primary');
-  submit.type = 'submit';
-  form.append(fieldset, submit, status);
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    let correct = 0;
-    let checked = 0;
-    for (const { field, row, input, feedback } of inputs) {
-      const result = checkCalculationField(input.value, field);
-      row.dataset.result = result;
-      input.setAttribute('aria-invalid', String(result === 'format' || result === 'incorrect'));
-      feedback.textContent = messages[result];
-      if (result === 'correct') correct++;
-      if (result === 'correct' || result === 'incorrect') checked++;
-    }
-    status.textContent = checked ? `Đúng ${correct}/${inputs.length} ý.` : 'Hãy nhập ít nhất một đáp án hợp lệ để kiểm tra.';
-    if (checked) solution.hidden = false;
-  });
-  return form;
-}
-
-function renderCalculationProblem({ title, page, question, questionVi, steps, answer, adapted, fields }, slideUrl, chapterId, number, worked = false) {
-  const problem = element('section', '', worked ? 'calculation-problem calculation-worked' : 'calculation-problem');
-  const heading = element('h4', worked ? title : `${number}. ${title}`);
-  const prompt = element('p', question, 'calculation-prompt');
-  heading.lang = prompt.lang = 'en';
-  const label = `Slide trang ${page}${adapted ? ' · dữ kiện luyện thêm' : ''}`;
-  const source = element('p', '', 'source');
-  source.append(lectureLink(label, `${slideUrl}#page=${page}`));
-  const solution = element('details', '', 'calculation-solution');
-  solution.open = worked;
-  solution.hidden = !worked;
-  const stepList = element('ol');
-  for (const step of steps) stepList.append(element('li', step));
-  const finalAnswer = element('p', '', 'calculation-answer');
-  finalAnswer.append(element('strong', 'Kết quả '), answer);
-  solution.append(element('summary', 'Lời giải từng bước'), stepList, finalAnswer);
-  problem.append(heading, source, prompt, element('p', questionVi, 'question-translation'));
-  if (!worked) problem.append(renderCalculationForm(fields, `calc-${chapterId}-${number}`, solution));
-  problem.append(solution);
-  return problem;
-}
-
-function renderCalculationGuide({ id, calculations, slideUrl }) {
-  const guide = element('div');
-  const [worked, ...practice] = calculations;
-  guide.append(
-    element('h3', 'Bài mẫu giải từng bước'),
-    renderCalculationProblem(worked, slideUrl, id, 0, true),
-    element('h3', 'Bài tự luyện'),
-    element('p', 'Nhập kết quả rồi bấm Kiểm tra để xem từng bước giải.'),
-    ...practice.map((problem, index) => renderCalculationProblem(problem, slideUrl, id, index + 1)),
-  );
   return guide;
 }
 
@@ -387,7 +185,8 @@ function createMilestones(chapters, questionById, links, picker) {
         feedback.replaceChildren();
         if (answered) {
           const result = correct ? 'Chính xác!' : `Bạn chọn ${selected}. Chưa đúng.`;
-          feedback.append(element('strong', `${result} Đáp án ${question.answer}.`), renderVietnameseSolution(question.explanationVi));
+          feedback.append(element('strong', `${result} Đáp án ${question.answer}.`),
+            element('p', question.textVi, 'question-translation'), renderVietnameseSolution(question.explanationVi));
           if (correct && !group.some(pending)) {
             feedback.append(element('p', firstIncomplete() ? `Bạn đã hoàn thành mốc ${stage + 1}.` : 'Bạn đã hoàn thành tất cả các mốc!', 'milestone-complete'));
           }
@@ -411,7 +210,7 @@ function createMilestones(chapters, questionById, links, picker) {
       select.selectedIndex = index;
       showResult(completed.has(question.id) ? question.answer : undefined);
       actions.append(retry, next);
-      panel.replaceChildren(heading, theory, prompt, element('p', question.textVi, 'question-translation'));
+      panel.replaceChildren(heading, theory, prompt);
       appendContext(panel, question);
       panel.append(choices, feedback, actions);
       if (focus) {
@@ -434,21 +233,16 @@ async function initializeReview() {
   const lectureList = document.getElementById('review-slide-links');
   const picker = document.getElementById('review-chapter-select');
   const summaryLink = document.getElementById('review-mode-summary');
-  const calculationLink = document.getElementById('review-mode-calculations');
   const milestoneLink = document.getElementById('review-mode-milestones');
   const mode = new URLSearchParams(location.search).get('mode');
-  const calculationsMode = mode === 'calculations';
   const milestoneMode = mode === 'milestones';
 
-  if (calculationsMode || milestoneMode) {
-    const heading = calculationsMode ? 'Luyện bài tính Khai phá dữ liệu' : 'Ôn theo mốc · Khai phá dữ liệu';
+  if (milestoneMode) {
+    const heading = 'Ôn theo mốc · Khai phá dữ liệu';
     document.title = `${heading} · Ôn Trắc Nghiệm`;
     document.querySelector('main h1').textContent = heading;
     summaryLink.removeAttribute('aria-current');
-    const activeLink = calculationsMode ? calculationLink : milestoneLink;
-    activeLink.setAttribute('aria-current', 'page');
-  }
-  if (milestoneMode) {
+    milestoneLink.setAttribute('aria-current', 'page');
     document.getElementById('review-chapters-title').textContent = 'Lộ trình ôn tập';
     document.querySelector('label[for="review-chapter-select"]').textContent = 'Chọn mốc';
     chapterList.classList.add('milestone-list');
@@ -459,11 +253,9 @@ async function initializeReview() {
     if (!response.ok) throw new Error(`Data Mining review returned HTTP ${response.status}`);
     const { questions, review: { chapters, references, milestones } } = await response.json();
     const questionById = new Map(questions.map(question => [question.id, question]));
-    const availableChapters = milestoneMode ? milestones.map(id => chapters.find(chapter => chapter.id === id))
-      : calculationsMode ? chapters.filter(chapter => chapter.calculations) : chapters;
+    const availableChapters = milestoneMode ? milestones.map(id => chapters.find(chapter => chapter.id === id)) : chapters;
     const chaptersByHash = new Map(availableChapters.map(chapter => [`#chuong-${chapter.id}`, chapter]));
     const links = new Map();
-    const calculationGuides = new Map();
     let activeHash;
 
     for (const [hash, { id, title, slideUrl }] of chaptersByHash) {
@@ -511,15 +303,10 @@ async function initializeReview() {
       const chapterHeader = element('div', '', 'review-chapter-header');
       chapterHeader.append(heading);
       if (slideUrl) chapterHeader.append(lectureLink('Mở slide PDF', slideUrl, 'bank-button'));
-      if (calculationsMode && !calculationGuides.has(id)) {
-        calculationGuides.set(id, renderCalculationGuide(chapter));
-      }
-      const body = milestoneMode ? path.render(chapter)
-        : calculationsMode ? calculationGuides.get(id) : renderChapterGuide(studyGuide, id, questionById);
+      const body = milestoneMode ? path.render(chapter) : renderChapterGuide(studyGuide, id, questionById);
       content.replaceChildren(chapterHeader, source, body, sources);
       summaryLink.href = `./data-mining-review.html${hash}`;
       milestoneLink.href = `./data-mining-review.html?mode=milestones${location.hash ? hash : ''}`;
-      calculationLink.href = `./data-mining-review.html?mode=calculations${chapter.calculations ? hash : ''}`;
       links.get(activeHash)?.removeAttribute('aria-current');
       links.get(hash).setAttribute('aria-current', 'location');
       picker.value = hash;

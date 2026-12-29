@@ -5,7 +5,14 @@
       "url": "./?subject=data-mining&set=final-review"
     }
   ],
-  "milestones": [4, 8, 6, 2, 11, 1],
+  "milestones": [
+    4,
+    8,
+    6,
+    2,
+    11,
+    1
+  ],
   "chapters": [
     {
       "id": 1,
@@ -71,78 +78,20 @@
               "Data Stream": "Dữ liệu đến liên tục, chẳng hạn số đo cảm biến. Nhiều bài toán phải xử lý từng phần vì khó lưu và quét lại toàn bộ luồng."
             },
             "questionId": "dm1-recognition-semi-structured"
-          },
-          {
-            "title": "Bốn đặc điểm của kho dữ liệu",
-            "note": "Data Warehouse tập hợp dữ liệu lịch sử để phân tích. Ví dụ, muốn tra địa chỉ lúc khách đặt đơn năm ngoái, cần giữ các phiên bản địa chỉ theo thời gian.",
-            "terms": {
-              "Subject-oriented": "Hướng chủ đề. Dữ liệu được tổ chức quanh các chủ đề như khách hàng, sản phẩm và doanh số.",
-              "Integrated": "Tích hợp nhiều nguồn bằng cách thống nhất tên, mã, đơn vị và quy tắc ghi nhận.",
-              "Time-variant": "Lưu lịch sử theo thời gian để có thể so sánh các kỳ hoặc tra lại giá trị tại một thời điểm.",
-              "Non-volatile": "Dữ liệu lịch sử tương đối ổn định. Kho chủ yếu phục vụ đọc, phân tích và nạp dữ liệu theo đợt, ít cập nhật từng giao dịch như hệ thống bán hàng."
-            },
-            "questionId": "dm2-final-review-9"
           }
         ],
-        "formulaGroups": [
-          {
-            "title": "Chọn nhiệm vụ khai phá",
-            "items": [
-              {
-                "title": "Classification và regression",
-                "note": "Dự đoán nhãn → classification. Dự đoán giá trị số → regression."
-              },
-              {
-                "title": "Clustering, association và sequential patterns",
-                "note": "Gom đối tượng chưa có nhãn → clustering. Tìm mục hay xuất hiện cùng nhau → association mining. Nếu thứ tự sự kiện quan trọng → sequential pattern mining."
-              },
-              {
-                "title": "Outlier detection",
-                "note": "Tìm đối tượng bất thường so với dữ liệu."
-              }
-            ]
-          }
-        ],
-        "workedExample": {
-          "title": "Classification or clustering?",
-          "source": "Introduction.pdf · trang 9–10 · chuyển ví dụ phân loại ô tô thành câu hỏi",
-          "question": "Each car has a fuel economy rating. If earlier cars have category labels, how can you predict the category of a new one? How would you discover groups without labels?",
-          "questionVi": "Mỗi xe có thông tin về mức tiết kiệm nhiên liệu. Khi xe cũ đã có nhãn loại xe, dùng cách nào để đoán loại của xe mới? Nếu chưa có nhãn thì tìm nhóm bằng cách nào?",
-          "solution": "Xác định đầu ra mong muốn. Nếu có sẵn các loại xe, mô hình cần học cách gán xe mới vào một trong các loại đó. Đây là phân lớp (classification).\nNếu chưa có loại xe nào được đặt tên, hãy so sánh đặc điểm của các xe và gom những xe tương tự nhau. Đây là phân cụm (clustering)."
-        },
         "questionSlugs": [
           "focus-prepare",
           "focus-unlabelled",
-          "focus-recover-left"
+          "focus-event-order"
         ]
-      },
-      "points": [
-        "KDD workflow — clean and integrate data, select and transform it, mine patterns, evaluate them, then present the findings.",
-        "Match the objective to the task. Categorical target → classification. Numeric target → regression. Unlabeled groups → clustering. Co-occurrence → associations. Ordered events → sequential patterns. Unusual behavior → outlier detection.",
-        "Check whether the extracted pattern is valid, interpretable and useful. Compare an association with its baseline before interpreting it."
-      ],
-      "example": "Use labeled past renewals to learn a classifier for future renewals. Use unlabeled purchase histories to discover customer segments. Use transactions to estimate how often items co-occur."
+      }
     },
     {
       "id": 2,
       "title": "Data & Preprocessing",
       "slides": "Data.pdf",
-      "points": [
-        "Know nominal, ordinal, interval and ratio attributes. Use mean and variance for numerical summaries, median and quartiles when robustness to extreme values matters.",
-        "Min–max to [0,1] uses (x − min)/(max − min). Standardization uses z = (x − μ)/σ. Estimate preprocessing parameters on training data.",
-        "L1 sums absolute differences, L2 takes the square root of summed squared differences, and L∞ takes the maximum absolute difference. Cosine compares direction. Jaccard ignores shared absences in asymmetric binary data.",
-        "For a contingency cell, expected count = row total × column total / grand total. Sum (O − E)²/E over the cells for Pearson's chi-square statistic.",
-        "Know cleaning, integration, discretization and reduction. Equal-width bins have equal numeric width. Equal-frequency bins target equal counts. PCA orders orthogonal components by captured variance."
-      ],
-      "example": "For A = (1, 0, 1, 0) and B = (1, 1, 0, 0), shared 1s = 1 and the union contains 3 positions. Jaccard similarity is 1/3 and Jaccard distance is 2/3.",
       "studyGuide": {
-        "workedExample": {
-          "title": "Distance between ordinal ranks",
-          "source": "Data.pdf · trang 52 · dữ kiện từ slide",
-          "question": "Students in years 1 to 4 are ranked freshman, sophomore, junior and senior. Scale these ranks to [0, 1]. How far is a senior from a freshman and from a junior on this scale?",
-          "questionVi": "Sinh viên năm 1 đến năm 4 lần lượt là freshman, sophomore, junior và senior. Chuẩn hóa thứ hạng về [0, 1]. Trên thang mới, năm 4 cách năm 1 và năm 3 bao nhiêu?",
-          "solution": "Thứ hạng thấp nhất là 1, cao nhất là 4. Trừ 1 để bắt đầu tại 0 rồi chia cho khoảng chênh 4 − 1 = 3. Công thức là z = (r − 1)/3.\nThay r lần lượt bằng 1, 2, 3, 4 được các giá trị 0, 1/3, 2/3, 1.\nLấy trị tuyệt đối của hiệu. Năm 4 cách năm 1 một khoảng ∣1 − 0∣ = 1.\nNăm 4 cách năm 3 một khoảng ∣1 − 2/3∣ = 1/3, đúng bằng một bậc trên thang mới."
-        },
         "topics": [
           {
             "title": "Các kiểu thuộc tính",
@@ -158,7 +107,7 @@
           },
           {
             "title": "Thống kê mô tả và độ phân tán",
-            "note": "Với dãy 2, 3, 4, 5, 100, trung bình là 22,8 còn trung vị là 4. Một số rất lớn có thể kéo trung bình ra xa phần lớn dữ liệu.",
+            "note": "Giá bán của một căn biệt thự có thể kéo trung bình giá nhà tăng mạnh. Trung vị ít bị ảnh hưởng vì phụ thuộc vào vị trí giữa của dãy đã sắp xếp.",
             "terms": {
               "Mean & Weighted Mean": "Trung bình cộng bằng tổng chia số phần tử. Khi gộp nhiều nhóm có kích thước khác nhau, nhân trung bình từng nhóm với số phần tử rồi chia tổng cho tổng số phần tử.",
               "Median & Mode": "Trung vị là giá trị ở giữa sau khi sắp xếp. Nếu số phần tử chẵn, lấy trung bình hai số giữa. Mode là giá trị xuất hiện nhiều nhất.",
@@ -172,15 +121,15 @@
             "title": "Chuẩn hóa dữ liệu",
             "note": "KNN và K-means dễ bị chi phối bởi cột có thang đo lớn. Khi đánh giá mô hình, tính các tham số chuẩn hóa trên tập huấn luyện rồi dùng lại cho tập kiểm tra.",
             "terms": {
-              "Min–max Normalization": "Đổi về [0, 1] bằng (x − min)/(max − min) khi max > min. Giá trị 50 trong miền [20, 100] trở thành 30/80 = 0,375. Điểm mới ngoài miền có thể cho kết quả ngoài [0, 1].",
+              "Min–max Normalization": "Ánh xạ miền giá trị huấn luyện về một khoảng cố định, thường là [0, 1]. Điểm mới nằm ngoài miền ban đầu có thể vượt khoảng này.",
               "Z-score Standardization": "Dùng z = (x − μ)/σ khi σ > 0. z = −2 nghĩa là giá trị thấp hơn trung bình hai độ lệch chuẩn. Z-score có thể âm hoặc lớn hơn 1.",
-              "Decimal Scaling": "Chia x cho 10ʲ. Chọn số nguyên không âm j nhỏ nhất để mọi trị tuyệt đối sau đổi đều dưới 1. Nếu trị tuyệt đối lớn nhất là 987 thì j = 3."
+              "Decimal Scaling": "Dịch dấu thập phân bằng cách chia cho cùng một lũy thừa của 10 để các giá trị có độ lớn nhỏ hơn 1."
             },
-            "questionId": "dm2-focus-below-mean"
+            "questionId": "dm2-theory-scale-fit"
           },
           {
             "title": "Khoảng cách và độ tương đồng",
-            "note": "Từ (2, 1) đến (5, 5), hai độ lệch là 3 và 4. Manhattan bằng 7, Euclidean bằng 5, Supremum bằng 4.",
+            "note": "Nếu hai người cùng không mua rất nhiều mặt hàng, Simple Matching có thể đánh giá họ giống nhau quá mức. Jaccard bỏ qua các mặt hàng cùng vắng mặt.",
             "terms": {
               "Manhattan · L₁": "Cộng trị tuyệt đối của các chênh lệch theo từng chiều. Hình dung đi dọc các đoạn đường ngang và dọc.",
               "Euclidean · L₂": "Lấy căn bậc hai của tổng bình phương các chênh lệch. Đây là độ dài đường thẳng nối hai điểm.",
@@ -190,11 +139,11 @@
               "Jaccard Similarity": "Chia số mục chung cho số mục trong hợp. Với dữ liệu nhị phân, bỏ vị trí cả hai cùng bằng 0. Khoảng cách Jaccard bằng 1 trừ độ tương đồng.",
               "Simple Matching Coefficient": "Chia số vị trí giống nhau cho tổng số vị trí. Tính cả cặp 1–1 và 0–0 khi hai trạng thái quan trọng như nhau."
             },
-            "questionId": "dm2-simple-matching"
+            "questionId": "dm2-theory-jaccard"
           },
           {
             "title": "Làm sạch và chia khoảng",
-            "note": "Nếu chia điểm thi thành các khoảng rộng 10 điểm, đó là Equal-width. Nếu chia 30 sinh viên thành 3 nhóm khoảng 10 người thì đó là Equal-frequency.",
+            "note": "Equal-width giữ độ rộng các khoảng bằng nhau. Equal-frequency cố gắng giữ số quan sát trong các khoảng gần bằng nhau.",
             "terms": {
               "Imputation": "Điền giá trị thiếu bằng quy tắc phù hợp, ví dụ dùng trung vị cho cột thu nhập bị lệch vì một số giá trị rất cao.",
               "Data Integration": "Gộp nguồn sau khi đối chiếu đối tượng, đơn vị, mã định danh và các bản ghi trùng nhau.",
@@ -228,301 +177,10 @@
             "questionId": "dm2-pearson-nonlinear"
           }
         ],
-        "formulaGroups": [
-          {
-            "title": "Chuẩn hóa và chia khoảng",
-            "items": [
-              {
-                "title": "Min–max normalization",
-                "lines": [
-                  [
-                    "x′ = a +",
-                    [
-                      "x − min",
-                      "max − min"
-                    ],
-                    "× (b − a)"
-                  ],
-                  [
-                    "Về [0, 1]   x′ =",
-                    [
-                      "x − min",
-                      "max − min"
-                    ]
-                  ]
-                ]
-              },
-              {
-                "title": "Z-score standardization",
-                "lines": [
-                  [
-                    "z =",
-                    [
-                      "x − μ",
-                      "σ"
-                    ]
-                  ]
-                ],
-                "note": "Nếu có train/test, dùng μ và σ tính từ tập train để biến đổi cả hai tập."
-              },
-              {
-                "title": "Decimal scaling",
-                "lines": [
-                  [
-                    "x′ =",
-                    [
-                      "x",
-                      "10ʲ"
-                    ]
-                  ]
-                ],
-                "note": "Chọn j nhỏ nhất sao cho max |x′| < 1."
-              },
-              {
-                "title": "Equal-width binning",
-                "lines": [
-                  [
-                    "w =",
-                    [
-                      "max − min",
-                      "k"
-                    ]
-                  ]
-                ],
-                "note": "k là số khoảng. Khi làm trơn, bin mean thay mỗi giá trị bằng trung bình của bin. Bin boundary thay bằng biên gần nhất."
-              }
-            ]
-          },
-          {
-            "title": "Khoảng cách và độ tương đồng",
-            "items": [
-              {
-                "title": "Manhattan, Euclidean và supremum",
-                "lines": [
-                  "L₁ = Σ |xᵢ − yᵢ|",
-                  "L₂ = √[Σ (xᵢ − yᵢ)²]",
-                  "L∞ = maxᵢ |xᵢ − yᵢ|"
-                ]
-              },
-              {
-                "title": "Minkowski",
-                "lines": [
-                  "dₚ(x, y) = [Σ |xᵢ − yᵢ|ᵖ]¹⁄ᵖ"
-                ],
-                "note": "p ≥ 1. Với p = 1, ta có Manhattan. Với p = 2, ta có Euclidean."
-              },
-              {
-                "title": "Cosine similarity",
-                "lines": [
-                  [
-                    "cos(x, y) =",
-                    [
-                      "x · y",
-                      "‖x‖ × ‖y‖"
-                    ]
-                  ],
-                  "x · y = Σ xᵢyᵢ"
-                ]
-              },
-              {
-                "title": "Jaccard similarity và distance",
-                "lines": [
-                  [
-                    "J =",
-                    [
-                      "n₁₁",
-                      "n₁₁ + n₁₀ + n₀₁"
-                    ]
-                  ],
-                  "dⱼ = 1 − J"
-                ],
-                "note": "n₁₁ đếm vị trí hai giá trị cùng là 1. n₁₀ và n₀₁ đếm vị trí khác nhau. Bỏ qua cặp 0–0."
-              },
-              {
-                "title": "Simple matching similarity",
-                "lines": [
-                  [
-                    "SMC =",
-                    [
-                      "n₁₁ + n₀₀",
-                      "n₁₁ + n₀₀ + n₁₀ + n₀₁"
-                    ]
-                  ]
-                ],
-                "note": "Tính cả n₀₀, số vị trí hai giá trị cùng là 0."
-              },
-              {
-                "title": "Chuẩn hóa thứ bậc",
-                "lines": [
-                  [
-                    "z =",
-                    [
-                      "r − 1",
-                      "M − 1"
-                    ]
-                  ]
-                ],
-                "note": "r là hạng, M là số mức."
-              }
-            ]
-          },
-          {
-            "title": "Thống kê, chi-square và PCA",
-            "items": [
-              {
-                "title": "Mean, weighted mean và IQR",
-                "lines": [
-                  [
-                    "x̄ =",
-                    [
-                      "Σ xᵢ",
-                      "n"
-                    ]
-                  ],
-                  [
-                    "x̄ có trọng số =",
-                    [
-                      "Σ wᵢxᵢ",
-                      "Σ wᵢ"
-                    ]
-                  ],
-                  "IQR = Q₃ − Q₁"
-                ]
-              },
-              {
-                "title": "Variance và standard deviation",
-                "lines": [
-                  [
-                    "σ² =",
-                    [
-                      "Σ (xᵢ − μ)²",
-                      "N"
-                    ]
-                  ],
-                  [
-                    "s² =",
-                    [
-                      "Σ (xᵢ − x̄)²",
-                      "n − 1"
-                    ]
-                  ]
-                ],
-                "note": "σ² là phương sai tổng thể. s² là phương sai mẫu. Độ lệch chuẩn là căn bậc hai của phương sai."
-              },
-              {
-                "title": "Covariance và Pearson",
-                "lines": [
-                  "Cov(X, Y) = E[XY] − E[X]E[Y]",
-                  [
-                    "sₓᵧ =",
-                    [
-                      "Σ (xᵢ − x̄)(yᵢ − ȳ)",
-                      "n − 1"
-                    ]
-                  ],
-                  [
-                    "r =",
-                    [
-                      "sₓᵧ",
-                      "sₓ × sᵧ"
-                    ]
-                  ]
-                ],
-                "note": "Cov(X, Y) là hiệp phương sai tổng thể. sₓᵧ là hiệp phương sai mẫu."
-              },
-              {
-                "title": "Chi-square",
-                "lines": [
-                  [
-                    "E =",
-                    [
-                      "tổng hàng × tổng cột",
-                      "tổng toàn bảng"
-                    ]
-                  ],
-                  [
-                    "χ² = Σ",
-                    [
-                      "(O − E)²",
-                      "E"
-                    ]
-                  ],
-                  "df = (số hàng − 1)(số cột − 1)"
-                ],
-                "note": "O là tần số quan sát. E là tần số kỳ vọng. Cộng qua tất cả các ô."
-              },
-              {
-                "title": "PCA",
-                "lines": [
-                  [
-                    "Tỷ lệ phương sai =",
-                    [
-                      "tổng k trị riêng lớn nhất",
-                      "tổng mọi trị riêng"
-                    ]
-                  ],
-                  "Điểm chiếu = (x − x̄) · v"
-                ],
-                "note": "k là số thành phần được giữ. v là vector đơn vị theo hướng thành phần chính."
-              }
-            ]
-          }
-        ],
-        "exercises": [
-          {
-            "title": "Min–max and z-score normalization",
-            "pages": "74",
-            "question": "Incomes range from $12,000 to $98,000, with mean $54,000 and standard deviation $16,000. For $73,600, find both the min–max value on [0, 1] and the z-score.",
-            "questionVi": "Thu nhập từ 12.000 đến 98.000 USD, trung bình 54.000 USD và độ lệch chuẩn 16.000 USD. Tính giá trị min–max trên [0, 1] và z-score cho mức 73.600 USD.",
-            "solution": "Dùng 73.600 USD theo phép tính trên slide. Phần mô tả trên slide ghi 73.000 USD nên cần phân biệt hai số này.\nMin–max lấy độ lệch so với cận dưới chia cho độ rộng miền. Ta có (73.600 − 12.000)/(98.000 − 12.000) = 61.600/86.000 ≈ 0,7163.\nZ-score lấy độ lệch so với trung bình chia cho độ lệch chuẩn. Ta có (73.600 − 54.000)/16.000 = 19.600/16.000 = 1,225.\nGiá trị thứ nhất nằm trong khoảng [0, 1]. Giá trị thứ hai cho thấy thu nhập này cao hơn trung bình 1,225 độ lệch chuẩn."
-          },
-          {
-            "title": "Minkowski distance",
-            "pages": "48",
-            "question": "Starting at x₁ = (1, 2), measure the distance to x₂ = (3, 5) and x₄ = (4, 5). Use Manhattan, Euclidean and supremum distances. Which measure gives a tie?",
-            "questionVi": "Từ x₁ = (1, 2), tính khoảng cách đến x₂ = (3, 5) và x₄ = (4, 5) theo Manhattan, Euclid và supremum. Với cách nào hai khoảng cách bằng nhau?",
-            "solution": "Tính chênh lệch tuyệt đối theo từng trục. Tới x₂ được (3 − 1, 5 − 2) = (2, 3). Tới x₄ được (4 − 1, 5 − 2) = (3, 3).\nManhattan cộng hai chênh lệch, lần lượt được 2 + 3 = 5 và 3 + 3 = 6.\nEuclid lấy căn tổng bình phương, lần lượt được √(2² + 3²) = √13 và √(3² + 3²) = √18.\nSupremum lấy chênh lệch lớn nhất. Vì max(2, 3) = max(3, 3) = 3 nên chỉ cách này cho kết quả bằng nhau."
-          },
-          {
-            "title": "Jaccard similarity and distance",
-            "pages": "49–50",
-            "question": "Jack has the binary vector (1, 0, 1, 0, 0, 0) and Mary has (1, 0, 1, 0, 1, 0). Find their Jaccard similarity and then their Jaccard distance.",
-            "questionVi": "Jack có vectơ (1, 0, 1, 0, 0, 0), Mary có (1, 0, 1, 0, 1, 0). Tính độ tương đồng rồi tính khoảng cách Jaccard.",
-            "solution": "Các vị trí có giá trị 1 của Jack là {1, 3}, của Mary là {1, 3, 5}. Bỏ qua vị trí cả hai cùng bằng 0.\nPhần giao có 2 vị trí là 1 và 3. Phần hợp có 3 vị trí là 1, 3 và 5.\nĐộ tương đồng bằng số phần tử giao chia số phần tử hợp, tức 2/3. Khoảng cách bằng 1 trừ độ tương đồng, tức 1 − 2/3 = 1/3."
-          },
-          {
-            "title": "Cosine similarity",
-            "pages": "55",
-            "question": "Two documents have vectors d₁ = (5, 0, 3, 0, 2, 0, 0, 2, 0, 0) and d₂ = (3, 0, 2, 0, 1, 1, 0, 1, 0, 1). What is their cosine similarity?",
-            "questionVi": "Hai tài liệu có vectơ d₁ = (5, 0, 3, 0, 2, 0, 0, 2, 0, 0) và d₂ = (3, 0, 2, 0, 1, 1, 0, 1, 0, 1). Độ tương đồng cosine bằng bao nhiêu?",
-            "solution": "Nhân các phần tử cùng vị trí rồi cộng. Chỉ các vị trí 1, 3, 5, 8 có tích khác 0. Tích vô hướng bằng 5 × 3 + 3 × 2 + 2 × 1 + 2 × 1 = 25.\nĐộ dài d₁ là √(5² + 3² + 2² + 2²) = √42.\nĐộ dài d₂ là √(3² + 2² + 1² + 1² + 1² + 1²) = √17. Khi tính độ dài phải dùng cả vị trí có số 0 bên vectơ kia.\nChia tích vô hướng cho tích hai độ dài. Cosine = 25/(√42 × √17) ≈ 0,936."
-          },
-          {
-            "title": "Binning and smoothing",
-            "pages": "78",
-            "question": "Divide the sorted prices 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 into three equal-frequency bins. Smooth the original prices twice, first using bin means and then using nearest bin boundaries.",
-            "questionVi": "Chia dãy giá đã sắp xếp 4, 8, 9, 15, 21, 21, 24, 25, 26, 28, 29, 34 thành ba nhóm có số phần tử bằng nhau. Dùng dãy ban đầu để làm trơn theo hai cách, thay bằng trung bình nhóm và thay bằng biên gần nhất.",
-            "solution": "Mỗi nhóm có 12/3 = 4 số. Chia liên tiếp thành (4, 8, 9, 15), (21, 21, 24, 25) và (26, 28, 29, 34).\nCộng từng nhóm rồi chia 4. Ba trung bình là 36/4 = 9, 91/4 = 22,75 và 117/4 = 29,25. Thay cả bốn số trong từng nhóm bằng trung bình tương ứng. Slide làm tròn hai số cuối thành 23 và 29.\nQuay lại ba nhóm gốc. Mỗi nhóm lấy số đầu và cuối làm hai biên. Ví dụ 9 cách 4 là 5 và cách 15 là 6 nên thay bằng 4.\nÁp dụng cho từng giá trị được (4, 4, 4, 15), (21, 21, 25, 25) và (26, 26, 26, 34)."
-          },
-          {
-            "title": "Covariance",
-            "pages": "28",
-            "question": "The paired prices of stocks X and Y are (2, 5), (3, 8), (5, 10), (4, 11) and (6, 14). Use E[XY] − E[X]E[Y] to find the covariance. What is its sign?",
-            "questionVi": "Giá hai cổ phiếu X và Y theo từng cặp là (2, 5), (3, 8), (5, 10), (4, 11) và (6, 14). Dùng E[XY] − E[X]E[Y] để tính hiệp phương sai và xác định dấu.",
-            "solution": "Tính trung bình từng cột. E[X] = (2 + 3 + 5 + 4 + 6)/5 = 4 và E[Y] = (5 + 8 + 10 + 11 + 14)/5 = 9,6.\nNhân các số trong từng cặp rồi lấy trung bình. E[XY] = (10 + 24 + 50 + 44 + 84)/5 = 212/5 = 42,4.\nLấy trung bình tích trừ tích hai trung bình, ta có 42,4 − 4 × 9,6 = 4. Hiệp phương sai dương nên hai biến có xu hướng tăng cùng nhau."
-          },
-          {
-            "title": "Chi-square test of independence",
-            "pages": "21–24",
-            "question": "Among science fiction fans, 250 play chess and 200 do not. Among nonfans, 50 play chess and 1,000 do not. Assuming independence, find the four expected counts. Then calculate χ² and the degrees of freedom.",
-            "questionVi": "Trong nhóm thích khoa học viễn tưởng, 250 người chơi cờ và 200 người không chơi. Ở nhóm còn lại, hai số tương ứng là 50 và 1.000. Giả sử hai sở thích độc lập, hãy tính bốn số đếm kỳ vọng, χ² và bậc tự do.",
-            "solution": "Xếp mỗi nhóm thành một hàng, hai cột là chơi và không chơi cờ. Tổng hàng là 450 và 1.050, tổng cột là 300 và 1.200. Tổng cộng 1.500 người.\nMỗi ô có E = tổng hàng × tổng cột/1.500. Hàng đầu được 450 × 300/1.500 = 90 và 450 × 1.200/1.500 = 360.\nHàng sau được 1.050 × 300/1.500 = 210 và 1.050 × 1.200/1.500 = 840.\nLấy số quan sát trừ kỳ vọng ở từng ô được 160, −160, −160, 160. Vì vậy χ² = Σ(O − E)²/E = 25.600/90 + 25.600/360 + 25.600/210 + 25.600/840 ≈ 507,94.\nBảng có 2 hàng và 2 cột nên bậc tự do df = (2 − 1) × (2 − 1) = 1."
-          }
-        ],
         "questionSlugs": [
           "focus-robust-price",
-          "focus-scale-price",
-          "focus-table-cell"
+          "focus-bin-choice",
+          "theory-ordinal"
         ]
       }
     },
@@ -539,21 +197,21 @@
               "Item & Itemset": "Item là một mục riêng, chẳng hạn sữa. Itemset là tập các mục. Một k-itemset có đúng k mục khác nhau.",
               "Transaction": "Một giao dịch, ví dụ một giỏ hàng. Một giỏ có nhiều hộp sữa vẫn chỉ được đếm một lần khi xét giỏ có chứa sữa.",
               "Support Count": "Số giao dịch chứa đủ các mục đang xét. Ký hiệu n(A) là số giỏ có A, n(AB) là số giỏ có cả A và B.",
-              "Frequent Itemset": "Tập mục có độ hỗ trợ đạt ngưỡng tối thiểu. Với 23 giỏ và ngưỡng 20%, cần ít nhất 5 giỏ vì 23 × 0,2 = 4,6 phải làm tròn lên.",
+              "Frequent Itemset": "Tập mục có độ hỗ trợ đạt hoặc vượt ngưỡng tối thiểu. Mọi tập con của tập phổ biến cũng phổ biến ở cùng ngưỡng.",
               "Association Rule": "Luật A → B mô tả mức độ B thường xuất hiện khi có A. Antecedent là điều kiện bên trái, Consequent là kết quả bên phải."
             },
             "questionId": "dm4-basic-k-itemset"
           },
           {
-            "title": "Chọn đúng mẫu số của từng chỉ số",
-            "note": "Trong 100 giỏ, 40 giỏ có A, 30 giỏ có B và 20 giỏ có cả hai. Support = 20%, Confidence của A → B = 50%, Lift ≈ 1,67. Đảo chiều cho Confidence = 20/30 ≈ 66,7%.",
+            "title": "Ý nghĩa của Support, Confidence và Lift",
+            "note": "Đảo chiều luật giữ nguyên Support và Lift nhưng có thể làm thay đổi Confidence vì nhóm giao dịch dùng làm điều kiện đã thay đổi.",
             "terms": {
               "Support": "Tỷ lệ giao dịch ủng hộ cả hai vế. Chia n(AB) cho tổng số giỏ N. Đảo chiều luật vẫn giữ nguyên đại lượng này.",
               "Confidence": "Trong những giỏ có A, tỷ lệ có thêm B bằng n(AB)/n(A). Chỉ dùng vế trái làm điều kiện.",
               "Lift": "Lấy Confidence của A → B chia cho n(B)/N. Lớn hơn 1 cho thấy liên hệ dương, bằng 1 tương ứng độc lập, nhỏ hơn 1 cho thấy liên hệ âm.",
               "Baseline": "Tỷ lệ có B trong toàn bộ giỏ là mốc so sánh. Nếu 85% giỏ đã có B thì Confidence 80% vẫn thấp hơn mức chung, dù 80% nghe có vẻ cao."
             },
-            "questionId": "dm4-focus-reverse"
+            "questionId": "dm4-theory-reverse"
           },
           {
             "title": "Ghép và loại ứng viên trong Apriori",
@@ -580,18 +238,18 @@
           },
           {
             "title": "So sánh thuật toán khai phá tập mục",
-            "note": "Nếu đề cho TID(A) = {1, 3, 5} và TID(B) = {2, 3, 5}, ECLAT lấy giao {3, 5}. Cặp AB có số đếm hỗ trợ bằng 2.",
+            "note": "ECLAT tìm các giao dịch chung bằng cách lấy giao các tập mã giao dịch. FP-growth nén các tiền tố chung vào một cây.",
             "terms": {
               "Apriori": "Duyệt theo kích thước tập mục, sinh và cắt tỉa ứng viên. Thường quét dữ liệu nhiều lần khi có các tập phổ biến dài.",
               "ECLAT": "Lưu danh sách mã giao dịch (TID) theo từng mục. Lấy giao các danh sách để tìm số lần xuất hiện cùng nhau.",
               "DHP": "Dùng bảng băm để loại sớm ứng viên nằm trong ô có số đếm dưới ngưỡng. Ô đạt ngưỡng vẫn có thể chứa nhiều cặp khác nhau nên phải kiểm tra lại.",
               "Partition": "Chia dữ liệu thành phần nhỏ, tìm tập phổ biến cục bộ rồi đếm lại các ứng viên trên toàn bộ dữ liệu. Cách chuẩn dùng hai lượt quét toàn bộ."
             },
-            "questionId": "dm4-focus-id-overlap"
+            "questionId": "dm4-theory-tid-intersection"
           },
           {
             "title": "Tập đóng, tập tối đại và giao dịch rỗng",
-            "note": "Nếu AB và ABC đều xuất hiện 4 lần thì AB chưa đóng. Nếu AB xuất hiện 4 lần, ABC xuất hiện 3 lần và vẫn đạt ngưỡng, AB có thể đóng nhưng chắc chắn chưa tối đại.",
+            "note": "Nếu thêm một mục mà độ hỗ trợ không giảm thì tập ban đầu chưa đóng. Nếu độ hỗ trợ giảm nhưng vẫn đạt ngưỡng thì tập ban đầu chưa tối đại.",
             "terms": {
               "Closed Frequent Itemset": "Tập phổ biến không có tập lớn hơn chứa nó với cùng số đếm hỗ trợ. Tập đóng giúp giữ thông tin về số lần xuất hiện.",
               "Maximal Frequent Itemset": "Tập phổ biến không có tập lớn hơn chứa nó mà vẫn phổ biến. Mọi tập phổ biến tối đại đều đóng, chiều ngược lại có thể sai.",
@@ -601,100 +259,12 @@
             "questionId": "dm4-closed-equal"
           }
         ],
-        "formulaGroups": [
-          {
-            "title": "Support, confidence và lift",
-            "items": [
-              {
-                "title": "Support",
-                "lines": [
-                  [
-                    "sup(A → B) =",
-                    [
-                      "count(A ∪ B)",
-                      "N"
-                    ]
-                  ]
-                ],
-                "note": "N là tổng số giao dịch. count(A ∪ B) đếm các giao dịch chứa đủ mục của A và B."
-              },
-              {
-                "title": "Confidence",
-                "lines": [
-                  [
-                    "conf(A → B) =",
-                    [
-                      "count(A ∪ B)",
-                      "count(A)"
-                    ]
-                  ]
-                ],
-                "note": "Mẫu số là số giao dịch chứa vế trái A."
-              },
-              {
-                "title": "Lift",
-                "lines": [
-                  [
-                    "lift(A → B) =",
-                    [
-                      "conf(A → B)",
-                      "sup(B)"
-                    ]
-                  ]
-                ],
-                "note": "Lift > 1 nghĩa là A và B đồng xuất hiện nhiều hơn mức kỳ vọng nếu độc lập."
-              },
-              {
-                "title": "Kulczynski",
-                "lines": [
-                  [
-                    "Kulc(A, B) =",
-                    [
-                      "P(B | A) + P(A | B)",
-                      "2"
-                    ]
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Điều kiện prune",
-            "items": [
-              {
-                "title": "Apriori pruning",
-                "note": "Loại một ứng viên nếu có tập con không đạt minsup."
-              },
-              {
-                "title": "ECLAT",
-                "lines": [
-                  "TID(A ∪ B) = TID(A) ∩ TID(B)"
-                ],
-                "note": "Lấy giao hai tập mã giao dịch để đếm các giao dịch chứa đủ hai tập mục."
-              }
-            ]
-          }
-        ],
-        "workedExample": {
-          "title": "Trace Apriori",
-          "source": "Pattern Mining.pdf · trang 20 · dữ kiện từ slide",
-          "question": "The baskets are T10 = {A,C,D}, T20 = {B,C,E}, T30 = {A,B,C,E} and T40 = {B,E}. Which single items, pairs and triples appear in at least two baskets?",
-          "questionVi": "Cho T10 = {A,C,D}, T20 = {B,C,E}, T30 = {A,B,C,E} và T40 = {B,E}. Những mục đơn, cặp và bộ ba nào xuất hiện trong ít nhất 2 giỏ?",
-          "solution": "Đếm số giỏ chứa từng mục. A có 2, B có 3, C có 3, D có 1 và E có 3. Loại D nên F₁ gồm A, B, C và E.\nLập 6 cặp rồi đếm. AB = 1, AC = 2, AE = 1, BC = 2, BE = 3 và CE = 2. F₂ giữ AC, BC, BE, CE.\nBộ ba cần đủ 3 cặp con phổ biến. Chỉ BCE đạt vì BC, BE, CE đều thuộc F₂.\nT20 và T30 chứa đủ BCE. Số đếm là 2 nên F₃ chỉ có BCE."
-        },
         "questionSlugs": [
           "focus-missing-pair",
-          "focus-read-baskets",
-          "focus-lift-meaning"
+          "theory-lift-negative",
+          "theory-fp-order"
         ]
-      },
-      "points": [
-        "For A → B, support = P(A ∩ B), confidence = P(B|A), and lift = confidence/P(B). Lift below 1 indicates negative association.",
-        "Apriori joins frequent (k − 1)-itemsets, prunes candidates with any infrequent subset, then counts candidates. ECLAT intersects transaction ID sets. FP-growth mines weighted conditional pattern bases and conditional FP-trees.",
-        "A closed frequent itemset has no proper superset with equal support. A maximal frequent itemset has no proper frequent superset. Every maximal frequent itemset is closed.",
-        "Null transactions contain neither item. Confidence and Kulczynski are null-invariant. Kulczynski averages P(A|B) and P(B|A)."
-      ],
-      "example": "Among 10 baskets, suppose 4 contain tea, 5 contain bread and 3 contain both. Tea → bread has support 3/10, confidence 3/4, and lift (3/4)/(5/10) = 1.5."
+      }
     },
     {
       "id": 6,
@@ -708,7 +278,7 @@
             "terms": {
               "Decision Tree": "Cây quyết định bắt đầu ở Root Node (gốc), kiểm tra điều kiện tại mỗi Internal Node (nút trong) và đưa ra dự đoán ở Leaf Node (lá). Mỗi đường từ gốc tới một lá tạo thành một luật IF–THEN.",
               "Entropy": "Đo độ hỗn tạp nhãn bằng H = −Σ pᵢ log₂(pᵢ). Quy ước 0 log₂(0) = 0. Nút thuần một lớp có H = 0. Hai lớp chia đều có H = 1 bit.",
-              "Information Gain": "Lấy entropy nút cha trừ tổng entropy từng nhánh nhân tỷ lệ mẫu của nhánh đó. Nếu hai nhánh có 6 và 4 mẫu, dùng trọng số 0,6 và 0,4.",
+              "Information Gain": "Độ giảm entropy sau khi chia nút. Entropy của mỗi nhánh được tính theo tỷ trọng mẫu rơi vào nhánh đó.",
               "Gain Ratio": "Chia Information Gain cho Split Information khi mẫu số khác 0. Cách này giảm xu hướng ưu tiên thuộc tính có rất nhiều giá trị như mã khách hàng.",
               "Gini Index": "Độ không thuần của một nút bằng 1 − Σ pᵢ². Khi đánh giá một phép chia, tính Gini từng nút con rồi lấy trung bình có trọng số theo số mẫu.",
               "Pruning": "Cắt nhánh ít giúp ích trên dữ liệu xác thực để giảm nguy cơ cây ghi nhớ các trường hợp cá biệt."
@@ -748,7 +318,7 @@
               "False Negative (FN)": "Dự đoán âm nhưng thực tế dương. Đây là một lần bỏ sót.",
               "Precision vs. Recall": "Precision = TP/(TP + FP) xét nhóm được dự đoán dương. Recall = TP/(TP + FN) xét nhóm dương thật. Muốn giảm bỏ sót, hãy chú ý Recall."
             },
-            "questionId": "dm6-focus-found"
+            "questionId": "dm6-focus-missed-spam"
           },
           {
             "title": "Chọn thước đo và đọc ROC",
@@ -786,170 +356,12 @@
             "questionId": "dm6-forest-diversity"
           }
         ],
-        "formulaGroups": [
-          {
-            "title": "Cây quyết định và bộ phân lớp",
-            "items": [
-              {
-                "title": "Entropy và information gain",
-                "lines": [
-                  "H = −Σ pᵢ log₂(pᵢ)",
-                  [
-                    "Gain = H(nút cha) − Σ",
-                    [
-                      "|Dᵥ|",
-                      "|D|"
-                    ],
-                    "H(Dᵥ)"
-                  ]
-                ],
-                "note": "Quy ước 0 log₂(0) = 0. H(Dᵥ) là entropy của nhánh v."
-              },
-              {
-                "title": "Gain ratio",
-                "lines": [
-                  [
-                    "Gain ratio =",
-                    [
-                      "gain",
-                      "split information"
-                    ]
-                  ]
-                ],
-                "note": "Dùng khi split information khác 0."
-              },
-              {
-                "title": "Bayes và Naive Bayes",
-                "lines": [
-                  [
-                    "P(C | X) =",
-                    [
-                      "P(X | C) P(C)",
-                      "P(X)"
-                    ]
-                  ],
-                  "Naive Bayes score = P(C) × ∏ P(xᵢ | C)"
-                ],
-                "note": "So điểm giữa các lớp với cùng quan sát X."
-              },
-              {
-                "title": "Laplace smoothing",
-                "lines": [
-                  [
-                    "Xác suất =",
-                    [
-                      "count + 1",
-                      "số mẫu của lớp + k"
-                    ]
-                  ]
-                ],
-                "note": "k là số giá trị có thể nhận của thuộc tính."
-              },
-              {
-                "title": "Logistic regression",
-                "lines": [
-                  "z = w · x + b",
-                  [
-                    "p =",
-                    [
-                      "1",
-                      "1 + exp(−z)"
-                    ]
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Confusion matrix",
-            "items": [
-              {
-                "title": "Accuracy",
-                "lines": [
-                  [
-                    "Accuracy =",
-                    [
-                      "TP + TN",
-                      "TP + TN + FP + FN"
-                    ]
-                  ]
-                ]
-              },
-              {
-                "title": "Precision và recall",
-                "lines": [
-                  [
-                    "Precision =",
-                    [
-                      "TP",
-                      "TP + FP"
-                    ]
-                  ],
-                  [
-                    "Recall =",
-                    [
-                      "TP",
-                      "TP + FN"
-                    ]
-                  ]
-                ],
-                "note": "Precision xét các dự đoán dương. Recall xét các ca thực sự dương."
-              },
-              {
-                "title": "Specificity và false-positive rate",
-                "lines": [
-                  [
-                    "Specificity =",
-                    [
-                      "TN",
-                      "TN + FP"
-                    ]
-                  ],
-                  [
-                    "FPR =",
-                    [
-                      "FP",
-                      "FP + TN"
-                    ]
-                  ]
-                ]
-              },
-              {
-                "title": "F1-score",
-                "lines": [
-                  [
-                    "F1 =",
-                    [
-                      "2TP",
-                      "2TP + FP + FN"
-                    ]
-                  ]
-                ]
-              }
-            ]
-          }
-        ],
-        "workedExample": {
-          "title": "Bayes on a picnic day",
-          "source": "Classification.pdf · trang 21 · dữ kiện từ slide",
-          "question": "On 10% of days it rains. Half of rainy days start cloudy, and 40% of all days start cloudy. If the morning is cloudy, what is the chance of rain?",
-          "questionVi": "Có 10% số ngày trời mưa. Một nửa số ngày mưa có mây buổi sáng. Trong tất cả các ngày, 40% có mây buổi sáng. Biết sáng nay có mây, khả năng hôm nay mưa là bao nhiêu?",
-          "solution": "Hình dung 100 ngày. Có 10 ngày mưa và 40 ngày có mây buổi sáng.\nTrong 10 ngày mưa, một nửa có mây buổi sáng. Vậy 10 × 0,5 = 5 ngày thỏa cả hai điều kiện.\nĐã biết sáng có mây nên chỉ xét 40 ngày đó. Xác suất mưa là 5/40 = 12,5%. Tính theo Bayes cũng được 0,5 × 0,1/0,4 = 0,125."
-        },
         "questionSlugs": [
-          "focus-missed-spam",
-          "focus-flagged",
-          "focus-posterior"
+          "focus-clean-split",
+          "theory-precision",
+          "theory-bayes"
         ]
-      },
-      "points": [
-        "Decision trees choose splits by impurity reduction. H = −Σp log₂p. Information gain subtracts the weighted post-split entropy from the parent entropy. Gain ratio divides gain by split information when it is nonzero.",
-        "Naive Bayes scores each class using its prior times the product of feature likelihoods conditional on that class. Add-one smoothing avoids zero estimates for unseen categories.",
-        "k-NN stores training cases and votes among nearby examples. Scale numeric features for distance-based voting. Logistic regression maps a linear logit z to 1/(1 + e⁻ᶻ).",
-        "Precision = TP/(TP+FP). Recall = TP/(TP+FN). Specificity = TN/(TN+FP). F1 = 2TP/(2TP+FP+FN). ROC plots recall against the false-positive rate.",
-        "Holdout and cross-validation estimate performance on unseen data. Bagging trains on bootstrap samples. Random forests also sample split features. Boosting builds learners sequentially."
-      ],
-      "example": "For TP = 12, FP = 3 and FN = 8, precision = 12/15 = 0.80, recall = 12/20 = 0.60, and F1 = 24/35 ≈ 0.686."
+      }
     },
     {
       "id": 8,
@@ -970,7 +382,7 @@
           },
           {
             "title": "Các bước của K-means",
-            "note": "Với dữ liệu 2, 4, 11, 15 và hai tâm ban đầu 2 và 15, ranh giới nằm ở 8,5. Sau một vòng, hai nhóm là {2, 4} và {11, 15}, tâm mới là 3 và 13.",
+            "note": "K-means luân phiên gán điểm vào tâm gần nhất và cập nhật tâm theo trung bình của cụm. Hai cách khởi tạo có thể dẫn tới hai nghiệm khác nhau.",
             "terms": {
               "Initialization": "Chọn trước số cụm k và khởi tạo k tâm. K-means++ ưu tiên chọn thêm tâm ở vùng xa các tâm đã có.",
               "Assignment": "Tính khoảng cách từ từng điểm đến các tâm hiện tại và gán điểm cho tâm gần nhất. Dùng cùng một bộ tâm cho cả lượt gán.",
@@ -993,17 +405,17 @@
           },
           {
             "title": "Phân cụm phân cấp và cách gộp cụm",
-            "note": "Với Complete Linkage, lấy MAX bên trong từng cặp cụm rồi chọn cặp có giá trị nhỏ nhất để gộp. Nếu ba khoảng cách cụm là 9, 7 và 10, hãy gộp cặp có khoảng cách 7.",
+            "note": "Complete linkage xét cặp điểm xa nhất giữa hai cụm. Ở bước gộp, thuật toán chọn hai cụm có khoảng cách theo tiêu chí đó nhỏ nhất.",
             "terms": {
               "Agglomerative & Divisive": "AGNES đi từ dưới lên, mỗi điểm ban đầu là một cụm rồi gộp dần. DIANA đi từ trên xuống, bắt đầu bằng một cụm lớn rồi chia nhỏ.",
               "Single Linkage": "Lấy khoảng cách nhỏ nhất giữa hai điểm thuộc hai cụm. Dễ nối các nhóm qua một chuỗi điểm gần nhau.",
               "Complete Linkage": "Lấy khoảng cách lớn nhất giữa hai điểm thuộc hai cụm. Cặp xa nhất quyết định khoảng cách của hai cụm.",
-              "Average Linkage": "Lấy trung bình khoảng cách của mọi cặp nối hai cụm. Cụm 2 điểm và cụm 3 điểm tạo ra 2 × 3 = 6 cặp.",
+              "Average Linkage": "Khoảng cách trung bình của mọi cặp điểm có một điểm thuộc mỗi cụm.",
               "Centroid Linkage": "Tính tâm từng cụm rồi lấy khoảng cách giữa hai tâm. Kết quả có thể khác trung bình khoảng cách của mọi cặp điểm.",
               "Ward’s Method": "Chọn cặp có mức tăng tổng bình phương sai số trong cụm nhỏ nhất sau khi gộp.",
               "Dendrogram": "Cắt ngang cây phân cấp tại mức đề cho. Mỗi nhánh riêng đi qua đường cắt tương ứng một cụm, các lần gộp cao hơn chưa xảy ra."
             },
-            "questionId": "dm8-focus-farthest-link"
+            "questionId": "dm8-theory-complete"
           },
           {
             "title": "Phân cụm theo mật độ với DBSCAN",
@@ -1030,7 +442,7 @@
           },
           {
             "title": "Đánh giá chất lượng phân cụm",
-            "note": "Nếu a = 2 và b = 5 thì Silhouette = (5 − 2)/5 = 0,6. Dấu dương cho thấy điểm gần cụm đang thuộc hơn cụm thay thế gần nhất về khoảng cách trung bình.",
+            "note": "Silhouette dương cho thấy một điểm gần các điểm cùng cụm hơn so với cụm khác gần nhất khi xét khoảng cách trung bình.",
             "terms": {
               "Sum of Squared Errors (SSE)": "Cộng bình phương khoảng cách từ mỗi điểm tới tâm của cụm mình. SSE thấp thể hiện cụm gọn theo tiêu chí này, nhưng tăng k cũng có thể làm SSE giảm.",
               "Elbow Method": "Vẽ SSE theo k và tìm chỗ đường cong bắt đầu giảm chậm rõ rệt. Đây là gợi ý chọn k, đôi khi không có một điểm gấp rõ ràng.",
@@ -1041,67 +453,12 @@
             "questionId": "dm8-intrinsic-extrinsic"
           }
         ],
-        "formulaGroups": [
-          {
-            "title": "Tâm cụm, mật độ và đánh giá",
-            "items": [
-              {
-                "title": "Centroid và SSE",
-                "lines": [
-                  [
-                    "μₖ =",
-                    [
-                      "Σ x",
-                      "|Cₖ|"
-                    ]
-                  ],
-                  "SSE = Σₖ Σₓ∈Cₖ ‖x − μₖ‖²"
-                ],
-                "note": "Tính centroid từ các điểm x thuộc cụm Cₖ."
-              },
-              {
-                "title": "DBSCAN",
-                "lines": [
-                  "Điểm lõi: |Nε(p)| ≥ MinPts"
-                ],
-                "note": "Thông thường tính cả p trong Nε(p). Điểm biên nằm trong lân cận của điểm lõi và không đủ MinPts. Các điểm còn lại là noise."
-              },
-              {
-                "title": "Silhouette",
-                "lines": [
-                  [
-                    "s =",
-                    [
-                      "b − a",
-                      "max(a, b)"
-                    ]
-                  ]
-                ],
-                "note": "a là khoảng cách trung bình trong cụm. b là khoảng cách trung bình nhỏ nhất đến một cụm khác."
-              }
-            ]
-          }
-        ],
-        "workedExample": {
-          "title": "One K-means iteration",
-          "source": "Cluster Analysis.pdf · trang 20–21 · áp dụng quy trình trên slide cho dữ liệu một chiều",
-          "question": "K-means starts with centers 0 and 10 on a number line. Assign 0, 2, 8, 10 and 14 to the closer center and find the two new centers after one update.",
-          "questionVi": "K-means bắt đầu với tâm 0 và 10 trên trục số. Gán các điểm 0, 2, 8, 10 và 14 cho tâm gần hơn rồi tìm hai tâm mới sau một lần cập nhật.",
-          "solution": "Ranh giới giữa hai tâm là (0 + 10)/2 = 5. Các điểm nhỏ hơn 5 gần tâm 0 hơn.\nCụm đầu gồm 0, 2. Cụm sau gồm 8, 10, 14. Ví dụ 14 cách 10 là 4 nhưng cách 0 tới 14.\nCập nhật tâm bằng trung bình từng cụm. Tâm đầu là (0 + 2)/2 = 1, tâm sau là (8 + 10 + 14)/3 = 32/3 ≈ 10,67."
-        },
         "questionSlugs": [
           "focus-real-center",
-          "focus-update-center",
-          "focus-count-cores"
+          "focus-border",
+          "theory-silhouette"
         ]
-      },
-      "points": [
-        "K-means alternates nearest-centroid assignment and mean update to reduce within-cluster SSE. K-medoids uses actual objects as representatives. K-means is sensitive to initialization and extreme points.",
-        "Hierarchical linkage compares clusters using minimum (single), maximum (complete), average, or Ward's increase in SSE. BIRCH summarizes clusters with count, linear sum and squared sum.",
-        "DBSCAN grows clusters from core points. A core has at least MinPts in its ε-neighborhood, usually including itself. Border points are within ε of a core but fail the core threshold. OPTICS retains reachability ordering.",
-        "For silhouette, a is mean dissimilarity within a point's cluster and b is the smallest mean dissimilarity to another cluster. Compute (b − a)/max(a,b). Use cluster tendency and the elbow method as additional checks."
-      ],
-      "example": "For {1,3,9,11} starting from centers 1 and 11, one K-means iteration gives clusters {1,3} and {9,11}, new centers 2 and 10, and SSE = 4."
+      }
     },
     {
       "id": 11,
@@ -1134,26 +491,26 @@
           },
           {
             "title": "Ngưỡng thống kê và ngoại lệ bị che khuất",
-            "note": "Nếu Q₁ = 8 và Q₃ = 16 thì IQR = 8, biên dưới là −4 và biên trên là 28. Giá trị 28 nằm trên biên nên chưa bị đánh dấu, còn 29 đã vượt biên.",
+            "note": "Một nhóm giá trị cực đoan có thể làm tăng độ lệch chuẩn và che khuất lẫn nhau khi dùng Z-score. Các tứ phân vị thường ít nhạy với hiện tượng này hơn.",
             "terms": {
               "Interquartile Range (IQR)": "Tính Q₃ − Q₁ để đo độ rộng 50% quan sát ở giữa. IQR ít bị ảnh hưởng bởi một vài điểm cực đoan hơn khoảng max − min.",
               "Boxplot Fences": "Hàng rào dưới bằng Q₁ − 1,5 × IQR. Hàng rào trên bằng Q₃ + 1,5 × IQR. Chỉ đánh dấu các điểm thấp hơn biên dưới hoặc cao hơn biên trên.",
               "Z-score & Masking": "Điểm có độ lệch chuẩn hóa lớn có thể bất thường. Nhiều điểm cực đoan cùng kéo lệch trung bình và tăng độ lệch chuẩn, khiến chúng che khuất nhau. Hãy so sánh thêm với trung vị và IQR.",
-              "Histogram Score": "Nếu đề định nghĩa điểm bằng nghịch đảo tần suất tương đối, đổi 4% thành 0,04 rồi tính 1/0,04 = 25. Nếu cần so mật độ giữa các khoảng rộng khác nhau, phải xét cả độ rộng khoảng."
+              "Histogram Score": "Điểm rơi vào vùng có mật độ rất thấp là ứng viên ngoại lệ. Khoảng chia quá hẹp có thể khiến cả các quan sát bình thường trông có vẻ hiếm."
             },
-            "questionId": "dm11-advanced-masking"
+            "questionId": "dm11-theory-masking"
           },
           {
-            "title": "Năm bước tính Local Outlier Factor",
-            "note": "Khi tính từ P qua láng giềng Q, dùng k-distance của Q. Nếu d(P,Q) = 3 còn k-distance(Q) = 5 thì khoảng cách tiếp cận là max(3, 5) = 5.",
+            "title": "Nguyên lý của Local Outlier Factor (LOF)",
+            "note": "Khoảng cách tiếp cận từ P tới Q dùng ngưỡng của Q để giảm ảnh hưởng của dao động nhỏ giữa những điểm rất gần nhau. Đổi chiều có thể làm thay đổi kết quả.",
             "terms": {
-              "1. k-distance": "Sắp khoảng cách từ P đến các điểm khác theo thứ tự tăng dần. Lấy giá trị ở vị trí thứ k, loại chính P khỏi danh sách.",
-              "2. k-neighborhood": "Giữ mọi điểm cách P không quá k-distance(P). Nếu có nhiều điểm bằng nhau tại ngưỡng, số láng giềng có thể lớn hơn k.",
-              "3. Reachability Distance": "Với mỗi láng giềng Q, tính reach-distₖ(P,Q) = max(k-distance(Q), d(P,Q)). Đảo chiều có thể cho kết quả khác.",
-              "4. Local Reachability Density (LRD)": "Lấy nghịch đảo của trung bình các khoảng cách tiếp cận từ P. Nếu hai khoảng cách là 2 và 6 thì trung bình bằng 4 và LRD(P) = 1/4.",
-              "5. Local Outlier Factor (LOF)": "Lấy mật độ trung bình của các láng giềng chia cho LRD(P). Nếu mật độ hai láng giềng là 0,5 và 1 còn LRD(P) = 0,25 thì LOF(P) = 0,75/0,25 = 3."
+              "k-distance": "Khoảng cách tới láng giềng thứ k của điểm đang xét.",
+              "k-neighborhood": "Gồm mọi điểm khác cách điểm đang xét không quá k-distance. Các điểm bằng nhau tại ngưỡng có thể làm số láng giềng vượt k.",
+              "Reachability Distance": "Khoảng cách tiếp cận từ P tới Q là giá trị lớn hơn giữa khoảng cách thực tế và k-distance của Q.",
+              "Local Reachability Density (LRD)": "Mật độ cục bộ cao khi khoảng cách tiếp cận trung bình tới các láng giềng nhỏ.",
+              "Local Outlier Factor (LOF)": "So sánh mật độ cục bộ trung bình của láng giềng với mật độ của điểm đang xét. Điểm càng thưa so với xung quanh thì LOF càng cao."
             },
-            "questionId": "dm11-focus-reach-floor"
+            "questionId": "dm11-theory-reach"
           },
           {
             "title": "Diễn giải điểm bất thường",
@@ -1178,74 +535,12 @@
             "questionId": "dm11-basic-reconstruction-signal"
           }
         ],
-        "formulaGroups": [
-          {
-            "title": "IQR, mật độ và sai số tái tạo",
-            "items": [
-              {
-                "title": "IQR và hàng rào boxplot",
-                "lines": [
-                  "IQR = Q₃ − Q₁",
-                  "Hàng rào dưới = Q₁ − 1.5 × IQR",
-                  "Hàng rào trên = Q₃ + 1.5 × IQR"
-                ]
-              },
-              {
-                "title": "Reachability distance và LRD",
-                "lines": [
-                  "reach-distₖ(p, o) = max(k-distance(o), d(p, o))",
-                  [
-                    "lrdₖ(p) =",
-                    [
-                      "1",
-                      "trung bình reach-distₖ(p, o)"
-                    ]
-                  ]
-                ],
-                "note": "Lấy trung bình qua các láng giềng o của p."
-              },
-              {
-                "title": "Local Outlier Factor",
-                "lines": [
-                  [
-                    "LOFₖ(p) = trung bình của",
-                    [
-                      "lrdₖ(o)",
-                      "lrdₖ(p)"
-                    ]
-                  ]
-                ],
-                "note": "Lấy trung bình qua các láng giềng o. LOF gần 1 nghĩa là mật độ địa phương tương đương."
-              },
-              {
-                "title": "Lỗi tái tạo",
-                "lines": [
-                  "score(x) = ‖x − x̂‖²"
-                ],
-                "note": "x̂ là bản tái tạo từ mô hình."
-              }
-            ]
-          }
-        ],
-        "workedExample": {
-          "title": "Histogram-based anomaly score",
-          "source": "Outlier detection.pdf · trang 30 · dữ kiện từ slide",
-          "question": "A $7,500 payment falls in a bin containing 0.2% of payments. A $385 payment falls in a bin containing 60%. Score each by dividing 1 by its bin's relative frequency. Which score is higher?",
-          "questionVi": "Giao dịch 7.500 USD thuộc nhóm chiếm 0,2% tổng số giao dịch, còn giao dịch 385 USD thuộc nhóm chiếm 60%. Lấy 1 chia cho tần suất tương đối của từng nhóm. Giao dịch nào có điểm cao hơn?",
-          "solution": "Đổi tần suất sang tỷ lệ thập phân. Ta có 0,2% = 0,002 và 60% = 0,6.\nGiao dịch 7.500 USD có điểm 1/0,002 = 500. Giao dịch 385 USD có điểm 1/0,6 ≈ 1,67.\nVì 500 > 1,67, giao dịch 7.500 USD có điểm cao hơn. Lý do là nhóm chứa nó hiếm gặp hơn."
-        },
         "questionSlugs": [
           "focus-sequence-alarm",
-          "focus-upper-fence",
-          "focus-local-ratio"
+          "focus-unusual-season",
+          "theory-lof-high"
         ]
-      },
-      "points": [
-        "Global anomalies differ from the full dataset, contextual anomalies differ within a context, and collective anomalies are unusual as a group.",
-        "Statistical approaches score rarity under a data model. Boxplot fences use Q1 − 1.5 × IQR and Q3 + 1.5 × IQR. A reconstruction method uses residual size, such as ‖x − x̂‖².",
-        "For LOF, reach-distₖ(p,o) = max(k-distance(o), d(p,o)). Local reachability density is the reciprocal of mean reachability distance. LOF averages lrd(o)/lrd(p) over the neighbors. Scores near 1 indicate similar local density."
-      ],
-      "example": "If lrd(p) = 3 and neighbors have lrd values 6 and 9, LOF(p) = (6/3 + 9/3)/2 = 2.5. Its local density is lower than its neighbors'."
+      }
     }
   ]
 }

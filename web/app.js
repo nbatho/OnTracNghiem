@@ -20,7 +20,7 @@ const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
 const isMining = new URLSearchParams(location.search).get('subject') === 'data-mining';
 const storageKey = isMining ? 'on-trac-nghiem:data-mining:v1' : 'on-trac-nghiem:v1';
-const bankOrderVersion = isMining ? 5 : 1;
+const bankOrderVersion = isMining ? 6 : 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
@@ -437,7 +437,7 @@ function render() {
   if (question.level) byId('quiz-scope').prepend(`${scopeLabels.get(question.level)} · `);
   byId('question').textContent = question.text;
   byId('question-translation').textContent = question.textVi ?? '';
-  byId('question-translation').hidden = !question.textVi;
+  byId('question-translation').hidden = !response || !question.textVi;
   const context = byId('question-context');
   context.replaceChildren();
   if (isMining) mining.appendContext(context, question, updateQuizShortcuts);
@@ -512,14 +512,15 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
   }
   if (isMining) {
     document.querySelector('label[for="scope"]').textContent = 'Bộ câu hỏi';
+    scopeLabels.set('all', 'Toàn bộ câu lý thuyết');
     byId('chapter-field').hidden = false;
     chapterFilter.add(new Option('', ''));
     for (const chapter of chapterIds) chapterFilter.add(new Option('', chapter));
     for (const [id, label] of [
       ['final-theory', 'Lý thuyết cuối kỳ'],
       ['focus', 'Hiểu bài theo chương'],
-      ['final-review', 'Ôn tập cuối kỳ · Ptweb'],
-      ['studocu', 'Đề trắc nghiệm · Studocu'],
+      ['final-review', 'Lý thuyết · Ptweb'],
+      ['studocu', 'Lý thuyết · Studocu'],
     ]) {
       const list = graded.filter(question => question.topic === id);
       if (!list.length) continue;
@@ -530,10 +531,6 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
       scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
       scopes.set('slide-practice', graded.filter(question => Object.hasOwn(topics, question.topic)));
     }
-    scopeLabels.set('calculation', 'Bài tính toán');
-    scopes.set('calculation', graded.filter(question => question.kind === 'calculation'));
-    scopeLabels.set('concept', 'Khái niệm và thuật toán');
-    scopes.set('concept', graded.filter(question => question.kind === 'concept'));
   } else {
     scopeLabels.set('lms', 'LMS');
     scopes.set('lms', lms);
@@ -561,14 +558,15 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     const lastChapter = chapterIds.includes(saved.scope) ? saved.scope : saved.chapter;
     chapterFilter.value = chapterIds.includes(lastChapter) ? lastChapter : '';
     const url = new URL(location.href);
-    const linkedSet = url.searchParams.get('set');
+    const requested = url.searchParams.get('set');
+    const linkedSet = ['concept', 'calculation'].includes(requested) ? 'all' : requested;
     if (scopes.has(linkedSet)) {
       scopeInput.value = linkedSet;
       chapterFilter.value = levelInput.value = '';
       url.searchParams.delete('set');
       window.history.replaceState(null, '', url);
     }
-    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương theo slide · ${mockExams.length} đề thi thử · ${mockExams[0].length} câu / ${examMinutes} phút`;
+    byId('subject-summary').textContent = `${graded.length} câu lý thuyết · ${chapterIds.length} chương theo slide · ${mockExams.length} đề thi thử · ${mockExams[0].length} câu / ${examMinutes} phút`;
     byId('open-bank').querySelector('span').textContent = 'Xem tất cả câu hỏi';
     byId('open-bank').addEventListener('click', () => {
       mining.initializeQuestionBank(scopes.get('all'), labels, levels);

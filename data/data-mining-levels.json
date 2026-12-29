@@ -1,55 +1,98 @@
 {
   "existingQuestions": {
     "basic": [
-      "dm1-studocu-de-1", "dm1-studocu-de-2", "dm1-studocu-de-4", "dm1-studocu-de-15", "dm1-studocu-de-20",
-      "dm2-sampling-replacement", "dm2-nonlinear-embedding", "dm2-studocu-de-5", "dm2-studocu-de-47", "dm2-studocu-de-64",
-      "dm2-studocu-de-76", "dm4-partition-verification", "dm4-search-order", "dm4-studocu-de-8", "dm4-studocu-de-21",
-      "dm4-studocu-de-22", "dm4-studocu-de-23", "dm4-studocu-de-24", "dm4-studocu-de-29", "dm6-studocu-de-16",
-      "dm6-studocu-de-39", "dm6-studocu-de-40", "dm6-studocu-de-41", "dm6-studocu-de-42", "dm8-plusplus",
-      "dm8-kernel-interpretation", "dm8-diana", "dm8-studocu-de-3", "dm8-studocu-de-49", "dm8-studocu-de-50",
-      "dm8-studocu-de-51", "dm8-studocu-de-54", "dm8-studocu-de-77", "dm11-svd-lowrank", "dm11-abod"
+      "dm1-studocu-de-1",
+      "dm1-studocu-de-2",
+      "dm1-studocu-de-4",
+      "dm1-studocu-de-15",
+      "dm1-studocu-de-20",
+      "dm2-sampling-replacement",
+      "dm2-nonlinear-embedding",
+      "dm2-studocu-de-5",
+      "dm2-studocu-de-47",
+      "dm2-studocu-de-64",
+      "dm2-studocu-de-76",
+      "dm4-partition-verification",
+      "dm4-search-order",
+      "dm4-studocu-de-8",
+      "dm4-studocu-de-21",
+      "dm4-studocu-de-22",
+      "dm4-studocu-de-23",
+      "dm4-studocu-de-24",
+      "dm4-studocu-de-29",
+      "dm6-studocu-de-16",
+      "dm6-studocu-de-39",
+      "dm6-studocu-de-40",
+      "dm6-studocu-de-41",
+      "dm6-studocu-de-42",
+      "dm8-plusplus",
+      "dm8-kernel-interpretation",
+      "dm8-diana",
+      "dm8-studocu-de-3",
+      "dm8-studocu-de-49",
+      "dm8-studocu-de-50",
+      "dm8-studocu-de-51",
+      "dm8-studocu-de-54",
+      "dm8-studocu-de-77",
+      "dm11-svd-lowrank",
+      "dm11-abod"
     ],
     "recognition": [
-      "dm1-selection-projection", "dm1-evaluation-replication", "dm1-task-pairing", "dm1-class-or-cluster", "dm2-stratum",
-      "dm2-pca-selection", "dm4-studocu-de-6", "dm4-studocu-de-13", "dm4-studocu-de-35", "dm4-studocu-de-70",
-      "dm4-studocu-de-71", "dm4-studocu-de-72", "dm4-studocu-de-73", "dm4-studocu-de-74", "dm4-studocu-de-75",
-      "dm6-studocu-de-36", "dm6-studocu-de-91", "dm8-intrinsic-extrinsic", "dm8-studocu-de-17", "dm11-context-model"
+      "dm1-selection-projection",
+      "dm1-evaluation-replication",
+      "dm1-task-pairing",
+      "dm1-class-or-cluster",
+      "dm2-stratum",
+      "dm2-pca-selection",
+      "dm4-studocu-de-35",
+      "dm8-intrinsic-extrinsic",
+      "dm11-context-model"
     ],
     "application": [
-      "dm1-representation-choice", "dm1-summarization-level", "dm1-record-order", "dm1-sensitive-patterns", "dm2-pooled-mean",
-      "dm2-median-shift", "dm2-covariance", "dm2-pearson-scale", "dm2-dof", "dm2-simple-matching",
-      "dm2-ordinal-proximity", "dm2-mixed-missing", "dm2-qq-plots", "dm2-range-novel", "dm2-constant-feature",
-      "dm2-boundary-bins", "dm2-bin-mean", "dm2-pca-variance", "dm2-pca-projection", "dm2-studocu-de-48",
-      "dm4-apriori-join", "dm4-apriori-four", "dm4-rule-direction", "dm4-hash-collision", "dm4-eclat-extension",
-      "dm4-fp-insert", "dm4-fp-separate-counts", "dm4-fp-prune", "dm4-fp-one-path", "dm4-closed-equal",
-      "dm4-imbalance-ratio", "dm4-confidence-causation", "dm4-studocu-de-7", "dm4-studocu-de-9", "dm4-studocu-de-10",
-      "dm4-studocu-de-11", "dm4-studocu-de-12", "dm4-studocu-de-25", "dm4-studocu-de-26", "dm4-studocu-de-28",
-      "dm4-studocu-de-30", "dm4-studocu-de-31", "dm4-studocu-de-32", "dm4-studocu-de-33", "dm4-studocu-de-34",
-      "dm4-studocu-de-59", "dm4-studocu-de-60", "dm4-studocu-de-61", "dm4-studocu-de-65", "dm4-studocu-de-66",
-      "dm4-studocu-de-67", "dm4-studocu-de-69", "dm4-studocu-de-85", "dm4-studocu-de-86", "dm4-studocu-de-87",
-      "dm4-studocu-de-88", "dm4-studocu-de-89", "dm4-studocu-de-90", "dm6-tree-threshold", "dm6-pure-split",
-      "dm6-tree-stop", "dm6-knn-weight", "dm6-knn-regress", "dm6-knn-bias-variance", "dm6-squared-loss",
-      "dm6-logistic-boundary", "dm6-roc-point", "dm6-specificity", "dm6-variance-gap", "dm6-stratified-kfold",
-      "dm6-bootstrap-rows", "dm6-adaboost-error", "dm6-gradient-boosting", "dm6-cost-threshold", "dm6-studocu-de-37",
-      "dm6-studocu-de-38", "dm6-studocu-de-43", "dm6-studocu-de-44", "dm8-pam-swap", "dm8-kmodes",
-      "dm8-agglomerative-merge", "dm8-average-link", "dm8-birch-add", "dm8-dbscan-connected", "dm8-optics-core-distance",
-      "dm8-optics-asymmetric", "dm8-sting-aggregate", "dm8-dunn", "dm8-silhouette-negative", "dm8-pairwise-jaccard",
-      "dm8-studocu-de-14", "dm8-studocu-de-18", "dm8-studocu-de-19", "dm8-studocu-de-53", "dm8-studocu-de-55",
-      "dm8-studocu-de-56", "dm8-studocu-de-57", "dm8-studocu-de-58", "dm8-studocu-de-63", "dm8-studocu-de-78",
-      "dm8-studocu-de-79", "dm8-studocu-de-80", "dm8-studocu-de-81", "dm8-studocu-de-82", "dm8-studocu-de-92",
-      "dm8-studocu-de-93", "dm8-studocu-de-94", "dm8-studocu-de-95", "dm8-studocu-de-96", "dm8-studocu-de-99",
-      "dm11-grubbs-which", "dm11-chi-distance", "dm11-mixture-outlier", "dm11-histogram-width", "dm11-kde-bandwidth",
-      "dm11-db-fraction", "dm11-lof-neighbors-ties", "dm11-feature-bagging"
+      "dm1-representation-choice",
+      "dm1-summarization-level",
+      "dm1-record-order",
+      "dm2-qq-plots",
+      "dm2-constant-feature",
+      "dm4-apriori-join",
+      "dm4-apriori-four",
+      "dm4-hash-collision",
+      "dm4-closed-equal",
+      "dm4-confidence-causation",
+      "dm4-studocu-de-12",
+      "dm4-studocu-de-59",
+      "dm4-studocu-de-60",
+      "dm4-studocu-de-65",
+      "dm6-tree-stop",
+      "dm6-knn-bias-variance",
+      "dm6-variance-gap",
+      "dm6-stratified-kfold",
+      "dm6-bootstrap-rows",
+      "dm6-cost-threshold",
+      "dm8-kmodes",
+      "dm8-dbscan-connected",
+      "dm11-kde-bandwidth",
+      "dm11-feature-bagging"
     ],
     "advanced": [
-      "dm2-pearson-nonlinear", "dm4-prune-limit", "dm4-maximal-recovery", "dm4-null-lift", "dm4-confidence-prune",
-      "dm4-studocu-de-27", "dm4-studocu-de-68", "dm6-gain-compare", "dm6-gain-ratio-id", "dm6-bayes-base-rate",
-      "dm6-bayes-dependence", "dm6-bayes-smoothing-rank", "dm6-knn-units", "dm6-logistic-update", "dm6-imbalance-sampling",
-      "dm6-forest-diversity", "dm6-studocu-de-45", "dm6-studocu-de-46", "dm6-studocu-de-100", "dm8-kmeans-second",
-      "dm8-kmeans-monotonic", "dm8-mean-median-objectives", "dm8-single-chaining", "dm8-dbscan-bridge", "dm8-dbscan-parameter",
-      "dm8-dbscan-trace", "dm8-clique-projection", "dm8-studocu-de-52", "dm8-studocu-de-62", "dm8-studocu-de-83",
-      "dm8-studocu-de-84", "dm8-studocu-de-97", "dm8-studocu-de-98", "dm11-lof-full-step", "dm11-lof-density",
-      "dm11-pca-outlier", "dm11-reconstruction-no-guarantee", "dm11-cluster-size", "dm11-subspace-grid"
+      "dm2-pearson-nonlinear",
+      "dm4-prune-limit",
+      "dm4-maximal-recovery",
+      "dm4-confidence-prune",
+      "dm6-gain-ratio-id",
+      "dm6-bayes-dependence",
+      "dm6-knn-units",
+      "dm6-imbalance-sampling",
+      "dm6-forest-diversity",
+      "dm8-kmeans-monotonic",
+      "dm8-single-chaining",
+      "dm8-dbscan-bridge",
+      "dm8-dbscan-parameter",
+      "dm8-clique-projection",
+      "dm11-lof-density",
+      "dm11-reconstruction-no-guarantee",
+      "dm11-cluster-size",
+      "dm11-subspace-grid"
     ]
   },
   "levels": [
@@ -167,54 +210,9 @@
       "title": "Vận dụng",
       "chapters": {
         "1": [
-          ["rule-to-count", "calculation", "Among 40,000 receipts, Diaper → Beer has about 0.5% support and 75% confidence. About how many receipts include diapers?", ["200", "150", "267", "300"], 2, "Both items occur in 0.005 × 40,000 = 200 transactions. Confidence = 200 / count(diaper) = 0.75, so count(diaper) = 200 / 0.75 ≈ 267.", [8, 8]],
           ["periodicity", "concept", "Electricity use peaks every evening and every weekend. Which analysis detects these repeating cycles?", ["Periodicity analysis", "Classification into known labels", "Association rule mining", "Characterization of regions"], 0, "Repeating patterns over regular time intervals are the target of periodicity analysis, one of the time-and-ordering functions.", [13, 13]],
           ["high-dim", "concept", "A table has 200 rows but 50,000 measured features per row. What makes this hard to analyze?", ["Too many transactions to scan", "High dimensionality", "A lack of numeric attributes", "Unbounded data streams"], 1, "Micro-array data can have tens of thousands of dimensions. With few samples in so many dimensions, the data become sparse and distances less informative.", [17, 17]],
           ["same-data-two-goals", "concept", "A team uses the same code files to look for plagiarism and for bugs caused by copying code. Can it assume one method will suit both goals?", ["The second task is impossible once the first has finished", "One method must serve both goals because the data are identical", "Only the data format, never the goal, determines the method", "Each goal may need its own mining method, even on the same data"], 3, "The lecture uses this example to show that finding different kinds of patterns in one data set requires different mining methods.", [5, 5]]
-        ],
-        "2": [
-          ["chi-square-full", "calculation", "The rows of a 2 × 2 table are (30, 10) and (20, 40). Find Pearson's χ² without a continuity correction.", ["16.67", "33.33", "6.67", "10.00"], 0, "Row totals are 40 and 60, and both column totals are 50. Expected counts are 20, 20, 30, 30. χ² = 100/20 + 100/20 + 100/30 + 100/30 ≈ 16.67.", [20, 22]],
-          ["covariance-n", "calculation", "For (1, 2), (2, 4), (3, 3) and (4, 7), find the population covariance. Divide by 4.", ["11.75", "1.75", "2.33", "−1.75"], 1, "E(X₁) = 2.5, E(X₂) = 4 and E(X₁X₂) = (2 + 8 + 9 + 28)/4 = 11.75. So σ₁₂ = 11.75 − 10 = 1.75. Dividing by n − 1 instead would give 2.33.", [26, 28]],
-          ["decimal-scaling", "calculation", "A column ranges from −986 to 917. What is −986 after decimal scaling?", ["0.986", "−9.86", "−0.986", "−0.0986"], 2, "Divide by 10^j, where j is the smallest integer that makes every absolute value less than 1. Here j = 3, so −986 / 1000 = −0.986.", [74, 74]],
-          ["asymmetric-distance", "calculation", "Find the Jaccard distance between (1, 1, 0, 1, 0, 0) and (1, 0, 0, 1, 1, 0).", ["0.33", "0.25", "0.67", "0.50"], 3, "There are 2 shared ones, 1 one–zero mismatch and 1 zero–one mismatch. Shared zeros are ignored, so d = (1 + 1)/(2 + 1 + 1) = 0.50. Counting the zeros would give 2/6 ≈ 0.33.", [49, 50]],
-          ["mixed-types", "calculation", "Compare ages 20 and 45 (range 10–60), red and blue, and ranks 1 and 3 (scale 1–5). What is the mean of the three normalized differences?", ["0.50", "1.00", "0.83", "0.67"], 3, "Numeric: |45 − 20| / 50 = 0.5. Nominal: 1, since the colors differ. Ordinal: ranks map to 0 and 0.5, a difference of 0.5. The average is 2/3 ≈ 0.67.", [52, 53]],
-          ["grouped-median", "calculation", "The intervals 0–10, 10–20 and 20–30 contain 8, 12 and 10 values. Estimate the median by linear interpolation.", ["15.00", "12.50", "15.83", "17.50"], 2, "n/2 = 15 falls in the interval 10–20, and 8 values come before it. Median ≈ 10 + ((15 − 8)/12) × 10 ≈ 15.83.", [15, 15]],
-          ["empirical-mode", "calculation", "A moderately skewed, single-peaked data set has mean 50 and median 46. Estimate its mode using Pearson's rule of thumb.", ["38", "42", "54", "48"], 0, "mean − mode ≈ 3 × (mean − median). So 50 − mode ≈ 3 × 4 = 12, and the mode is about 38.", [16, 16]]
-        ],
-        "4": [
-          ["nuts-eggs", "calculation", "Using the five baskets below, find support and confidence for Nuts → Eggs.", ["60% and 100%", "60% and 66.7%", "40% and 66.7%", "40% and 40%"], 2, "Nuts occurs in T1, T4 and T5. Nuts and Eggs occur together in T4 and T5. Support = 2/5 = 40% and confidence = 2/3 ≈ 66.7%.", [5, 10], "T1: Beer, Nuts, Diaper\nT2: Beer, Coffee, Diaper\nT3: Beer, Diaper, Eggs\nT4: Nuts, Eggs, Milk\nT5: Nuts, Coffee, Diaper, Eggs, Milk"],
-          ["count-f2", "calculation", "How many distinct pairs occur in at least two of the baskets below?", ["7", "6", "5", "9"], 0, "They are {Beer, Diaper}: 3, and with support 2 {Nuts, Diaper}, {Nuts, Eggs}, {Nuts, Milk}, {Diaper, Coffee}, {Diaper, Eggs} and {Eggs, Milk}. That makes 7.", [5, 7], "T1: Beer, Nuts, Diaper\nT2: Beer, Coffee, Diaper\nT3: Beer, Diaper, Eggs\nT4: Nuts, Eggs, Milk\nT5: Nuts, Coffee, Diaper, Eggs, Milk"],
-          ["c4-generation", "calculation", "The frequent triples are abc, abd, acd, bcd and bce. Which four-item candidates survive Apriori pruning?", ["{abcd, bcde}", "The empty set", "{bcde}", "{abcd}"], 3, "abc and abd join to abcd, and bcd and bce join to bcde. All 3-subsets of abcd are in F₃. bcde is pruned because bde (and cde) are missing.", [21, 22]],
-          ["tea-coffee-lift", "calculation", "Among 1,000 people, 200 drink tea, 800 drink coffee and 150 drink both. Find and interpret the lift of Tea → Coffee.", ["1.07, a slight positive correlation", "0.94, a slight negative correlation", "1.00, independence", "0.75, a strong positive correlation"], 1, "Confidence = 150/200 = 0.75 and P(coffee) = 0.80, so lift = 0.75/0.80 ≈ 0.94. Tea drinkers are slightly less likely than average to drink coffee.", [38, 39]],
-          ["diffset", "calculation", "Transactions with a are {1, 2, 3, 5, 6}. Those with ab are {1, 3, 6}. Which IDs disappear when b is added, and how many remain?", ["{2, 5} and 3", "{2, 4, 5} and 3", "{2, 5} and 2", "{1, 3, 6} and 3"], 0, "The diffset keeps the TIDs in t(a) that are missing from t(ab), which are 2 and 5. Support = 5 − 2 = 3.", [26, 26]],
-          ["single-path-count", "calculation", "For suffix m, the only path is f:3 → c:3 → a:3. With minimum count 3, how many frequent sets include m, counting {m} too?", ["4", "3", "8", "7"], 2, "Any subset of {f, c, a}, including the empty set, can be combined with m. That gives 2³ = 8 patterns: m, fm, cm, am, fcm, fam, cam and fcam.", [31, 33]],
-          ["three-measures", "calculation", "A occurs 100 times, B 400 times and AB 80 times. Find all-confidence, Kulczynski and cosine in order.", ["0.80, 0.50, 0.40", "0.20, 0.50, 0.40", "0.50, 0.20, 0.80", "0.20, 0.40, 0.50"], 1, "P(B | A) = 0.8 and P(A | B) = 0.2. All-confidence is the minimum, 0.20. Kulczynski is the mean, 0.50. Cosine is √(0.8 × 0.2) = 0.40.", [42, 44]],
-          ["local-threshold", "calculation", "Split 1,000 transactions equally into four parts. With 8% minimum support, how many occurrences are needed within one part?", ["2", "80", "8", "20"], 3, "The same relative threshold applies locally: 8% of 250 = 20. The global count threshold is 80.", [24, 24]]
-        ],
-        "6": [
-          ["gain-ratio-outlook", "calculation", "Outlook splits 14 records into groups of 5, 4 and 5. Its information gain is 0.246 bit. What is the gain ratio?", ["0.156", "0.246", "0.019", "0.388"], 0, "SplitInfo = −(5/14)log₂(5/14) × 2 − (4/14)log₂(4/14) ≈ 1.577. GainRatio = 0.246/1.577 ≈ 0.156.", [16, 18]],
-          ["f2-score", "calculation", "Find F₂ for TP = 60, FN = 40, FP = 20 and TN = 880.", ["0.750", "0.714", "0.667", "0.625"], 3, "P = 60/80 = 0.75 and R = 60/100 = 0.60. F₂ = 5PR/(4P + R) = 2.25/3.6 = 0.625. F₁ would be 0.667.", [56, 58]],
-          ["adaboost-alpha", "calculation", "An AdaBoost learner has weighted error ε = 0.2. Compute its vote weight α = ½ ln((1 − ε)/ε).", ["0.347", "1.386", "0.693", "0.223"], 2, "α = ½ ln(0.8/0.2) = ½ ln 4 ≈ 0.693. A lower error rate gives a larger vote.", [71, 71]],
-          ["inverse-square-knn", "calculation", "Three neighbors have labels A, B, B at distances 1, 2, 2. Which class wins if each vote weighs 1/d²?", ["A, with 1.0 against 0.5", "B, with 4.0 against 1.0", "A tie, with 1.0 for each class", "B, with two votes against one"], 0, "A receives 1/1² = 1. B receives 1/4 + 1/4 = 0.5. Weights of 1/d would give a tie, so the weighting scheme matters.", [36, 36]],
-          ["least-squares", "calculation", "Which least-squares line y = wx + b best fits (1, 2), (2, 3) and (3, 5)?", ["w = 1.5 and b = 0", "w = 1.5 and b ≈ 0.33", "w ≈ 1.67 and b = 0", "w = 1 and b ≈ 1.33"], 1, "x̄ = 2 and ȳ = 10/3. w = Σ(x − x̄)(y − ȳ)/Σ(x − x̄)² = 3/2 = 1.5. b = 10/3 − 1.5 × 2 ≈ 0.33.", [41, 42]],
-          ["humidity-entropy", "calculation", "Humidity creates two groups: Normal (6 Yes, 1 No) and High (3 Yes, 4 No). What is the weighted entropy after the split, in bits?", ["0.985", "0.940", "0.788", "0.592"], 2, "I(6, 1) ≈ 0.592 and I(3, 4) ≈ 0.985. Each branch holds half of the tuples, so the weighted average is ≈ 0.788. 0.940 is the entropy before the split.", [15, 17]]
-        ],
-        "8": [
-          ["purity", "calculation", "Class counts in the three clusters are (6, 1, 1), (2, 7, 1) and (0, 1, 5). What is the overall purity?", ["0.750", "0.833", "0.917", "0.625"], 0, "There are 24 objects. Take the largest group count in each cluster: (6 + 7 + 5)/24 = 18/24 = 0.75.", [95, 96]],
-          ["silhouette-points", "calculation", "The two clusters are {2, 4} and {9, 11}. Calculate the silhouette of point 2.", ["0.25", "0.60", "0.75", "0.80"], 2, "a = |2 − 4| = 2. b = (7 + 9)/2 = 8. s = (b − a)/max(a, b) = 6/8 = 0.75.", [103, 103]],
-          ["sqrt-rule", "calculation", "Use k ≈ √(n/2) for 450 points. How many clusters does this suggest, and what is their average size?", ["30 clusters with about 15 points each", "15 clusters with about 30 points each", "225 clusters with 2 points each", "21 clusters with about 21 points each"], 1, "√(450/2) = √225 = 15. Each cluster then has about √(2n) = √900 = 30 points.", [89, 89]],
-          ["rbf-kernel", "calculation", "For x = (0, 0), y = (3, 4) and σ = 5, evaluate the RBF kernel exp(−‖x − y‖²/(2σ²)).", ["0.368", "0.905", "0.082", "0.607"], 3, "‖x − y‖² = 9 + 16 = 25 and 2σ² = 50, so K = e^(−0.5) ≈ 0.607.", [32, 34]],
-          ["kmeans-2d", "calculation", "Start K-means at A and D for A(1,1), B(1,3), C(5,1), D(6,5). Using Euclidean distance, what are the centers after one update?", ["(1, 2) and (6, 5)", "(3, 1) and (3.5, 4)", "(1, 2) and (5.5, 3)", "(7/3, 5/3) and (6, 5)"], 3, "B is closer to A. C is at distance 4 from A and √17 ≈ 4.12 from D, so it also joins A. The mean of A, B and C is (7/3, 5/3), and D stays alone.", [20, 21]],
-          ["merged-centroid", "calculation", "A cluster of 4 points has center (2, 3). Another has 6 points and center (7, 8). Where is the center after merging?", ["(5, 6)", "(4, 5)", "(4.5, 5.5)", "(9, 11)"], 0, "Weight the centroids by cluster size: ((4 × 2 + 6 × 7)/10, (4 × 3 + 6 × 8)/10) = (5, 6). The unweighted midpoint would be (4.5, 5.5).", [43, 43]]
-        ],
-        "11": [
-          ["boxplot-flags", "calculation", "With Q₁ = 22 and Q₃ = 30, which of 9, 15, 41 and 44 fall outside the 1.5 × IQR fences?", ["9, 41 and 44", "9 and 44", "9, 15 and 44", "44 only"], 1, "IQR = 8 and 1.5 × IQR = 12. The normal range is 22 − 12 = 10 to 30 + 12 = 42, so 9 and 44 lie outside.", [25, 25]],
-          ["db-outlier", "calculation", "Exactly 3 of 50 points lie within radius r of o, including o. With π = 0.10, does o meet the DB(r, π) outlier rule?", ["Yes, since 3/50 = 0.06 ≤ 0.10", "No, since 3/50 = 0.06 ≤ 0.10", "Yes, since 3 is an odd number of neighbors", "No, since 47/50 = 0.94 > 0.10"], 0, "o is a DB(r, π)-outlier if the fraction of objects within r is at most π. Here 0.06 ≤ 0.10, so o is an outlier.", [35, 35]],
-          ["histogram-score", "calculation", "A histogram bin holds 0.4% of transactions. If the score is one divided by the bin's relative frequency, what is the score?", ["250", "2.5", "25", "0.004"], 0, "1 / 0.4% = 1 / 0.004 = 250. A bin holding 60% of the data would score only 1.67.", [30, 30]],
-          ["hilout", "calculation", "HilOut sums the three nearest distances. They are A (1,2,2), B (1,3,4), C (2,2,3) and D (1,1,7). Which two points score highest, in order?", ["B, D", "B, C", "D, B", "D, C"], 2, "The weights are A = 5, B = 8, C = 7 and D = 9. In descending order, the first two are D and B.", [60, 60]],
-          ["chi-square-object", "calculation", "Expected values are (10, 20) and observed values are (12, 30). Find χ² = Σ(observed − expected)²/expected.", ["5.2", "10.4", "104", "5.4"], 3, "(12 − 10)²/10 + (30 − 20)²/20 = 0.4 + 5 = 5.4. A large value indicates an outlier.", [28, 28]],
-          ["sparsity-coefficient", "calculation", "Split each of two independent features into 5 equally populated intervals. Among 2,500 points, 51 fall in one cell. Find its standardized sparsity score S(C).", ["−49.0", "−0.5", "5.0", "−5.0"], 3, "fᵏ = (1/5)² = 0.04. The expected count is 100, and the standard deviation is √(0.04 × 0.96 × 2500) ≈ 9.80. S(C) = (51 − 100)/9.80 ≈ −5.0, so the cube is much sparser than expected.", [62, 64]],
-          ["aggregate-scores", "calculation", "Two detectors give x scores of 8 out of 10 and 300 out of 1,000. Both scales start at 0. After min–max scaling, what are the mean and maximum scores?", ["154 and 300", "0.55 and 0.80", "0.30 and 0.80", "0.55 and 0.30"], 1, "The normalized scores are 0.8 and 0.3. Their mean is 0.55 and their maximum is 0.80. Without normalization, detector 2 would dominate.", [67, 67]]
         ]
       }
     },
@@ -223,45 +221,24 @@
       "title": "Vận dụng cao",
       "chapters": {
         "1": [
-          ["strong-not-correlated", "calculation", "B appears in 85% of baskets. A → B has 4% support and 80% confidence. Does seeing A make B more likely in these data?", ["A causes B, because the confidence is above 50%", "The rule is useful, because 80% is a high confidence", "B is 5 percentage points less common in baskets with A than overall.", "A and B are independent, because the support is only 4%"], 2, "P(B | A) = 0.80 is below P(B) = 0.85, so lift = 0.80 / 0.85 ≈ 0.94 < 1. Strong association by confidence does not imply positive correlation.", [8, 15]],
           ["flu-transient", "concept", "A flu tracker uses search volume. After a TV report, healthy viewers search for flu symptoms and the estimate jumps. What went wrong?", ["The jump proves that the number of patients rose", "The pattern failed because the data set was too large", "Search data can never be related to health data", "The learned pattern can depend on temporary behavior and needs regular re-evaluation"], 3, "Mined patterns may be transient or hold only at certain times. Accuracy and timeliness have to be checked again as behavior changes.", [2, 15]],
           ["kdd-loop", "concept", "Duplicate customer records make several purchase rules look unusually strong. Which KDD step should you revisit first?", ["Data cleaning and integration", "Raising the confidence threshold in the mining step", "Choosing different colors for the report", "Knowledge presentation"], 0, "The rules are artifacts of duplicate entities. Resolving identities belongs to cleaning and integration. A higher threshold would keep the artifacts.", [3, 3]],
           ["three-tasks", "concept", "Which tasks match these goals in order: predict churn from labeled cases, discover customer groups, and flag unusual calls?", ["Classification, outlier analysis, clustering", "Classification, clustering, outlier analysis", "Clustering, classification, outlier analysis", "Regression, classification, clustering"], 1, "Known leave/stay labels call for classification. Groups without labels call for clustering. Objects that depart from general behavior are found by outlier analysis.", [9, 12]]
         ],
         "2": [
-          ["kl-asymmetry", "calculation", "Let P = (0.5, 0.5) and Q = (0.25, 0.75). Using log₂, find KL divergence first from P to Q, then from Q to P.", ["0.189 and 0.208", "0.415 and 0.377", "0.208 and 0.189", "0.208 and 0.208"], 2, "D(P‖Q) = ½ log₂ 2 + ½ log₂(2/3) ≈ 0.208. D(Q‖P) = ¼ log₂ ½ + ¾ log₂(3/2) ≈ 0.189. The values differ, so KL divergence is not a metric.", [56, 57]],
           ["kl-smoothing", "concept", "P assigns 20% to outcome c, but Q assigns zero. What happens to D_KL(P‖Q), and how does smoothing help?", ["It is infinite, and smoothing gives c a small positive probability in Q", "It ignores c, and smoothing removes c from P", "It is zero, and smoothing leaves the value unchanged", "It is negative, and smoothing makes it symmetric"], 0, "When p > 0 and q = 0, the term p log(p/q) is unbounded. Assigning a small ε to unseen symbols, while keeping each distribution summing to 1, makes the divergence finite.", [58, 58]],
-          ["mad-zscore", "calculation", "For 1, 2, 3, 4, 40 the mean is 10. Scale the deviation of 40 by the mean absolute deviation, then by the population standard deviation. What scores do you get?", ["2.50 and 2.50: the two scales are equivalent", "2.50 and 2.00: the outlier stands out more with the mean absolute deviation", "0.75 and 1.00: both scales hide the outlier completely", "2.00 and 2.50: the outlier stands out more with the standard deviation"], 1, "Mean absolute deviation = (9 + 8 + 7 + 6 + 30)/5 = 12, so 30/12 = 2.50. The population σ = √226 ≈ 15.03, so 30/15.03 ≈ 2.00. Squaring lets the outlier inflate σ more.", [44, 44]],
-          ["boxplot-hides", "concept", "Two data sets have the same boxplot. One has one peak and the other has two. Which graph would reveal the difference?", ["The second attribute cannot have quartiles", "The two attributes must have the same distribution", "Boxplots hide modality, so the histograms should be inspected as well", "One of the medians was computed incorrectly"], 2, "Different distributions can share the same minimum, quartiles, median and maximum. A histogram shows the peaks that a five-number summary leaves out.", [35, 35]],
-          ["norm-changes-nearest", "calculation", "From (0, 0), which is closer, a = (3, 3) or b = (0, 5)? Compare L1, L2 and L∞ in that order.", ["b, a, a", "a, a, a", "b, b, a", "a, b, b"], 0, "L1: 6 against 5, so b. L2: √18 ≈ 4.24 against 5, so a. L∞: 3 against 5, so a. The choice of norm can change the nearest neighbor.", [46, 48]],
-          ["chimerge", "calculation", "Three consecutive intervals have class counts (8, 2), (7, 3) and (1, 9). Which adjacent pair does ChiMerge combine first?", ["The first two, with χ² ≈ 7.50", "The first and third, because they differ most", "The last two, with χ² ≈ 7.50", "The first two, with χ² ≈ 0.27"], 3, "A low χ² means similar class distributions. (8, 2) and (7, 3) give χ² ≈ 0.27, while (7, 3) and (1, 9) give 7.50. ChiMerge is bottom-up and joins the most similar neighbors.", [80, 80]]
+          ["boxplot-hides", "concept", "Two data sets have the same boxplot. One has one peak and the other has two. Which graph would reveal the difference?", ["The second attribute cannot have quartiles", "The two attributes must have the same distribution", "Boxplots hide modality, so the histograms should be inspected as well", "One of the medians was computed incorrectly"], 2, "Different distributions can share the same minimum, quartiles, median and maximum. A histogram shows the peaks that a five-number summary leaves out.", [35, 35]]
         ],
         "4": [
-          ["null-inflation", "calculation", "Of 100,000 baskets, 100 have both B and C, 900 only B and 900 only C. How do lift and Kulc describe this pair?", ["Lift is 10 but Kulc is 0.10, because null transactions inflate lift", "Lift is 0.10 and Kulc is 10, so the items are independent", "Kulc is 0.10 only because of null transactions, so lift is safer", "Lift and Kulc are both 10, so the association is very strong"], 0, "Lift = 0.001/(0.01 × 0.01) = 10. Both conditional probabilities are 100/1000 = 0.1, so Kulc = 0.10. Kulc does not depend on the 98,100 null transactions.", [41, 47]],
-          ["advisor", "calculation", "A wrote 200 papers and B wrote 20. They wrote 18 together. What do Kulc and IR tell you about the collaboration?", ["Kulc ≈ 0.09 and IR ≈ 0.89: B rarely publishes with A", "Kulc ≈ 0.50 and IR ≈ 0.89: B publishes mostly with A, but not the reverse", "Kulc ≈ 0.50 and IR = 0: the relation is balanced", "Kulc ≈ 0.90 and IR ≈ 0.10: they depend on each other equally"], 1, "P(B | A) = 0.09 and P(A | B) = 0.90, so Kulc = 0.495. IR = |200 − 20|/(200 + 20 − 18) ≈ 0.89. This imbalance fits an advisor–advisee relation.", [45, 46]],
-          ["dhp-above", "concept", "Pairs ab, cd and ef share a DHP bucket with count 90. The threshold is 80. Can you tell which pairs are frequent?", ["Exactly one of the pairs must be frequent", "None of the pairs is frequent, since they share a bucket", "Each pair still needs its own count, since the total may come from collisions", "All three pairs are frequent, since 90 is above 80"], 2, "A bucket count is an upper bound for each pair in it. A total below the threshold rules out every pair, but a total above it proves nothing about any single pair.", [25, 25]],
-          ["fp-node-count", "calculation", "Build the FP-tree below with minimum count 3. Sort by decreasing frequency, placing f before c on ties. How many nodes are there apart from the root?", ["11", "3", "5", "6"], 3, "f:4, c:4 and b:3 are frequent, while a, x, y and z are dropped. The ordered lists are fc, fcb, fb, cb and fc. The nodes are f, c and b on the path f–c–b, b under f, c under the root, and b under that c.", [28, 29], "T1: a, c, f, x\nT2: b, c, f\nT3: b, f, y\nT4: b, c, z\nT5: a, c, f"]
-        ],
-        "6": [
-          ["vote-three", "calculation", "Three independent binary classifiers are each correct 70% of the time. How often is the majority correct?", ["0.700", "0.973", "0.784", "0.343"], 2, "The vote is right when all three are right (0.7³ = 0.343) or exactly two are right (3 × 0.7² × 0.3 = 0.441). The sum is 0.784. Correlated errors would reduce the benefit.", [65, 66]],
-          ["diverse-but-weak", "calculation", "On three binary cases, only model 1 gets case 1 right, only model 2 gets case 2 right, and only model 3 gets case 3 right. How accurate is majority voting, and why?", ["33% accuracy: voting never changes accuracy", "67% accuracy: diversity alone is enough", "100% accuracy: each tuple is covered by one model", "0% accuracy: base models need accuracy as well as diversity"], 3, "On each tuple, two of the three models are wrong, so the wrong label wins every time. Diversity helps only when the base models are reasonably accurate.", [66, 66]],
-          ["cost-threshold", "calculation", "A miss costs 10, a false alarm costs 1 and a correct decision costs 0. Above what estimated positive probability p is predicting positive cheaper?", ["1/2", "1/11", "1/10", "10/11"], 1, "Predicting positive costs (1 − p) × 1 on average, and predicting negative costs 10p. Positive is cheaper when 1 − p < 10p, that is, p > 1/11 ≈ 0.09.", [78, 78]],
-          ["auc-ranking", "calculation", "From highest to lowest score, five labels are +, +, −, +, −. With no ties, what is ROC AUC?", ["0.600", "0.750", "0.667", "0.833"], 3, "AUC is the share of positive–negative pairs that are ranked correctly. There are 3 × 2 = 6 pairs, and only the pair of the 3rd (−) and 4th (+) tuples is wrong. AUC = 5/6 ≈ 0.833.", [62, 62]],
-          ["odds-ratio", "calculation", "A model gives ln(p/(1 − p)) = −4 + 0.8x. By what factor do the odds change when x rises by one unit?", ["They increase by 0.80", "They are multiplied by 1.80", "They are multiplied by about 2.23", "They are multiplied by about 0.69"], 2, "The log-odds rise by 0.8, so the odds are multiplied by e^0.8 ≈ 2.23. The change in probability is not constant and depends on x.", [43, 45]]
+          ["dhp-above", "concept", "Pairs ab, cd and ef share a DHP bucket with count 90. The threshold is 80. Can you tell which pairs are frequent?", ["Exactly one of the pairs must be frequent", "None of the pairs is frequent, since they share a bucket", "Each pair still needs its own count, since the total may come from collisions", "All three pairs are frequent, since 90 is above 80"], 2, "A bucket count is an upper bound for each pair in it. A total below the threshold rules out every pair, but a total above it proves nothing about any single pair.", [25, 25]]
         ],
         "8": [
-          ["heldout-k", "calculation", "Which K minimizes held-out SSE and also marks the elbow in training SSE in the table below?", ["K = 3", "K = 5", "K = 4", "K = 2"], 0, "Training SSE keeps falling as K grows, so it cannot decide alone. The drop flattens after K = 3 (the elbow), and the held-out SSE is lowest at K = 3.", [90, 91], "K = 2: training SSE 420, held-out SSE 440\nK = 3: training SSE 150, held-out SSE 170\nK = 4: training SSE 135, held-out SSE 182\nK = 5: training SSE 126, held-out SSE 205"],
-          ["nmi", "calculation", "Eight points have two true classes of 4. The algorithm makes four pure clusters of 2. Using log₂, find NMI = I(C,G)/√(H(C)H(G)).", ["1.000", "0.500", "0.667", "0.707"], 3, "H(G) = 1 bit and H(C) = 2 bits. The clusters are pure, so H(G | C) = 0 and I(C, G) = 1. NMI = 1/√(2 × 1) ≈ 0.707.", [97, 100]],
           ["grid-border", "concept", "A group straddles four CLIQUE cells. Each cell falls just below the minimum count. What should you try?", ["Conclude that the data contain no cluster", "Adjust the grid width or the density threshold and compare the results", "Reorder the input records and run CLIQUE again", "Switch the Apriori pruning off, since it hides the cells"], 1, "Grid-based results depend on cell size, borders and the threshold. CLIQUE is insensitive to record order, and cells that are not dense stay so without pruning.", [74, 82]],
           ["silhouette-crescents", "concept", "DBSCAN finds two crescent-shaped groups correctly, but K-means cuts across them and gets a higher silhouette. How is that possible?", ["The silhouette cannot be computed for density-based clusters", "The silhouette favors compact, well-separated groups and may underrate correct non-convex clusters", "DBSCAN must have used the wrong number of clusters K", "K-means must be correct, since a higher silhouette is always better"], 1, "a(o) and b(o) are average distances to whole clusters. In long, curved clusters, a(o) is large even when the grouping is right, so shape must be considered as well.", [63, 103]]
         ],
         "11": [
           ["two-stage-embedding", "concept", "An autoencoder reduces the number of features before LOF runs. Why might LOF miss outliers that were clear in the original data?", ["Embeddings always remove every normal object", "LOF can be used only on the raw attributes", "The embedding was not learned for detection, so joint learning may work better", "Autoencoders cannot reduce the number of dimensions"], 2, "Separating embedding learning from detection can give sub-optimal results. Integrated models, such as OC-NN and DevNet, learn both together.", [69, 70]],
-          ["masking", "calculation", "For 10, 11, 12, 11, 10, 95, 98, even 98 has a z-score near 1.6. Why does the three-standard-deviation rule miss both large values, and what can help?", ["The z-score is invalid whenever n is odd", "The two extremes inflate the mean and σ, so use median- or quartile-based limits", "The rule is too strict, so raise the limit to 5", "The data contain no outliers, since |z| is below 3"], 1, "The mean is about 35.3 and the population σ about 38.7, both driven by 95 and 98. The extremes hide each other, which is called masking. Robust statistics are affected far less.", [24, 26]],
-          ["contextual-residual", "calculation", "Expected power use is 5 + 0.5 × temperature. Residuals have standard deviation 2. Which (temperature, use) pair is farthest from its expected use?", ["(40, 27)", "(30, 26)", "(20, 12)", "(10, 11)"], 1, "For temperatures 40, 30, 20 and 10, expected use is 25, 20, 15 and 10. The residuals are 2, 6, −3 and 1. The largest absolute residual is 6 at (30, 26), or 6/2 = 3 standard deviations.", [55, 55]],
-          ["base-rate-alerts", "calculation", "Only 1% of transactions are unusual. A detector catches 90% of them and flags 5% of normal transactions by mistake. What percentage of alerts are correct?", ["About 50%", "About 85%", "About 90%", "About 15%"], 3, "Per 10,000 transactions there are 90 true alerts and 0.05 × 9,900 = 495 false alerts. 90/585 ≈ 15%. With rare outliers, even a low false positive rate produces mostly false alerts.", [20, 20]],
           ["subgraph-outliers", "concept", "In a social network, which subgraphs look surprising when you compare their size with how often they occur?", ["Very rare small subgraphs and surprisingly frequent large ones", "Only subgraphs that consist of a single vertex", "Very frequent small subgraphs and rare large ones", "Every subgraph that contains a high-degree vertex"], 0, "Small structures are normally common and large structures are normally rare. Departures from either expectation are suspicious.", [56, 57]],
-          ["svd-rank-one", "calculation", "Project P = (2, 4) and Q = (3, 1) onto the line through the origin in direction (1, 2). Which point has the larger squared reconstruction error?", ["Q, with squared error 10 against 0 for P", "Neither, since both errors are 0", "P, with squared error 20 against 10 for Q", "Q, with squared error 5 against 0 for P"], 3, "P lies on the direction, so its error is 0. Q projects onto (1, 2), leaving the residual (2, −1) with squared length 5. Distance from the origin is not the criterion.", [43, 46]],
           ["semi-supervised", "concept", "A large cluster has only normal labels and a tiny cluster has only outlier labels. Both contain unlabeled cases. How would cluster-based label propagation classify them?", ["Treats all unlabeled objects as outliers", "Treats all unlabeled objects as normal", "Treats the large cluster's unlabeled objects as normal and the tiny cluster's as outliers", "Discards the labeled objects and clusters again"], 2, "Cluster membership spreads the few available labels. A one-class model built on the large cluster can then identify normal objects.", [52, 52]]
         ]
       }

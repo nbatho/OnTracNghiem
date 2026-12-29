@@ -8,17 +8,15 @@ Cần Node.js 20 trở lên. Chạy `npm run dev` rồi mở `http://127.0.0.1:4
 
 ### Khai phá dữ liệu
 
-Chọn **Khai phá dữ liệu** hoặc mở `/?subject=data-mining`. Lọc theo chương 1, 2, 4, 6, 8, 11 và mức độ từ cơ bản đến vận dụng cao. Tiến độ được lưu riêng theo môn. Trong chế độ luyện tập, câu hỏi chính bằng tiếng Anh, bản dịch tiếng Việt nằm bên dưới với cỡ chữ nhỏ hơn. Các phương án A, B, C, D chỉ dùng tiếng Anh. Lời giải tiếng Việt hiện sau khi trả lời, kèm phần tiếng Anh có thể mở rộng.
+Chọn **Khai phá dữ liệu** hoặc mở `/?subject=data-mining`. Ngân hàng gồm **263 câu trắc nghiệm lý thuyết tiếng Anh**, mỗi câu có bốn phương án và một đáp án đúng. Có thể lọc theo chương và mức độ. Bản dịch và lời giải tiếng Việt hiện sau khi chọn đáp án trong chế độ luyện tập.
 
-- **Lý thuyết cuối kỳ** (`&set=final-theory`) gồm [50 câu bổ sung](data/data-mining-final-theory.json) về khái niệm khai phá dữ liệu, đo lường và tiền xử lý, khai phá mẫu, phân loại, phân cụm và phát hiện ngoại lệ. Chọn **Khái niệm và thuật toán** (`&set=concept`) để luyện toàn bộ câu lý thuyết.
-- **Hiểu bài theo chương** (`&set=focus`) gồm [48 câu](data/data-mining-questions.json), mỗi chương 8 câu từ nhận diện khái niệm đến bài toán nhiều bước.
-- **Đề trắc nghiệm · Studocu** (`&set=studocu`) gồm [100 câu](data/data-mining-studocu.json) kèm bảng hoặc hình khi cần. **Ôn tập cuối kỳ · Ptweb** (`&set=final-review`) gồm [30 câu theo mục và 6 câu vận dụng](data/data-mining-final-review.json) thuộc phần Khai phá dữ liệu, trang 2–20. Lời giải ghi số trang PDF.
-- **Câu chuyên sâu theo slide** dùng [bài theo chủ đề](data/data-mining-slide-practice.json). [Các câu theo mức độ](data/data-mining-levels.json) cũng lấy từ sáu bài giảng trong `web/data-mining-slides/`. Mỗi câu theo slide có liên kết mở trang liên quan.
-- **Bài tính toán** (`&set=calculation`) lọc các câu trắc nghiệm có tính toán. Mục **Luyện bài tính** mở [bài tự nhập đáp án](data/data-mining-calculations.json) có bài mẫu và các bước giải. **Tóm tắt ôn tập** mở [kiến thức và công thức theo chương](data/data-mining-review.json).
-- **Thi thử** có [5 đề](data/data-mining-mock-exams.json), mỗi đề 50 câu lý thuyết tiếng Anh trong 45 phút, chọn một đáp án. Các đề không trùng câu. Mỗi chủ đề có 8–9 câu để luyện đều vì thông báo thi chưa quy định tỷ lệ. Bộ Ptweb vẫn có trong phần luyện tập.
+- **Thi thử** có [5 đề](data/data-mining-mock-exams.json), mỗi đề 50 câu trong 45 phút. Các đề không trùng câu. Mỗi chủ đề có 8–9 câu để luyện đều vì thông báo thi chưa quy định tỷ lệ.
 - Bấm **Bắt đầu làm bài** để tính giờ. Đóng hộp thoại, đổi đề hay tải lại trang trong cùng tab vẫn giữ hạn nộp và câu đã chọn nếu trình duyệt cho phép lưu phiên. Hết giờ, bài tự nộp. Sau khi nộp, xem điểm từng chương, bản dịch và lời giải hoặc bấm **Làm lại** để bắt đầu 45 phút mới.
+- **Tóm tắt ôn tập** và **Ôn theo mốc** dùng [38 chủ đề](data/data-mining-review.json) thuộc sáu chương về khái niệm khai phá dữ liệu, đo lường và tiền xử lý, khai phá mẫu, phân loại, phân cụm và phát hiện ngoại lệ. Các câu về công thức tập trung vào ý nghĩa và nguyên lý.
+- **Lý thuyết cuối kỳ** (`&set=final-theory`) gồm [50 câu](data/data-mining-final-theory.json). **Hiểu bài theo chương** (`&set=focus`) gồm [20 câu](data/data-mining-questions.json). Các bộ [chuyên sâu](data/data-mining-slide-practice.json) và [theo mức độ](data/data-mining-levels.json) có liên kết đến slide.
+- **Lý thuyết · Studocu** (`&set=studocu`) gồm [31 câu](data/data-mining-studocu.json). **Lý thuyết · Ptweb** (`&set=final-review`) gồm [20 câu](data/data-mining-final-review.json). Số câu và trang tham chiếu theo tài liệu gốc.
 
-Bước build kiểm tra chương, mức độ, phạm vi trang slide, đề thi, [bản dịch](data/data-mining-questions-vi.json) và [lời giải tiếng Việt](data/data-mining-explanations-vi.json). Các câu trong bộ Hiểu bài, Lý thuyết cuối kỳ và Ptweb lưu trực tiếp hai ngôn ngữ trong từng bản ghi.
+Bước build kiểm tra loại câu, chương, mức độ, trang slide, mốc ôn tập, cấu trúc đề thi, [bản dịch](data/data-mining-questions-vi.json) và [lời giải tiếng Việt](data/data-mining-explanations-vi.json). Các câu trong bộ Hiểu bài, Lý thuyết cuối kỳ và Ptweb lưu trực tiếp hai ngôn ngữ trong từng bản ghi.
 
 ### Chế độ luyện tập và môn Tư tưởng Hồ Chí Minh
 
