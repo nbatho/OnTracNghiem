@@ -169,6 +169,176 @@
       "answer": 1,
       "explanation": "Free text is unstructured. Features such as keywords or sentiment have to be extracted first.",
       "explanationVi": "Đánh giá viết tự do là dữ liệu phi cấu trúc. Phải trích ra từ khóa, chủ đề hoặc thái độ khen chê rồi mới có cột để đưa vào bảng. Ba loại còn lại vốn đã có dạng bảng."
+    },
+    {
+      "slug": "focus-pattern-value",
+      "page": 15,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What makes a discovered pattern valuable?",
+      "textVi": "Điều gì khiến một mẫu tìm được có giá trị?",
+      "choices": [
+        "It is difficult to explain",
+        "It uses all available attributes",
+        "It appears in every single record",
+        "It is valid, new and useful"
+      ],
+      "answer": 3,
+      "explanation": "A pattern can be accurate and still be useless if it is already known or does not help anyone decide.",
+      "explanationVi": "Mẫu cần đúng trên dữ liệu mới, đem lại điều chưa biết và giúp ra quyết định. \"Khách mua bánh mì đều là khách hàng\" thì luôn đúng nhưng vô ích."
+    },
+    {
+      "slug": "focus-why-transform",
+      "page": 3,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Why are data transformed before mining?",
+      "textVi": "Vì sao cần biến đổi dữ liệu trước khi khai phá?",
+      "choices": [
+        "To replace the mining step with a simple query",
+        "To prove that the discovered patterns are correct",
+        "To put them into a form that suits the algorithm",
+        "To keep the analyst from seeing the raw data"
+      ],
+      "answer": 2,
+      "explanation": "Examples are scaling numbers, aggregating daily sales into weeks, or building new attributes.",
+      "explanationVi": "Dữ liệu thô thường chưa ở dạng thuật toán dùng tốt. Ví dụ gộp giao dịch thành tổng chi theo tháng, hoặc đưa các cột số về cùng thang."
+    },
+    {
+      "slug": "focus-functions-list",
+      "page": 6,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which list contains only data mining functions?",
+      "textVi": "Danh sách nào chỉ gồm các chức năng khai phá dữ liệu?",
+      "choices": [
+        "Classification, clustering, outlier analysis",
+        "Tables, graphs, sequences",
+        "Data cleaning, data integration, data selection",
+        "Mean, median, mode"
+      ],
+      "answer": 0,
+      "explanation": "Cleaning, integration and selection are preparation steps. The other lists are statistics and data types.",
+      "explanationVi": "Mẹo nhớ: chức năng khai phá là câu trả lời cho \"muốn tìm gì\". Làm sạch, tích hợp, chọn dữ liệu là bước chuẩn bị. Mean, median, mode là thống kê. Bảng, đồ thị, chuỗi là kiểu dữ liệu."
+    },
+    {
+      "slug": "focus-label-question",
+      "page": 10,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which question best separates classification from clustering?",
+      "textVi": "Câu hỏi nào phân biệt rõ nhất phân lớp với phân cụm?",
+      "choices": [
+        "Is the data set very large?",
+        "Are class labels available for training?",
+        "Will the result be shown as a chart?",
+        "Are all the attributes numeric?"
+      ],
+      "answer": 1,
+      "explanation": "Classification learns from labeled examples. Clustering has to find the groups by itself.",
+      "explanationVi": "Có nhãn sẵn thì học theo nhãn, đó là phân lớp. Không có nhãn thì tự tìm nhóm, đó là phân cụm. Kích thước dữ liệu hay kiểu thuộc tính không quyết định điều này."
+    },
+    {
+      "slug": "focus-judge-or-show",
+      "page": 3,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "How do pattern evaluation and knowledge presentation differ?",
+      "textVi": "Đánh giá mẫu khác trình bày tri thức ở điểm nào?",
+      "choices": [
+        "Evaluation communicates patterns, while presentation judges them",
+        "Evaluation cleans the raw data, while presentation integrates it",
+        "Evaluation judges patterns, while presentation communicates them",
+        "Evaluation comes before mining, while presentation comes after it"
+      ],
+      "answer": 2,
+      "explanation": "Weak patterns are filtered out first. The remaining ones are then shown to users in a clear form.",
+      "explanationVi": "Đánh giá trả lời \"mẫu này có đáng tin và đáng quan tâm không\". Trình bày trả lời \"nói cho người dùng hiểu thế nào\". Cả hai đều diễn ra sau bước khai phá."
+    },
+    {
+      "slug": "focus-pick-or-change",
+      "page": 3,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "How do data selection and data transformation differ?",
+      "textVi": "Chọn dữ liệu khác biến đổi dữ liệu ở điểm nào?",
+      "choices": [
+        "Selection finds patterns, while transformation evaluates them",
+        "Selection changes the form of data, while transformation picks them",
+        "Selection merges several sources, while transformation fixes errors",
+        "Selection picks relevant data, while transformation changes their form"
+      ],
+      "answer": 3,
+      "explanation": "Keeping only last year's orders is selection. Turning those orders into monthly totals is transformation.",
+      "explanationVi": "Chỉ lấy đơn hàng năm ngoái là chọn. Đổi các đơn đó thành tổng theo tháng là biến đổi. Ghép nhiều nguồn là tích hợp, sửa lỗi là làm sạch."
+    },
+    {
+      "slug": "focus-kdd-name",
+      "page": 2,
+      "level": "basic",
+      "kind": "concept",
+      "question": "What does KDD stand for?",
+      "textVi": "KDD là viết tắt của cụm từ nào?",
+      "choices": [
+        "Known Data Definition",
+        "Knowledge Discovery from Data",
+        "Knowledge Description of Databases",
+        "Kernel Density Detection"
+      ],
+      "answer": 1,
+      "explanation": "KDD names the whole process. Data mining is the step in which patterns are extracted.",
+      "explanationVi": "KDD là quá trình khám phá tri thức từ dữ liệu, gồm từ làm sạch đến trình bày. Data mining chỉ là một bước trong đó, dù nhiều người dùng hai từ này thay cho nhau."
+    },
+    {
+      "slug": "focus-garbage-treasure",
+      "page": 12,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "\"One person's garbage could be another person's treasure.\" What does this say about outliers?",
+      "textVi": "\"Rác của người này có thể là kho báu của người khác.\" Câu này nói gì về ngoại lệ?",
+      "choices": [
+        "Their value depends on the goal of the analysis",
+        "They have no effect on a model",
+        "They are always the most important records",
+        "They should always be removed as noise before mining"
+      ],
+      "answer": 0,
+      "explanation": "An odd payment is noise for a sales forecast but the main target for fraud detection.",
+      "explanationVi": "Cùng một giao dịch lạ: người dự báo doanh số coi là nhiễu, người chống gian lận lại đi tìm chính nó. Vì vậy không thể nói ngoại lệ luôn nên xóa hay luôn nên giữ."
+    },
+    {
+      "slug": "focus-rule-adds",
+      "page": 8,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What does an association rule add to a frequent itemset?",
+      "textVi": "Luật kết hợp bổ sung điều gì so với tập mục phổ biến?",
+      "choices": [
+        "A time stamp and an order",
+        "A class label and a cluster",
+        "A mean and a variance",
+        "A direction and a confidence"
+      ],
+      "answer": 3,
+      "explanation": "{diaper, beer} only says that the items occur together. Diaper → beer also says how often beer appears when diapers are bought.",
+      "explanationVi": "Tập {tã, bia} chỉ cho biết hai món hay đi cùng nhau. Luật tã → bia thêm chiều suy ra và cho biết trong các giỏ có tã, bao nhiêu phần có bia."
+    },
+    {
+      "slug": "focus-which-output",
+      "page": 9,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which result comes from a regression task?",
+      "textVi": "Kết quả nào là của bài toán hồi quy?",
+      "choices": [
+        "Today belongs to weather group 3",
+        "Tomorrow's temperature will be 35.2°C",
+        "Tomorrow will be a rainy day",
+        "Rain and umbrella sales often occur together"
+      ],
+      "answer": 1,
+      "explanation": "The other results come from classification, clustering and association mining, in that order.",
+      "explanationVi": "Hồi quy trả về số. \"Có mưa\" là nhãn nên là phân lớp. \"Nhóm 3\" là phân cụm. \"Hay đi cùng nhau\" là luật kết hợp. Cứ nhìn dạng đầu ra là nhận ra bài toán."
     }
   ],
   "2": [
@@ -341,6 +511,176 @@
       "answer": 1,
       "explanation": "Climbing a concept hierarchy gives a simpler view but less detail. The group order and group sizes are still available.",
       "explanationVi": "Sau khi gộp, người 25 tuổi và người 50 tuổi cùng là \"trưởng thành\" nên không phân biệt được nữa. Thứ tự ba nhóm và số người mỗi nhóm vẫn còn. Đây là cái giá của việc làm dữ liệu gọn hơn."
+    },
+    {
+      "slug": "focus-scale-ladder",
+      "page": 8,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which order goes from the least to the most measurement information?",
+      "textVi": "Thứ tự nào đi từ ít đến nhiều thông tin đo lường nhất?",
+      "choices": [
+        "Nominal, ordinal, interval, ratio",
+        "Interval, nominal, ordinal, ratio",
+        "Ordinal, nominal, ratio, interval",
+        "Ratio, interval, ordinal, nominal"
+      ],
+      "answer": 0,
+      "explanation": "Each step adds something: names, then order, then equal units, then a true zero.",
+      "explanationVi": "Mỗi bậc thêm một khả năng: chỉ phân biệt tên, thêm thứ tự, thêm khoảng cách đều, thêm mốc 0 thật. Nhớ theo bậc thang này thì biết ngay phép so sánh nào hợp lệ."
+    },
+    {
+      "slug": "focus-spread-list",
+      "page": 13,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which list contains only measures of spread?",
+      "textVi": "Danh sách nào chỉ gồm các độ đo mức phân tán?",
+      "choices": [
+        "Mean, median, mode",
+        "Median, IQR, variance",
+        "Range, IQR, standard deviation",
+        "Median, mode, standard deviation"
+      ],
+      "answer": 2,
+      "explanation": "Mean, median and mode describe the center. Spread tells how far the values lie from each other.",
+      "explanationVi": "Mean, median, mode cho biết dữ liệu tập trung ở đâu. Range, IQR, độ lệch chuẩn cho biết dữ liệu trải rộng bao nhiêu. Danh sách nào lẫn mean, median hoặc mode là sai."
+    },
+    {
+      "slug": "focus-same-mean",
+      "page": 19,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Two classes have the same mean score, but class A has a larger standard deviation. What does this tell you?",
+      "textVi": "Hai lớp có điểm trung bình bằng nhau, nhưng lớp A có độ lệch chuẩn lớn hơn. Điều này cho biết gì?",
+      "choices": [
+        "Scores in class A are more spread out",
+        "Students in class A have better scores",
+        "The median of class A must be higher",
+        "Class A has a larger number of students"
+      ],
+      "answer": 0,
+      "explanation": "Class A has more scores far from the mean, in one or both directions.",
+      "explanationVi": "Trung bình giống nhau không có nghĩa là hai lớp giống nhau. Lớp A có nhiều điểm rất cao và rất thấp hơn, còn lớp kia điểm dồn quanh trung bình."
+    },
+    {
+      "slug": "focus-preprocessing-tasks",
+      "page": 61,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which list names the main tasks of data preprocessing?",
+      "textVi": "Danh sách nào nêu các nhiệm vụ chính của tiền xử lý dữ liệu?",
+      "choices": [
+        "Support, confidence, lift, correlation",
+        "Cleaning, integration, reduction, transformation",
+        "Training, validation, testing, deployment",
+        "Classification, clustering, regression, mining"
+      ],
+      "answer": 1,
+      "explanation": "Fix the data, combine the sources, make the data smaller, and put them into a suitable form.",
+      "explanationVi": "Nhớ theo bốn việc: sửa (cleaning), ghép (integration), rút gọn (reduction), đổi dạng (transformation). Ba danh sách còn lại thuộc khai phá, luật kết hợp và đánh giá mô hình."
+    },
+    {
+      "slug": "focus-similar-means",
+      "page": 42,
+      "level": "basic",
+      "kind": "concept",
+      "question": "How are similarity and dissimilarity related?",
+      "textVi": "Độ tương đồng và độ khác biệt liên hệ với nhau thế nào?",
+      "choices": [
+        "They measure two unrelated properties",
+        "Dissimilarity is always a negative number",
+        "The more alike two objects are, the higher their dissimilarity",
+        "The more alike two objects are, the lower their dissimilarity"
+      ],
+      "answer": 3,
+      "explanation": "Two identical objects have a dissimilarity of 0 and the highest possible similarity.",
+      "explanationVi": "Càng giống nhau thì khoảng cách càng nhỏ. Hai đối tượng trùng nhau có khoảng cách 0. Đọc đề phải để ý đang hỏi similarity hay distance vì chiều lớn nhỏ ngược nhau."
+    },
+    {
+      "slug": "focus-full-but-wrong",
+      "page": 62,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Every cell of a table is filled in, but many values are wrong. How would you describe its quality?",
+      "textVi": "Mọi ô trong bảng đều có giá trị nhưng nhiều giá trị sai. Chất lượng dữ liệu này thế nào?",
+      "choices": [
+        "Both complete and accurate",
+        "Accurate but not complete",
+        "Complete but not accurate",
+        "Consistent but not complete"
+      ],
+      "answer": 2,
+      "explanation": "Completeness asks whether values are present. Accuracy asks whether they are correct.",
+      "explanationVi": "Đủ dữ liệu (completeness) và đúng dữ liệu (accuracy) là hai chuyện khác nhau. Bảng không có ô trống vẫn có thể sai đầy ra."
+    },
+    {
+      "slug": "focus-rescale-or-bin",
+      "page": 73,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "How do normalization and discretization differ?",
+      "textVi": "Chuẩn hóa khác rời rạc hóa ở điểm nào?",
+      "choices": [
+        "Normalization turns numbers into intervals, while discretization rescales them",
+        "Normalization works only on names, while discretization works only on dates",
+        "Normalization rescales numbers, while discretization turns them into intervals",
+        "Normalization removes rows from a table, while discretization removes columns"
+      ],
+      "answer": 2,
+      "explanation": "After normalization, 73,000 may become 0.716. After discretization, it may become \"high income\".",
+      "explanationVi": "Chuẩn hóa vẫn giữ số, chỉ đổi thang: 73.000 thành khoảng 0,716. Rời rạc hóa đổi số thành khoảng hoặc nhãn: 73.000 thành \"thu nhập cao\" và mất giá trị chính xác."
+    },
+    {
+      "slug": "focus-fewer-rows",
+      "page": 88,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which technique makes a table smaller by keeping fewer rows?",
+      "textVi": "Kỹ thuật nào làm bảng nhỏ đi bằng cách giữ ít hàng hơn?",
+      "choices": [
+        "Principal component analysis",
+        "Min–max normalization",
+        "Feature selection",
+        "Sampling"
+      ],
+      "answer": 3,
+      "explanation": "Sampling reduces the number of records. Feature selection and PCA reduce the number of columns.",
+      "explanationVi": "Lấy mẫu giảm số hàng. Chọn đặc trưng và PCA giảm số cột. Chuẩn hóa không làm bảng nhỏ đi. Phân biệt hàng và cột là nhớ được hai nhóm giảm dữ liệu."
+    },
+    {
+      "slug": "focus-why-correlation",
+      "page": 29,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why is correlation easier to compare across data sets than covariance?",
+      "textVi": "Vì sao hệ số tương quan dễ so sánh giữa các tập dữ liệu hơn hiệp phương sai?",
+      "choices": [
+        "It has no unit and lies between −1 and 1",
+        "It proves that one variable causes the other",
+        "It needs only one variable",
+        "It is always a positive number"
+      ],
+      "answer": 0,
+      "explanation": "Covariance changes when you switch from meters to centimeters. Dividing by both standard deviations removes the units.",
+      "explanationVi": "Đổi mét sang xăng-ti-mét thì hiệp phương sai đổi theo, còn tương quan giữ nguyên vì đã chia cho hai độ lệch chuẩn. Nhờ vậy 0,9 ở đâu cũng nghĩa là liên hệ tuyến tính rất mạnh."
+    },
+    {
+      "slug": "focus-box-line",
+      "page": 33,
+      "level": "basic",
+      "kind": "concept",
+      "question": "What does the line inside the box of a boxplot show?",
+      "textVi": "Đường kẻ bên trong hộp của boxplot cho biết điều gì?",
+      "choices": [
+        "The mode",
+        "The median",
+        "The maximum",
+        "The mean"
+      ],
+      "answer": 1,
+      "explanation": "The edges of the box are Q1 and Q3, and the inner line is Q2, the median.",
+      "explanationVi": "Hai cạnh hộp là Q1 và Q3, đường ở trong là Q2, tức trung vị. Đường này lệch về một phía của hộp là dấu hiệu dữ liệu bị lệch."
     }
   ],
   "4": [
@@ -513,6 +853,176 @@
       "answer": 2,
       "explanation": "Each entry is one transaction that contains a, so the length of the list is its support count.",
       "explanationVi": "Mỗi mã trong danh sách là một giao dịch có chứa a. Đếm số mã là biết ngay số lần xuất hiện mà không phải quét lại dữ liệu. Đây là lợi thế của ECLAT."
+    },
+    {
+      "slug": "focus-strong-rule",
+      "page": 10,
+      "level": "basic",
+      "kind": "concept",
+      "question": "When is an association rule called strong?",
+      "textVi": "Khi nào một luật kết hợp được gọi là mạnh (strong)?",
+      "choices": [
+        "When it is found in both the training and the test data",
+        "When it proves that one item causes customers to buy another",
+        "When it contains more than three items",
+        "When it meets both minimum support and minimum confidence"
+      ],
+      "answer": 3,
+      "explanation": "\"Strong\" refers only to the two thresholds. A strong rule can still be uninteresting.",
+      "explanationVi": "\"Mạnh\" chỉ có nghĩa là đạt cả ngưỡng support lẫn ngưỡng confidence. Mạnh chưa chắc đã thú vị, và càng không chứng minh nguyên nhân."
+    },
+    {
+      "slug": "focus-algorithm-idea",
+      "page": 17,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which pairing of an algorithm and its key idea is correct?",
+      "textVi": "Cặp thuật toán và ý tưởng chính nào là đúng?",
+      "choices": [
+        "FP-growth: hash each pair into a bucket",
+        "Apriori: intersect lists of transaction IDs",
+        "FP-growth: compress the data into a prefix tree",
+        "ECLAT: generate and test candidates level by level"
+      ],
+      "answer": 2,
+      "explanation": "Apriori works level by level with candidates. ECLAT intersects TID lists. Hashing pairs into buckets is the idea of DHP.",
+      "explanationVi": "Nhớ mỗi thuật toán bằng một hình ảnh: Apriori là bậc thang (từng mức), ECLAT là danh sách mã giao dịch lấy giao, FP-growth là cái cây, DHP là các ô băm."
+    },
+    {
+      "slug": "focus-why-support",
+      "page": 9,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why do we require minimum support and not only high confidence?",
+      "textVi": "Vì sao cần ngưỡng support tối thiểu mà không chỉ cần confidence cao?",
+      "choices": [
+        "To avoid rules based on only a few baskets",
+        "To prove that a rule is causal",
+        "To make the confidence of a rule larger",
+        "To give each rule a direction"
+      ],
+      "answer": 0,
+      "explanation": "An item bought once together with milk gives 100% confidence, but one basket is weak evidence.",
+      "explanationVi": "Một món chỉ bán được một lần và lần đó đi cùng sữa thì confidence đã là 100%. Con số đẹp nhưng chỉ dựa vào một giỏ. Support bảo đảm luật có đủ bằng chứng."
+    },
+    {
+      "slug": "focus-lift-avoid",
+      "page": 39,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which lift value suggests that two items tend to avoid each other?",
+      "textVi": "Giá trị lift nào gợi ý hai món có xu hướng tránh nhau?",
+      "choices": [
+        "1.5",
+        "0.4",
+        "1.0",
+        "3.0"
+      ],
+      "answer": 1,
+      "explanation": "Lift below 1 means the items occur together less often than expected if they were independent.",
+      "explanationVi": "Lấy 1 làm mốc: bằng 1 là độc lập, lớn hơn 1 là hay đi cùng nhau, nhỏ hơn 1 là ít đi cùng nhau hơn mức ngẫu nhiên. Chỉ 0,4 nằm dưới mốc."
+    },
+    {
+      "slug": "focus-nested-sets",
+      "page": 13,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "How are maximal, closed and all frequent itemsets related?",
+      "textVi": "Tập tối đại, tập đóng và toàn bộ tập phổ biến liên hệ với nhau thế nào?",
+      "choices": [
+        "Frequent ⊆ closed ⊆ maximal",
+        "Frequent ⊆ maximal ⊆ closed",
+        "Closed ⊆ maximal ⊆ frequent",
+        "Maximal ⊆ closed ⊆ frequent"
+      ],
+      "answer": 3,
+      "explanation": "Every maximal itemset is closed, and every closed frequent itemset is frequent. The maximal ones form the smallest collection.",
+      "explanationVi": "Tối đại là nhóm nhỏ nhất và mất nhiều thông tin nhất. Đóng nằm ở giữa và giữ đủ độ hỗ trợ. Phổ biến là nhóm lớn nhất. Nhớ ba vòng tròn lồng nhau."
+    },
+    {
+      "slug": "focus-header-table",
+      "page": 29,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What is the header table of an FP-tree used for?",
+      "textVi": "Bảng header của cây FP dùng để làm gì?",
+      "choices": [
+        "To reach all nodes of an item quickly",
+        "To list the items that are not frequent",
+        "To record the date of each transaction",
+        "To store the confidence of each rule"
+      ],
+      "answer": 0,
+      "explanation": "Each entry points to the first node of an item, and node links lead to the others.",
+      "explanationVi": "Một mục có thể nằm ở nhiều nhánh. Bảng header trỏ tới nút đầu tiên, rồi các liên kết nối tiếp sang những nút còn lại, nên gom đủ đường dẫn mà không phải duyệt cả cây."
+    },
+    {
+      "slug": "focus-candidate-or-frequent",
+      "page": 19,
+      "level": "basic",
+      "kind": "concept",
+      "question": "In Apriori, how do C_k and F_k differ?",
+      "textVi": "Trong Apriori, C_k khác F_k thế nào?",
+      "choices": [
+        "C_k holds rules, while F_k holds single items",
+        "C_k holds transactions, while F_k holds thresholds",
+        "C_k holds candidates, while F_k holds the frequent ones",
+        "C_k holds the frequent ones, while F_k holds candidates"
+      ],
+      "answer": 2,
+      "explanation": "Candidates are only possible answers. They enter F_k after counting shows that they meet minimum support.",
+      "explanationVi": "C là candidate, mới chỉ là ứng viên. Đếm xong, tập nào đạt ngưỡng mới được vào F (frequent). Vòng lặp của Apriori là F_k sinh ra C_{k+1}, đếm, rồi lọc thành F_{k+1}."
+    },
+    {
+      "slug": "focus-three-measures",
+      "page": 39,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which description matches support, confidence and lift?",
+      "textVi": "Mô tả nào đúng với support, confidence và lift?",
+      "choices": [
+        "Support: how reliable; confidence: compared with chance; lift: how common",
+        "Support: how common; confidence: how reliable; lift: compared with chance",
+        "Support: compared with chance; confidence: how common; lift: how reliable",
+        "Support: how surprising; confidence: how old; lift: how expensive the items are"
+      ],
+      "answer": 1,
+      "explanation": "Support counts how often the items occur together, confidence checks the rule when its left side occurs, and lift compares the rule with independence.",
+      "explanationVi": "Ba câu hỏi theo thứ tự: có thường gặp không (support), đã có vế trái thì vế phải có hay đi kèm không (confidence), có hơn mức ngẫu nhiên không (lift). Luật tốt nên qua cả ba."
+    },
+    {
+      "slug": "focus-strong-but-dull",
+      "page": 38,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "When can a strong rule still be uninteresting?",
+      "textVi": "Khi nào một luật mạnh vẫn không thú vị?",
+      "choices": [
+        "When its right side is common in nearly all baskets",
+        "When it has never been seen before",
+        "When it surprises the manager and changes a decision",
+        "When its lift is far above one"
+      ],
+      "answer": 0,
+      "explanation": "If 95% of all baskets contain a bag, \"milk → bag\" has high confidence but tells nothing about milk.",
+      "explanationVi": "Nếu 95% giỏ đều có túi thì luật nào suy ra túi cũng có confidence cao. Vế trái chẳng đóng góp gì. Vì thế phải so với tỷ lệ chung bằng lift."
+    },
+    {
+      "slug": "focus-pattern-foundation",
+      "page": 4,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Why is pattern mining called a foundation for other mining tasks?",
+      "textVi": "Vì sao khai phá mẫu được coi là nền tảng cho các nhiệm vụ khai phá khác?",
+      "choices": [
+        "It replaces classification, clustering and outlier analysis",
+        "Its patterns can support classification and clustering",
+        "It works without any threshold",
+        "It must run before any data are collected"
+      ],
+      "answer": 1,
+      "explanation": "Frequent patterns can serve as features for a classifier or help find clusters in subspaces.",
+      "explanationVi": "Mẫu phổ biến có thể làm đặc trưng cho bộ phân lớp hoặc giúp tìm cụm trong không gian con, ví dụ CLIQUE. Nó hỗ trợ chứ không thay thế các phương pháp kia."
     }
   ],
   "6": [
@@ -685,6 +1195,176 @@
       "answer": 0,
       "explanation": "An overfitted model fits its training data very closely but performs poorly on new data.",
       "explanationVi": "Quá khớp là học thuộc cả chi tiết riêng của dữ liệu huấn luyện nên điểm trên dữ liệu cũ rất cao mà dữ liệu mới lại kém. Underfitting thì kém ngay cả trên dữ liệu cũ."
+    },
+    {
+      "slug": "focus-three-sets",
+      "page": 6,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which description matches the roles of the three data sets?",
+      "textVi": "Mô tả nào đúng với vai trò của ba tập dữ liệu?",
+      "choices": [
+        "Training estimates, validation builds, test selects",
+        "Training, validation and test all build the model",
+        "Training builds, validation selects, test estimates",
+        "Training selects, validation estimates, test builds"
+      ],
+      "answer": 2,
+      "explanation": "The test set is used only at the end, so that its estimate stays independent of model selection.",
+      "explanationVi": "Huấn luyện để học, kiểm định để chọn cấu hình, kiểm tra để chấm điểm cuối. Giống học bài, làm đề luyện để biết yếu chỗ nào, rồi mới thi thật."
+    },
+    {
+      "slug": "focus-classifier-idea",
+      "page": 35,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which pairing of a classifier and its key idea is correct?",
+      "textVi": "Cặp bộ phân lớp và ý tưởng chính nào là đúng?",
+      "choices": [
+        "Decision tree: store tuples and wait for a query",
+        "Logistic regression: vote among bootstrap samples",
+        "Naive Bayes: ask the best question at each node",
+        "k-NN: similar tuples tend to have the same class"
+      ],
+      "answer": 3,
+      "explanation": "Asking questions is a decision tree, storing and waiting is a lazy learner, and voting among bootstrap samples is bagging.",
+      "explanationVi": "Nhớ mỗi mô hình bằng một câu: cây quyết định là hỏi từng câu, Naive Bayes là nhân xác suất, k-NN là hỏi hàng xóm, logistic là đổi điểm thành xác suất, bagging là bỏ phiếu."
+    },
+    {
+      "slug": "focus-purest-children",
+      "page": 15,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Why does a decision tree prefer the attribute with the highest information gain?",
+      "textVi": "Vì sao cây quyết định ưu tiên thuộc tính có information gain cao nhất?",
+      "choices": [
+        "It has the fewest distinct values",
+        "It leaves the entropy unchanged",
+        "It creates the deepest possible tree",
+        "It makes the child nodes purest"
+      ],
+      "answer": 3,
+      "explanation": "Information gain is the drop in entropy. A large drop means the classes are better separated after the split.",
+      "explanationVi": "Gain là phần bất định giảm được sau khi hỏi. Giảm nhiều nghĩa là mỗi nhánh gần như chỉ còn một lớp, nên dự đoán dễ hơn. Giống chọn câu hỏi loại được nhiều đáp án nhất."
+    },
+    {
+      "slug": "focus-blocked-payment",
+      "page": 53,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Fraud is the positive class. A normal payment is blocked by mistake. Which cell of the confusion matrix is this?",
+      "textVi": "Gian lận là lớp dương. Một giao dịch bình thường bị chặn nhầm. Đây là ô nào của ma trận nhầm lẫn?",
+      "choices": [
+        "False positive",
+        "True negative",
+        "False negative",
+        "True positive"
+      ],
+      "answer": 0,
+      "explanation": "It was predicted positive, but it is actually negative.",
+      "explanationVi": "Đọc từ sau ra trước: \"positive\" là điều mô hình nói, \"false\" là nói sai. Mô hình nói gian lận mà thực tế không phải nên là false positive."
+    },
+    {
+      "slug": "focus-threshold-trade",
+      "page": 56,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What usually happens when you lower the threshold for predicting \"positive\"?",
+      "textVi": "Điều gì thường xảy ra khi hạ ngưỡng dự đoán \"dương\"?",
+      "choices": [
+        "Recall and precision both stay the same",
+        "Recall falls, and precision often rises",
+        "Recall rises, and precision often falls",
+        "Recall and precision always rise together"
+      ],
+      "answer": 2,
+      "explanation": "More tuples are called positive. More real positives are caught, but more false alarms appear.",
+      "explanationVi": "Hạ ngưỡng giống như thả lưới rộng hơn: bắt được nhiều cá hơn (recall tăng) nhưng cũng vướng nhiều rác hơn (precision thường giảm). Vì vậy hai độ đo hay đi ngược chiều."
+    },
+    {
+      "slug": "focus-ensemble-list",
+      "page": 67,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which list contains only ensemble methods?",
+      "textVi": "Danh sách nào chỉ gồm các phương pháp kết hợp (ensemble)?",
+      "choices": [
+        "Holdout, cross-validation, boosting",
+        "Bagging, boosting, random forest",
+        "Entropy, gain ratio, random forest",
+        "k-NN, Naive Bayes, bagging"
+      ],
+      "answer": 1,
+      "explanation": "An ensemble combines the predictions of several models. The other lists mix in single models, evaluation methods and split measures.",
+      "explanationVi": "Ensemble là nhiều mô hình cùng quyết định. k-NN và Naive Bayes là mô hình đơn. Holdout, cross-validation là cách đánh giá. Entropy, gain ratio là tiêu chí chia nút."
+    },
+    {
+      "slug": "focus-estimate-list",
+      "page": 52,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which list contains only methods for estimating a classifier's accuracy?",
+      "textVi": "Danh sách nào chỉ gồm các phương pháp ước lượng độ chính xác của bộ phân lớp?",
+      "choices": [
+        "Entropy, Gini index, gain ratio",
+        "Holdout, cross-validation, bootstrap",
+        "Sigmoid, least squares, gradient",
+        "Precision, pruning, bagging"
+      ],
+      "answer": 1,
+      "explanation": "These methods differ in how they divide the data into training and test parts.",
+      "explanationVi": "Ba phương pháp này trả lời câu hỏi \"chia dữ liệu thế nào để chấm điểm công bằng\": tách một lần, xoay vòng k phần, hoặc lấy mẫu có hoàn lại."
+    },
+    {
+      "slug": "focus-price-or-pass",
+      "page": 43,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "You predict house prices and whether a student passes. Which models fit, in order?",
+      "textVi": "Bạn dự đoán giá nhà và dự đoán sinh viên đỗ hay trượt. Hai mô hình nào phù hợp, theo thứ tự?",
+      "choices": [
+        "Linear regression and logistic regression",
+        "Linear regression for both tasks",
+        "Logistic regression and linear regression",
+        "Logistic regression for both tasks"
+      ],
+      "answer": 0,
+      "explanation": "A price is a continuous number. Pass or fail is a class, so a probability between 0 and 1 is needed.",
+      "explanationVi": "Giá nhà là số liên tục nên dùng hồi quy tuyến tính. Đỗ hay trượt là nhãn nên cần xác suất trong [0, 1], đó là việc của logistic. Dùng tuyến tính cho đỗ/trượt có thể ra 1,3 hoặc −0,2, không có nghĩa."
+    },
+    {
+      "slug": "focus-compare-auc",
+      "page": 62,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Model A has an AUC of 0.92, and model B has 0.55. What does this tell you?",
+      "textVi": "Mô hình A có AUC 0,92, mô hình B có 0,55. Điều này cho biết gì?",
+      "choices": [
+        "B is better because it is closer to 0.5",
+        "A is correct on exactly 92% of all tuples",
+        "B has a higher recall at every threshold",
+        "A ranks positives above negatives far better"
+      ],
+      "answer": 3,
+      "explanation": "AUC measures ranking quality over all thresholds. A value near 0.5 is close to random ranking.",
+      "explanationVi": "AUC không phải accuracy. Nó đo khả năng xếp ca dương lên trên ca âm. 0,55 gần như tung đồng xu, còn 0,92 là phân biệt hai lớp rất tốt."
+    },
+    {
+      "slug": "focus-full-grown",
+      "page": 13,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why can a fully grown decision tree perform worse on new data than a pruned one?",
+      "textVi": "Vì sao cây quyết định phát triển hết cỡ có thể kém hơn cây đã cắt tỉa trên dữ liệu mới?",
+      "choices": [
+        "It tests no attribute near the root",
+        "It has fewer leaves and fewer tests than the pruned tree",
+        "Its lowest branches may fit noise in the training data",
+        "It cannot classify the training data"
+      ],
+      "answer": 2,
+      "explanation": "Deep branches often describe only a few training tuples, so their rules may not hold for other cases.",
+      "explanationVi": "Nhánh càng sâu càng dựa trên ít mẫu, có khi chỉ là lỗi hoặc trùng hợp. Cắt các nhánh đó làm điểm trên dữ liệu cũ giảm chút ít nhưng dự đoán ca mới tốt hơn."
     }
   ],
   "8": [
@@ -857,6 +1537,176 @@
       "answer": 1,
       "explanation": "Clustering returns unlabeled groups. People interpret them from features such as average spending and visit frequency.",
       "explanationVi": "Phân cụm không dùng nhãn và cũng không đặt tên cho nhóm. Phải xem đặc điểm chung của từng nhóm, ví dụ chi nhiều nhưng ít ghé, rồi mới gọi là \"khách mua số lượng lớn\"."
+    },
+    {
+      "slug": "focus-family-map",
+      "page": 12,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which pairing of a clustering method and its family is correct?",
+      "textVi": "Cặp phương pháp phân cụm và nhóm phương pháp nào là đúng?",
+      "choices": [
+        "STING: partitioning",
+        "K-means: hierarchical",
+        "AGNES: grid-based",
+        "DBSCAN: density-based"
+      ],
+      "answer": 3,
+      "explanation": "K-means is a partitioning method, AGNES is hierarchical, and STING is grid-based.",
+      "explanationVi": "Bốn nhóm cần nhớ: K-means và K-medoids là phân hoạch, AGNES và DIANA là phân cấp, DBSCAN và OPTICS là mật độ, STING và CLIQUE là lưới."
+    },
+    {
+      "slug": "focus-kmeans-loop",
+      "page": 20,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which two steps does K-means repeat?",
+      "textVi": "K-means lặp lại hai bước nào?",
+      "choices": [
+        "Count cells, then join dense cells",
+        "Assign points, then update centers",
+        "Split clusters, then label noise",
+        "Merge clusters, then cut the tree"
+      ],
+      "answer": 1,
+      "explanation": "The loop ends when the assignments no longer change. The other pairs belong to hierarchical, mixed and grid-based ideas.",
+      "explanationVi": "K-means chỉ có hai việc lặp lại: gán điểm về tâm gần nhất, rồi tính lại tâm. Gộp cụm và cắt cây là phân cấp, đếm ô là phân cụm theo lưới."
+    },
+    {
+      "slug": "focus-no-mean-color",
+      "page": 30,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why can plain K-means not cluster attributes such as color and brand?",
+      "textVi": "Vì sao K-means thường không phân cụm được các thuộc tính như màu sắc và thương hiệu?",
+      "choices": [
+        "Categories have no meaningful average",
+        "K-means accepts at most two attributes",
+        "Brands have to be sorted by price first",
+        "Categories contain too many digits"
+      ],
+      "answer": 0,
+      "explanation": "There is no average of red and blue. K-modes uses the most frequent category instead.",
+      "explanationVi": "Không thể cộng \"đỏ\" với \"xanh\" rồi chia đôi. K-modes thay trung bình bằng giá trị xuất hiện nhiều nhất và đếm số thuộc tính khác nhau thay cho khoảng cách."
+    },
+    {
+      "slug": "focus-representative-map",
+      "page": 23,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which pairing of a method and its cluster representative is correct?",
+      "textVi": "Cặp phương pháp và đại diện cụm nào là đúng?",
+      "choices": [
+        "K-medians: the farthest object",
+        "K-modes: the average value",
+        "K-medoids: an actual object",
+        "K-means: the most frequent value"
+      ],
+      "answer": 2,
+      "explanation": "K-means uses the mean, K-modes the most frequent value, and K-medians the median of each attribute.",
+      "explanationVi": "Tên phương pháp nói luôn đại diện: means là trung bình, medians là trung vị, modes là giá trị hay gặp nhất, medoids là một đối tượng có thật nằm giữa cụm."
+    },
+    {
+      "slug": "focus-dendrogram-leaves",
+      "page": 39,
+      "level": "basic",
+      "kind": "concept",
+      "question": "What do the leaves of a dendrogram represent in agglomerative clustering?",
+      "textVi": "Trong phân cụm gộp, các lá của dendrogram biểu diễn điều gì?",
+      "choices": [
+        "Cluster centers",
+        "Noise points",
+        "Final clusters",
+        "Single objects"
+      ],
+      "answer": 3,
+      "explanation": "The tree starts with single objects. Each join is a merge, and the root contains all objects.",
+      "explanationVi": "Mỗi lá là một đối tượng đứng riêng. Càng đi về phía gốc các đối tượng càng gộp lại, đến gốc là một cụm chứa tất cả. Cắt cây ở mức nào thì được số cụm ở mức đó."
+    },
+    {
+      "slug": "focus-dbscan-inputs",
+      "page": 64,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which two inputs does DBSCAN need?",
+      "textVi": "DBSCAN cần hai tham số đầu vào nào?",
+      "choices": [
+        "A grid size and a class label",
+        "A radius and a minimum number of points",
+        "A number of clusters and a random seed",
+        "A tree depth and a splitting rule"
+      ],
+      "answer": 1,
+      "explanation": "ε and MinPts together define what counts as a dense region. The number of clusters is a result, not an input.",
+      "explanationVi": "ε là bán kính, MinPts là số điểm tối thiểu trong bán kính đó. Hai số này định nghĩa thế nào là \"dày đặc\". Số cụm là kết quả thu được, không phải đầu vào."
+    },
+    {
+      "slug": "focus-cluster-finds-outlier",
+      "page": 8,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "How can clustering help to detect outliers?",
+      "textVi": "Phân cụm giúp phát hiện ngoại lệ như thế nào?",
+      "choices": [
+        "Points far from every cluster are suspicious",
+        "Outliers always form the largest cluster",
+        "Clustering deletes all unusual points",
+        "Every small number is marked as an outlier"
+      ],
+      "answer": 0,
+      "explanation": "Clusters describe typical behavior. Objects that fit none of them deserve a closer look.",
+      "explanationVi": "Cụm mô tả những gì thường gặp. Điểm không thuộc hoặc nằm xa mọi cụm thì không giống ai, nên đáng kiểm tra. Đây là cầu nối giữa chương 8 và chương 11."
+    },
+    {
+      "slug": "focus-one-point-clusters",
+      "page": 88,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What is the problem with making every point its own cluster?",
+      "textVi": "Vấn đề của việc cho mỗi điểm thành một cụm riêng là gì?",
+      "choices": [
+        "Distances can no longer be computed",
+        "Points in a cluster become very different",
+        "The data are not summarized at all",
+        "SSE becomes as large as possible"
+      ],
+      "answer": 2,
+      "explanation": "SSE is zero, yet nothing has been learned. The other extreme, one cluster for everything, is equally useless.",
+      "explanationVi": "SSE bằng 0 trông rất đẹp nhưng chẳng tóm tắt được gì. Ngược lại, gom tất cả vào một cụm cũng vô ích. Số cụm tốt nằm giữa hai cực này."
+    },
+    {
+      "slug": "focus-needs-truth",
+      "page": 92,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which pair of measures needs ground truth?",
+      "textVi": "Cặp độ đo nào cần có nhãn thật (ground truth)?",
+      "choices": [
+        "Purity and NMI",
+        "Dunn index and SSE",
+        "Silhouette and Dunn index",
+        "SSE and silhouette"
+      ],
+      "answer": 0,
+      "explanation": "Extrinsic measures compare the clusters with known groups. Intrinsic measures use only the data.",
+      "explanationVi": "Extrinsic là so với đáp án có sẵn: purity, NMI. Intrinsic là chỉ nhìn cụm chặt và tách xa đến đâu: silhouette, Dunn, SSE. Không có nhãn thật thì chỉ dùng được nhóm sau."
+    },
+    {
+      "slug": "focus-evaluation-questions",
+      "page": 84,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which three questions does the evaluation of clustering address?",
+      "textVi": "Đánh giá phân cụm trả lời ba câu hỏi nào?",
+      "choices": [
+        "Is there a class label, how many leaves, how deep is the tree?",
+        "Is there structure, how many clusters, how good are they?",
+        "Is there a trend, how long, how regular is it?",
+        "Is there a frequent rule, how often, how confident is it?"
+      ],
+      "answer": 1,
+      "explanation": "These are clustering tendency, the number of clusters and clustering quality.",
+      "explanationVi": "Theo đúng thứ tự làm việc: dữ liệu có đáng phân cụm không (tendency), chia mấy cụm (số cụm), kết quả tốt đến đâu (quality)."
     }
   ],
   "11": [
@@ -1029,6 +1879,176 @@
       "answer": 2,
       "explanation": "A one-class model describes the normal class and flags whatever falls outside it. An ordinary classifier needs examples of both classes.",
       "explanationVi": "Mô hình một lớp chỉ cần dữ liệu bình thường, bản ghi nào nằm ngoài lớp này bị coi là bất thường. Bộ phân lớp hai lớp thì phải có cả mẫu hỏng để học."
+    },
+    {
+      "slug": "focus-context-question",
+      "page": 12,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which question helps you recognize a contextual outlier?",
+      "textVi": "Câu hỏi nào giúp nhận ra ngoại lệ theo ngữ cảnh?",
+      "choices": [
+        "Is the whole group unusual together?",
+        "Is the value of the attribute missing?",
+        "Is it unusual for this time or place?",
+        "Is it unusual compared with all data?"
+      ],
+      "answer": 2,
+      "explanation": "The second question describes a global outlier, and the third describes a collective outlier.",
+      "explanationVi": "Ba câu hỏi ứng với ba loại: lạ so với tất cả là toàn cục, lạ trong hoàn cảnh này là ngữ cảnh, cả nhóm mới lạ là tập thể. Thiếu giá trị là vấn đề chất lượng dữ liệu."
+    },
+    {
+      "slug": "focus-type-example",
+      "page": 9,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which pairing of an outlier type and an example is correct?",
+      "textVi": "Cặp loại ngoại lệ và ví dụ nào là đúng?",
+      "choices": [
+        "Global: a summer temperature recorded in winter",
+        "Contextual: a payment larger than all others ever made",
+        "Collective: one single reading far from the rest",
+        "Collective: 100 identical orders within one minute"
+      ],
+      "answer": 3,
+      "explanation": "The winter reading is contextual, the largest payment is global, and one single reading cannot form a group.",
+      "explanationVi": "Nhiệt độ mùa hè xuất hiện vào mùa đông là ngữ cảnh. Khoản chi lớn hơn mọi khoản từ trước tới nay là toàn cục. Tập thể phải là một nhóm đối tượng, từng cái riêng lẻ có thể bình thường."
+    },
+    {
+      "slug": "focus-method-assumption",
+      "page": 21,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Which pairing of a detection approach and its assumption is correct?",
+      "textVi": "Cặp hướng tiếp cận và giả định nào là đúng?",
+      "choices": [
+        "Statistical: outliers have a high probability",
+        "Clustering-based: outliers lie at cluster centers",
+        "Proximity-based: outliers lie far from their neighbors",
+        "Reconstruction-based: outliers are easy to rebuild"
+      ],
+      "answer": 2,
+      "explanation": "Statistical methods look for low probability, reconstruction-based methods for large errors, and clustering-based methods for objects outside clusters.",
+      "explanationVi": "Mỗi hướng định nghĩa \"lạ\" theo một cách: thống kê là xác suất thấp, lân cận là xa hàng xóm, tái tạo là dựng lại kém, phân cụm là không thuộc cụm nào."
+    },
+    {
+      "slug": "focus-absolute-or-relative",
+      "page": 34,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "What is the key difference between distance-based and density-based detection?",
+      "textVi": "Khác biệt chính giữa phát hiện theo khoảng cách và theo mật độ là gì?",
+      "choices": [
+        "One finds single objects, while the other finds only groups",
+        "One uses a fixed limit, while the other compares with neighbors",
+        "One needs class labels, while the other needs none",
+        "One handles numbers, while the other handles only categories"
+      ],
+      "answer": 1,
+      "explanation": "Distance-based methods count neighbors within a radius. Density-based methods such as LOF compare local densities.",
+      "explanationVi": "Theo khoảng cách: đếm hàng xóm trong một bán kính chung cho mọi nơi. Theo mật độ: so mình với hàng xóm của chính mình. Cách sau hợp khi chỗ dày chỗ thưa khác nhau."
+    },
+    {
+      "slug": "focus-gray-border",
+      "page": 18,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why is it hard to state exactly what counts as an outlier?",
+      "textVi": "Vì sao khó xác định chính xác thế nào là ngoại lệ?",
+      "choices": [
+        "Outliers are usually more common than normal data",
+        "Outliers have no attributes that can be measured",
+        "Every data set has exactly the same range of normal values",
+        "The border between normal and abnormal is often unclear"
+      ],
+      "answer": 3,
+      "explanation": "The limit also depends on the application. A small deviation can matter in medicine but not in marketing.",
+      "explanationVi": "Giữa bình thường và bất thường có một vùng xám. Ranh giới còn tùy ứng dụng: lệch một chút trong y tế có thể nghiêm trọng, trong tiếp thị thì không đáng kể."
+    },
+    {
+      "slug": "focus-highest-lof",
+      "page": 39,
+      "level": "basic",
+      "kind": "concept",
+      "question": "Which LOF value is the most suspicious?",
+      "textVi": "Giá trị LOF nào đáng nghi nhất?",
+      "choices": [
+        "3.5",
+        "0.9",
+        "1.0",
+        "1.1"
+      ],
+      "answer": 0,
+      "explanation": "LOF near 1 means the density is similar to that of the neighbors. A much larger value means a much sparser location.",
+      "explanationVi": "Lấy 1 làm mốc: gần 1 là giống hàng xóm, lớn hơn 1 nhiều là thưa hơn hàng xóm rất nhiều. LOF là tỷ số so sánh nên không cần biết mật độ cụ thể."
+    },
+    {
+      "slug": "focus-why-iqr",
+      "page": 25,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why is the IQR rule less affected by extreme values than a rule based on the mean and standard deviation?",
+      "textVi": "Vì sao quy tắc IQR ít bị giá trị cực đoan ảnh hưởng hơn quy tắc dùng trung bình và độ lệch chuẩn?",
+      "choices": [
+        "Quartiles are computed from the largest value only",
+        "The IQR does not need the values to be sorted",
+        "The IQR has the same value for every data set",
+        "Quartiles depend on the middle part of the sorted data"
+      ],
+      "answer": 3,
+      "explanation": "One huge value shifts the mean and inflates the standard deviation, but it hardly moves Q1 and Q3.",
+      "explanationVi": "Một giá trị khổng lồ kéo trung bình đi và làm độ lệch chuẩn phình ra, nên nó tự che mình. Q1 và Q3 nằm ở phần giữa của dãy đã sắp xếp nên gần như không nhúc nhích."
+    },
+    {
+      "slug": "focus-far-from-cluster",
+      "page": 50,
+      "level": "basic",
+      "kind": "concept",
+      "question": "In a clustering-based approach, which object is most likely an outlier?",
+      "textVi": "Trong cách tiếp cận dựa trên phân cụm, đối tượng nào nhiều khả năng là ngoại lệ?",
+      "choices": [
+        "One that has many similar neighbors",
+        "One that is far from its closest cluster",
+        "One at the center of a large cluster",
+        "One in the densest part of the data"
+      ],
+      "answer": 1,
+      "explanation": "Objects outside all clusters and members of very small, sparse clusters are also suspicious.",
+      "explanationVi": "Ba dấu hiệu cần nhớ: không thuộc cụm nào, cách xa cụm gần nhất, hoặc nằm trong một cụm rất nhỏ và thưa."
+    },
+    {
+      "slug": "focus-supervision-map",
+      "page": 20,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "A few normal cases are labeled, and most cases have no label. Which setting is this?",
+      "textVi": "Chỉ có vài ca bình thường được gán nhãn, đa số chưa có nhãn. Đây là trường hợp nào?",
+      "choices": [
+        "Fully supervised detection",
+        "Numeric prediction",
+        "Semi-supervised detection",
+        "Association rule mining"
+      ],
+      "answer": 2,
+      "explanation": "The labeled cases can be used to model normal behavior, and the unlabeled ones add information about its shape.",
+      "explanationVi": "Có nhãn đầy đủ là có giám sát, không có nhãn nào là không giám sát, có một ít nhãn là bán giám sát. Trường hợp này rất thường gặp vì gán nhãn ngoại lệ tốn công."
+    },
+    {
+      "slug": "focus-hidden-in-many",
+      "page": 59,
+      "level": "recognition",
+      "kind": "concept",
+      "question": "Why do analysts search for outliers in subspaces of high-dimensional data?",
+      "textVi": "Vì sao cần tìm ngoại lệ trong không gian con của dữ liệu nhiều chiều?",
+      "choices": [
+        "Irrelevant attributes can hide them in the full space",
+        "Subspaces contain more objects than the full space",
+        "Every subspace contains the same outliers",
+        "Distances in the full space cannot be computed"
+      ],
+      "answer": 0,
+      "explanation": "A few unusual attributes are easily drowned out by hundreds of ordinary ones.",
+      "explanationVi": "Một người chỉ lạ ở 2 trong 300 thuộc tính. Cộng cả 300 chênh lệch lại thì 2 điểm lạ đó chìm nghỉm. Xét riêng vài thuộc tính thì thấy ngay và còn biết lạ ở đâu."
     }
   ]
 }

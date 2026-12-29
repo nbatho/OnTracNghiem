@@ -106,34 +106,36 @@ function renderExamOverview({ questions, chapters, mockExams, examMinutes }) {
   const size = mockExams[0].length;
   const heading = element('h2', 'Đề thi cuối kỳ');
   heading.id = 'exam-overview-title';
-  const count = (id, calculation) => String(questions.filter(question =>
-    Object.hasOwn(question.chapters, `dm${id}`) && (question.kind === 'calculation') === calculation).length);
+  const count = (id, topic) => String(questions.filter(question =>
+    Object.hasOwn(question.chapters, `dm${id}`) && (!topic || question.topic === topic)).length);
   const rows = chapters.map(({ id, examTopic }) => {
     const link = element('a', examTopic);
     link.href = `#chuong-${id}`;
     link.lang = 'en';
-    return [link, String(id), count(id, false), count(id, true)];
+    return [link, String(id), count(id), count(id, 'scenario')];
   });
   const practice = element('p');
+  const understand = element('a', 'Hiểu bài theo chương');
+  understand.href = './?subject=data-mining&set=focus';
+  const scenarios = element('a', 'Tình huống');
+  scenarios.href = './?subject=data-mining&set=scenario';
   const exams = element('a', `${mockExams.length} đề thi thử`);
   exams.href = './?subject=data-mining';
-  const calculations = element('a', 'bộ Bài tính toán');
-  calculations.href = './?subject=data-mining&set=calculation';
-  practice.append('Đề hỏi lý thuyết và nguyên lý, nên học kỹ khái niệm trước. Sau đó làm ', exams,
-    ', rồi luyện ', calculations, ' để hiểu cách dùng công thức.');
+  practice.append('Đề hỏi lý thuyết và nguyên lý. Nên làm bộ ', understand, ' để nắm bản chất, rồi bộ ', scenarios,
+    ' để tập chọn cách xử lý, cuối cùng làm ', exams, '.');
   section.append(heading,
     element('p', `${size} câu trắc nghiệm tiếng Anh, làm trên máy trong ${examMinutes} phút, trung bình ${Math.floor(examMinutes * 60 / size)} giây mỗi câu.`),
-    renderTable(['Nội dung thi', 'Chương', 'Lý thuyết', 'Bài tính'], rows, 'exam-topics'), practice);
+    renderTable(['Nội dung thi', 'Chương', 'Số câu', 'Tình huống'], rows, 'exam-topics'), practice);
   section.hidden = false;
 }
 
-function renderChapterGuide({ topics, cues, confusions, formulaGroups, questionSlugs }, chapterId, questionById) {
+function renderChapterGuide({ recap, topics, cues, decisions, confusions, formulaGroups, questionSlugs }, chapterId, questionById) {
   const guide = element('div', '', 'chapter-study-guide');
   guide.lang = 'vi';
   const jump = element('select', '', 'review-jump');
   jump.setAttribute('aria-label', 'Đi đến nội dung trong chương');
   jump.add(new Option('Đi đến nội dung trong chương…', ''));
-  guide.append(element('h3', 'Kiến thức cần nắm'), jump);
+  guide.append(jump, element('h3', 'Khung nhớ chương'), studyList(recap), element('h3', 'Kiến thức cần nắm'));
   for (const [index, topic] of topics.entries()) {
     const section = element('section', '', 'theory-topic');
     section.append(element('h4', `${index + 1}. ${topic.title}`), renderTheory(topic));
@@ -143,6 +145,8 @@ function renderChapterGuide({ topics, cues, confusions, formulaGroups, questionS
     element('h3', 'Từ khóa tiếng Anh và đáp án'),
     element('p', 'Khi câu hỏi có cụm từ ở cột trái, hãy nghĩ ngay tới khái niệm ở cột phải.'),
     renderTable(['Cụm từ trong câu hỏi', 'Đáp án cần nghĩ tới'], cues.map(pair => pair.map(english)), 'cue-table'),
+    element('h3', 'Tình huống: chọn gì và vì sao'),
+    renderTable(['Tình huống', 'Nên chọn', 'Vì sao không chọn cách khác'], decisions, 'decision-table'),
     element('h3', 'Dễ nhầm'),
   );
   const pairs = element('dl', '', 'theory-terms');
@@ -151,7 +155,7 @@ function renderChapterGuide({ topics, cues, confusions, formulaGroups, questionS
     name.lang = 'en';
     pairs.append(name, element('dd', difference));
   }
-  guide.append(pairs, element('h3', 'Công thức cần nhớ'), ...formulaGroups.map(renderFormulaGroup),
+  guide.append(pairs, element('h3', 'Công thức cần hiểu'), ...formulaGroups.map(renderFormulaGroup),
     element('h3', 'Trắc nghiệm luyện nhanh'));
   for (const [index, slug] of questionSlugs.entries()) {
     const question = questionById.get(`dm${chapterId}-${slug}`);
@@ -170,12 +174,12 @@ function renderChapterGuide({ topics, cues, confusions, formulaGroups, questionS
       element('p', textVi, 'question-translation'), answerText, renderVietnameseSolution(explanationVi));
     const source = element('p', '', 'source');
     source.append(lectureLink(basis, basisUrl));
-    exercise.append(element('h4', `Câu ${index + 1}${question.kind === 'calculation' ? ' · Bài tính' : ''}`), prompt);
+    exercise.append(element('h4', `Câu ${index + 1}${question.topic === 'scenario' ? ' · Tình huống' : ''}`), prompt);
     appendContext(exercise, question);
     exercise.append(options, answerDetails, source);
     guide.append(exercise);
   }
-  const headings = [...guide.querySelectorAll('.theory-topic h4, :scope > h3')].slice(1);
+  const headings = [...guide.querySelectorAll('.theory-topic h4, :scope > h3')];
   for (const heading of headings) jump.add(new Option(heading.textContent));
   jump.addEventListener('change', () => {
     const heading = headings[jump.selectedIndex - 1];

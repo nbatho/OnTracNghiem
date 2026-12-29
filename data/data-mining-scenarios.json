@@ -1,0 +1,1230 @@
+[
+  {
+    "chapter": 1,
+    "slug": "total-by-branch",
+    "level": "basic",
+    "page": 7,
+    "question": "A manager asks for total sales by branch in the last quarter. What should the team do?",
+    "textVi": "Quản lý hỏi tổng doanh số từng chi nhánh trong quý trước. Nhóm nên làm gì?",
+    "choices": [
+      "Mine association rules from the receipts",
+      "Cluster the branches by their sales",
+      "Train a regression model on the sales",
+      "Run a query or an OLAP report"
+    ],
+    "answer": 3,
+    "explanation": "The answer is already in the data and only needs aggregation. Mining is for patterns that nobody has recorded.",
+    "explanationVi": "Con số này có sẵn, chỉ cần cộng lại theo chi nhánh. Hồi quy dùng để ước lượng giá trị chưa biết, phân cụm để tìm nhóm, luật kết hợp để tìm món mua kèm. Dùng công cụ phức tạp ở đây là thừa."
+  },
+  {
+    "chapter": 1,
+    "slug": "slow-orders",
+    "level": "application",
+    "bookPage": 88,
+    "question": "Heavy analysis queries slow down a shop's online ordering system every day. What is the best long-term solution?",
+    "textVi": "Các truy vấn phân tích nặng làm chậm hệ thống đặt hàng mỗi ngày. Giải pháp lâu dài nào tốt nhất?",
+    "choices": [
+      "Move the analysis to a separate data warehouse",
+      "Delete every order that is older than one month",
+      "Run the analysis at the busiest hours",
+      "Replace the analysis with a classifier"
+    ],
+    "answer": 0,
+    "explanation": "Ordering needs many short transactions, while analysis scans large amounts of history. Separate systems let both perform well.",
+    "explanationVi": "Đặt hàng cần nhiều giao dịch ngắn và nhanh, phân tích lại quét rất nhiều dữ liệu cũ. Tách kho dữ liệu riêng thì hai bên không cản nhau. Xóa đơn cũ sẽ mất dữ liệu để phân tích."
+  },
+  {
+    "chapter": 1,
+    "slug": "raw-for-later",
+    "level": "application",
+    "bookPage": 94,
+    "question": "A company wants to keep raw logs, images and documents before knowing how they will be used. Which storage fits best?",
+    "textVi": "Công ty muốn lưu nhật ký thô, ảnh và tài liệu khi chưa biết sẽ dùng vào việc gì. Cách lưu trữ nào phù hợp nhất?",
+    "choices": [
+      "A data warehouse with a fixed schema",
+      "A table of association rules",
+      "A data lake",
+      "A data cube of monthly sales"
+    ],
+    "answer": 2,
+    "explanation": "A data lake accepts raw data of many types. A warehouse stores data that have already been cleaned and structured for known questions.",
+    "explanationVi": "Data lake nhận dữ liệu thô đủ loại, khi cần mới xử lý. Data warehouse yêu cầu dữ liệu đã làm sạch và có cấu trúc cho mục đích biết trước, nên chưa hợp ở giai đoạn này."
+  },
+  {
+    "chapter": 1,
+    "slug": "which-city",
+    "level": "application",
+    "bookPage": 108,
+    "question": "National sales fell last quarter. The analyst now wants to see which cities caused the drop. Which OLAP operation comes next?",
+    "textVi": "Doanh số cả nước giảm trong quý trước. Nhà phân tích muốn biết thành phố nào gây ra. Thao tác OLAP tiếp theo là gì?",
+    "choices": [
+      "Roll-up",
+      "Drill-down",
+      "Data cleaning",
+      "Pivot"
+    ],
+    "answer": 1,
+    "explanation": "Drill-down moves from a summary to more detail. Roll-up goes the other way, and pivot only rotates the view.",
+    "explanationVi": "Đi từ tổng thể xuống chi tiết là drill-down. Roll-up thì gộp lên nên càng khó thấy thành phố nào có vấn đề. Pivot chỉ xoay cách nhìn, không thêm chi tiết."
+  },
+  {
+    "chapter": 1,
+    "slug": "skip-cleaning",
+    "level": "recognition",
+    "page": 3,
+    "question": "A team is late and wants to skip data cleaning and go straight to mining. What is the most likely result?",
+    "textVi": "Nhóm bị trễ tiến độ nên muốn bỏ qua làm sạch và khai phá luôn. Kết quả dễ xảy ra nhất là gì?",
+    "choices": [
+      "Better patterns, because more data are kept",
+      "The same patterns, only found faster",
+      "No patterns, because mining cannot start",
+      "Patterns that reflect errors in the data"
+    ],
+    "answer": 3,
+    "explanation": "Algorithms still run on dirty data. Duplicates and wrong values then look like real patterns.",
+    "explanationVi": "Thuật toán vẫn chạy và vẫn ra kết quả, nên lỗi rất khó nhận ra. Một đơn hàng bị nhập trùng 100 lần sẽ trông như một mẫu phổ biến. Rác vào thì rác ra."
+  },
+  {
+    "chapter": 1,
+    "slug": "forty-thousand-rules",
+    "level": "application",
+    "page": 15,
+    "question": "Mining returns 40,000 valid rules. What should the analyst do next?",
+    "textVi": "Khai phá trả về 40.000 luật hợp lệ. Nhà phân tích nên làm gì tiếp theo?",
+    "choices": [
+      "Stop the project, since there are too many",
+      "Rank and filter them by interestingness",
+      "Keep the first 100 in alphabetical order",
+      "Present all of them to the manager"
+    ],
+    "answer": 1,
+    "explanation": "Not every mined pattern is interesting. Measures such as lift, novelty and usefulness help choose the few that matter.",
+    "explanationVi": "Nhiều luật không có nghĩa là nhiều tri thức. Cần xếp hạng theo lift, tính mới, tính hữu ích và bỏ luật trùng ý. Đưa cả 40.000 luật thì không ai dùng được."
+  },
+  {
+    "chapter": 1,
+    "slug": "does-club-cause",
+    "level": "advanced",
+    "bookPage": 636,
+    "question": "Club members spend more than other customers. How can the shop test whether the club itself causes the extra spending?",
+    "textVi": "Thành viên câu lạc bộ chi nhiều hơn khách khác. Cửa hàng kiểm tra thế nào để biết chính câu lạc bộ làm tăng chi tiêu?",
+    "choices": [
+      "Mine more rules with higher confidence",
+      "Cluster the club members by age",
+      "Run a controlled A/B test",
+      "Recompute the correlation on the same data"
+    ],
+    "answer": 2,
+    "explanation": "Loyal customers may join and spend more anyway. Random assignment makes the two groups comparable.",
+    "explanationVi": "Có thể khách vốn trung thành mới vào câu lạc bộ, chứ không phải vào rồi mới chi nhiều. A/B test chia khách ngẫu nhiên nên hai nhóm giống nhau, khác biệt còn lại mới do câu lạc bộ. Tính lại tương quan không trả lời được câu này."
+  },
+  {
+    "chapter": 1,
+    "slug": "names-removed",
+    "level": "advanced",
+    "bookPage": 643,
+    "question": "A hospital removes names but shares birth date, sex and postal code. Why may patients still be at risk?",
+    "textVi": "Bệnh viện xóa tên nhưng vẫn chia sẻ ngày sinh, giới tính và mã bưu chính. Vì sao bệnh nhân vẫn có rủi ro?",
+    "choices": [
+      "Combined attributes may still identify a person",
+      "Removing names makes the diagnosis wrong",
+      "Records without names cannot be stored safely",
+      "Postal codes are always continuous attributes"
+    ],
+    "answer": 0,
+    "explanation": "Few people share the same birth date, sex and postal code. Matching with another data set can reveal who they are.",
+    "explanationVi": "Ghép ngày sinh, giới tính và mã bưu chính thì rất ít người trùng nhau. Đối chiếu với một danh sách khác là có thể biết đó là ai. Vì vậy phải làm mờ cả các thuộc tính này, ví dụ chỉ giữ năm sinh."
+  },
+  {
+    "chapter": 1,
+    "slug": "one-region-rejected",
+    "level": "advanced",
+    "bookPage": 649,
+    "question": "A loan model is accurate overall but wrongly rejects far more good applicants from one region. What should the team do first?",
+    "textVi": "Mô hình cho vay chính xác nói chung nhưng từ chối oan nhiều người đủ điều kiện ở một vùng. Nhóm nên làm gì trước?",
+    "choices": [
+      "Compare its errors across groups and find the cause",
+      "Deploy it, because its overall accuracy is high",
+      "Report only the overall accuracy to the bank",
+      "Reject more applicants from the other regions as well"
+    ],
+    "answer": 0,
+    "explanation": "Overall accuracy can hide unfair errors. The data and features have to be examined before anyone relies on the model.",
+    "explanationVi": "Độ chính xác chung có thể che đi việc một nhóm bị đối xử bất công. Cần đo lỗi theo từng nhóm rồi xem do dữ liệu hay do thuộc tính. Từ chối thêm vùng khác chỉ làm mọi thứ tệ hơn."
+  },
+  {
+    "chapter": 1,
+    "slug": "last-year-patterns",
+    "level": "recognition",
+    "page": 15,
+    "question": "Recommendation patterns that worked last year now fail for a fashion shop. What is the best response?",
+    "textVi": "Mẫu gợi ý hiệu quả năm ngoái nay không còn đúng với cửa hàng thời trang. Nên xử lý thế nào?",
+    "choices": [
+      "Stop evaluating patterns to save time",
+      "Lower the standard for what counts as accurate",
+      "Keep the patterns, since they were validated once",
+      "Mine recent data and update the patterns"
+    ],
+    "answer": 3,
+    "explanation": "Patterns can be transient. Timeliness is one of the criteria for evaluating knowledge.",
+    "explanationVi": "Sở thích thời trang đổi theo mùa nên mẫu cũ hết hạn. Đã từng đúng không có nghĩa là mãi đúng. Hạ tiêu chuẩn hay ngừng đánh giá chỉ giấu vấn đề đi."
+  },
+  {
+    "chapter": 1,
+    "slug": "small-table",
+    "level": "application",
+    "bookPage": 499,
+    "question": "You have a table with 300 rows and 12 columns. A colleague wants a very deep neural network. What is the most reasonable first step?",
+    "textVi": "Bạn có bảng 300 hàng, 12 cột. Đồng nghiệp muốn dùng mạng nơ-ron rất sâu. Bước đầu hợp lý nhất là gì?",
+    "choices": [
+      "Use the largest network that fits into memory",
+      "Skip validation, because deep models generalize well",
+      "Try simple models first and compare them by validation",
+      "Copy the rows until there are a million of them"
+    ],
+    "answer": 2,
+    "explanation": "A large network can easily overfit a small table. Copied rows add no new information.",
+    "explanationVi": "Mạng sâu có rất nhiều tham số nên dễ học thuộc 300 hàng. Cây quyết định hay hồi quy logistic là mốc so sánh rẻ và dễ hiểu. Sao chép dữ liệu không tạo thêm thông tin mới."
+  },
+  {
+    "chapter": 1,
+    "slug": "who-will-leave",
+    "level": "recognition",
+    "page": 9,
+    "question": "A telecom company knows who left last year and wants to call customers likely to leave next month. Which plan fits?",
+    "textVi": "Công ty viễn thông biết ai đã rời mạng năm ngoái và muốn gọi cho khách sắp rời tháng tới. Kế hoạch nào phù hợp?",
+    "choices": [
+      "Draw a histogram of customer ages, then call the oldest",
+      "Train a classifier on past customers, then score current ones",
+      "Find services often bought together, then sell them as a pack",
+      "Cluster current customers, then call the largest cluster"
+    ],
+    "answer": 1,
+    "explanation": "Past customers have a known label, left or stayed. That makes this a supervised prediction task.",
+    "explanationVi": "Đã có nhãn \"rời\" và \"ở lại\" từ năm ngoái nên học có giám sát được. Phân cụm bỏ phí các nhãn này, và cụm lớn nhất không có nghĩa là nhóm sắp rời đi."
+  },
+  {
+    "chapter": 2,
+    "slug": "refused-income",
+    "level": "advanced",
+    "bookPage": 57,
+    "question": "Many wealthy customers refuse to state their income. What is the risk of filling the gaps with the overall mean?",
+    "textVi": "Nhiều khách giàu từ chối khai thu nhập. Rủi ro khi điền các ô trống bằng trung bình chung là gì?",
+    "choices": [
+      "The mean of the known incomes goes up",
+      "The records with gaps are deleted, which shrinks the table",
+      "Their incomes are set too low, which biases the results",
+      "Income becomes nominal, which prevents any calculation"
+    ],
+    "answer": 2,
+    "explanation": "The values are not missing at random. The reason for a gap can itself be informative, for example as an extra \"not stated\" flag.",
+    "explanationVi": "Giá trị thiếu không ngẫu nhiên: người càng giàu càng hay bỏ trống. Điền trung bình là kéo thu nhập của họ xuống. Trước khi điền phải hỏi vì sao thiếu, và có thể thêm một cột đánh dấu \"không khai\"."
+  },
+  {
+    "chapter": 2,
+    "slug": "skewed-fill",
+    "level": "recognition",
+    "bookPage": 57,
+    "question": "Income is strongly skewed by a few very high values. Which value is more suitable for filling a few random gaps?",
+    "textVi": "Thu nhập lệch mạnh vì vài giá trị rất cao. Nên dùng giá trị nào để điền vài ô thiếu ngẫu nhiên?",
+    "choices": [
+      "The median",
+      "Zero",
+      "The mean",
+      "The maximum"
+    ],
+    "answer": 0,
+    "explanation": "A few very high incomes pull the mean upward. The median stays close to a typical customer.",
+    "explanationVi": "Vài người thu nhập khủng kéo trung bình lên cao hơn đa số. Trung vị vẫn là người ở giữa nên đại diện tốt hơn. Dữ liệu cân đối thì mới dùng trung bình."
+  },
+  {
+    "chapter": 2,
+    "slug": "mostly-empty",
+    "level": "application",
+    "page": 100,
+    "question": "One column is empty in 90% of the records and has little to do with the task. What is the most sensible choice?",
+    "textVi": "Một cột trống ở 90% bản ghi và hầu như không liên quan đến bài toán. Lựa chọn hợp lý nhất là gì?",
+    "choices": [
+      "Fill the gaps with the class label",
+      "Remove every record with a gap in it",
+      "Fill the gaps with random numbers",
+      "Remove the column"
+    ],
+    "answer": 3,
+    "explanation": "Removing the incomplete records would throw away 90% of the data. Filling with the class label would leak the answer.",
+    "explanationVi": "Bỏ cột chỉ mất một thuộc tính ít giá trị. Bỏ bản ghi thì mất 90% dữ liệu. Điền số ngẫu nhiên là thêm nhiễu, còn điền nhãn lớp là lộ đáp án cho mô hình."
+  },
+  {
+    "chapter": 2,
+    "slug": "split-then-scale",
+    "level": "application",
+    "source": "scikit-learn · Common pitfalls · Data leakage",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+    "question": "Your model needs scaled attributes. Which order of steps is correct?",
+    "textVi": "Mô hình của bạn cần thuộc tính đã chuẩn hóa. Thứ tự bước nào là đúng?",
+    "choices": [
+      "Fit the scaler on all the data, split them, then train the model",
+      "Split the data, fit the scaler on the training set, apply it to both",
+      "Train the model, scale only the test set, then split the data",
+      "Split the data, then fit a separate scaler on each of the two sets"
+    ],
+    "answer": 1,
+    "explanation": "Fitting on all the data lets the test set influence training. Fitting two scalers puts the two sets on different scales.",
+    "explanationVi": "Chia trước, học tham số chuẩn hóa chỉ trên tập huấn luyện, rồi áp dụng cho cả hai. Chuẩn hóa trước khi chia làm rò rỉ thông tin tập kiểm tra. Mỗi tập một thang riêng thì cùng một giá trị lại thành hai số khác nhau."
+  },
+  {
+    "chapter": 2,
+    "slug": "beyond-range",
+    "level": "application",
+    "bookPage": 64,
+    "question": "New values may fall outside the range seen so far, and a few are extreme. Why may z-scores be preferred to min–max scaling?",
+    "textVi": "Giá trị mới có thể vượt khoảng đã thấy và có vài giá trị cực đoan. Vì sao có thể ưu tiên z-score hơn min–max?",
+    "choices": [
+      "They remove every outlier from the data automatically",
+      "They turn all values into whole numbers",
+      "They do not depend on a fixed minimum and maximum",
+      "They always stay between 0 and 1"
+    ],
+    "answer": 2,
+    "explanation": "Min–max scaling depends on just two values, which may be outliers or change with new data.",
+    "explanationVi": "Min–max chỉ dựa vào hai giá trị nhỏ nhất và lớn nhất, nên một ngoại lệ hoặc một giá trị mới là hỏng cả thang. Z-score dựa vào trung bình và độ lệch chuẩn nên không cần biết trước giới hạn, dù ngoại lệ vẫn ảnh hưởng phần nào."
+  },
+  {
+    "chapter": 2,
+    "slug": "color-numbers",
+    "level": "application",
+    "page": 51,
+    "question": "A programmer codes red = 1, green = 2, blue = 3 and then uses Euclidean distance. What is wrong?",
+    "textVi": "Lập trình viên mã hóa đỏ = 1, xanh lá = 2, xanh dương = 3 rồi dùng khoảng cách Euclid. Sai ở đâu?",
+    "choices": [
+      "The codes create an order that colors do not have",
+      "Euclidean distance needs exactly two colors",
+      "The codes are too small for Euclidean distance",
+      "Colors have to be coded with negative numbers"
+    ],
+    "answer": 0,
+    "explanation": "Red would seem closer to green than to blue. Simple matching or one binary attribute per color avoids this.",
+    "explanationVi": "Theo mã này, đỏ gần xanh lá hơn xanh dương, điều đó vô nghĩa. Nên dùng so khớp đơn giản hoặc tạo mỗi màu một cột 0/1. Mã số không biến định danh thành dữ liệu số."
+  },
+  {
+    "chapter": 2,
+    "slug": "long-and-short",
+    "level": "recognition",
+    "page": 54,
+    "question": "Two articles cover the same topic, but one is ten times longer. Which measure should compare them, and why?",
+    "textVi": "Hai bài viết cùng chủ đề nhưng một bài dài gấp mười lần. Nên dùng độ đo nào và vì sao?",
+    "choices": [
+      "Euclidean, because it ignores the length of the vectors",
+      "Cosine, because it ignores the length of the vectors",
+      "Supremum, because it averages over all the words",
+      "Manhattan, because it counts only the shared words"
+    ],
+    "answer": 1,
+    "explanation": "Cosine compares directions. Euclidean and Manhattan distances grow with the word counts, so a long and a short text look far apart.",
+    "explanationVi": "Bài dài có số lần xuất hiện của mỗi từ lớn hơn nên Euclid và Manhattan cho khoảng cách rất xa. Cosine chỉ xét hướng, tức tỷ lệ giữa các từ, nên nhận ra hai bài cùng chủ đề."
+  },
+  {
+    "chapter": 2,
+    "slug": "doctors-need-names",
+    "level": "application",
+    "page": 97,
+    "question": "Doctors must see which of 200 measurements matter. Which reduction method is better, and why?",
+    "textVi": "Bác sĩ cần biết chỉ số nào trong 200 chỉ số là quan trọng. Phương pháp giảm chiều nào tốt hơn và vì sao?",
+    "choices": [
+      "Attribute selection, because it creates new attributes",
+      "PCA, because each component is one original attribute",
+      "PCA, because it uses the diagnosis to choose components",
+      "Attribute selection, because it keeps original attributes"
+    ],
+    "answer": 3,
+    "explanation": "A principal component mixes many measurements, which is hard to explain. PCA also ignores class labels.",
+    "explanationVi": "Chọn thuộc tính giữ nguyên \"huyết áp\", \"đường huyết\" nên bác sĩ hiểu ngay. Mỗi thành phần PCA là tổ hợp của nhiều chỉ số nên khó diễn giải, và PCA cũng không dùng nhãn chẩn đoán."
+  },
+  {
+    "chapter": 2,
+    "slug": "grams-and-kilometers",
+    "level": "application",
+    "page": 99,
+    "question": "One attribute is in grams and another in kilometers. What may happen if you run PCA without scaling?",
+    "textVi": "Một thuộc tính tính bằng gam, thuộc tính khác bằng ki-lô-mét. Điều gì có thể xảy ra nếu chạy PCA mà không chuẩn hóa?",
+    "choices": [
+      "The components become correlated with each other",
+      "The attribute with the larger variance dominates",
+      "PCA refuses to work with two different units",
+      "Both attributes contribute exactly equally"
+    ],
+    "answer": 1,
+    "explanation": "PCA looks for directions of maximum variance, and variance depends on the unit of measurement.",
+    "explanationVi": "PCA tìm hướng có phương sai lớn nhất. Cột tính bằng gam có con số lớn nên phương sai lớn, và chiếm hết thành phần đầu dù chưa chắc quan trọng. Vì vậy slide ghi bước đầu là chuẩn hóa dữ liệu."
+  },
+  {
+    "chapter": 2,
+    "slug": "whole-country",
+    "level": "application",
+    "bookPage": 70,
+    "question": "Visiting random households all over a country is too expensive. Which sampling plan reduces travel and stays random?",
+    "textVi": "Đi phỏng vấn ngẫu nhiên khắp cả nước quá tốn kém. Cách lấy mẫu nào giảm đi lại mà vẫn ngẫu nhiên?",
+    "choices": [
+      "Interview only the households closest to the office",
+      "Interview each selected household two times",
+      "Choose some districts at random and sample within them",
+      "Choose households at random from the national list"
+    ],
+    "answer": 2,
+    "explanation": "This is cluster sampling. It costs less, but households in one district may resemble each other.",
+    "explanationVi": "Đây là lấy mẫu theo cụm: chọn ngẫu nhiên vài quận rồi khảo sát trong đó. Rẻ hơn nhưng người cùng quận thường giống nhau nên kém đa dạng hơn. Chỉ hỏi nhà gần văn phòng thì không còn ngẫu nhiên."
+  },
+  {
+    "chapter": 2,
+    "slug": "too-many-features",
+    "level": "application",
+    "bookPage": 308,
+    "question": "You have 20,000 features and little computing time. Which feature selection approach is the best first step?",
+    "textVi": "Bạn có 20.000 đặc trưng và ít thời gian tính toán. Cách chọn đặc trưng nào nên làm trước?",
+    "choices": [
+      "A complete test of all possible feature subsets",
+      "A wrapper that trains a new model for each feature subset",
+      "A random choice of ten features from the list",
+      "A filter that scores each feature without training a model"
+    ],
+    "answer": 3,
+    "explanation": "Wrappers can find better subsets for one model but need many training runs. They are more practical after a filter has cut the list.",
+    "explanationVi": "Filter chấm điểm từng đặc trưng nên rất nhanh. Wrapper phải huấn luyện lại mô hình cho từng tập con, với 20.000 đặc trưng thì không kham nổi. Cách hay dùng là filter trước, wrapper sau."
+  },
+  {
+    "chapter": 2,
+    "slug": "nine-hundred-degrees",
+    "level": "recognition",
+    "page": 67,
+    "question": "A temperature log shows 900°C among readings near 20°C. What should you do first?",
+    "textVi": "Nhật ký nhiệt độ có một giá trị 900°C giữa các số gần 20°C. Việc đầu tiên nên làm là gì?",
+    "choices": [
+      "Check whether it is an error or a real event",
+      "Include it in the average without comment",
+      "Delete the whole log and start again",
+      "Replace every reading by the same median"
+    ],
+    "answer": 0,
+    "explanation": "It may be a sensor fault, a unit error or a fire. The right treatment depends on the cause.",
+    "explanationVi": "Có thể cảm biến hỏng, nhập sai đơn vị, hoặc cháy thật. Máy phát hiện giá trị lạ, con người xác nhận nguyên nhân rồi mới sửa hay bỏ. Xóa vội có thể mất đúng sự kiện quan trọng nhất."
+  },
+  {
+    "chapter": 4,
+    "slug": "diamond-watches",
+    "level": "application",
+    "bookPage": 178,
+    "question": "Diamond watches sell rarely but bring high profit. One high minimum support hides every pattern about them. What should you do?",
+    "textVi": "Đồng hồ kim cương bán ít nhưng lãi cao. Một ngưỡng support cao chung làm mất hết mẫu về chúng. Nên làm gì?",
+    "choices": [
+      "Accept only rules with 100% confidence",
+      "Set a lower threshold for that product group",
+      "Remove the watches from the database",
+      "Raise the threshold for all products in the shop"
+    ],
+    "answer": 1,
+    "explanation": "A low threshold for everything would flood the result with common items. Group-based thresholds treat rare, valuable items separately.",
+    "explanationVi": "Hạ ngưỡng cho tất cả thì sinh ra vô số tập mục vặt. Đặt ngưỡng riêng cho nhóm hàng đắt tiền giữ được mẫu hiếm mà giá trị, còn các nhóm khác vẫn dùng ngưỡng cũ."
+  },
+  {
+    "chapter": 4,
+    "slug": "product-codes",
+    "level": "application",
+    "bookPage": 177,
+    "question": "Rules on individual product codes all have tiny support. What is a good next step?",
+    "textVi": "Luật trên từng mã sản phẩm đều có support rất nhỏ. Bước tiếp theo nên là gì?",
+    "choices": [
+      "Count only the baskets with a single product",
+      "Raise the minimum support for each code",
+      "Mine at a higher level, such as product category",
+      "Split each product into even more detailed product codes"
+    ],
+    "answer": 2,
+    "explanation": "\"Milk\" occurs much more often than one brand and size of milk. A concept hierarchy provides the higher level.",
+    "explanationVi": "Một mã \"sữa A hộp 180 ml\" rất hiếm nhưng \"sữa\" thì rất phổ biến. Leo lên một bậc trong phân cấp khái niệm sẽ thấy mẫu, sau đó mới đào xuống chi tiết. Chia mã nhỏ hơn thì support càng nhỏ."
+  },
+  {
+    "chapter": 4,
+    "slug": "too-many-candidates",
+    "level": "application",
+    "page": 27,
+    "question": "Lower minimum support makes Apriori produce too many candidates for memory. Which change addresses the cause?",
+    "textVi": "Hạ support tối thiểu khiến Apriori sinh quá nhiều ứng viên, tràn bộ nhớ. Thay đổi nào xử lý đúng nguyên nhân?",
+    "choices": [
+      "Sort the transactions by their date",
+      "Add more transactions to the database",
+      "Lower the minimum confidence, which limits candidates",
+      "Use FP-growth, which avoids candidate generation"
+    ],
+    "answer": 3,
+    "explanation": "FP-growth grows patterns from conditional databases. Confidence is used only after the frequent itemsets have been found.",
+    "explanationVi": "Vấn đề nằm ở việc sinh ứng viên nên phải đổi sang cách không sinh ứng viên. Confidence chỉ dùng ở bước tạo luật sau đó nên hạ nó không giúp gì, còn thêm giao dịch thì càng nặng."
+  },
+  {
+    "chapter": 4,
+    "slug": "compact-but-exact",
+    "level": "application",
+    "page": 12,
+    "question": "You need compact storage but must still compute the confidence of any rule later. Which patterns should you keep, and why?",
+    "textVi": "Bạn cần lưu gọn nhưng sau này vẫn phải tính được confidence của mọi luật. Nên giữ loại mẫu nào và vì sao?",
+    "choices": [
+      "Closed patterns, because they preserve every support",
+      "Max-patterns, because there are more of them",
+      "Max-patterns, because they preserve every support",
+      "Closed patterns, because they ignore every support"
+    ],
+    "answer": 0,
+    "explanation": "Confidence is a ratio of supports. Max-patterns tell which itemsets are frequent but not their exact supports.",
+    "explanationVi": "Confidence là tỷ số hai support nên phải khôi phục được support chính xác. Mẫu đóng làm được việc đó. Mẫu tối đại còn gọn hơn nhưng mất support của các tập con, nên không tính được."
+  },
+  {
+    "chapter": 4,
+    "slug": "page-order",
+    "level": "application",
+    "bookPage": 198,
+    "question": "A website wants to know which pages visitors open one after another before buying. Why is plain Apriori not suitable?",
+    "textVi": "Trang web muốn biết khách mở lần lượt những trang nào trước khi mua. Vì sao Apriori thông thường không phù hợp?",
+    "choices": [
+      "It ignores the order of the pages",
+      "It needs a class label for each page",
+      "It cannot count visits to a page",
+      "It accepts only numeric page names"
+    ],
+    "answer": 0,
+    "explanation": "An itemset has no order. Sequential pattern mining, for example with PrefixSpan, keeps the order of events.",
+    "explanationVi": "Tập mục không có thứ tự: xem A rồi B hay B rồi A đều như nhau. Muốn biết trình tự phải khai phá mẫu tuần tự, ví dụ PrefixSpan. Chọn sai kiểu mẫu là mất luôn thông tin cần tìm."
+  },
+  {
+    "chapter": 4,
+    "slug": "at-most-100",
+    "level": "advanced",
+    "bookPage": 193,
+    "question": "An analyst wants only itemsets with a total price of at most $100. Why check this during mining and not afterward?",
+    "textVi": "Nhà phân tích chỉ cần tập mục có tổng giá tối đa 100 đô la. Vì sao nên kiểm tra ngay khi khai phá thay vì để sau?",
+    "choices": [
+      "The limit increases the support of cheap items",
+      "A set above the limit has only supersets above it",
+      "A set above the limit may have cheaper supersets",
+      "The limit cannot be checked once mining is done"
+    ],
+    "answer": 1,
+    "explanation": "Prices are not negative, so adding items never lowers the total. All larger sets can be skipped, just as with infrequent sets.",
+    "explanationVi": "Giá không âm nên thêm món chỉ làm tổng tăng. Tập đã quá 100 thì mọi tập lớn hơn cũng quá, bỏ được cả nhánh giống cách Apriori cắt tỉa. Kiểm tra sau vẫn được nhưng đã tốn công đếm thừa."
+  },
+  {
+    "chapter": 4,
+    "slug": "age-and-income",
+    "level": "application",
+    "bookPage": 181,
+    "question": "You want rules such as \"young and high income → buys a laptop\". What must be done to age and income first?",
+    "textVi": "Bạn muốn luật kiểu \"trẻ và thu nhập cao → mua laptop\". Trước hết phải làm gì với tuổi và thu nhập?",
+    "choices": [
+      "Remove them from the table",
+      "Sort them in descending order",
+      "Divide them into intervals",
+      "Replace them with their means"
+    ],
+    "answer": 2,
+    "explanation": "Each interval, such as age 20–29, can then be treated as an item. Exact values would be too rare to be frequent.",
+    "explanationVi": "Tuổi chính xác 27 hay thu nhập 18,35 triệu quá hiếm để đạt support. Chia thành khoảng như 20–29 thì mỗi khoảng trở thành một mục và thuật toán chạy được bình thường."
+  },
+  {
+    "chapter": 4,
+    "slug": "mostly-neither",
+    "level": "application",
+    "page": 47,
+    "question": "Almost all baskets contain neither A nor B. Which measure should judge the link between A and B, and why?",
+    "textVi": "Hầu hết giỏ không có A lẫn B. Nên dùng độ đo nào để xét liên hệ giữa A và B và vì sao?",
+    "choices": [
+      "Support, because it corrects for popular items",
+      "χ², because it counts only the baskets with A and B",
+      "Lift, because null transactions do not affect it",
+      "Kulczynski, because null transactions do not affect it"
+    ],
+    "answer": 3,
+    "explanation": "Lift and χ² can become very large just because of the null transactions. The imbalance ratio is a useful companion to Kulczynski.",
+    "explanationVi": "Lift và χ² phình to chỉ vì có quá nhiều giỏ không liên quan, khiến liên hệ yếu trông như rất mạnh. Kulczynski chỉ dựa vào hai xác suất có điều kiện nên không bị ảnh hưởng. Nên đọc kèm IR."
+  },
+  {
+    "chapter": 4,
+    "slug": "promote-bread",
+    "level": "application",
+    "page": 39,
+    "question": "Bread → butter has high confidence, but most baskets contain butter anyway. Should the shop promote bread to sell more butter?",
+    "textVi": "Luật bánh mì → bơ có confidence cao, nhưng đa số giỏ vốn đã có bơ. Cửa hàng có nên quảng bá bánh mì để bán thêm bơ không?",
+    "choices": [
+      "Yes, because popular items always have high lift",
+      "Not yet, because lift may show no real effect",
+      "Yes, because high confidence proves a cause",
+      "No, because confidence can never exceed support"
+    ],
+    "answer": 1,
+    "explanation": "Compare the confidence with the overall share of butter. If they are equal, buying bread changes nothing.",
+    "explanationVi": "So confidence với tỷ lệ mua bơ chung. Nếu 80% khách mua bánh mì mua bơ mà 80% khách nói chung cũng mua bơ thì bánh mì chẳng có tác dụng gì, lift bằng 1. Confidence cao cũng không chứng minh nguyên nhân."
+  },
+  {
+    "chapter": 4,
+    "slug": "skim-milk",
+    "level": "advanced",
+    "bookPage": 178,
+    "question": "\"Milk → bread\" and \"skim milk → bread\" have almost the same confidence. Why might you report only the first?",
+    "textVi": "\"Sữa → bánh mì\" và \"sữa tách béo → bánh mì\" có confidence gần như nhau. Vì sao có thể chỉ báo cáo luật đầu?",
+    "choices": [
+      "The second rule has a higher support",
+      "Rules about specific products are not valid",
+      "The second rule adds no new information",
+      "The first rule has more items in it"
+    ],
+    "answer": 2,
+    "explanation": "The specific rule behaves exactly as expected from the general one. It would be interesting only if its confidence were clearly different.",
+    "explanationVi": "Luật chi tiết chỉ lặp lại điều đã suy ra được từ luật chung nên là dư thừa. Nếu sữa tách béo có confidence khác hẳn thì mới đáng báo cáo. Luật chung còn có support lớn hơn."
+  },
+  {
+    "chapter": 4,
+    "slug": "sixty-samples",
+    "level": "advanced",
+    "bookPage": 183,
+    "question": "A gene table has 60 samples but 50,000 genes. Why does an Apriori-style search over genes struggle?",
+    "textVi": "Bảng gen có 60 mẫu nhưng 50.000 gen. Vì sao cách tìm kiểu Apriori theo gen gặp khó?",
+    "choices": [
+      "The number of gene combinations explodes",
+      "There are too many samples to scan in one pass",
+      "Support cannot be defined for genes",
+      "Genes cannot be treated as items"
+    ],
+    "answer": 0,
+    "explanation": "The table is short and very wide. Methods that enumerate the few rows, or look directly for very long patterns, cope better.",
+    "explanationVi": "Dữ liệu này ngắn nhưng rất rộng: 60 hàng thì quét nhanh, còn số tổ hợp của 50.000 cột thì bùng nổ. Vì vậy nên duyệt theo hàng hoặc tìm thẳng các mẫu rất dài."
+  },
+  {
+    "chapter": 4,
+    "slug": "two-scans-only",
+    "level": "recognition",
+    "page": 24,
+    "question": "A database is far larger than memory, and only two full scans are affordable. Which method fits?",
+    "textVi": "Cơ sở dữ liệu lớn hơn bộ nhớ nhiều lần và chỉ đủ khả năng quét toàn bộ hai lần. Phương pháp nào phù hợp?",
+    "choices": [
+      "Keep the baskets with one item and scan them twice",
+      "Run basic Apriori, which needs one scan per itemset length",
+      "Mine only the first partition and ignore the others",
+      "Mine each partition, then verify the candidates globally"
+    ],
+    "answer": 3,
+    "explanation": "Each partition fits into memory. The second scan is needed because a locally frequent itemset may not be frequent overall.",
+    "explanationVi": "Chia nhỏ để mỗi phần vừa bộ nhớ, tìm tập phổ biến cục bộ (lần quét 1), rồi đếm lại trên toàn bộ (lần quét 2). Bỏ lần 2 thì có thể nhận nhầm tập chỉ phổ biến ở một phần."
+  },
+  {
+    "chapter": 6,
+    "slug": "hundred-records",
+    "level": "application",
+    "page": 61,
+    "question": "You have only 100 labeled records. Why use 10-fold cross-validation and not one holdout split?",
+    "textVi": "Bạn chỉ có 100 bản ghi có nhãn. Vì sao nên dùng 10-fold cross-validation thay vì chia holdout một lần?",
+    "choices": [
+      "Every record is tested once, so the estimate is more stable",
+      "No record is tested, so all of them can be used for training",
+      "The accuracy of the model is always higher than with holdout",
+      "The model is trained only once, so the result comes faster"
+    ],
+    "answer": 0,
+    "explanation": "One small test set can be lucky or unlucky. Averaging ten rounds reduces this effect, at the cost of ten training runs.",
+    "explanationVi": "Holdout chỉ kiểm tra trên khoảng 30 bản ghi nên hên xui rất lớn. 10-fold cho mọi bản ghi được kiểm tra đúng một lần rồi lấy trung bình. Đổi lại phải huấn luyện 10 lần, và nó không làm mô hình giỏi hơn, chỉ giúp đo đúng hơn."
+  },
+  {
+    "chapter": 6,
+    "slug": "next-month",
+    "level": "application",
+    "source": "scikit-learn · Cross-validation · Time Series Split",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split",
+    "question": "You predict next month's demand from three years of sales. How should you split the data?",
+    "textVi": "Bạn dự đoán nhu cầu tháng tới từ ba năm doanh số. Nên chia dữ liệu thế nào?",
+    "choices": [
+      "Shuffle all months and split them at random",
+      "Train on later months and test on earlier ones",
+      "Train and test on exactly the same months",
+      "Train on earlier months and test on later ones"
+    ],
+    "answer": 3,
+    "explanation": "In real use the future is unknown. A random split lets the model learn from months that come after the test month.",
+    "explanationVi": "Khi dùng thật, ta chỉ biết quá khứ. Trộn ngẫu nhiên là cho mô hình xem trước tương lai nên điểm đẹp giả tạo. Kiểm tra phải mô phỏng đúng tình huống: học từ trước, đoán về sau."
+  },
+  {
+    "chapter": 6,
+    "slug": "same-patient",
+    "level": "advanced",
+    "source": "scikit-learn · Cross-validation · Group k-fold",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html#group-k-fold",
+    "question": "Each patient has several scans. Why should all scans of one patient stay in the same fold?",
+    "textVi": "Mỗi bệnh nhân có nhiều ảnh chụp. Vì sao mọi ảnh của một bệnh nhân phải nằm trong cùng một phần (fold)?",
+    "choices": [
+      "The scans would lose their original resolution",
+      "The accuracy could not be computed for any fold",
+      "The model could recognize the patient, not the disease",
+      "The model would have too many class labels to learn"
+    ],
+    "answer": 2,
+    "explanation": "Scans of one person look alike. If some are in training and others in the test fold, the score is too optimistic for new patients.",
+    "explanationVi": "Ảnh của cùng một người rất giống nhau. Nếu vừa ở tập học vừa ở tập kiểm tra, mô hình chỉ cần nhớ mặt người đó. Gặp bệnh nhân mới thì kém hẳn. Vì vậy phải chia theo bệnh nhân, không chia theo ảnh."
+  },
+  {
+    "chapter": 6,
+    "slug": "refund-date",
+    "level": "advanced",
+    "source": "scikit-learn · Common pitfalls · Data leakage",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+    "question": "A model that predicts order cancellation reaches 99% accuracy. One of its features is \"refund date\". What is the problem?",
+    "textVi": "Mô hình dự đoán hủy đơn đạt 99%. Một đặc trưng là \"ngày hoàn tiền\". Vấn đề là gì?",
+    "choices": [
+      "The feature has too many missing values to use",
+      "The feature is known only after a cancellation",
+      "The model is too simple for the training data",
+      "The accuracy is too low for practical use"
+    ],
+    "answer": 1,
+    "explanation": "This is data leakage. At prediction time no refund exists yet, so the model loses the feature it relied on.",
+    "explanationVi": "Đây là rò rỉ dữ liệu: có ngày hoàn tiền nghĩa là đơn đã hủy rồi. Lúc cần dự đoán thì chưa có thông tin này nên mô hình vô dụng. Kết quả đẹp bất thường là dấu hiệu nên soát lại từng đặc trưng."
+  },
+  {
+    "chapter": 6,
+    "slug": "explain-rejection",
+    "level": "application",
+    "page": 12,
+    "question": "A bank must explain every rejected loan to the customer. Which model is the best starting point, and why?",
+    "textVi": "Ngân hàng phải giải thích từng khoản vay bị từ chối cho khách. Nên bắt đầu với mô hình nào và vì sao?",
+    "choices": [
+      "A deep network, because it learns its own features",
+      "A large random forest, because many trees take a vote",
+      "A small decision tree, because its path gives the reasons",
+      "A k-NN classifier, because it stores all past customers"
+    ],
+    "answer": 2,
+    "explanation": "A path such as \"income low and debt high\" can be read out directly. More complex models may be more accurate but harder to explain.",
+    "explanationVi": "Đường đi từ gốc tới lá đọc lên thành lý do: \"thu nhập dưới mức X và đang nợ trên mức Y\". Rừng ngẫu nhiên hay mạng sâu có thể chính xác hơn nhưng khó nói rõ vì sao. Ở đây yêu cầu giải thích đứng trước."
+  },
+  {
+    "chapter": 6,
+    "slug": "explain-one-case",
+    "level": "advanced",
+    "bookPage": 365,
+    "question": "A complex model is already in use and cannot be replaced. How can you explain one of its predictions?",
+    "textVi": "Một mô hình phức tạp đang được dùng và không thể thay. Làm sao giải thích một dự đoán của nó?",
+    "choices": [
+      "Fit a simple model around that case",
+      "Retrain the model without that case",
+      "Show the user the full training set",
+      "Report the accuracy of the whole model"
+    ],
+    "answer": 0,
+    "explanation": "Methods such as LIME imitate the complex model near one case with a simple, readable model.",
+    "explanationVi": "Cách như LIME tạo vài mẫu quanh ca đó, xem mô hình phức tạp trả lời ra sao rồi khớp một mô hình đơn giản tại chỗ để đọc lý do. Độ chính xác chung không cho biết vì sao ca này bị dự đoán như vậy."
+  },
+  {
+    "chapter": 6,
+    "slug": "answer-in-milliseconds",
+    "level": "application",
+    "bookPage": 268,
+    "question": "An app must answer within milliseconds and has ten million stored records. Why is plain k-NN a poor choice?",
+    "textVi": "Ứng dụng phải trả lời trong vài mili giây và có mười triệu bản ghi. Vì sao k-NN thường là lựa chọn kém?",
+    "choices": [
+      "It cannot work with numeric attributes",
+      "It compares each request with the stored records",
+      "It needs a long training phase before each request",
+      "It can separate only two classes"
+    ],
+    "answer": 1,
+    "explanation": "k-NN is a lazy learner, so the cost comes at prediction time. An eager model does its work before requests arrive.",
+    "explanationVi": "k-NN không học trước mà để dành việc đến lúc dự đoán, nên mỗi yêu cầu phải so với rất nhiều bản ghi. Cây quyết định hay logistic học trước một lần, lúc dùng thì rất nhanh."
+  },
+  {
+    "chapter": 6,
+    "slug": "five-hundred-labels",
+    "level": "application",
+    "bookPage": 345,
+    "question": "You have 100,000 unlabeled documents and money to label only 500. What is an efficient strategy?",
+    "textVi": "Bạn có 100.000 tài liệu chưa gán nhãn và chỉ đủ tiền gán nhãn 500. Chiến lược nào hiệu quả?",
+    "choices": [
+      "Label 500 copies of the clearest document",
+      "Give all documents random labels and train on them",
+      "Ask for labels on the first 500 documents in the folder",
+      "Ask for labels on the cases the model is least sure about"
+    ],
+    "answer": 3,
+    "explanation": "This is active learning. Labels on uncertain cases usually teach the model more than labels on obvious ones.",
+    "explanationVi": "Đây là học chủ động (active learning). Gán nhãn ca mô hình đã chắc chắn thì học thêm được rất ít. Hỏi đúng những ca còn phân vân thì mỗi nhãn đáng giá hơn."
+  },
+  {
+    "chapter": 6,
+    "slug": "changing-fraud",
+    "level": "application",
+    "bookPage": 352,
+    "question": "Fraudsters change their behavior every few months. How should the classifier be maintained?",
+    "textVi": "Kẻ gian đổi cách thức vài tháng một lần. Nên duy trì bộ phân lớp thế nào?",
+    "choices": [
+      "Remove recent frauds, since they are unusual",
+      "Update it regularly with recent labeled data",
+      "Keep it unchanged so that results stay comparable",
+      "Train it once on the oldest data available"
+    ],
+    "answer": 1,
+    "explanation": "The relation between features and class changes over time, which is called concept drift. Old examples slowly lose their value.",
+    "explanationVi": "Đây là hiện tượng trôi khái niệm (concept drift): dấu hiệu gian lận năm ngoái không còn đúng năm nay. Mô hình phải học lại bằng dữ liệu gần đây, và nên theo dõi điểm số để biết khi nào cần cập nhật."
+  },
+  {
+    "chapter": 6,
+    "slug": "bad-on-both",
+    "level": "recognition",
+    "page": 59,
+    "question": "A model has high error on both the training and the validation data. What should you try first?",
+    "textVi": "Mô hình sai nhiều trên cả tập huấn luyện lẫn tập kiểm định. Nên thử gì trước?",
+    "choices": [
+      "A more flexible model or better features",
+      "A smaller tree with fewer splits",
+      "Stronger pruning of the current model",
+      "Fewer features and an earlier stop"
+    ],
+    "answer": 0,
+    "explanation": "This is underfitting. The other options make the model even simpler, which is the cure for overfitting.",
+    "explanationVi": "Kém cả trên dữ liệu đã học là underfitting, tức mô hình quá đơn giản. Cắt tỉa, cây nhỏ hơn, bớt đặc trưng là thuốc cho overfitting, dùng ở đây sẽ tệ hơn. Chẩn đoán đúng bệnh rồi mới chọn cách chữa."
+  },
+  {
+    "chapter": 6,
+    "slug": "wrong-labels",
+    "level": "advanced",
+    "bookPage": 296,
+    "question": "Many training labels are wrong. Why may a random forest be safer than boosting?",
+    "textVi": "Nhiều nhãn huấn luyện bị sai. Vì sao rừng ngẫu nhiên có thể an toàn hơn boosting?",
+    "choices": [
+      "Random forests contain only one deep tree",
+      "Random forests do not use the class labels during training",
+      "Boosting cannot be used with decision trees",
+      "Boosting may focus more and more on the wrong labels"
+    ],
+    "answer": 3,
+    "explanation": "Mislabeled records keep being \"misclassified\", so boosting raises their weights. In a forest, single errors are averaged out.",
+    "explanationVi": "Bản ghi gán nhãn sai sẽ luôn bị coi là \"phân sai\", nên boosting cứ tăng trọng số cho chúng và học theo lỗi. Rừng ngẫu nhiên cho nhiều cây độc lập bỏ phiếu nên lỗi lẻ tẻ bị át đi."
+  },
+  {
+    "chapter": 6,
+    "slug": "tiny-improvement",
+    "level": "application",
+    "bookPage": 285,
+    "question": "In cross-validation, model A beats model B by 0.2%. What should you check before replacing B?",
+    "textVi": "Trong cross-validation, mô hình A hơn mô hình B 0,2%. Cần kiểm tra gì trước khi thay B?",
+    "choices": [
+      "Whether A uses more attributes than B",
+      "Whether B was trained earlier than A",
+      "Whether the difference is statistically significant",
+      "Whether A has a higher accuracy on training data"
+    ],
+    "answer": 2,
+    "explanation": "Such a small gap may come from the random choice of folds. A t-test over the folds can help, and cost and simplicity also matter.",
+    "explanationVi": "Chênh 0,2% có thể chỉ do cách chia fold. Kiểm định t trên kết quả từng fold cho biết khác biệt có thật không. Nếu không đáng kể thì nên giữ mô hình đơn giản và rẻ hơn."
+  },
+  {
+    "chapter": 8,
+    "slug": "five-campaigns",
+    "level": "application",
+    "page": 89,
+    "question": "A marketing team can run at most five campaigns. How should it choose the number of customer clusters?",
+    "textVi": "Nhóm tiếp thị chạy được tối đa năm chiến dịch. Nên chọn số cụm khách hàng thế nào?",
+    "choices": [
+      "Use as many clusters as there are customers",
+      "Choose the K with the lowest SSE among all values",
+      "Compare K from 2 to 5 by quality and usefulness",
+      "Always take five, because it is the largest limit"
+    ],
+    "answer": 2,
+    "explanation": "SSE keeps falling as K grows, so the lowest SSE only leads to many tiny clusters. The right K also depends on what users need.",
+    "explanationVi": "SSE cứ tăng K là giảm nên chọn K có SSE nhỏ nhất sẽ ra vô số cụm tí hon. Phải kết hợp chất lượng (silhouette, elbow) với nhu cầu thật: tối đa năm chiến dịch thì chỉ xét K từ 2 đến 5."
+  },
+  {
+    "chapter": 8,
+    "slug": "only-income",
+    "level": "application",
+    "bookPage": 64,
+    "question": "Customers are described by yearly income and number of visits, but the clusters depend only on income. What is the likely fix?",
+    "textVi": "Khách được mô tả bằng thu nhập năm và số lần ghé, nhưng các cụm chỉ phụ thuộc thu nhập. Cách sửa hợp lý là gì?",
+    "choices": [
+      "Increase the maximum number of iterations",
+      "Remove the number of visits from the data",
+      "Sort the customers by income before clustering",
+      "Normalize both attributes and cluster again"
+    ],
+    "answer": 3,
+    "explanation": "Income values are much larger, so they control the distances. More iterations do not change the distance measure.",
+    "explanationVi": "Thu nhập là hàng triệu còn số lần ghé chỉ vài chục, nên khoảng cách gần như chỉ do thu nhập. Chuẩn hóa để hai cột cùng thang. Chạy thêm vòng lặp không đổi cách đo khoảng cách nên vô ích."
+  },
+  {
+    "chapter": 8,
+    "slug": "mixed-topics",
+    "level": "application",
+    "bookPage": 433,
+    "question": "An article can be mostly about politics and partly about economics. Which clustering output fits best?",
+    "textVi": "Một bài báo có thể chủ yếu nói về chính trị và một phần về kinh tế. Kiểu kết quả phân cụm nào phù hợp nhất?",
+    "choices": [
+      "A degree of membership in each cluster",
+      "One fixed cluster label for each article",
+      "One separate cluster for each article",
+      "A noise label for every mixed article"
+    ],
+    "answer": 0,
+    "explanation": "Fuzzy or probabilistic clustering can say 0.7 politics and 0.3 economics. A single label would hide the second topic.",
+    "explanationVi": "Phân cụm mờ hoặc theo mô hình xác suất cho phép nói 0,7 chính trị và 0,3 kinh tế. Ép về một nhãn là mất chủ đề thứ hai, còn coi là nhiễu thì bỏ phí bài báo hoàn toàn hợp lệ."
+  },
+  {
+    "chapter": 8,
+    "slug": "stretched-groups",
+    "level": "advanced",
+    "bookPage": 438,
+    "question": "The groups are stretched ellipses of different sizes. Why may a Gaussian mixture fit better than K-means?",
+    "textVi": "Các nhóm là những hình elip dẹt, kích thước khác nhau. Vì sao mô hình trộn Gauss có thể phù hợp hơn K-means?",
+    "choices": [
+      "It always uses real objects as the cluster centers",
+      "It can model the spread of each cluster separately",
+      "It never needs the number of clusters as input",
+      "It assigns points only by the nearest mean"
+    ],
+    "answer": 1,
+    "explanation": "K-means tends to favor round groups of similar size. A mixture model still needs a number of components.",
+    "explanationVi": "K-means chỉ xét khoảng cách tới tâm nên thiên về cụm tròn, cỡ gần bằng nhau. Mô hình Gauss có độ rộng riêng cho từng cụm nên ôm được hình dẹt. Nó vẫn cần chọn số thành phần, không phải tự động hoàn toàn."
+  },
+  {
+    "chapter": 8,
+    "slug": "city-and-village",
+    "level": "application",
+    "page": 68,
+    "question": "City shops are packed closely, and village shops lie far apart. No single DBSCAN setting works for both. What should you try?",
+    "textVi": "Cửa hàng ở phố sát nhau, ở làng thì cách xa. Không bộ tham số DBSCAN nào hợp cả hai. Nên thử gì?",
+    "choices": [
+      "OPTICS, because it covers many density levels",
+      "STING, because it requires labeled regions",
+      "DBSCAN with MinPts = 1, because it finds no noise",
+      "K-means, because it ignores all distances"
+    ],
+    "answer": 0,
+    "explanation": "With one ε, either the villages become noise or the city groups merge. OPTICS orders the points so that clusters of several densities can be read off.",
+    "explanationVi": "ε nhỏ thì làng thành nhiễu, ε lớn thì các khu phố dính vào nhau. OPTICS sắp thứ tự điểm nên đọc được cụm ở nhiều mức mật độ. MinPts = 1 khiến điểm nào cũng là lõi, chẳng còn ý nghĩa."
+  },
+  {
+    "chapter": 8,
+    "slug": "one-pass-only",
+    "level": "application",
+    "page": 57,
+    "question": "Millions of points keep arriving, and each can be read only once. Which hierarchical method is designed for this, and why?",
+    "textVi": "Hàng triệu điểm liên tục đến và mỗi điểm chỉ đọc được một lần. Phương pháp phân cấp nào được thiết kế cho việc này và vì sao?",
+    "choices": [
+      "DIANA, because it starts with one large cluster",
+      "BIRCH, because it summarizes points in a CF-tree",
+      "CURE, because it stores every point it has seen",
+      "AGNES, because it compares all pairs of clusters"
+    ],
+    "answer": 1,
+    "explanation": "A clustering feature can be updated when a point arrives, without keeping the point. AGNES needs all pairwise distances.",
+    "explanationVi": "BIRCH chỉ giữ bộ tóm tắt (n, LS, SS), điểm mới đến thì cộng vào rồi bỏ điểm đi. AGNES và DIANA cần khoảng cách giữa mọi cặp nên không chạy nổi với dữ liệu lớn."
+  },
+  {
+    "chapter": 8,
+    "slug": "species-tree",
+    "level": "recognition",
+    "page": 37,
+    "question": "A biologist wants groups, subgroups and smaller subgroups of species. Why choose hierarchical clustering over K-means?",
+    "textVi": "Nhà sinh học muốn có nhóm, nhóm con và nhóm nhỏ hơn của các loài. Vì sao chọn phân cụm phân cấp thay vì K-means?",
+    "choices": [
+      "It always finds the best possible clusters",
+      "It needs fewer distance computations",
+      "It can undo merges that turn out to be wrong",
+      "It shows groups at several levels of detail"
+    ],
+    "answer": 3,
+    "explanation": "A dendrogram can be cut at any height. K-means gives one flat partition for one K, but it is usually faster.",
+    "explanationVi": "Dendrogram cho thấy cả cây quan hệ, cắt ở đâu cũng được một mức chi tiết. K-means chỉ cho một cách chia phẳng. Đổi lại phân cấp chậm hơn và không sửa được bước gộp sai."
+  },
+  {
+    "chapter": 8,
+    "slug": "neat-but-random",
+    "level": "recognition",
+    "page": 85,
+    "question": "K-means splits uniformly random points into four neat groups. What does this teach you?",
+    "textVi": "K-means chia các điểm ngẫu nhiên đều thành bốn nhóm gọn gàng. Bài học là gì?",
+    "choices": [
+      "A neat picture proves that the clusters are real",
+      "K-means reports an error when there is no structure",
+      "A method can return clusters even when none exist",
+      "Random points always contain exactly four clusters"
+    ],
+    "answer": 2,
+    "explanation": "K-means always produces K groups. Test the clustering tendency first, for example with the Hopkins statistic.",
+    "explanationVi": "Yêu cầu K cụm là K-means trả về K cụm, dữ liệu có cấu trúc hay không. Vì vậy trước khi phân cụm nên kiểm tra xu hướng tạo cụm, ví dụ bằng thống kê Hopkins."
+  },
+  {
+    "chapter": 8,
+    "slug": "friend-groups",
+    "level": "application",
+    "bookPage": 465,
+    "question": "You know only which users are connected and want groups that interact mostly with each other. Why not run K-means on the user IDs?",
+    "textVi": "Bạn chỉ biết người dùng nào kết nối với nhau và muốn tìm nhóm tương tác nhiều với nhau. Vì sao không chạy K-means trên mã người dùng?",
+    "choices": [
+      "The IDs must first be scaled to values between 0 and 1",
+      "K-means can be used only when all links are directed",
+      "The IDs are only labels, and the groups lie in the links",
+      "K-means works only for fewer than one hundred users"
+    ],
+    "answer": 2,
+    "explanation": "Users 101 and 102 need not be friends. Community detection or spectral clustering works on the graph itself.",
+    "explanationVi": "Mã 101 và 102 gần nhau về số không có nghĩa là quen nhau. Thông tin nằm ở các liên kết nên phải phân cụm trên đồ thị, tức phát hiện cộng đồng. Chuẩn hóa mã cũng không làm nó có nghĩa."
+  },
+  {
+    "chapter": 8,
+    "slug": "rival-companies",
+    "level": "advanced",
+    "bookPage": 476,
+    "question": "Two rival companies must never be invited to the same event, even if they look similar. How can clustering respect this?",
+    "textVi": "Hai công ty đối thủ không được mời cùng một sự kiện dù rất giống nhau. Làm sao để phân cụm tuân theo?",
+    "choices": [
+      "Run the same algorithm for more iterations",
+      "Add a cannot-link constraint between them",
+      "Give both companies the same attribute values",
+      "Add a must-link constraint between them"
+    ],
+    "answer": 1,
+    "explanation": "Pairwise constraints bring domain knowledge into clustering. Similarity alone would place the two companies together.",
+    "explanationVi": "Thuật toán chỉ biết độ giống nhau nên sẽ xếp hai đối thủ vào một nhóm. Ràng buộc cannot-link đưa hiểu biết của con người vào. Must-link thì ngược lại, buộc hai đối tượng phải ở cùng cụm."
+  },
+  {
+    "chapter": 8,
+    "slug": "equal-distances",
+    "level": "application",
+    "bookPage": 442,
+    "question": "Customers have 500 attributes, and all pairwise distances look almost equal. What is a sensible next step?",
+    "textVi": "Khách có 500 thuộc tính và khoảng cách giữa mọi cặp gần như bằng nhau. Bước tiếp theo hợp lý là gì?",
+    "choices": [
+      "Reduce the dimensions or search in subspaces",
+      "Add more attributes to describe each customer",
+      "Replace Euclidean by squared Euclidean distance",
+      "Increase the number of clusters step by step"
+    ],
+    "answer": 0,
+    "explanation": "This is the curse of dimensionality. Many irrelevant attributes drown the few that separate the groups.",
+    "explanationVi": "Đây là lời nguyền số chiều: quá nhiều thuộc tính không liên quan làm mọi khoảng cách na ná nhau. Phải bớt chiều hoặc tìm cụm trong vài thuộc tính. Thêm thuộc tính thì càng tệ, bình phương khoảng cách không đổi thứ tự xa gần."
+  },
+  {
+    "chapter": 8,
+    "slug": "mostly-noise",
+    "level": "recognition",
+    "page": 67,
+    "question": "DBSCAN labels 80% of the points as noise. What is the most likely cause?",
+    "textVi": "DBSCAN gán nhãn nhiễu cho 80% số điểm. Nguyên nhân dễ gặp nhất là gì?",
+    "choices": [
+      "ε is too large or MinPts is too small",
+      "The points have not been given class labels",
+      "The chosen number of clusters is too small",
+      "ε is too small or MinPts is too large"
+    ],
+    "answer": 3,
+    "explanation": "Too few points reach the density requirement. The opposite setting would join almost everything into one cluster.",
+    "explanationVi": "Bán kính quá nhỏ hoặc đòi hỏi quá nhiều hàng xóm thì ít điểm đủ \"dày đặc\" để làm lõi. Chỉnh ngược lại quá tay thì tất cả dính thành một cụm. DBSCAN không cần số cụm và cũng không cần nhãn."
+  },
+  {
+    "chapter": 11,
+    "slug": "huge-order",
+    "level": "recognition",
+    "page": 7,
+    "question": "An online shop finds an order 50 times larger than usual. What should it do first?",
+    "textVi": "Cửa hàng trực tuyến thấy một đơn lớn gấp 50 lần bình thường. Việc đầu tiên nên làm là gì?",
+    "choices": [
+      "Find out whether it is an error, a fraud or a real order",
+      "Ignore it, because one order can never be important",
+      "Cancel every large order automatically from now on",
+      "Delete it so that the average order size stays the same"
+    ],
+    "answer": 0,
+    "explanation": "A detector only says that something is unusual. People still have to find out which mechanism produced it.",
+    "explanationVi": "Máy chỉ nói \"lạ\", chưa nói \"xấu\". Có thể gõ thừa số 0, có thể gian lận, cũng có thể là khách sỉ rất quý. Tìm hiểu nguyên nhân rồi mới xử lý."
+  },
+  {
+    "chapter": 11,
+    "slug": "tall-and-light",
+    "level": "application",
+    "page": 27,
+    "question": "A person's height is normal and the weight is normal, but the combination is very unusual. Which check can find this?",
+    "textVi": "Chiều cao bình thường, cân nặng bình thường, nhưng kết hợp lại thì rất lạ. Cách kiểm tra nào phát hiện được?",
+    "choices": [
+      "A separate boxplot for each attribute",
+      "A z-score for the height alone",
+      "Mahalanobis distance on both attributes",
+      "A z-score for the weight alone"
+    ],
+    "answer": 2,
+    "explanation": "Mahalanobis distance uses the correlation between the attributes. Checks on single attributes see nothing unusual.",
+    "explanationVi": "Người rất cao mà rất nhẹ thì từng số vẫn trong khoảng thường gặp. Chỉ khi xét cả hai cùng mối tương quan cao thì nặng mới thấy lạ. Boxplot từng cột hay z-score từng cột đều bỏ sót."
+  },
+  {
+    "chapter": 11,
+    "slug": "skewed-spending",
+    "level": "application",
+    "page": 24,
+    "question": "Customer spending is strongly right-skewed. Why is a \"mean ± 3 standard deviations\" rule risky here?",
+    "textVi": "Chi tiêu của khách lệch phải rất mạnh. Vì sao quy tắc \"trung bình ± 3 độ lệch chuẩn\" rủi ro ở đây?",
+    "choices": [
+      "It requires labeled examples of outliers",
+      "It removes the largest values automatically",
+      "It can be used only for negative values",
+      "It assumes that the data are roughly normal"
+    ],
+    "answer": 3,
+    "explanation": "In a skewed distribution, large values can be ordinary. A log transform, quartiles or a nonparametric method may fit better.",
+    "explanationVi": "Quy tắc 3σ dựa trên phân phối chuẩn hình chuông. Dữ liệu lệch phải vốn có đuôi dài nên nhiều khách chi lớn bình thường bị báo nhầm. Có thể lấy log trước, dùng tứ phân vị hoặc phương pháp phi tham số."
+  },
+  {
+    "chapter": 11,
+    "slug": "new-app-design",
+    "level": "application",
+    "page": 8,
+    "question": "User behavior changes after a new app design, and the detector now flags most users. What should be done?",
+    "textVi": "Hành vi người dùng thay đổi sau khi đổi giao diện ứng dụng, và bộ phát hiện báo hầu hết người dùng. Nên làm gì?",
+    "choices": [
+      "Keep the old model without any change",
+      "Update the model of normal behavior",
+      "Stop recording what users do",
+      "Block all of the flagged users"
+    ],
+    "answer": 1,
+    "explanation": "The new behavior is confirmed as normal, so it has to become part of the model. Otherwise real anomalies are lost among false alarms.",
+    "explanationVi": "Điều bình thường đã đổi thì mô hình về \"bình thường\" cũng phải đổi. Đây là ý tưởng của novelty detection: mẫu mới được xác nhận thì đưa vào mô hình. Giữ nguyên thì báo động giả che mất ca bất thường thật."
+  },
+  {
+    "chapter": 11,
+    "slug": "twenty-a-day",
+    "level": "application",
+    "page": 65,
+    "question": "Inspectors can check only 20 cases a day. Which output of a detector helps them most?",
+    "textVi": "Nhân viên chỉ kiểm tra được 20 ca mỗi ngày. Đầu ra nào của bộ phát hiện giúp họ nhiều nhất?",
+    "choices": [
+      "The average outlier score of the day",
+      "A list of cases ranked by outlier score",
+      "A yes or no label without any score",
+      "A list of cases in order of arrival"
+    ],
+    "answer": 1,
+    "explanation": "With a ranking, the team starts with the most unusual cases. Labels alone may flag 500 cases with no order among them.",
+    "explanationVi": "Có điểm thì lấy 20 ca cao nhất để kiểm tra trước. Chỉ có nhãn \"lạ/không lạ\" mà báo tới 500 ca thì không biết bắt đầu từ đâu. LOF cho điểm nên hợp hơn DBSCAN trong tình huống này."
+  },
+  {
+    "chapter": 11,
+    "slug": "no-defect-found",
+    "level": "application",
+    "page": 20,
+    "question": "Only 0.1% of parts are defective. A detector with 99.9% accuracy finds no defect at all. What should the team report instead?",
+    "textVi": "Chỉ 0,1% linh kiện bị lỗi. Bộ phát hiện đạt 99,9% accuracy nhưng không tìm ra lỗi nào. Nên báo cáo độ đo nào thay thế?",
+    "choices": [
+      "Recall and precision for the defective parts",
+      "Accuracy measured on the training data",
+      "The total number of normal parts",
+      "The error rate measured over all of the parts"
+    ],
+    "answer": 0,
+    "explanation": "Calling everything normal already gives 99.9% accuracy. Recall shows immediately that no defect was found.",
+    "explanationVi": "Cứ nói \"bình thường\" cho tất cả là đã đúng 99,9%. Recall của lớp lỗi bằng 0 thì lộ ra ngay. Error rate chỉ là 1 − accuracy nên cũng bị che y như vậy."
+  },
+  {
+    "chapter": 11,
+    "slug": "summer-alarms",
+    "level": "application",
+    "page": 55,
+    "question": "A fixed limit on power use raises alarms all summer and misses odd peaks in winter. What is a better design?",
+    "textVi": "Một ngưỡng điện cố định báo động suốt mùa hè và bỏ sót đỉnh lạ vào mùa đông. Thiết kế nào tốt hơn?",
+    "choices": [
+      "Lower the fixed limit for the whole year",
+      "Remove the date from the data before detection",
+      "Compare the use with the value expected for the season",
+      "Raise the fixed limit until no alarm is raised in summer"
+    ],
+    "answer": 2,
+    "explanation": "The season is the context. A model predicts normal use from the context, and large deviations are flagged.",
+    "explanationVi": "Mùa là ngữ cảnh. Dự đoán mức bình thường theo mùa rồi xét phần chênh lệch. Nâng ngưỡng thì mùa đông càng bỏ sót, hạ ngưỡng thì mùa hè càng báo nhầm, còn bỏ ngày tháng là vứt luôn ngữ cảnh."
+  },
+  {
+    "chapter": 11,
+    "slug": "request-flood",
+    "level": "recognition",
+    "page": 16,
+    "question": "Each request to a server looks normal, but thousands arrive together from related machines. Why does scoring single requests fail?",
+    "textVi": "Từng yêu cầu tới máy chủ đều bình thường, nhưng hàng nghìn yêu cầu đến cùng lúc từ các máy liên quan. Vì sao chấm điểm từng yêu cầu lại thất bại?",
+    "choices": [
+      "Each request contains too many attributes to be scored",
+      "Normal requests cannot be given a score",
+      "The requests were sent without any labels",
+      "The anomaly exists only at the level of the group"
+    ],
+    "answer": 3,
+    "explanation": "This is a collective outlier. The method has to look at groups of related requests, for example per minute or per source.",
+    "explanationVi": "Đây là ngoại lệ tập thể: từng cái không lạ, cả nhóm mới lạ. Phải gom theo phút hoặc theo nguồn rồi xét số lượng và quan hệ. Chọn sai đơn vị phân tích thì thuật toán tốt đến đâu cũng không thấy."
+  },
+  {
+    "chapter": 11,
+    "slug": "only-one-sees",
+    "level": "application",
+    "page": 67,
+    "question": "Five detectors look at different features, and an attack is visible to only one of them. Which aggregation keeps the signal, and why?",
+    "textVi": "Năm bộ phát hiện xét các đặc trưng khác nhau và chỉ một bộ thấy được cuộc tấn công. Cách gộp nào giữ được tín hiệu và vì sao?",
+    "choices": [
+      "Max, because one high score is enough",
+      "Mean, because it keeps only the highest score",
+      "Max, because it averages all of the scores",
+      "Mean, because low scores are left out"
+    ],
+    "answer": 0,
+    "explanation": "The mean dilutes one high score with four low ones. Max is more sensitive but also passes on false alarms, so scores must be normalized first.",
+    "explanationVi": "Trung bình pha loãng một điểm cao với bốn điểm thấp nên mất tín hiệu. Lấy max thì chỉ cần một bộ kêu to là đủ. Đổi lại max cũng dễ báo nhầm hơn, và phải chuẩn hóa điểm trước khi gộp."
+  },
+  {
+    "chapter": 11,
+    "slug": "old-and-new-fraud",
+    "level": "advanced",
+    "bookPage": 588,
+    "question": "You have many labeled frauds, but new kinds of fraud keep appearing. Which plan is most robust?",
+    "textVi": "Bạn có nhiều ca gian lận đã gán nhãn, nhưng kiểu gian lận mới liên tục xuất hiện. Kế hoạch nào vững nhất?",
+    "choices": [
+      "Wait until each new kind of fraud has many labels",
+      "Use only the classifier, since its labels are reliable",
+      "Combine a classifier with a model of normal behavior",
+      "Use only fixed rules written for the old frauds"
+    ],
+    "answer": 2,
+    "explanation": "The classifier recognizes known frauds. A model of normal behavior, such as a one-class model, can flag cases that look like nothing seen before.",
+    "explanationVi": "Bộ phân lớp giỏi bắt kiểu đã biết nhưng mù với kiểu mới. Mô hình một lớp học cái bình thường nên thấy lạ là báo, kể cả chưa từng gặp. Kết hợp hai bên thì bù được điểm yếu của nhau."
+  },
+  {
+    "chapter": 11,
+    "slug": "unknown-distribution",
+    "level": "recognition",
+    "page": 23,
+    "question": "You do not know what distribution the normal data follow. Which approach avoids choosing one in advance?",
+    "textVi": "Bạn không biết dữ liệu bình thường theo phân phối nào. Cách nào không phải chọn trước phân phối?",
+    "choices": [
+      "A rule of three standard deviations",
+      "Grubbs' test on each value",
+      "One normal distribution with estimated μ and σ",
+      "A histogram or a kernel density estimate"
+    ],
+    "answer": 3,
+    "explanation": "Nonparametric methods learn the shape from the data. They still need choices such as the bin width or the bandwidth.",
+    "explanationVi": "Ba phương án kia đều ngầm giả định phân phối chuẩn. Histogram và kernel density để dữ liệu tự nói lên hình dạng. Vẫn phải chọn độ rộng khoảng hoặc bandwidth, nên không phải là không cần quyết định gì."
+  },
+  {
+    "chapter": 11,
+    "slug": "one-hot-sensor",
+    "level": "application",
+    "page": 34,
+    "question": "One of 50 sensors in the same room suddenly reports 45°C, and the others stay at 22°C. What is the most reasonable conclusion?",
+    "textVi": "Một trong 50 cảm biến cùng phòng bỗng báo 45°C, các cảm biến khác vẫn 22°C. Kết luận hợp lý nhất là gì?",
+    "choices": [
+      "The whole room has become much hotter",
+      "That sensor or its spot needs to be checked",
+      "The other 49 sensors must be broken",
+      "The reading should be copied to all sensors"
+    ],
+    "answer": 1,
+    "explanation": "Nearby sensors should agree. A large difference from all neighbors points to a fault or a very local event.",
+    "explanationVi": "Các cảm biến cạnh nhau phải cho số gần giống nhau. Chỉ một cái lệch hẳn thì nhiều khả năng nó hỏng hoặc có nguồn nhiệt ngay cạnh. Đây là cách nghĩ của phương pháp lân cận: so với hàng xóm."
+  }
+]

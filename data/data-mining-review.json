@@ -19,6 +19,12 @@
       "title": "Introduction",
       "slides": "Introduction.pdf",
       "studyGuide": {
+        "recap": [
+          "Quy trình KDD: chuẩn bị (làm sạch, tích hợp, chọn, biến đổi) → khai phá → đánh giá mẫu → trình bày.",
+          "Nhìn đầu ra để nhận ra nhiệm vụ: nhãn là phân lớp, số là hồi quy, nhóm chưa có tên là phân cụm, món đi cùng nhau là luật kết hợp, ca khác thường là ngoại lệ.",
+          "Kiểu dữ liệu quyết định cách biểu diễn: bảng, tập mục, chuỗi có thứ tự, đồ thị, luồng.",
+          "Mẫu có giá trị khi đúng, mới, hữu ích và còn kịp thời."
+        ],
         "topics": [
           {
             "title": "Khai phá dữ liệu và đánh giá mẫu",
@@ -111,7 +117,10 @@
           "focus-event-order",
           "theory-after-mining",
           "theory-pattern-validity",
-          "focus-recover-left"
+          "focus-label-question",
+          "focus-which-output",
+          "scenario-total-by-branch",
+          "scenario-who-will-leave"
         ],
         "cues": [
           [
@@ -191,6 +200,33 @@
               }
             ]
           }
+        ],
+        "decisions": [
+          [
+            "Chỉ cần con số tổng hợp có sẵn",
+            "Truy vấn hoặc OLAP",
+            "Khai phá dùng để tìm quy luật chưa biết, dùng ở đây là thừa."
+          ],
+          [
+            "Có nhãn của khách cũ, muốn đoán khách mới",
+            "Phân lớp",
+            "Phân cụm bỏ phí nhãn đã có."
+          ],
+          [
+            "Chưa có nhãn, muốn tìm nhóm khách",
+            "Phân cụm",
+            "Phân lớp cần nhãn để học."
+          ],
+          [
+            "Muốn biết A có gây ra B không",
+            "A/B test",
+            "Tương quan và luật kết hợp không chứng minh nguyên nhân."
+          ],
+          [
+            "Khai phá ra hàng chục nghìn luật",
+            "Lọc theo độ thú vị",
+            "Báo cáo hết thì không ai dùng được."
+          ]
         ]
       },
       "examTopic": "Data mining concepts"
@@ -200,6 +236,13 @@
       "title": "Data & Preprocessing",
       "slides": "Data.pdf",
       "studyGuide": {
+        "recap": [
+          "Thang đo từ thấp lên cao: nominal → ordinal → interval → ratio.",
+          "Mô tả một cột bằng tâm (mean, median, mode) và độ phân tán (IQR, độ lệch chuẩn).",
+          "Chọn độ đo theo kiểu dữ liệu: số dùng Euclid hoặc Manhattan, tập mục dùng Jaccard, văn bản dùng cosine, phân phối dùng KL.",
+          "Tiền xử lý gồm bốn việc: sửa, ghép, rút gọn, đổi dạng.",
+          "Giảm chiều có hai hướng: giữ cột gốc (chọn thuộc tính) hoặc tạo trục mới (PCA)."
+        ],
         "topics": [
           {
             "title": "Các kiểu thuộc tính",
@@ -357,8 +400,10 @@
           "theory-ordinal",
           "theory-mode-nominal",
           "theory-minmax-outlier",
-          "focus-scale-price",
-          "application-asymmetric-distance"
+          "focus-scale-ladder",
+          "focus-rescale-or-bin",
+          "scenario-color-numbers",
+          "scenario-long-and-short"
         ],
         "cues": [
           [
@@ -718,6 +763,38 @@
               }
             ]
           }
+        ],
+        "decisions": [
+          [
+            "Điền giá trị thiếu, dữ liệu lệch",
+            "Trung vị",
+            "Trung bình bị vài giá trị rất lớn kéo lệch."
+          ],
+          [
+            "So hai văn bản dài ngắn khác nhau",
+            "Cosine",
+            "Euclid coi bài dài là khác xa bài ngắn."
+          ],
+          [
+            "So hai giỏ hàng",
+            "Jaccard",
+            "Simple matching đếm cả hàng nghìn món cùng không mua."
+          ],
+          [
+            "Cần giảm cột nhưng phải giải thích được",
+            "Chọn thuộc tính",
+            "Mỗi thành phần PCA trộn nhiều cột nên khó hiểu."
+          ],
+          [
+            "Có ngoại lệ hoặc chưa biết min, max",
+            "Z-score",
+            "Min–max bị một giá trị cực đoan bóp méo."
+          ],
+          [
+            "Chuẩn hóa khi có tập kiểm tra",
+            "Chia trước, học tham số trên tập huấn luyện",
+            "Chuẩn hóa trước khi chia làm rò rỉ thông tin tập kiểm tra."
+          ]
         ]
       },
       "examTopic": "Data measurements and preprocessing"
@@ -727,6 +804,13 @@
       "title": "Pattern Mining",
       "slides": "Pattern Mining.pdf",
       "studyGuide": {
+        "recap": [
+          "Hai bước: tìm tập phổ biến theo support, rồi tạo luật theo confidence.",
+          "Tính chất Apriori: tập con hiếm thì tập lớn chắc chắn hiếm, nên cắt được cả nhánh.",
+          "Ba cách tìm: Apriori theo từng mức, ECLAT giao danh sách TID, FP-growth dùng cây.",
+          "Nén kết quả: mẫu đóng giữ đủ support, mẫu tối đại gọn hơn nhưng mất support.",
+          "Luật mạnh chưa chắc thú vị: xem thêm lift, nhiều giao dịch rỗng thì dùng Kulczynski kèm IR."
+        ],
         "topics": [
           {
             "title": "Đọc tập mục và luật kết hợp",
@@ -829,8 +913,10 @@
           "theory-fp-order",
           "theory-lossless",
           "theory-misleading-rule",
-          "focus-lift-meaning",
-          "application-nuts-eggs"
+          "focus-algorithm-idea",
+          "focus-strong-but-dull",
+          "scenario-compact-but-exact",
+          "scenario-promote-bread"
         ],
         "cues": [
           [
@@ -988,6 +1074,33 @@
               }
             ]
           }
+        ],
+        "decisions": [
+          [
+            "Quá nhiều ứng viên, mẫu dài",
+            "FP-growth",
+            "Apriori phải sinh và đếm từng ứng viên."
+          ],
+          [
+            "Cần tính lại confidence về sau",
+            "Mẫu đóng",
+            "Mẫu tối đại làm mất support của tập con."
+          ],
+          [
+            "Hầu hết giỏ không có cả A lẫn B",
+            "Kulczynski kèm IR",
+            "Lift và χ² bị giao dịch rỗng làm sai lệch."
+          ],
+          [
+            "Hàng hiếm nhưng giá trị cao",
+            "Ngưỡng support riêng cho nhóm",
+            "Hạ ngưỡng chung sẽ sinh ra quá nhiều tập vặt."
+          ],
+          [
+            "Quan tâm thứ tự mua",
+            "Khai phá mẫu tuần tự",
+            "Tập mục không giữ thứ tự."
+          ]
         ]
       },
       "examTopic": "Pattern mining"
@@ -997,6 +1110,13 @@
       "title": "Classification",
       "slides": "Classification.pdf",
       "studyGuide": {
+        "recap": [
+          "Quy trình: huấn luyện để học, kiểm định để chọn, kiểm tra để chấm điểm cuối.",
+          "Mỗi mô hình một ý: cây là hỏi từng câu, Bayes là nhân xác suất, k-NN là hỏi láng giềng, logistic là đổi điểm thành xác suất.",
+          "Precision nhìn vào số dự đoán dương, recall nhìn vào số dương thật.",
+          "Kém ở cả hai tập là underfitting. Giỏi khi học mà kém khi thi là overfitting.",
+          "Kết hợp mô hình: bagging song song, boosting tuần tự, random forest là bagging cây cộng chọn thuộc tính ngẫu nhiên."
+        ],
         "topics": [
           {
             "title": "Đọc cây quyết định và chọn phép chia",
@@ -1113,8 +1233,10 @@
           "theory-bayes",
           "theory-specificity",
           "theory-bagging-boosting",
-          "focus-flagged",
-          "focus-weighted-gain"
+          "focus-classifier-idea",
+          "focus-threshold-trade",
+          "scenario-explain-rejection",
+          "scenario-bad-on-both"
         ],
         "cues": [
           [
@@ -1392,6 +1514,38 @@
               }
             ]
           }
+        ],
+        "decisions": [
+          [
+            "Ít dữ liệu có nhãn",
+            "Cross-validation",
+            "Holdout một lần phụ thuộc may rủi."
+          ],
+          [
+            "Phải giải thích từng quyết định",
+            "Cây quyết định nhỏ",
+            "Rừng ngẫu nhiên hoặc mạng sâu khó nói rõ lý do."
+          ],
+          [
+            "Bỏ sót rất nguy hiểm",
+            "Ưu tiên recall, hạ ngưỡng",
+            "Accuracy che mất lớp hiếm."
+          ],
+          [
+            "Kém trên cả hai tập",
+            "Mô hình linh hoạt hơn, đặc trưng tốt hơn",
+            "Cắt tỉa là cách chữa overfitting."
+          ],
+          [
+            "Dữ liệu theo thời gian",
+            "Học tháng trước, kiểm tra tháng sau",
+            "Trộn ngẫu nhiên cho mô hình thấy trước tương lai."
+          ],
+          [
+            "Trả lời tức thì, dữ liệu rất lớn",
+            "Mô hình học trước (eager)",
+            "k-NN phải so với các bản ghi đã lưu ở mỗi lần dự đoán."
+          ]
         ]
       },
       "examTopic": "Classification"
@@ -1401,6 +1555,13 @@
       "title": "Cluster Analysis",
       "slides": "Cluster Analysis.pdf",
       "studyGuide": {
+        "recap": [
+          "Mục tiêu: trong cụm giống nhau, khác cụm thì khác nhau, không dùng nhãn.",
+          "Bốn nhóm: phân hoạch (K-means), phân cấp (AGNES, DIANA, BIRCH), mật độ (DBSCAN, OPTICS), lưới (STING, CLIQUE).",
+          "Đại diện cụm: mean, median, mode hoặc medoid (đối tượng có thật).",
+          "Khoảng cách giữa hai cụm: single lấy gần nhất, complete lấy xa nhất, average lấy trung bình.",
+          "Đánh giá theo ba câu hỏi: có cấu trúc không, mấy cụm, tốt đến đâu."
+        ],
         "topics": [
           {
             "title": "Mục tiêu của phân cụm",
@@ -1535,8 +1696,10 @@
           "theory-silhouette",
           "theory-kmeans-not-limit",
           "theory-nmi",
-          "focus-closest-link",
-          "focus-count-cores"
+          "focus-family-map",
+          "focus-needs-truth",
+          "scenario-city-and-village",
+          "scenario-species-tree"
         ],
         "cues": [
           [
@@ -1723,6 +1886,38 @@
               }
             ]
           }
+        ],
+        "decisions": [
+          [
+            "Cụm cong, có nhiễu",
+            "DBSCAN",
+            "K-means thiên về cụm lồi và gán cả nhiễu vào cụm."
+          ],
+          [
+            "Mật độ các vùng khác nhau",
+            "OPTICS",
+            "DBSCAN chỉ dùng một ε cho mọi nơi."
+          ],
+          [
+            "Có ngoại lệ lớn",
+            "K-medoids hoặc K-medians",
+            "Trung bình của K-means bị kéo lệch."
+          ],
+          [
+            "Dữ liệu phân loại",
+            "K-modes",
+            "Không có trung bình của màu sắc."
+          ],
+          [
+            "Muốn xem nhiều mức chi tiết",
+            "Phân cụm phân cấp",
+            "K-means chỉ cho một cách chia với một K."
+          ],
+          [
+            "Rất nhiều điểm, đọc một lần",
+            "BIRCH",
+            "AGNES cần khoảng cách giữa mọi cặp."
+          ]
         ]
       },
       "examTopic": "Clustering"
@@ -1732,6 +1927,13 @@
       "title": "Outlier Detection",
       "slides": "Outlier detection.pdf",
       "studyGuide": {
+        "recap": [
+          "Ba loại: toàn cục (lạ với tất cả), ngữ cảnh (lạ trong hoàn cảnh này), tập thể (cả nhóm mới lạ).",
+          "Mỗi hướng định nghĩa “lạ” một kiểu: thống kê là xác suất thấp, lân cận là xa láng giềng, tái tạo là dựng lại kém, phân cụm là nằm ngoài cụm.",
+          "LOF so mật độ với láng giềng: gần 1 là bình thường, lớn hơn 1 nhiều là đáng nghi.",
+          "Nhãn ngoại lệ rất hiếm nên hay dùng mô hình một lớp.",
+          "Nhiều chiều thì nhiễu lấn át khoảng cách: tìm trong không gian con hoặc kết hợp nhiều bộ phát hiện."
+        ],
         "topics": [
           {
             "title": "Ba loại ngoại lệ",
@@ -1836,8 +2038,10 @@
           "theory-lof-high",
           "theory-low-probability",
           "theory-wide-bins",
-          "focus-upper-fence",
-          "focus-local-ratio"
+          "focus-method-assumption",
+          "focus-type-example",
+          "scenario-tall-and-light",
+          "scenario-summer-alarms"
         ],
         "cues": [
           [
@@ -1989,6 +2193,38 @@
               }
             ]
           }
+        ],
+        "decisions": [
+          [
+            "Chỗ dày chỗ thưa khác nhau",
+            "LOF",
+            "Một ngưỡng khoảng cách chung không hợp cho mọi vùng."
+          ],
+          [
+            "Bình thường hay không còn tùy mùa",
+            "Phát hiện theo ngữ cảnh",
+            "Ngưỡng cố định báo nhầm mùa này, bỏ sót mùa kia."
+          ],
+          [
+            "Từng số bình thường, kết hợp lại lạ",
+            "Mahalanobis",
+            "Z-score từng cột không thấy mối tương quan."
+          ],
+          [
+            "Hầu như chỉ có dữ liệu bình thường",
+            "Mô hình một lớp",
+            "Bộ phân lớp hai lớp cần đủ mẫu ngoại lệ."
+          ],
+          [
+            "Chỉ kiểm tra được vài ca mỗi ngày",
+            "Danh sách xếp theo điểm",
+            "Nhãn có/không không cho biết ca nào ưu tiên."
+          ],
+          [
+            "Không biết phân phối",
+            "Histogram, kernel density",
+            "Grubbs và 3σ giả định phân phối chuẩn."
+          ]
         ]
       },
       "examTopic": "Outlier detection"
