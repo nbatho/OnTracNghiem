@@ -348,7 +348,10 @@ if (!Array.isArray(milestones) || milestones.length !== miningReview.chapters.le
 const checkpointIds = new Set();
 for (const { id, examTopic, studyGuide } of miningReview.chapters) {
   if (!examTopic || !studyGuide?.topics?.length || !studyGuide.questionSlugs?.length || !studyGuide.formulaGroups?.length ||
-      !studyGuide.recap?.length || !studyGuide.decisions?.length || studyGuide.decisions.some(row => row.length !== 3) ||
+      !studyGuide.memory?.question || !studyGuide.memory.groups?.length ||
+      studyGuide.memory.groups.some(({ title, hook, rows }) => !title || !hook || !rows?.length ||
+        rows.some(row => row.length !== 2 || !row.every(text => text.trim()))) ||
+      !studyGuide.decisions?.length || studyGuide.decisions.some(row => row.length !== 3) ||
       ![...(studyGuide.cues ?? [[]]), ...(studyGuide.confusions ?? [[]])].every(pair => pair.length === 2 && pair.every(text => text.trim()))) {
     throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
   }

@@ -101,18 +101,49 @@ function english(text) {
   return node;
 }
 
+// Tables marked recall-table can hide their right column for self-testing.
+function renderMemory({ question, groups }, guide) {
+  const label = element('label', '', 'recall-toggle');
+  const toggle = element('input');
+  toggle.type = 'checkbox';
+  label.append(toggle, 'Che cột phải để tự kiểm tra');
+  toggle.addEventListener('change', () => {
+    guide.classList.toggle('recall-mode', toggle.checked);
+    for (const row of guide.querySelectorAll('.recall-table tbody tr')) {
+      row.classList.remove('shown');
+      row.tabIndex = toggle.checked ? 0 : -1;
+    }
+  });
+  const reveal = event => {
+    const row = toggle.checked && event.target.closest('.recall-table tbody tr');
+    if (!row || (event.type === 'keydown' && !['Enter', ' '].includes(event.key))) return;
+    event.preventDefault();
+    row.classList.toggle('shown');
+  };
+  guide.addEventListener('click', reveal);
+  guide.addEventListener('keydown', reveal);
+
+  const intro = element('p', 'Đọc mẹo nhớ, che cột phải, tự nói lại ý chính rồi bấm vào dòng để xem mình nhớ đúng chưa.');
+  const parts = [element('p', question, 'chapter-question'), intro, label];
+  for (const { title, hook, rows } of groups) {
+    const tip = element('p', '', 'theory-note');
+    tip.append(element('strong', 'Mẹo nhớ: '), hook);
+    parts.push(element('h4', title), tip,
+      renderTable(['Khái niệm', 'Nhớ là'], rows.map(([term, meaning]) => [english(term), element('span', meaning)]), 'recall-table'));
+  }
+  return parts;
+}
+
 function renderExamOverview({ questions, chapters, mockExams, examMinutes }) {
   const section = document.getElementById('exam-overview');
   const size = mockExams[0].length;
   const heading = element('h2', 'Đề thi cuối kỳ');
   heading.id = 'exam-overview-title';
-  const count = (id, topic) => String(questions.filter(question =>
-    Object.hasOwn(question.chapters, `dm${id}`) && (!topic || question.topic === topic)).length);
-  const rows = chapters.map(({ id, examTopic }) => {
-    const link = element('a', examTopic);
+  const rows = chapters.map(({ id, examTopic, studyGuide }) => {
+    const link = element('a', `${id}. ${examTopic}`);
     link.href = `#chuong-${id}`;
     link.lang = 'en';
-    return [link, String(id), count(id), count(id, 'scenario')];
+    return [link, studyGuide.memory.question, String(questions.filter(question => Object.hasOwn(question.chapters, `dm${id}`)).length)];
   });
   const practice = element('p');
   const understand = element('a', 'Hiểu bài theo chương');
@@ -125,37 +156,40 @@ function renderExamOverview({ questions, chapters, mockExams, examMinutes }) {
     ' để tập chọn cách xử lý, cuối cùng làm ', exams, '.');
   section.append(heading,
     element('p', `${size} câu trắc nghiệm tiếng Anh, làm trên máy trong ${examMinutes} phút, trung bình ${Math.floor(examMinutes * 60 / size)} giây mỗi câu.`),
-    renderTable(['Nội dung thi', 'Chương', 'Số câu', 'Tình huống'], rows, 'exam-topics'), practice);
+    renderTable(['Nội dung thi', 'Chương này trả lời câu hỏi', 'Số câu'], rows, 'exam-topics'), practice);
   section.hidden = false;
 }
 
-function renderChapterGuide({ recap, topics, cues, decisions, confusions, formulaGroups, questionSlugs }, chapterId, questionById) {
+function renderChapterGuide({ memory, topics, cues, decisions, confusions, formulaGroups, questionSlugs }, chapterId, questionById) {
   const guide = element('div', '', 'chapter-study-guide');
   guide.lang = 'vi';
   const jump = element('select', '', 'review-jump');
   jump.setAttribute('aria-label', 'Đi đến nội dung trong chương');
   jump.add(new Option('Đi đến nội dung trong chương…', ''));
-  guide.append(jump, element('h3', 'Khung nhớ chương'), studyList(recap), element('h3', 'Kiến thức cần nắm'));
-  for (const [index, topic] of topics.entries()) {
-    const section = element('section', '', 'theory-topic');
-    section.append(element('h4', `${index + 1}. ${topic.title}`), renderTheory(topic));
-    guide.append(section);
-  }
-  guide.append(
-    element('h3', 'Từ khóa tiếng Anh và đáp án'),
-    element('p', 'Khi câu hỏi có cụm từ ở cột trái, hãy nghĩ ngay tới khái niệm ở cột phải.'),
-    renderTable(['Cụm từ trong câu hỏi', 'Đáp án cần nghĩ tới'], cues.map(pair => pair.map(english)), 'cue-table'),
-    element('h3', 'Tình huống: chọn gì và vì sao'),
-    renderTable(['Tình huống', 'Nên chọn', 'Vì sao không chọn cách khác'], decisions, 'decision-table'),
-    element('h3', 'Dễ nhầm'),
-  );
   const pairs = element('dl', '', 'theory-terms');
   for (const [pair, difference] of confusions) {
     const name = element('dt', pair);
     name.lang = 'en';
     pairs.append(name, element('dd', difference));
   }
-  guide.append(pairs, element('h3', 'Công thức cần hiểu'), ...formulaGroups.map(renderFormulaGroup),
+  guide.append(jump, element('h3', 'Nhớ nhanh cả chương'), ...renderMemory(memory, guide),
+    element('h3', 'Dễ nhầm'), pairs,
+    element('h3', 'Từ khóa tiếng Anh và đáp án'),
+    element('p', 'Khi câu hỏi có cụm từ ở cột trái, hãy nghĩ ngay tới khái niệm ở cột phải.'),
+    renderTable(['Cụm từ trong câu hỏi', 'Đáp án cần nghĩ tới'], cues.map(pair => pair.map(english)), 'cue-table recall-table'),
+    element('h3', 'Tình huống: chọn gì và vì sao'),
+    renderTable(['Tình huống', 'Nên chọn', 'Vì sao không chọn cách khác'], decisions, 'decision-table'),
+    element('h3', 'Kiến thức chi tiết'),
+    element('p', 'Bấm vào từng mục khi cần đọc kỹ hơn.'),
+  );
+  for (const [index, topic] of topics.entries()) {
+    const section = element('details', '', 'theory-topic');
+    const summary = element('summary');
+    summary.append(element('h4', `${index + 1}. ${topic.title}`));
+    section.append(summary, renderTheory(topic));
+    guide.append(section);
+  }
+  guide.append(element('h3', 'Công thức cần hiểu'), ...formulaGroups.map(renderFormulaGroup),
     element('h3', 'Trắc nghiệm luyện nhanh'));
   for (const [index, slug] of questionSlugs.entries()) {
     const question = questionById.get(`dm${chapterId}-${slug}`);
@@ -185,6 +219,8 @@ function renderChapterGuide({ recap, topics, cues, decisions, confusions, formul
     const heading = headings[jump.selectedIndex - 1];
     if (!heading) return;
     jump.selectedIndex = 0;
+    const topic = heading.closest('details');
+    if (topic) topic.open = true;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
     heading.scrollIntoView();

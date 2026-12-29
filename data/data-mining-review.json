@@ -19,12 +19,145 @@
       "title": "Introduction",
       "slides": "Introduction.pdf",
       "studyGuide": {
-        "recap": [
-          "Quy trình KDD: chuẩn bị (làm sạch, tích hợp, chọn, biến đổi) → khai phá → đánh giá mẫu → trình bày.",
-          "Nhìn đầu ra để nhận ra nhiệm vụ: nhãn là phân lớp, số là hồi quy, nhóm chưa có tên là phân cụm, món đi cùng nhau là luật kết hợp, ca khác thường là ngoại lệ.",
-          "Kiểu dữ liệu quyết định cách biểu diễn: bảng, tập mục, chuỗi có thứ tự, đồ thị, luồng.",
-          "Mẫu có giá trị khi đúng, mới, hữu ích và còn kịp thời."
-        ],
+        "memory": {
+          "question": "Muốn tìm gì trong dữ liệu và phải đi qua những bước nào?",
+          "groups": [
+            {
+              "title": "Bảy bước KDD",
+              "hook": "Hình dung nấu một bữa ăn: nhặt rau, gom nguyên liệu, chọn thứ cần dùng, sơ chế, nấu, nếm thử, bày ra đĩa.",
+              "rows": [
+                [
+                  "Data cleaning",
+                  "Nhặt rau: bỏ hoặc sửa dữ liệu sai, thiếu, trùng"
+                ],
+                [
+                  "Data integration",
+                  "Gom nguyên liệu: ghép dữ liệu từ nhiều nguồn"
+                ],
+                [
+                  "Data selection",
+                  "Chọn thứ cần dùng: lấy đúng hàng và cột liên quan"
+                ],
+                [
+                  "Data transformation",
+                  "Sơ chế: đổi về dạng thuật toán dùng được"
+                ],
+                [
+                  "Data mining",
+                  "Nấu: tìm ra mẫu"
+                ],
+                [
+                  "Pattern evaluation",
+                  "Nếm thử: chỉ giữ mẫu thật sự có giá trị"
+                ],
+                [
+                  "Knowledge presentation",
+                  "Bày ra đĩa: trình bày để người dùng hiểu"
+                ]
+              ]
+            },
+            {
+              "title": "Nhìn đầu ra, đoán bài toán",
+              "hook": "Chỉ cần hỏi: kết quả trả về là gì?",
+              "rows": [
+                [
+                  "Classification",
+                  "Một nhãn đã biết trước: “rời mạng” hay “ở lại”"
+                ],
+                [
+                  "Regression",
+                  "Một con số: ngày mai 35,2°C"
+                ],
+                [
+                  "Clustering",
+                  "Các nhóm chưa có tên: tự gom khách giống nhau"
+                ],
+                [
+                  "Association",
+                  "Những món đi cùng nhau: tã và bia"
+                ],
+                [
+                  "Sequential patterns",
+                  "Món trước, món sau: mua máy ảnh rồi mua thẻ nhớ"
+                ],
+                [
+                  "Outlier analysis",
+                  "Ca không giống ai: khoản chi rất lạ"
+                ]
+              ]
+            },
+            {
+              "title": "Kiểu học và kiểu mô tả",
+              "hook": "Hình dung học sinh làm bài: có đáp án mẫu hay không?",
+              "rows": [
+                [
+                  "Supervised learning",
+                  "Bài nào cũng có đáp án mẫu để học theo"
+                ],
+                [
+                  "Unsupervised learning",
+                  "Không có đáp án, tự tìm điểm chung"
+                ],
+                [
+                  "Semi-supervised learning",
+                  "Ít bài có đáp án, đa số thì không"
+                ],
+                [
+                  "Characterization",
+                  "Tả một nhóm"
+                ],
+                [
+                  "Discrimination",
+                  "So nhóm này với nhóm khác"
+                ]
+              ]
+            },
+            {
+              "title": "Dạng dữ liệu",
+              "hook": "Thử bỏ thứ tự hoặc liên kết đi: nếu mất thông tin thì đó là chuỗi hoặc đồ thị.",
+              "rows": [
+                [
+                  "Transaction data",
+                  "Giỏ hàng: chỉ cần biết trong giỏ có món nào"
+                ],
+                [
+                  "Sequence, time series",
+                  "Có trước có sau, đảo thứ tự là sai nghĩa"
+                ],
+                [
+                  "Graph",
+                  "Thông tin nằm ở liên kết: ai quen ai"
+                ],
+                [
+                  "Data stream",
+                  "Như nước chảy: đến liên tục, khó lưu hết để quét lại"
+                ]
+              ]
+            },
+            {
+              "title": "Mẫu nào đáng giữ",
+              "hook": "Bốn chữ: đúng, mới, dùng được, còn hạn.",
+              "rows": [
+                [
+                  "Accuracy",
+                  "Đúng: vẫn đúng trên dữ liệu mới"
+                ],
+                [
+                  "Novelty",
+                  "Mới: trước đó chưa ai biết"
+                ],
+                [
+                  "Usefulness",
+                  "Dùng được: giúp ra quyết định"
+                ],
+                [
+                  "Timeliness",
+                  "Còn hạn: năm ngoái đúng, năm nay có thể sai"
+                ]
+              ]
+            }
+          ]
+        },
         "topics": [
           {
             "title": "Khai phá dữ liệu và đánh giá mẫu",
@@ -236,13 +369,175 @@
       "title": "Data & Preprocessing",
       "slides": "Data.pdf",
       "studyGuide": {
-        "recap": [
-          "Thang đo từ thấp lên cao: nominal → ordinal → interval → ratio.",
-          "Mô tả một cột bằng tâm (mean, median, mode) và độ phân tán (IQR, độ lệch chuẩn).",
-          "Chọn độ đo theo kiểu dữ liệu: số dùng Euclid hoặc Manhattan, tập mục dùng Jaccard, văn bản dùng cosine, phân phối dùng KL.",
-          "Tiền xử lý gồm bốn việc: sửa, ghép, rút gọn, đổi dạng.",
-          "Giảm chiều có hai hướng: giữ cột gốc (chọn thuộc tính) hoặc tạo trục mới (PCA)."
-        ],
+        "memory": {
+          "question": "Dữ liệu thuộc kiểu gì, giống nhau đến đâu và đã sẵn sàng để dùng chưa?",
+          "groups": [
+            {
+              "title": "Bốn bậc thang đo",
+              "hook": "Nhớ chữ N-O-I-R. Lên một bậc thì làm thêm được một việc.",
+              "rows": [
+                [
+                  "Nominal",
+                  "Chỉ gọi tên: màu sắc, mã sinh viên"
+                ],
+                [
+                  "Ordinal",
+                  "Xếp được thứ tự: kém, khá, giỏi"
+                ],
+                [
+                  "Interval",
+                  "Trừ được cho nhau, nhưng số 0 chỉ là quy ước: độ C"
+                ],
+                [
+                  "Ratio",
+                  "Có số 0 thật nên nói được “gấp đôi”: cân nặng, tiền"
+                ],
+                [
+                  "Asymmetric binary",
+                  "Có hoặc không, trong đó “có” quan trọng hơn: xét nghiệm dương tính"
+                ]
+              ]
+            },
+            {
+              "title": "Tóm tắt một cột số",
+              "hook": "Thêm một tỷ phú vào phòng: mean nhảy vọt, median gần như đứng yên.",
+              "rows": [
+                [
+                  "Mean",
+                  "Như bập bênh: một giá trị cực lớn là kéo lệch"
+                ],
+                [
+                  "Median",
+                  "Người đứng giữa hàng, ít bị kéo lệch"
+                ],
+                [
+                  "Mode",
+                  "Giá trị xuất hiện nhiều nhất"
+                ],
+                [
+                  "IQR",
+                  "Độ rộng của nửa dữ liệu ở giữa: Q₃ − Q₁"
+                ],
+                [
+                  "Standard deviation",
+                  "Các giá trị trải rộng quanh trung bình đến đâu"
+                ],
+                [
+                  "Skewness",
+                  "Đuôi dài về phía nào, mean thường bị kéo về phía đó"
+                ],
+                [
+                  "Correlation",
+                  "Tăng giảm cùng nhau, chưa chắc cái này gây ra cái kia"
+                ]
+              ]
+            },
+            {
+              "title": "Chọn thước đo khoảng cách",
+              "hook": "Nhìn kiểu dữ liệu trước, chọn thước đo sau.",
+              "rows": [
+                [
+                  "Euclidean (L₂)",
+                  "Đường chim bay"
+                ],
+                [
+                  "Manhattan (L₁)",
+                  "Đi theo ô phố, cộng từng đoạn"
+                ],
+                [
+                  "Supremum (L∞)",
+                  "Chỉ tính chiều chênh lệch nhiều nhất"
+                ],
+                [
+                  "Jaccard",
+                  "Giỏ hàng: món chung chia cho mọi món có mặt, bỏ qua món cả hai cùng không mua"
+                ],
+                [
+                  "Cosine",
+                  "Văn bản: chỉ xét hướng, không xét dài hay ngắn"
+                ],
+                [
+                  "KL divergence",
+                  "So hai phân phối, đổi chỗ có thể ra số khác"
+                ]
+              ]
+            },
+            {
+              "title": "Bốn việc tiền xử lý",
+              "hook": "Sửa, ghép, rút gọn, đổi dạng.",
+              "rows": [
+                [
+                  "Data cleaning",
+                  "Sửa: giá trị thiếu, nhiễu, mâu thuẫn"
+                ],
+                [
+                  "Data integration",
+                  "Ghép: coi chừng trùng lặp và khác đơn vị"
+                ],
+                [
+                  "Data reduction",
+                  "Rút gọn: ít hàng hơn hoặc ít cột hơn"
+                ],
+                [
+                  "Data transformation",
+                  "Đổi dạng: chuẩn hóa, chia khoảng"
+                ]
+              ]
+            },
+            {
+              "title": "Chuẩn hóa và chia khoảng",
+              "hook": "Width là rộng bằng nhau, frequency là đông bằng nhau.",
+              "rows": [
+                [
+                  "Min–max",
+                  "Ép về [0, 1]. Một giá trị quá lớn làm các giá trị khác dồn sát 0"
+                ],
+                [
+                  "Z-score",
+                  "Cách trung bình mấy độ lệch chuẩn"
+                ],
+                [
+                  "Decimal scaling",
+                  "Dời dấu phẩy thập phân"
+                ],
+                [
+                  "Equal-width binning",
+                  "Các khoảng rộng bằng nhau, số giá trị có thể rất lệch"
+                ],
+                [
+                  "Equal-frequency binning",
+                  "Các khoảng chứa số giá trị gần bằng nhau, độ rộng khác nhau"
+                ]
+              ]
+            },
+            {
+              "title": "Rút gọn dữ liệu",
+              "hook": "Chọn thuộc tính là giữ cột cũ. PCA là pha ra cột mới.",
+              "rows": [
+                [
+                  "Sampling",
+                  "Bớt hàng"
+                ],
+                [
+                  "Stratified sampling",
+                  "Lấy mẫu trong từng nhóm để nhóm nhỏ không bị bỏ quên"
+                ],
+                [
+                  "Feature selection",
+                  "Bớt cột, giữ nguyên tên và ý nghĩa cột cũ"
+                ],
+                [
+                  "PCA",
+                  "Pha các cột cũ thành trục mới, trục đầu có phương sai lớn nhất"
+                ],
+                [
+                  "Curse of dimensionality",
+                  "Quá nhiều chiều thì điểm nào cũng xa điểm nào"
+                ]
+              ]
+            }
+          ]
+        },
         "topics": [
           {
             "title": "Các kiểu thuộc tính",
@@ -804,13 +1099,117 @@
       "title": "Pattern Mining",
       "slides": "Pattern Mining.pdf",
       "studyGuide": {
-        "recap": [
-          "Hai bước: tìm tập phổ biến theo support, rồi tạo luật theo confidence.",
-          "Tính chất Apriori: tập con hiếm thì tập lớn chắc chắn hiếm, nên cắt được cả nhánh.",
-          "Ba cách tìm: Apriori theo từng mức, ECLAT giao danh sách TID, FP-growth dùng cây.",
-          "Nén kết quả: mẫu đóng giữ đủ support, mẫu tối đại gọn hơn nhưng mất support.",
-          "Luật mạnh chưa chắc thú vị: xem thêm lift, nhiều giao dịch rỗng thì dùng Kulczynski kèm IR."
-        ],
+        "memory": {
+          "question": "Món nào hay đi cùng nhau, và điều đó có thật sự đáng chú ý không?",
+          "groups": [
+            {
+              "title": "Ba con số của luật A → B",
+              "hook": "Hỏi lần lượt: có thường gặp không, có A thì B hay đi kèm không, có hơn mức ngẫu nhiên không?",
+              "rows": [
+                [
+                  "Support",
+                  "Thường gặp: tỷ lệ giỏ có cả A và B trong tất cả các giỏ"
+                ],
+                [
+                  "Confidence",
+                  "Hay đi kèm: trong các giỏ có A, bao nhiêu phần có B"
+                ],
+                [
+                  "Lift",
+                  "So với ngẫu nhiên: trên 1 là hay đi cùng, bằng 1 là độc lập, dưới 1 là né nhau"
+                ],
+                [
+                  "Strong rule",
+                  "Đạt ngưỡng support và confidence, chưa chắc đã thú vị"
+                ]
+              ]
+            },
+            {
+              "title": "Năm thuật toán, năm hình ảnh",
+              "hook": "Cầu thang, danh sách, cái cây, ô băm, chia phần.",
+              "rows": [
+                [
+                  "Apriori",
+                  "Cầu thang: lên từng bậc, mỗi bậc sinh ứng viên rồi đếm"
+                ],
+                [
+                  "ECLAT",
+                  "Danh sách: lấy giao các danh sách mã giao dịch"
+                ],
+                [
+                  "FP-growth",
+                  "Cái cây: nén giỏ hàng vào cây, không sinh ứng viên"
+                ],
+                [
+                  "DHP",
+                  "Ô băm: ô chưa đủ số đếm thì loại mọi cặp trong ô"
+                ],
+                [
+                  "Partitioning",
+                  "Chia phần: tìm trong từng phần rồi kiểm lại toàn bộ, chỉ hai lần quét"
+                ]
+              ]
+            },
+            {
+              "title": "Apriori chạy thế nào",
+              "hook": "Ghép, tỉa, đếm, lọc, rồi lặp lại.",
+              "rows": [
+                [
+                  "Downward closure",
+                  "Tập nhỏ đã hiếm thì thêm món vào chỉ hiếm hơn hoặc bằng, nên bỏ luôn"
+                ],
+                [
+                  "Cₖ (candidate)",
+                  "Ứng viên, chưa đếm nên chưa biết có đạt không"
+                ],
+                [
+                  "Fₖ (frequent)",
+                  "Đã đếm và đạt ngưỡng support"
+                ]
+              ]
+            },
+            {
+              "title": "Nén kết quả",
+              "hook": "Closed giữ con số. Max chỉ giữ đường biên.",
+              "rows": [
+                [
+                  "Closed pattern",
+                  "Thêm món nào thì support cũng giảm. Khôi phục được mọi support"
+                ],
+                [
+                  "Max-pattern",
+                  "Thêm món nào thì cũng hết phổ biến. Gọn nhất nhưng mất support của tập con"
+                ],
+                [
+                  "Max ⊆ Closed ⊆ Frequent",
+                  "Ba vòng tròn lồng nhau, max nằm trong cùng"
+                ]
+              ]
+            },
+            {
+              "title": "Khi có nhiều giao dịch rỗng",
+              "hook": "Quá nhiều giỏ chẳng liên quan thì đừng vội tin lift.",
+              "rows": [
+                [
+                  "Null transaction",
+                  "Giỏ không có A lẫn B, không phải giỏ trống"
+                ],
+                [
+                  "Lift, χ²",
+                  "Bị giao dịch rỗng làm sai lệch"
+                ],
+                [
+                  "Kulczynski",
+                  "Trung bình confidence của hai chiều, không bị giao dịch rỗng ảnh hưởng"
+                ],
+                [
+                  "Imbalance ratio",
+                  "Số giỏ có A và số giỏ có B lệch nhau nhiều hay ít"
+                ]
+              ]
+            }
+          ]
+        },
         "topics": [
           {
             "title": "Đọc tập mục và luật kết hợp",
@@ -1110,13 +1509,149 @@
       "title": "Classification",
       "slides": "Classification.pdf",
       "studyGuide": {
-        "recap": [
-          "Quy trình: huấn luyện để học, kiểm định để chọn, kiểm tra để chấm điểm cuối.",
-          "Mỗi mô hình một ý: cây là hỏi từng câu, Bayes là nhân xác suất, k-NN là hỏi láng giềng, logistic là đổi điểm thành xác suất.",
-          "Precision nhìn vào số dự đoán dương, recall nhìn vào số dương thật.",
-          "Kém ở cả hai tập là underfitting. Giỏi khi học mà kém khi thi là overfitting.",
-          "Kết hợp mô hình: bagging song song, boosting tuần tự, random forest là bagging cây cộng chọn thuộc tính ngẫu nhiên."
-        ],
+        "memory": {
+          "question": "Ca mới thuộc nhãn nào, và mình đoán đúng đến đâu?",
+          "groups": [
+            {
+              "title": "Mỗi mô hình một cách nghĩ",
+              "hook": "Hình dung mỗi mô hình là một người đoán theo kiểu riêng.",
+              "rows": [
+                [
+                  "Decision tree",
+                  "Hỏi lần lượt từng câu rồi kết luận"
+                ],
+                [
+                  "Naive Bayes",
+                  "Nhân xác suất của từng dấu hiệu, coi chúng độc lập khi đã biết lớp"
+                ],
+                [
+                  "k-NN",
+                  "Hỏi k hàng xóm gần nhất rồi theo số đông"
+                ],
+                [
+                  "Logistic regression",
+                  "Chấm điểm rồi đổi điểm thành xác suất từ 0 đến 1"
+                ],
+                [
+                  "Linear regression",
+                  "Kẻ đường thẳng để đoán một con số"
+                ]
+              ]
+            },
+            {
+              "title": "Cây chọn câu hỏi nào",
+              "hook": "Câu hỏi tốt là câu làm các nhánh thuần hơn.",
+              "rows": [
+                [
+                  "Entropy",
+                  "Độ lộn xộn: chỉ một lớp thì bằng 0, chia đều thì cao nhất"
+                ],
+                [
+                  "Information gain",
+                  "Hỏi xong bớt lộn xộn được bao nhiêu. Hay thiên vị cột có nhiều giá trị"
+                ],
+                [
+                  "Gain ratio (C4.5)",
+                  "Information gain có phạt cột chia quá vụn"
+                ],
+                [
+                  "Gini index",
+                  "Một cách đo khác của độ lộn xộn, càng nhỏ càng thuần"
+                ],
+                [
+                  "Pruning",
+                  "Cắt những nhánh chỉ học thuộc lòng dữ liệu cũ"
+                ]
+              ]
+            },
+            {
+              "title": "Chấm điểm dự đoán",
+              "hook": "Precision nhìn vào ca mình báo. Recall nhìn vào ca có thật.",
+              "rows": [
+                [
+                  "False positive",
+                  "Báo nhầm: chặn oan thư thường"
+                ],
+                [
+                  "False negative",
+                  "Bỏ sót: để lọt thư rác"
+                ],
+                [
+                  "Precision",
+                  "Trong số mình báo, bao nhiêu ca đúng"
+                ],
+                [
+                  "Recall (sensitivity)",
+                  "Trong số ca có thật, mình bắt được bao nhiêu"
+                ],
+                [
+                  "F1",
+                  "Cân cả hai, một bên thấp là kéo cả điểm xuống"
+                ],
+                [
+                  "ROC, AUC",
+                  "Đổi ngưỡng để vẽ đường cong. AUC gần 0,5 thì như tung đồng xu"
+                ],
+                [
+                  "Accuracy",
+                  "Dễ đánh lừa khi một lớp quá hiếm"
+                ]
+              ]
+            },
+            {
+              "title": "Học vẹt hay học chưa tới",
+              "hook": "Giống ôn thi: chỉ thuộc đáp án đề cũ thì gặp đề mới vẫn trượt.",
+              "rows": [
+                [
+                  "Overfitting",
+                  "Học vẹt: đề cũ điểm cao, đề mới điểm thấp"
+                ],
+                [
+                  "Underfitting",
+                  "Học chưa tới: đề nào cũng điểm thấp"
+                ],
+                [
+                  "Training set",
+                  "Sách để học"
+                ],
+                [
+                  "Validation set",
+                  "Đề luyện để chọn cách học"
+                ],
+                [
+                  "Test set",
+                  "Đề thi thật, chỉ mở ở lần cuối"
+                ],
+                [
+                  "k-fold cross-validation",
+                  "Chia k phần, mỗi phần làm đề kiểm tra đúng một lần"
+                ]
+              ]
+            },
+            {
+              "title": "Nhiều mô hình cùng quyết định",
+              "hook": "Bagging hỏi nhiều người cùng lúc. Boosting để người sau sửa lỗi người trước.",
+              "rows": [
+                [
+                  "Bagging",
+                  "Song song, phiếu ngang nhau, bớt dao động (variance)"
+                ],
+                [
+                  "Random forest",
+                  "Bagging nhiều cây, mỗi nút chỉ xét vài thuộc tính ngẫu nhiên"
+                ],
+                [
+                  "Boosting",
+                  "Lần lượt, tập trung vào ca bị sai, phiếu có trọng số"
+                ],
+                [
+                  "Class imbalance",
+                  "Lớp hiếm: lấy mẫu lại hoặc dời ngưỡng, đừng chỉ nhìn accuracy"
+                ]
+              ]
+            }
+          ]
+        },
         "topics": [
           {
             "title": "Đọc cây quyết định và chọn phép chia",
@@ -1555,13 +2090,137 @@
       "title": "Cluster Analysis",
       "slides": "Cluster Analysis.pdf",
       "studyGuide": {
-        "recap": [
-          "Mục tiêu: trong cụm giống nhau, khác cụm thì khác nhau, không dùng nhãn.",
-          "Bốn nhóm: phân hoạch (K-means), phân cấp (AGNES, DIANA, BIRCH), mật độ (DBSCAN, OPTICS), lưới (STING, CLIQUE).",
-          "Đại diện cụm: mean, median, mode hoặc medoid (đối tượng có thật).",
-          "Khoảng cách giữa hai cụm: single lấy gần nhất, complete lấy xa nhất, average lấy trung bình.",
-          "Đánh giá theo ba câu hỏi: có cấu trúc không, mấy cụm, tốt đến đâu."
-        ],
+        "memory": {
+          "question": "Chưa có nhãn thì gom những đối tượng giống nhau thế nào?",
+          "groups": [
+            {
+              "title": "Bốn nhóm phương pháp",
+              "hook": "Bốn chữ: tâm, cây, đông, ô.",
+              "rows": [
+                [
+                  "Partitioning",
+                  "Tâm: mỗi cụm một đại diện, phải chọn trước K (K-means, K-medoids)"
+                ],
+                [
+                  "Hierarchical",
+                  "Cây: gộp dần hoặc tách dần (AGNES, DIANA, BIRCH)"
+                ],
+                [
+                  "Density-based",
+                  "Đông: chỗ nào dày thì thành cụm (DBSCAN, OPTICS)"
+                ],
+                [
+                  "Grid-based",
+                  "Ô: chia không gian thành ô rồi xét từng ô (STING, CLIQUE)"
+                ]
+              ]
+            },
+            {
+              "title": "Họ nhà K",
+              "hook": "Tên gọi nói luôn đại diện của cụm. K-means chỉ lặp hai việc: gán điểm, dời tâm.",
+              "rows": [
+                [
+                  "K-means",
+                  "Trung bình: nhanh, hợp cụm tròn, dễ bị ngoại lệ kéo lệch"
+                ],
+                [
+                  "K-medians",
+                  "Trung vị: ít bị ngoại lệ kéo lệch"
+                ],
+                [
+                  "K-modes",
+                  "Giá trị hay gặp nhất: dùng cho dữ liệu phân loại"
+                ],
+                [
+                  "K-medoids (PAM)",
+                  "Một đối tượng có thật nằm giữa cụm"
+                ]
+              ]
+            },
+            {
+              "title": "Phân cấp",
+              "hook": "A là Agglomerative, gộp. D là Divisive, chia.",
+              "rows": [
+                [
+                  "AGNES",
+                  "Từ dưới lên: mỗi điểm một cụm rồi gộp dần"
+                ],
+                [
+                  "DIANA",
+                  "Từ trên xuống: một cụm lớn rồi tách dần"
+                ],
+                [
+                  "Single link",
+                  "Tính theo cặp điểm gần nhất, dễ nối thành chuỗi dài"
+                ],
+                [
+                  "Complete link",
+                  "Tính theo cặp điểm xa nhất, cho cụm gọn"
+                ],
+                [
+                  "BIRCH",
+                  "Chỉ nhớ bản tóm tắt CF = (n, LS, SS) nên hợp dữ liệu rất lớn"
+                ],
+                [
+                  "Dendrogram",
+                  "Cây ghi lại các lần gộp, cắt ngang ở đâu thì được số cụm ở đó"
+                ]
+              ]
+            },
+            {
+              "title": "DBSCAN như một bữa tiệc",
+              "hook": "Người giữa đám đông, người đứng rìa, người đứng một mình.",
+              "rows": [
+                [
+                  "ε và MinPts",
+                  "Thế nào là gần, và bao nhiêu người thì gọi là đông"
+                ],
+                [
+                  "Core point",
+                  "Người giữa đám đông: quanh mình có đủ MinPts điểm"
+                ],
+                [
+                  "Border point",
+                  "Người đứng rìa: quanh mình không đủ đông nhưng ở cạnh một core"
+                ],
+                [
+                  "Noise",
+                  "Người đứng một mình: không đủ đông, cũng không ở cạnh core nào"
+                ],
+                [
+                  "OPTICS",
+                  "Xem được nhiều mức đông khác nhau, thung lũng trên biểu đồ là cụm"
+                ]
+              ]
+            },
+            {
+              "title": "Đánh giá cụm",
+              "hook": "Ba câu hỏi theo thứ tự: có cụm không, mấy cụm, tốt không?",
+              "rows": [
+                [
+                  "Hopkins statistic",
+                  "Có cụm không: dữ liệu tụ lại hay chỉ rải ngẫu nhiên"
+                ],
+                [
+                  "Elbow method",
+                  "Mấy cụm: tìm chỗ đường cong gập lại như khuỷu tay"
+                ],
+                [
+                  "Silhouette",
+                  "Tốt không, chưa có nhãn: gần 1 là tốt, gần 0 là ở ranh giới, âm là có thể nhầm cụm"
+                ],
+                [
+                  "Dunn index",
+                  "Tốt không, chưa có nhãn: cụm càng gọn và càng xa nhau thì càng lớn"
+                ],
+                [
+                  "Purity, NMI",
+                  "Tốt không, khi đã có nhãn thật để so"
+                ]
+              ]
+            }
+          ]
+        },
         "topics": [
           {
             "title": "Mục tiêu của phân cụm",
@@ -1927,13 +2586,129 @@
       "title": "Outlier Detection",
       "slides": "Outlier detection.pdf",
       "studyGuide": {
-        "recap": [
-          "Ba loại: toàn cục (lạ với tất cả), ngữ cảnh (lạ trong hoàn cảnh này), tập thể (cả nhóm mới lạ).",
-          "Mỗi hướng định nghĩa “lạ” một kiểu: thống kê là xác suất thấp, lân cận là xa láng giềng, tái tạo là dựng lại kém, phân cụm là nằm ngoài cụm.",
-          "LOF so mật độ với láng giềng: gần 1 là bình thường, lớn hơn 1 nhiều là đáng nghi.",
-          "Nhãn ngoại lệ rất hiếm nên hay dùng mô hình một lớp.",
-          "Nhiều chiều thì nhiễu lấn át khoảng cách: tìm trong không gian con hoặc kết hợp nhiều bộ phát hiện."
-        ],
+        "memory": {
+          "question": "Cái gì khác thường, và khác thường so với ai?",
+          "groups": [
+            {
+              "title": "Ba loại ngoại lệ",
+              "hook": "Hỏi: lạ so với ai?",
+              "rows": [
+                [
+                  "Global outlier",
+                  "Lạ với tất cả: khoản chi lớn hơn hẳn mọi khoản khác"
+                ],
+                [
+                  "Contextual outlier",
+                  "Lạ trong hoàn cảnh này: 32°C giữa mùa đông"
+                ],
+                [
+                  "Collective outlier",
+                  "Cả nhóm mới lạ: 100 lần đăng nhập trong một phút"
+                ],
+                [
+                  "Noise",
+                  "Sai số ngẫu nhiên, thường không đáng phân tích"
+                ]
+              ]
+            },
+            {
+              "title": "Mỗi phương pháp hiểu “lạ” một kiểu",
+              "hook": "Năm chữ: hiếm, xa, thưa, lệch, lạc.",
+              "rows": [
+                [
+                  "Statistical",
+                  "Hiếm: xác suất rất thấp theo mô hình"
+                ],
+                [
+                  "Distance-based",
+                  "Xa: có quá ít láng giềng trong bán kính r"
+                ],
+                [
+                  "Density-based (LOF)",
+                  "Thưa: thưa hơn hẳn chính các láng giềng của mình"
+                ],
+                [
+                  "Reconstruction-based",
+                  "Lệch: nén rồi dựng lại thì sai nhiều"
+                ],
+                [
+                  "Clustering-based",
+                  "Lạc: không thuộc cụm nào hoặc xa cụm gần nhất"
+                ]
+              ]
+            },
+            {
+              "title": "Đọc LOF",
+              "hook": "Số 1 là mốc, vì LOF luôn so với láng giềng.",
+              "rows": [
+                [
+                  "LOF ≈ 1",
+                  "Đông như láng giềng: bình thường"
+                ],
+                [
+                  "LOF ≫ 1",
+                  "Thưa hơn láng giềng nhiều: đáng nghi"
+                ],
+                [
+                  "LOF < 1",
+                  "Đông hơn láng giềng"
+                ],
+                [
+                  "Global threshold",
+                  "Một ngưỡng chung không hợp khi chỗ dày chỗ thưa, nên mới cần LOF"
+                ]
+              ]
+            },
+            {
+              "title": "Chọn cách thống kê",
+              "hook": "Một biến thì Grubbs, nhiều biến thì Mahalanobis, không biết phân phối thì histogram.",
+              "rows": [
+                [
+                  "Grubbs’ test",
+                  "Một biến, giả định phân phối chuẩn"
+                ],
+                [
+                  "Mahalanobis distance",
+                  "Nhiều biến, có xét tương quan: người rất cao mà rất nhẹ"
+                ],
+                [
+                  "Histogram, kernel density",
+                  "Để dữ liệu tự cho thấy hình dạng, không giả định phân phối"
+                ],
+                [
+                  "IQR rule",
+                  "Nằm ngoài Q₁ − 1,5 × IQR hoặc Q₃ + 1,5 × IQR"
+                ],
+                [
+                  "Masking",
+                  "Nhiều giá trị cực đoan che cho nhau, z-score không thấy"
+                ]
+              ]
+            },
+            {
+              "title": "Ít nhãn, nhiều chiều",
+              "hook": "Ngoại lệ hiếm nên nhãn cũng hiếm: hãy học cái bình thường.",
+              "rows": [
+                [
+                  "One-class model",
+                  "Chỉ học lớp bình thường, nằm ngoài là lạ"
+                ],
+                [
+                  "Novelty detection",
+                  "Mẫu mới, xác nhận xong thì được coi là bình thường"
+                ],
+                [
+                  "Subspace",
+                  "Tìm trong vài chiều, vì xét mọi chiều thì điểm lạ bị che mất"
+                ],
+                [
+                  "Feature bagging",
+                  "Nhiều bộ phát hiện, mỗi bộ xét vài thuộc tính, rồi gộp điểm"
+                ]
+              ]
+            }
+          ]
+        },
         "topics": [
           {
             "title": "Ba loại ngoại lệ",

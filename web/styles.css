@@ -419,7 +419,8 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
   background: #fff;
   font-size: .94rem;
 }
-.theory-topic { margin: 24px 0; }
+.review-content .theory-topic { margin: 0; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.theory-topic h4 { display: inline; }
 .theory-topic h4, .milestone-guide h3, .milestone-guide label { scroll-margin-top: 14px; }
 .review-content .theory-topic h4 { font-size: 1.04rem; color: var(--accent-dark); }
 .theory-terms {
@@ -475,14 +476,25 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .formula-expression math { font-size: 1.06rem; }
 .formula-expression mtext { font-family: "Segoe UI", system-ui, sans-serif; }
 .review-content .formula-note { margin: 8px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-.cue-table, .decision-table { width: 100%; line-height: 1.5; }
+.chapter-study-guide .recall-toggle ~ h4:not(:first-of-type) { margin-top: 26px; }
+.review-content .chapter-question { font-size: 1.08rem; font-weight: 650; color: var(--accent-dark); }
+.recall-toggle { display: inline-flex; align-items: center; gap: 8px; margin-block: 4px; font-weight: 600; cursor: pointer; }
+.recall-table:not(.cue-table) td:first-child { width: 34%; font-weight: 650; }
+.recall-mode .recall-table tbody tr { cursor: pointer; }
+.recall-mode .recall-table td:last-child { position: relative; }
+.recall-mode .recall-table tr:not(.shown) td:last-child span { visibility: hidden; }
+.recall-mode .recall-table tr:not(.shown) td:last-child::after {
+  content: 'Bấm để xem'; position: absolute; inset: 0; display: grid; align-items: center;
+  padding-inline: 10px; background: var(--tint); color: var(--muted); font-size: .83rem; font-weight: 400;
+}
+.recall-table, .cue-table, .decision-table { width: 100%; line-height: 1.5; }
 .decision-table td:nth-child(2) { font-weight: 650; }
 .cue-table td:last-child { font-weight: 650; }
 .exam-overview { margin-top: 14px; padding: 16px clamp(14px, 2.4vw, 24px); line-height: 1.6; }
 .exam-overview h2 { margin: 0 0 4px; font-size: 1.15rem; }
 .exam-overview p { margin: 6px 0; }
 .exam-overview a { color: var(--accent-dark); text-underline-offset: 2px; }
-.exam-topics :is(th, td):nth-child(n + 2) { text-align: right; }
+.exam-topics :is(th, td):last-child { text-align: right; }
 .review-sources { padding-top: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 720px) {
