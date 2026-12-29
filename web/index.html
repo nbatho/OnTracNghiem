@@ -190,10 +190,16 @@
       <h2 id="mining-exam-title">Thi thử Khai phá dữ liệu</h2>
       <form method="dialog"><button class="close-button" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></form>
     </div>
-    <p>Chọn một đáp án cho mỗi câu. Sau khi nộp bài, bạn có thể xem lời giải và nguồn của từng câu.</p>
+    <p id="mining-exam-info"></p>
     <label class="field-label" for="mining-exam-select">Chọn đề</label>
     <select id="mining-exam-select"></select>
-    <form id="mining-exam-form">
+    <button id="mining-exam-start" class="button button-primary" type="button">Bắt đầu làm bài</button>
+    <form id="mining-exam-form" hidden>
+      <div class="exam-progress">
+        <span id="mining-exam-score" role="status" tabindex="-1"></span>
+        <span id="mining-exam-time" role="timer" aria-label="Thời gian còn lại"></span>
+      </div>
+      <div id="mining-exam-breakdown" hidden></div>
       <div id="mining-exam-questions"></div>
       <div class="dialog-actions">
         <button id="mining-exam-submit" class="button button-primary" type="submit">Nộp bài</button>

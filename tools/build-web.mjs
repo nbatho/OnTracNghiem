@@ -184,14 +184,15 @@ const finalReview = JSON.parse(await readFile(new URL('../data/data-mining-final
 const levelPractice = JSON.parse(await readFile(new URL('../data/data-mining-levels.json', import.meta.url), 'utf8'));
 const vietnameseQuestions = JSON.parse(await readFile(new URL('../data/data-mining-questions-vi.json', import.meta.url), 'utf8'));
 const vietnameseExplanations = JSON.parse(await readFile(new URL('../data/data-mining-explanations-vi.json', import.meta.url), 'utf8'));
-const mockPapers = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
+const mockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
+const finalTheory = JSON.parse(await readFile(new URL('../data/data-mining-final-theory.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
 const miningChapters = {};
 const miningQuestions = [];
 const miningTopics = {};
 const miningLevels = {};
-const mockExams = [];
+const examMinutes = 45;
 const slidePages = new Map([[1, 20], [2, 108], [4, 52], [6, 83], [8, 103], [11, 72]]);
 
 function slideSource(chapter, range) {
@@ -343,7 +344,7 @@ for (const { id: levelId, title, chapters } of levelPractice.levels) {
   }
 }
 
-const finalReviewExam = [];
+let reviewTopicCount = 0;
 for (const [index, item] of finalReview.entries()) {
   const { source, page, chapter, kind, question, choices, answer, explanation, textVi, explanationVi, extension } = item;
   const level = `level-${item.level}`;
@@ -352,15 +353,24 @@ for (const [index, item] of finalReview.entries()) {
     throw new Error(`Invalid final review metadata at question ${index + 1}`);
   }
   const basis = `Ptweb · Ôn tập cuối kỳ · mục ${source}${extension ? ' · vận dụng thêm' : ''}`;
-  const id = addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1,
+  addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1,
     [`final-review-${index + 1}`, kind, question, choices, answer, explanation],
     basis, 'final-review', { level, textVi, explanationVi, pages: [page] });
   if (!extension) {
-    if (source !== finalReviewExam.length + 1) throw new Error(`Unexpected review topic ${source}`);
-    finalReviewExam.push(id);
+    if (source !== reviewTopicCount + 1) throw new Error(`Unexpected review topic ${source}`);
+    reviewTopicCount++;
   }
 }
-if (finalReviewExam.length !== 30) throw new Error('Expected one exam question per final review topic');
+if (reviewTopicCount !== 30) throw new Error('Expected one question per final review topic');
+
+for (const { chapter, slug, level, page, question, choices, answer, explanation, textVi, explanationVi } of finalTheory) {
+  const guide = guides.get(String(chapter));
+  if (!guide || !slug) throw new Error('Invalid final theory question metadata');
+  const { basis, basisUrl } = slideSource(guide, [page, page]);
+  addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1,
+    [`theory-${slug}`, 'concept', question, choices, answer, explanation],
+    basis, 'final-theory', { level: `level-${level}`, basisUrl, textVi, explanationVi });
+}
 
 const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
 const { milestones } = miningReview;
@@ -411,38 +421,30 @@ for (const { id, kind, explanationVi } of miningQuestions) {
     throw new Error(`Data Mining calculation ${id} needs at least three nonempty solution steps`);
   }
 }
-for (const paper of mockPapers) {
-  const examNumber = mockExams.length + 1;
-  if (paper.length !== 30 || new Set(paper).size !== paper.length) {
-    throw new Error(`Data Mining Mock Exam ${examNumber} must have 30 distinct questions`);
-  }
+// The exam announcement specifies six subjects but no weights. Split the 50 slots evenly for practice.
+const examIds = new Set();
+if (mockExams.length !== 5) throw new Error('Expected five Data Mining mock exams');
+for (const [index, paper] of mockExams.entries()) {
+  const title = `Data Mining Mock Exam ${index + 1}`;
+  if (paper.length !== 50) throw new Error(`${title} needs 50 questions`);
   const selected = paper.map(id => {
     const question = miningQuestionsById.get(id);
-    if (!question) throw new Error(`Unknown question ${id} in Data Mining Mock Exam ${examNumber}`);
+    if (question?.kind !== 'concept') throw new Error(`${title} needs a theory question at ${id}`);
+    if (examIds.has(id)) throw new Error(`Repeated question ${id} in ${title}`);
+    examIds.add(id);
     return question;
   });
-  for (const { id } of miningReview.chapters) {
-    const expected = 5;
-    const count = selected.filter(question => Object.hasOwn(question.chapters, `dm${id}`)).length;
-    if (count !== expected) {
-      throw new Error(`Data Mining Mock Exam ${examNumber} needs ${expected} questions from chapter ${id}, found ${count}`);
-    }
+  for (const chapter of Object.keys(miningChapters)) {
+    const count = selected.filter(question => Object.hasOwn(question.chapters, chapter)).length;
+    if (count < 8 || count > 9) throw new Error(`${title} needs 8–9 questions from ${chapter}, found ${count}`);
   }
-  if (selected.filter(question => question.kind === 'calculation').length !== 15) {
-    throw new Error(`Data Mining Mock Exam ${examNumber} must have 15 calculation questions`);
-  }
-  if (mockExams.some(prior => prior.length === paper.length && paper.every(id => prior.includes(id)))) {
-    throw new Error(`Duplicate Data Mining Mock Exam ${examNumber}`);
-  }
-  mockExams.push(paper);
 }
-mockExams.push(finalReviewExam);
 
 await mkdir(dist, { recursive: true });
 await cp(new URL('../web/', import.meta.url), dist, { recursive: true });
 await writeFile(new URL('questions.json', dist), JSON.stringify({ questions, excluded, lms, history }));
 await writeFile(new URL('data-mining.json', dist), JSON.stringify({
-  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, levels: miningLevels, mockExams,
+  questions: miningQuestions, chapters: miningChapters, topics: miningTopics, levels: miningLevels, mockExams, examMinutes,
   review: { ...miningReview, references: [...miningReview.references, studocu.source] },
 }));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);

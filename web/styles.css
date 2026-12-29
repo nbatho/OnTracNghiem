@@ -526,8 +526,27 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
   .review-chapter-picker { display: block; }
 }
 #mining-exam > p { margin-bottom: 12px; }
-.exam-score { font-weight: 700; }
-.exam-question { min-inline-size: 0; margin: 17px 0 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; }
+#mining-exam-start { display: block; margin-top: 16px; }
+.exam-progress {
+  position: sticky;
+  top: -24px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--tint);
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#mining-exam-time.urgent { color: var(--bad); }
+#mining-exam-breakdown { margin-top: 12px; font-size: .92rem; }
+#mining-exam-breakdown > div { display: flex; justify-content: space-between; gap: 10px; padding-block: 3px; }
+.exam-question { scroll-margin-top: 64px; min-inline-size: 0; margin: 17px 0 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; }
 .exam-question legend { font-weight: 650; }
 .exam-question label { display: flex; align-items: baseline; padding-block: 4px; gap: 7px; cursor: pointer; }
 .exam-question label input { flex: none; accent-color: var(--accent); }

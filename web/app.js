@@ -20,7 +20,7 @@ const jumpChoices = byId('jump-choices');
 const phoneLayout = matchMedia('(max-width: 720px)');
 const isMining = new URLSearchParams(location.search).get('subject') === 'data-mining';
 const storageKey = isMining ? 'on-trac-nghiem:data-mining:v1' : 'on-trac-nghiem:v1';
-const bankOrderVersion = isMining ? 4 : 1;
+const bankOrderVersion = isMining ? 5 : 1;
 const retryGap = 3;
 const number = new Intl.NumberFormat('vi-VN');
 const scopeLabels = new Map([['all', 'Toàn bộ ngân hàng']]);
@@ -496,7 +496,7 @@ function showBank(graded, excluded) {
   }
 }
 
-function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [] }) {
+function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [], examMinutes }) {
   const levelIds = Object.keys(levels);
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
   const chapters = chapterIds.map(chapter => [
@@ -516,6 +516,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     chapterFilter.add(new Option('', ''));
     for (const chapter of chapterIds) chapterFilter.add(new Option('', chapter));
     for (const [id, label] of [
+      ['final-theory', 'Lý thuyết cuối kỳ'],
       ['focus', 'Hiểu bài theo chương'],
       ['final-review', 'Ôn tập cuối kỳ · Ptweb'],
       ['studocu', 'Đề trắc nghiệm · Studocu'],
@@ -567,7 +568,7 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
       url.searchParams.delete('set');
       window.history.replaceState(null, '', url);
     }
-    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương theo slide · ${mockExams.length} đề mô phỏng`;
+    byId('subject-summary').textContent = `${graded.length} câu luyện tập · ${chapterIds.length} chương theo slide · ${mockExams.length} đề thi thử · ${mockExams[0].length} câu / ${examMinutes} phút`;
     byId('open-bank').querySelector('span').textContent = 'Xem tất cả câu hỏi';
     byId('open-bank').addEventListener('click', () => {
       mining.initializeQuestionBank(scopes.get('all'), labels, levels);

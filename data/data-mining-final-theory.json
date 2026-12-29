@@ -1,0 +1,852 @@
+[
+  {
+    "chapter": 1,
+    "slug": "characterize",
+    "level": "recognition",
+    "page": 7,
+    "question": "A library summarizes the usual borrowing habits of its most active readers. It makes no comparison with other readers. Which task is this?",
+    "textVi": "Thư viện tóm tắt thói quen mượn sách của nhóm độc giả tích cực nhất mà không so sánh với nhóm khác. Đây là nhiệm vụ nào?",
+    "choices": [
+      "Class discrimination",
+      "Class prediction",
+      "Outlier detection",
+      "Class characterization"
+    ],
+    "answer": 3,
+    "explanation": "Characterization describes the typical properties of one target group. Discrimination compares groups.",
+    "explanationVi": "Mô tả đặc trưng lớp tóm tắt các thuộc tính điển hình của một nhóm. Phân biệt lớp cần đối chiếu với nhóm khác."
+  },
+  {
+    "chapter": 1,
+    "slug": "evaluate",
+    "level": "application",
+    "page": 15,
+    "question": "A mining algorithm returns thousands of valid rules. Analysts keep only rules that could change a stocking decision. Which property are they assessing?",
+    "textVi": "Thuật toán sinh hàng nghìn luật hợp lệ. Nhà phân tích chỉ giữ luật có thể làm thay đổi quyết định nhập hàng. Họ đánh giá đặc tính nào?",
+    "choices": [
+      "Completeness of records",
+      "Usefulness",
+      "Computational complexity",
+      "Frequency of occurrence"
+    ],
+    "answer": 1,
+    "explanation": "Usefulness depends on how a finding supports the intended decision. A frequent rule may add no value to that decision.",
+    "explanationVi": "Tính hữu ích phụ thuộc vào việc phát hiện có hỗ trợ quyết định nhập hàng hay không. Một luật phổ biến vẫn có thể không giúp ích cho quyết định này."
+  },
+  {
+    "chapter": 1,
+    "slug": "transform",
+    "level": "recognition",
+    "page": 3,
+    "question": "Before mining, a team converts individual purchases into monthly spending per customer. Which KDD step produces this new representation?",
+    "textVi": "Trước khi khai phá, nhóm tổng hợp từng giao dịch thành mức chi hằng tháng của mỗi khách hàng. Bước KDD nào tạo ra biểu diễn mới này?",
+    "choices": [
+      "Pattern evaluation",
+      "Knowledge presentation",
+      "Data transformation",
+      "Data selection"
+    ],
+    "answer": 2,
+    "explanation": "Aggregation transforms existing records into features at a different level of detail. Selection alone would retain a subset of the records or fields.",
+    "explanationVi": "Phép tổng hợp biến đổi giao dịch thành thuộc tính ở mức chi tiết mới. Chọn lọc chỉ giữ lại một phần bản ghi hoặc cột."
+  },
+  {
+    "chapter": 1,
+    "slug": "present",
+    "level": "basic",
+    "page": 3,
+    "question": "An analyst turns approved patterns into a chart that managers can interpret. Which stage of KDD is the analyst performing?",
+    "textVi": "Nhà phân tích biểu diễn các mẫu đã được duyệt thành biểu đồ để quản lý dễ hiểu. Đây là giai đoạn nào của KDD?",
+    "choices": [
+      "Knowledge presentation",
+      "Data integration",
+      "Pattern discovery",
+      "Data cleaning"
+    ],
+    "answer": 0,
+    "explanation": "The patterns have already been found and evaluated. The chart communicates the resulting knowledge.",
+    "explanationVi": "Các mẫu đã được tìm thấy và đánh giá. Biểu đồ giúp truyền đạt tri thức thu được."
+  },
+  {
+    "chapter": 1,
+    "slug": "trend",
+    "level": "application",
+    "page": 13,
+    "question": "Monthly sales fluctuate, but the underlying level rises steadily over several years. Which component describes that sustained rise?",
+    "textVi": "Doanh số tháng dao động nhưng mức cơ sở tăng đều trong nhiều năm. Thành phần nào mô tả mức tăng kéo dài đó?",
+    "choices": [
+      "Seasonal cycle",
+      "Long-term trend",
+      "Isolated outlier",
+      "Random noise"
+    ],
+    "answer": 1,
+    "explanation": "A trend is a sustained direction of change. Seasonality requires a pattern that repeats at regular intervals.",
+    "explanationVi": "Xu hướng thể hiện chiều biến động dài hạn. Tính mùa vụ đòi hỏi mẫu lặp lại theo chu kỳ."
+  },
+  {
+    "chapter": 1,
+    "slug": "structure",
+    "level": "application",
+    "page": 14,
+    "question": "A team wants to find groups of accounts that follow one another. Which information would be lost if each account were represented only by its follower count?",
+    "textVi": "Nhóm muốn tìm các tài khoản theo dõi lẫn nhau. Nếu mỗi tài khoản chỉ được biểu diễn bằng số người theo dõi thì mất thông tin nào?",
+    "choices": [
+      "Which accounts are linked to each other",
+      "The largest follower count",
+      "The distribution of follower counts",
+      "The number of accounts with no followers"
+    ],
+    "answer": 0,
+    "explanation": "Counts summarize the number of incoming links. Mutual relationships require the endpoints and direction of each link.",
+    "explanationVi": "Số người theo dõi chỉ tóm tắt số cạnh đi vào. Muốn tìm quan hệ hai chiều, cần biết hai đầu và hướng của từng cạnh."
+  },
+  {
+    "chapter": 2,
+    "slug": "ordinal",
+    "level": "basic",
+    "page": 9,
+    "question": "Customers rate service as poor, fair, good or excellent. The gaps between levels are unknown. What type of attribute is this?",
+    "textVi": "Khách hàng đánh giá dịch vụ theo mức kém, trung bình, tốt hoặc xuất sắc. Khoảng cách giữa các mức chưa biết. Đây là kiểu thuộc tính nào?",
+    "choices": [
+      "Nominal",
+      "Interval",
+      "Ordinal",
+      "Ratio"
+    ],
+    "answer": 2,
+    "explanation": "The levels have a meaningful order, but successive differences need not be equal.",
+    "explanationVi": "Các mức có thứ tự xác định, còn khoảng cách giữa hai mức liền nhau có thể khác nhau."
+  },
+  {
+    "chapter": 2,
+    "slug": "discrete",
+    "level": "recognition",
+    "page": 11,
+    "question": "Which attribute is discrete even when it can take a very large number of values?",
+    "textVi": "Thuộc tính nào là rời rạc dù có thể nhận rất nhiều giá trị?",
+    "choices": [
+      "Exact time between clicks",
+      "Distance traveled by the pointer",
+      "Temperature of the processor",
+      "Number of clicks in a session"
+    ],
+    "answer": 3,
+    "explanation": "A click count takes whole-number values. A large range does not make a count continuous.",
+    "explanationVi": "Số lượt nhấp chỉ nhận giá trị nguyên không âm. Miền giá trị lớn vẫn có thể rời rạc."
+  },
+  {
+    "chapter": 2,
+    "slug": "cosine",
+    "level": "application",
+    "page": 54,
+    "question": "A document is duplicated end to end, doubling every entry in its nonzero term-count vector. Which similarity to the original remains at its maximum?",
+    "textVi": "Một văn bản được lặp lại nguyên vẹn khiến mọi tần số từ trong vectơ khác không đều tăng gấp đôi. Độ tương đồng nào với bản gốc vẫn đạt cực đại?",
+    "choices": [
+      "The reciprocal of one plus Euclidean distance",
+      "The fraction of coordinates with equal counts",
+      "Cosine similarity",
+      "The reciprocal of one plus Manhattan distance"
+    ],
+    "answer": 2,
+    "explanation": "Multiplication by a positive constant preserves direction, so the angle stays zero and cosine similarity stays at one.",
+    "explanationVi": "Nhân vectơ với hằng số dương giữ nguyên hướng. Góc giữa hai vectơ bằng 0 nên độ tương đồng cosin vẫn bằng 1."
+  },
+  {
+    "chapter": 2,
+    "slug": "jaccard",
+    "level": "application",
+    "page": 49,
+    "question": "Two nonempty shopping baskets are compared using the Jaccard coefficient. A store adds products that neither basket contains. How does the similarity change?",
+    "textVi": "Hai giỏ hàng có sản phẩm được so sánh bằng hệ số Jaccard. Cửa hàng thêm các sản phẩm mà cả hai giỏ đều không chứa. Độ tương đồng thay đổi thế nào?",
+    "choices": [
+      "It rises because more absent items match.",
+      "It stays the same because the union is unchanged.",
+      "It falls because the catalog grows.",
+      "It becomes zero because the new items are absent."
+    ],
+    "answer": 1,
+    "explanation": "Jaccard divides the size of the intersection by the size of the union. Shared absences affect neither set.",
+    "explanationVi": "Jaccard lấy kích thước giao chia cho kích thước hợp. Các mặt hàng cùng vắng mặt không làm thay đổi hai tập này."
+  },
+  {
+    "chapter": 2,
+    "slug": "scale-fit",
+    "level": "application",
+    "page": 74,
+    "question": "A classifier uses min–max scaling. To keep the test set independent, where should the minimum and maximum for each feature come from?",
+    "textVi": "Bộ phân loại dùng chuẩn hóa min–max. Để giữ tập kiểm tra độc lập, cần lấy giá trị nhỏ nhất và lớn nhất của từng thuộc tính từ đâu?",
+    "choices": [
+      "The test set alone",
+      "The combined training and test sets",
+      "Each test batch separately",
+      "The training set alone"
+    ],
+    "answer": 3,
+    "explanation": "Learn scaling parameters on the training set and reuse them at test time. Test records must not influence the fitted transformation.",
+    "explanationVi": "Ước lượng tham số trên tập huấn luyện rồi áp dụng lại khi kiểm tra. Dùng dữ liệu kiểm tra để khớp phép biến đổi sẽ gây rò rỉ thông tin."
+  },
+  {
+    "chapter": 2,
+    "slug": "missing-mean",
+    "level": "advanced",
+    "page": 65,
+    "question": "Missing salaries are replaced with the mean of the observed salaries. The observed values vary. What happens to the population variance compared with that of the observed salaries alone?",
+    "textVi": "Một số mức lương thiếu được thay bằng trung bình các mức đã biết. Các mức đã biết khác nhau. Phương sai tổng thể thay đổi thế nào so với khi chỉ xét các mức đã biết?",
+    "choices": [
+      "It decreases.",
+      "It increases.",
+      "It stays unchanged.",
+      "It becomes zero."
+    ],
+    "answer": 0,
+    "explanation": "The mean stays fixed. The added entries have zero deviation, so the same sum of squared deviations is divided by a larger count.",
+    "explanationVi": "Trung bình giữ nguyên. Các giá trị bổ sung có độ lệch bằng 0 nên tổng bình phương độ lệch không đổi trong khi mẫu số tăng."
+  },
+  {
+    "chapter": 2,
+    "slug": "chi-association",
+    "level": "recognition",
+    "page": 20,
+    "question": "Which test compares observed counts in a contingency table with the counts expected if two categorical attributes were independent?",
+    "textVi": "Kiểm định nào so sánh tần số quan sát trong bảng chéo với tần số kỳ vọng khi hai thuộc tính phân loại độc lập?",
+    "choices": [
+      "Chi-square test of independence",
+      "Paired t-test",
+      "Test of Pearson correlation for continuous variables",
+      "One-sample test of a mean"
+    ],
+    "answer": 0,
+    "explanation": "The chi-square statistic combines discrepancies between observed and expected cell counts under independence.",
+    "explanationVi": "Thống kê chi bình phương tổng hợp độ chênh giữa tần số quan sát và kỳ vọng ở từng ô theo giả thuyết độc lập."
+  },
+  {
+    "chapter": 2,
+    "slug": "pca-direction",
+    "level": "recognition",
+    "page": 98,
+    "question": "For centered data, what criterion defines the first principal component in ordinary PCA?",
+    "textVi": "Với dữ liệu đã được trừ trung bình, tiêu chí nào xác định thành phần chính đầu tiên trong PCA thông thường?",
+    "choices": [
+      "Minimum variance of the projection onto a unit direction",
+      "Largest difference between known class means",
+      "Smallest number of original attributes used",
+      "Maximum variance of the projection onto a unit direction"
+    ],
+    "answer": 3,
+    "explanation": "PCA chooses a unit direction that captures the most variance. It does not use class labels to choose that direction.",
+    "explanationVi": "PCA chọn hướng đơn vị sao cho dữ liệu sau khi chiếu có phương sai lớn nhất. Nhãn lớp không tham gia việc chọn hướng."
+  },
+  {
+    "chapter": 2,
+    "slug": "bin-width",
+    "level": "application",
+    "page": 77,
+    "question": "An analyst divides a price range into intervals of equal width. Most prices are near the lower end. What can happen to the upper intervals?",
+    "textVi": "Nhà phân tích chia miền giá thành các khoảng rộng bằng nhau. Hầu hết giá ở gần đầu thấp. Điều gì có thể xảy ra với các khoảng giá cao?",
+    "choices": [
+      "They must contain the same number of observations as the lower intervals.",
+      "They automatically widen until their counts match.",
+      "Some may contain few or no observations.",
+      "Each must contain the same fraction of total sales value."
+    ],
+    "answer": 2,
+    "explanation": "Equal width constrains the interval boundaries. The data distribution determines the counts in each interval.",
+    "explanationVi": "Chia đều độ rộng chỉ ràng buộc biên của các khoảng. Số quan sát trong mỗi khoảng phụ thuộc vào phân bố dữ liệu."
+  },
+  {
+    "chapter": 2,
+    "slug": "mixed",
+    "level": "advanced",
+    "page": 53,
+    "question": "Two records share values for some fields, but one lacks a value for income. In a mixed-type distance that excludes missing comparisons, how should income be handled for this pair?",
+    "textVi": "Hai bản ghi có dữ liệu ở một số trường nhưng một bản ghi thiếu thu nhập. Khi tính khoảng cách hỗn hợp loại trừ so sánh bị thiếu, cần xử lý trường thu nhập ra sao?",
+    "choices": [
+      "Give it zero distance but retain its weight.",
+      "Exclude its contribution and its weight from the average.",
+      "Give it maximum distance and retain its weight.",
+      "Replace the missing income with zero before comparing."
+    ],
+    "answer": 1,
+    "explanation": "A missing comparison has weight zero in both the weighted sum and the sum of weights. Retaining its weight alone would make the pair appear closer.",
+    "explanationVi": "Phép so sánh bị thiếu có trọng số bằng 0 ở cả tử và mẫu. Nếu vẫn tính trọng số ở mẫu thì hai bản ghi có vẻ gần nhau hơn thực tế."
+  },
+  {
+    "chapter": 4,
+    "slug": "reverse",
+    "level": "recognition",
+    "page": 9,
+    "question": "If items A and B both have positive support, which quantity must be identical for A → B and B → A?",
+    "textVi": "Với hai mặt hàng có độ hỗ trợ dương, đại lượng nào chắc chắn giống nhau giữa A → B và B → A?",
+    "choices": [
+      "Confidence of the rule",
+      "Support of the rule",
+      "Support of the antecedent",
+      "Support of the consequent"
+    ],
+    "answer": 1,
+    "explanation": "Both rules count baskets containing both items and divide by the total number of baskets. Confidence uses a direction-specific denominator.",
+    "explanationVi": "Cả hai luật đều đếm giỏ chứa đồng thời hai mặt hàng rồi chia cho tổng số giỏ. Mẫu số của độ tin cậy phụ thuộc vào chiều luật."
+  },
+  {
+    "chapter": 4,
+    "slug": "maximal",
+    "level": "application",
+    "page": 12,
+    "question": "A frequent itemset has no frequent proper superset. Which statement must hold?",
+    "textVi": "Một tập mục phổ biến không có tập cha thực sự nào phổ biến. Kết luận nào chắc chắn đúng?",
+    "choices": [
+      "It is closed but cannot be maximal.",
+      "It is maximal but cannot be closed.",
+      "It is both maximal and closed.",
+      "All its proper subsets are infrequent."
+    ],
+    "answer": 2,
+    "explanation": "It is maximal by definition. Any superset with equal support would also be frequent, so the set is closed as well.",
+    "explanationVi": "Theo định nghĩa, tập này tối đại. Nếu có tập cha thực sự có cùng độ hỗ trợ thì tập cha đó cũng phổ biến, nên tập đang xét còn là tập đóng."
+  },
+  {
+    "chapter": 4,
+    "slug": "closed",
+    "level": "advanced",
+    "page": 13,
+    "question": "Every proper superset of a frequent itemset X has lower support, but one still meets minimum support. How should X be described?",
+    "textVi": "Mọi tập cha thực sự của tập phổ biến X đều có độ hỗ trợ thấp hơn, nhưng một tập vẫn đạt ngưỡng tối thiểu. X thuộc loại nào?",
+    "choices": [
+      "Closed but not maximal",
+      "Maximal but not closed",
+      "Both closed and maximal",
+      "Neither closed nor maximal"
+    ],
+    "answer": 0,
+    "explanation": "No proper superset shares the support of X, which makes X closed. The frequent superset rules out maximality.",
+    "explanationVi": "Không có tập cha thực sự cùng độ hỗ trợ nên X đóng. Vẫn còn tập cha phổ biến nên X chưa tối đại."
+  },
+  {
+    "chapter": 4,
+    "slug": "lift-negative",
+    "level": "application",
+    "page": 39,
+    "question": "Almost every customer buys bread. Customers who buy soup are slightly less likely than average to buy bread. Which statement describes soup → bread?",
+    "textVi": "Gần như mọi khách hàng đều mua bánh mì. Người mua súp có xác suất mua bánh mì thấp hơn một chút so với mức chung. Luật súp → bánh mì có đặc điểm gì?",
+    "choices": [
+      "High confidence forces lift above one.",
+      "Lift equals one because bread is popular.",
+      "Support must exceed confidence.",
+      "Confidence can be high while lift is below one."
+    ],
+    "answer": 3,
+    "explanation": "Confidence is the conditional probability of buying bread. Dividing it by the higher overall probability gives lift below one.",
+    "explanationVi": "Độ tin cậy là xác suất mua bánh mì khi đã mua súp. Chia giá trị này cho xác suất mua bánh mì chung cao hơn sẽ cho lift nhỏ hơn 1."
+  },
+  {
+    "chapter": 4,
+    "slug": "minsup",
+    "level": "recognition",
+    "page": 10,
+    "question": "A retailer lowers minimum support while keeping the transaction database fixed. What must happen to previously frequent itemsets?",
+    "textVi": "Nhà bán lẻ giảm ngưỡng hỗ trợ tối thiểu và giữ nguyên dữ liệu giao dịch. Các tập mục đã phổ biến sẽ thế nào?",
+    "choices": [
+      "Only the maximal ones remain frequent.",
+      "Their support counts increase.",
+      "Their support counts decrease.",
+      "They all remain frequent."
+    ],
+    "answer": 3,
+    "explanation": "Lowering the cutoff changes which sets qualify. It leaves every transaction count unchanged.",
+    "explanationVi": "Hạ ngưỡng chỉ thay đổi điều kiện để được xem là phổ biến. Mọi số đếm vẫn giữ nguyên nên các tập đã đạt ngưỡng cũ đều đạt ngưỡng mới."
+  },
+  {
+    "chapter": 4,
+    "slug": "conditional",
+    "level": "recognition",
+    "page": 30,
+    "question": "When FP-growth mines patterns ending in item x, what forms the conditional pattern base for x?",
+    "textVi": "Khi FP-growth khai phá các mẫu có hậu tố x, cơ sở mẫu điều kiện của x gồm những gì?",
+    "choices": [
+      "All paths that avoid x, weighted by their lengths",
+      "Prefix paths leading to x, weighted by the counts at x",
+      "Only the direct children of nodes labeled x",
+      "All single items sorted by their global support"
+    ],
+    "answer": 1,
+    "explanation": "Each occurrence of x in the tree contributes its preceding path with the frequency stored at that x node.",
+    "explanationVi": "Mỗi nút x đóng góp đường tiền tố dẫn đến nó, với trọng số bằng số đếm tại chính nút x đó."
+  },
+  {
+    "chapter": 4,
+    "slug": "tid-intersection",
+    "level": "basic",
+    "page": 26,
+    "question": "ECLAT stores transaction IDs for each item. Which operation finds the IDs of transactions containing both tea and coffee?",
+    "textVi": "ECLAT lưu mã giao dịch cho từng mặt hàng. Phép toán nào tìm mã các giao dịch chứa cả trà và cà phê?",
+    "choices": [
+      "Union",
+      "Symmetric difference",
+      "Intersection",
+      "Set difference"
+    ],
+    "answer": 2,
+    "explanation": "An ID belongs to the intersection exactly when the same transaction contains both items.",
+    "explanationVi": "Một mã thuộc giao của hai tập khi và chỉ khi giao dịch đó chứa cả hai mặt hàng."
+  },
+  {
+    "chapter": 4,
+    "slug": "fp-order",
+    "level": "application",
+    "page": 28,
+    "question": "Why does FP-tree construction use a common ordering of frequent items across transactions?",
+    "textVi": "Tại sao khi xây dựng FP-tree lại sắp các mục phổ biến theo cùng một thứ tự trong mọi giao dịch?",
+    "choices": [
+      "To make common prefixes easier to share",
+      "To increase the support of rare items",
+      "To preserve the checkout order of each basket",
+      "To remove the need to count item frequencies"
+    ],
+    "answer": 0,
+    "explanation": "A consistent order brings the same items together near the root, allowing multiple transactions to share nodes.",
+    "explanationVi": "Thứ tự thống nhất giúp các giao dịch có cùng tiền tố dùng chung các nút gần gốc, qua đó nén dữ liệu."
+  },
+  {
+    "chapter": 6,
+    "slug": "bayes",
+    "level": "basic",
+    "page": 22,
+    "question": "Which independence assumption does the standard Naive Bayes classifier make?",
+    "textVi": "Bộ phân loại Naive Bayes chuẩn đưa ra giả định độc lập nào?",
+    "choices": [
+      "Features are independent of the class.",
+      "Features are mutually independent given the class.",
+      "Classes are equally probable before observing features.",
+      "Features are mutually independent without conditioning."
+    ],
+    "answer": 1,
+    "explanation": "Naive Bayes factors the joint likelihood into individual feature likelihoods within each class.",
+    "explanationVi": "Naive Bayes phân tích xác suất đồng thời của các thuộc tính thành tích các xác suất riêng khi đã biết lớp."
+  },
+  {
+    "chapter": 6,
+    "slug": "smoothing",
+    "level": "application",
+    "page": 29,
+    "question": "A word in the vocabulary never occurs in the training messages of one class. What does Laplace smoothing prevent in multinomial Naive Bayes?",
+    "textVi": "Một từ thuộc bộ từ vựng chưa xuất hiện trong thư huấn luyện của một lớp. Làm trơn Laplace giúp tránh điều gì trong Naive Bayes đa thức?",
+    "choices": [
+      "An unseen word making the entire likelihood for that class zero",
+      "A common word appearing in several classes",
+      "An unequal number of messages across classes",
+      "A rare word receiving a smaller probability than a common word"
+    ],
+    "answer": 0,
+    "explanation": "Adding a positive pseudocount gives even an unseen word in the vocabulary a nonzero class-conditional probability.",
+    "explanationVi": "Cộng số đếm giả dương giúp từ thuộc từ vựng nhưng chưa gặp trong lớp vẫn có xác suất dương, tránh làm cả tích bằng 0."
+  },
+  {
+    "chapter": 6,
+    "slug": "precision",
+    "level": "recognition",
+    "page": 55,
+    "question": "A moderator asks what fraction of the posts flagged by a classifier really violate the rules. Which metric answers this question?",
+    "textVi": "Người kiểm duyệt muốn biết trong các bài bị mô hình gắn cờ, tỷ lệ thực sự vi phạm là bao nhiêu. Chỉ số nào trả lời câu hỏi này?",
+    "choices": [
+      "Recall",
+      "Specificity",
+      "Precision",
+      "Overall accuracy"
+    ],
+    "answer": 2,
+    "explanation": "Precision uses all flagged posts as the denominator. Recall uses all posts that truly violate the rules.",
+    "explanationVi": "Precision chia số bài gắn cờ đúng cho tổng số bài bị gắn cờ. Recall dùng mẫu số là tổng số bài thực sự vi phạm."
+  },
+  {
+    "chapter": 6,
+    "slug": "roc",
+    "level": "basic",
+    "page": 62,
+    "question": "As the decision threshold varies, what does a standard ROC curve plot on its horizontal and vertical axes, respectively?",
+    "textVi": "Khi thay đổi ngưỡng quyết định, đường ROC chuẩn biểu diễn lần lượt đại lượng nào trên trục ngang và trục dọc?",
+    "choices": [
+      "Precision and recall",
+      "True positive rate and false positive rate",
+      "Specificity and precision",
+      "False positive rate and true positive rate"
+    ],
+    "answer": 3,
+    "explanation": "The horizontal axis is the false positive rate, equal to one minus specificity. The vertical axis is recall.",
+    "explanationVi": "Trục ngang là tỷ lệ dương tính giả, bằng 1 trừ độ đặc hiệu. Trục dọc là tỷ lệ dương tính thật, tức recall."
+  },
+  {
+    "chapter": 6,
+    "slug": "cross-validation",
+    "level": "recognition",
+    "page": 61,
+    "question": "In one complete run of standard k-fold cross-validation, how often does each observation belong to the held-out fold?",
+    "textVi": "Trong một lượt kiểm định chéo k phần chuẩn, mỗi quan sát nằm trong phần được giữ lại để đánh giá bao nhiêu lần?",
+    "choices": [
+      "Exactly k times",
+      "Once for every class",
+      "Exactly once",
+      "A random number of times, possibly zero"
+    ],
+    "answer": 2,
+    "explanation": "Each of the k disjoint folds serves as the evaluation fold once. Every observation belongs to exactly one fold.",
+    "explanationVi": "Mỗi phần trong k phần không giao nhau được dùng để đánh giá một lần. Mỗi quan sát chỉ thuộc một phần."
+  },
+  {
+    "chapter": 6,
+    "slug": "forest",
+    "level": "recognition",
+    "page": 73,
+    "question": "In addition to sampling training rows, what does a standard random forest typically randomize when growing classification trees?",
+    "textVi": "Ngoài lấy mẫu các dòng huấn luyện, rừng ngẫu nhiên thường chọn ngẫu nhiên yếu tố nào khi xây cây phân loại?",
+    "choices": [
+      "The true class assigned to each training row",
+      "The subset of features considered at each split",
+      "The loss function used for each prediction",
+      "The order of the class labels at each leaf"
+    ],
+    "answer": 1,
+    "explanation": "Considering different feature subsets keeps a strong predictor from dominating every tree and can reduce correlation between trees.",
+    "explanationVi": "Xét các tập thuộc tính khác nhau giúp hạn chế việc một thuộc tính mạnh chi phối mọi cây và có thể giảm tương quan giữa các cây."
+  },
+  {
+    "chapter": 6,
+    "slug": "boost",
+    "level": "application",
+    "page": 70,
+    "question": "After an AdaBoost round with a binary weak learner that performs better than chance, which cases receive more weight relative to correctly classified cases?",
+    "textVi": "Sau một vòng AdaBoost với bộ học yếu nhị phân tốt hơn đoán ngẫu nhiên, trường hợp nào có trọng số tăng tương đối so với các trường hợp phân loại đúng?",
+    "choices": [
+      "Cases classified correctly in every round",
+      "Cases belonging to the majority class",
+      "Cases closest to the global mean",
+      "Cases misclassified in that round"
+    ],
+    "answer": 3,
+    "explanation": "AdaBoost increases the relative influence of errors so the next learner pays more attention to them.",
+    "explanationVi": "AdaBoost tăng ảnh hưởng tương đối của các mẫu bị phân loại sai để bộ học tiếp theo chú ý hơn tới chúng."
+  },
+  {
+    "chapter": 6,
+    "slug": "threshold",
+    "level": "application",
+    "page": 11,
+    "question": "How can a decision tree use a continuous feature such as age in a binary split?",
+    "textVi": "Cây quyết định có thể dùng thuộc tính liên tục như tuổi để chia nhị phân bằng cách nào?",
+    "choices": [
+      "Choose a threshold and test which side each value falls on.",
+      "Create a separate child for every distinct age.",
+      "Replace all ages with the overall mean before splitting.",
+      "Use the feature only if each class has a single age."
+    ],
+    "answer": 0,
+    "explanation": "A threshold partitions numeric values into two ranges. The tree compares candidate thresholds using its split criterion.",
+    "explanationVi": "Một ngưỡng chia các giá trị số thành hai miền. Cây so sánh các ngưỡng ứng viên theo tiêu chí tách nút."
+  },
+  {
+    "chapter": 6,
+    "slug": "test-reuse",
+    "level": "advanced",
+    "page": 60,
+    "question": "A team repeatedly checks test accuracy to choose among dozens of models. Why might the winning test score be optimistic?",
+    "textVi": "Nhóm liên tục xem độ chính xác trên tập kiểm tra để chọn trong hàng chục mô hình. Vì sao điểm của mô hình thắng có thể quá lạc quan?",
+    "choices": [
+      "Selection can favor models that fit random quirks of the test set.",
+      "Checking the score increases the training sample size.",
+      "Every model must have underfit the training set.",
+      "The test labels become more balanced after each check."
+    ],
+    "answer": 0,
+    "explanation": "The test set has influenced model selection. Use validation data for selection and reserve an independent test set for the final estimate.",
+    "explanationVi": "Tập kiểm tra đã ảnh hưởng đến việc chọn mô hình. Nên chọn bằng tập xác thực và dành tập kiểm tra độc lập để đánh giá cuối cùng."
+  },
+  {
+    "chapter": 8,
+    "slug": "initialization",
+    "level": "application",
+    "page": 24,
+    "question": "Two runs of K-means on the same data with the same k give different final partitions. What is a likely explanation?",
+    "textVi": "Hai lần chạy K-means với cùng dữ liệu và cùng k cho hai cách phân cụm khác nhau. Nguyên nhân hợp lý là gì?",
+    "choices": [
+      "The objective function changed when the labels were renamed.",
+      "K-means requires different numbers of features in each run.",
+      "The true class labels determined the starting centers.",
+      "Different initial centers led to different local optima."
+    ],
+    "answer": 3,
+    "explanation": "Alternating assignment and update can converge to a local optimum. The starting centers influence which one is reached.",
+    "explanationVi": "Việc luân phiên gán điểm và cập nhật tâm có thể hội tụ về cực tiểu cục bộ. Tâm khởi tạo ảnh hưởng đến nghiệm đạt được."
+  },
+  {
+    "chapter": 8,
+    "slug": "ward",
+    "level": "recognition",
+    "page": 44,
+    "question": "Which pair of clusters does Ward's agglomerative method merge at each step?",
+    "textVi": "Ở mỗi bước, phương pháp phân cụm phân cấp tích tụ Ward gộp cặp cụm nào?",
+    "choices": [
+      "The pair with the smallest distance between any two members",
+      "The pair with the smallest maximum pairwise distance",
+      "The pair with the smallest increase in total within-cluster SSE",
+      "The pair with the fewest members in total"
+    ],
+    "answer": 2,
+    "explanation": "Ward compares the increase in the within-cluster sum of squared errors caused by each possible merge.",
+    "explanationVi": "Ward so sánh phần tăng của tổng bình phương sai số nội cụm do từng phép gộp gây ra và chọn phần tăng nhỏ nhất."
+  },
+  {
+    "chapter": 8,
+    "slug": "dendrogram",
+    "level": "recognition",
+    "page": 39,
+    "question": "A dendrogram uses merge dissimilarity as height and has no inversions. What happens if the horizontal cut is raised past a merge?",
+    "textVi": "Biểu đồ cây dùng độ bất tương đồng khi gộp làm chiều cao và không có đảo chiều. Khi nâng đường cắt ngang qua một lần gộp thì điều gì xảy ra?",
+    "choices": [
+      "The number of clusters increases.",
+      "The number of clusters decreases.",
+      "Every cluster becomes a singleton.",
+      "The pairwise distances are recalculated."
+    ],
+    "answer": 1,
+    "explanation": "Above a merge the branches involved belong to one cluster, so the cut intersects fewer branches.",
+    "explanationVi": "Phía trên điểm gộp, các nhánh liên quan thuộc cùng một cụm nên đường cắt đi qua ít nhánh hơn."
+  },
+  {
+    "chapter": 8,
+    "slug": "complete",
+    "level": "basic",
+    "page": 42,
+    "question": "Which linkage defines the distance between two clusters by the farthest pair with one point in each cluster?",
+    "textVi": "Phương pháp liên kết nào định nghĩa khoảng cách giữa hai cụm bằng cặp điểm xa nhất, mỗi điểm thuộc một cụm?",
+    "choices": [
+      "Single linkage",
+      "Complete linkage",
+      "Average linkage",
+      "Centroid linkage"
+    ],
+    "answer": 1,
+    "explanation": "Complete linkage uses the maximum cross-cluster distance. Single linkage uses the minimum.",
+    "explanationVi": "Liên kết đầy đủ lấy khoảng cách lớn nhất giữa hai điểm khác cụm. Liên kết đơn lấy khoảng cách nhỏ nhất."
+  },
+  {
+    "chapter": 8,
+    "slug": "birch",
+    "level": "application",
+    "page": 50,
+    "question": "BIRCH summarizes disjoint subclusters using count, linear sum and sum of squared norms. How can it summarize their union without reading the points again?",
+    "textVi": "BIRCH tóm tắt các cụm con rời nhau bằng số điểm, tổng vectơ và tổng bình phương chuẩn. Làm sao tóm tắt hợp của chúng mà không đọc lại các điểm?",
+    "choices": [
+      "Average the entries without using cluster sizes.",
+      "Keep only the summary of the larger subcluster.",
+      "Add corresponding entries of their clustering features.",
+      "Multiply corresponding entries of the summaries."
+    ],
+    "answer": 2,
+    "explanation": "Each entry is a count or a sum over points. For disjoint groups these statistics are additive.",
+    "explanationVi": "Mỗi thành phần là số đếm hoặc tổng trên các điểm. Với hai nhóm rời nhau, có thể cộng từng thành phần tương ứng."
+  },
+  {
+    "chapter": 8,
+    "slug": "density",
+    "level": "application",
+    "page": 67,
+    "question": "Why can a single global DBSCAN radius be problematic for clusters of very different densities at fixed MinPts?",
+    "textVi": "Khi cố định MinPts, vì sao một bán kính DBSCAN dùng chung có thể gây khó khăn nếu mật độ các cụm rất khác nhau?",
+    "choices": [
+      "A radius large enough for sparse regions may join separate dense groups.",
+      "The radius forces all clusters to have exactly the same size.",
+      "The radius determines the number of centroids before training.",
+      "Sparse regions always have shorter neighbor distances than dense ones."
+    ],
+    "answer": 0,
+    "explanation": "A small radius may break up sparse clusters. Increasing it to connect those points can also create unwanted connections elsewhere.",
+    "explanationVi": "Bán kính nhỏ có thể làm vỡ cụm thưa. Tăng bán kính để nối các điểm thưa có thể vô tình nối cả các nhóm khác."
+  },
+  {
+    "chapter": 8,
+    "slug": "silhouette",
+    "level": "application",
+    "page": 103,
+    "question": "A point has a negative silhouette coefficient. What does this imply about its mean dissimilarities?",
+    "textVi": "Một điểm có hệ số silhouette âm. Điều này cho biết gì về độ bất tương đồng trung bình của nó?",
+    "choices": [
+      "It is closer on average to its own cluster mates than to any other cluster.",
+      "It has zero distance to its own centroid.",
+      "It must be equally far on average from all clusters.",
+      "It is closer on average to another cluster than to its own cluster mates."
+    ],
+    "answer": 3,
+    "explanation": "A negative silhouette means the within-cluster average exceeds the lowest average dissimilarity to another cluster.",
+    "explanationVi": "Silhouette âm khi độ bất tương đồng trung bình với các điểm cùng cụm lớn hơn giá trị trung bình nhỏ nhất tới một cụm khác."
+  },
+  {
+    "chapter": 8,
+    "slug": "purity",
+    "level": "advanced",
+    "page": 95,
+    "question": "Why can purity alone be misleading when comparing partitions with very different numbers of clusters?",
+    "textVi": "Vì sao chỉ dùng độ thuần khiết để so sánh các cách phân cụm có số cụm rất khác nhau có thể gây hiểu nhầm?",
+    "choices": [
+      "Purity ignores the majority class of every cluster.",
+      "Purity always falls when a cluster is split.",
+      "A single cluster always has perfect purity.",
+      "Giving each point its own cluster achieves perfect purity."
+    ],
+    "answer": 3,
+    "explanation": "Every singleton contains just one class. Purity can reward excessive splitting even when the result is unhelpful.",
+    "explanationVi": "Mỗi cụm một điểm chỉ chứa một lớp. Độ thuần khiết có thể đánh giá quá cao cách chia vụn dữ liệu dù kết quả ít hữu ích."
+  },
+  {
+    "chapter": 11,
+    "slug": "global",
+    "level": "basic",
+    "page": 9,
+    "question": "A sensor reading is extreme relative to the entire dataset, regardless of time or location. Which type of outlier does this illustrate?",
+    "textVi": "Một số đo cảm biến cực kỳ khác biệt so với toàn bộ dữ liệu, bất kể thời gian hay vị trí. Đây là loại ngoại lệ nào?",
+    "choices": [
+      "Contextual outlier only",
+      "Global outlier",
+      "Collective outlier only",
+      "Seasonal pattern"
+    ],
+    "answer": 1,
+    "explanation": "The comparison uses the full population without restricting the reference group to a context or sequence.",
+    "explanationVi": "Điểm được so sánh với toàn bộ dữ liệu, không cần giới hạn theo ngữ cảnh hay xét một chuỗi quan sát."
+  },
+  {
+    "chapter": 11,
+    "slug": "lof-high",
+    "level": "application",
+    "page": 38,
+    "question": "A point has a Local Outlier Factor well above one. What does the score suggest?",
+    "textVi": "Một điểm có hệ số ngoại lệ cục bộ LOF lớn hơn 1 nhiều. Điểm số này gợi ý điều gì?",
+    "choices": [
+      "It lies in the densest part of its neighborhood.",
+      "It has exactly the same density as its neighbors.",
+      "Its neighbors are denser on average than it is.",
+      "It must be farthest from the global mean."
+    ],
+    "answer": 2,
+    "explanation": "LOF compares the neighbors' local reachability densities with the point's own density. A large ratio indicates relative isolation.",
+    "explanationVi": "LOF so sánh mật độ tiếp cận cục bộ của các láng giềng với mật độ của điểm. Tỷ số lớn cho thấy điểm tương đối cô lập."
+  },
+  {
+    "chapter": 11,
+    "slug": "reach",
+    "level": "advanced",
+    "page": 38,
+    "question": "In LOF, why is the reachability distance from p to neighbor o bounded below by the k-distance of o?",
+    "textVi": "Trong LOF, vì sao khoảng cách tiếp cận từ p đến láng giềng o được chặn dưới bởi khoảng cách thứ k của o?",
+    "choices": [
+      "To reduce the effect of tiny distance fluctuations among close points",
+      "To make reachability distance symmetric for every pair",
+      "To force every point to have exactly k neighbors",
+      "To replace local density with distance to the global center"
+    ],
+    "answer": 0,
+    "explanation": "The floor gives very close points a common distance scale around o. This stabilizes local density estimates.",
+    "explanationVi": "Ngưỡng dưới tạo thang khoảng cách chung quanh o cho những điểm rất gần nhau, giúp ước lượng mật độ cục bộ ổn định hơn."
+  },
+  {
+    "chapter": 11,
+    "slug": "ties",
+    "level": "application",
+    "page": 37,
+    "question": "In standard LOF, why might a point's k-distance neighborhood contain more than k other points?",
+    "textVi": "Trong LOF chuẩn, vì sao lân cận theo khoảng cách thứ k của một điểm có thể chứa nhiều hơn k điểm khác?",
+    "choices": [
+      "The query point must be counted twice.",
+      "Several points tie at the boundary distance.",
+      "The algorithm uses every point in the cluster.",
+      "The neighborhood always includes neighbors of neighbors."
+    ],
+    "answer": 1,
+    "explanation": "The neighborhood includes all other points at or within the k-distance, including every boundary tie.",
+    "explanationVi": "Lân cận gồm mọi điểm khác có khoảng cách nhỏ hơn hoặc bằng khoảng cách thứ k, kể cả tất cả các điểm đồng hạng trên biên."
+  },
+  {
+    "chapter": 11,
+    "slug": "histogram",
+    "level": "application",
+    "page": 30,
+    "question": "A histogram detector flags values in sparsely populated bins. What can happen if the bins are extremely narrow for the available sample?",
+    "textVi": "Bộ phát hiện bằng histogram gắn cờ giá trị thuộc các khoảng có ít quan sát. Điều gì có thể xảy ra khi khoảng chia quá hẹp so với cỡ mẫu?",
+    "choices": [
+      "Ordinary observations may appear rare and trigger false alarms.",
+      "Every occupied bin must contain many observations.",
+      "All gaps between distant groups disappear.",
+      "The detector becomes independent of bin boundaries."
+    ],
+    "answer": 0,
+    "explanation": "Narrow bins split the sample into many small counts. A low count may reflect binning rather than unusual behavior.",
+    "explanationVi": "Khoảng quá hẹp chia mẫu thành nhiều nhóm nhỏ. Tần số thấp có thể do cách chia khoảng nên điểm bình thường cũng bị báo động."
+  },
+  {
+    "chapter": 11,
+    "slug": "masking",
+    "level": "advanced",
+    "page": 24,
+    "question": "Several large outliers inflate the sample standard deviation, making one another harder to flag with z-scores. What is this effect called?",
+    "textVi": "Nhiều ngoại lệ lớn làm tăng độ lệch chuẩn mẫu, khiến điểm z khó phát hiện chính các ngoại lệ đó. Hiệu ứng này gọi là gì?",
+    "choices": [
+      "Swamping",
+      "Discretization",
+      "Masking",
+      "Stratification"
+    ],
+    "answer": 2,
+    "explanation": "Masking occurs when unusual observations influence the fitted baseline enough to hide other unusual observations.",
+    "explanationVi": "Hiệu ứng che khuất xảy ra khi các ngoại lệ làm thay đổi mốc tham chiếu đến mức những ngoại lệ khác khó bị nhận ra."
+  },
+  {
+    "chapter": 11,
+    "slug": "radius",
+    "level": "application",
+    "page": 35,
+    "question": "A detector flags a point if it has fewer than a fixed number of neighbors within radius r. What happens to the set of flagged points if r increases?",
+    "textVi": "Bộ phát hiện gắn cờ điểm có ít hơn một số láng giềng cố định trong bán kính r. Tập điểm bị gắn cờ thay đổi thế nào khi tăng r?",
+    "choices": [
+      "It can grow or stay the same, but cannot shrink.",
+      "It must become empty after any increase.",
+      "It must change even if no new neighbors enter the radius.",
+      "It can shrink or stay the same."
+    ],
+    "answer": 3,
+    "explanation": "Expanding the radius can only add neighbors or leave the count unchanged. It cannot make a previously sufficient count too small.",
+    "explanationVi": "Tăng bán kính chỉ có thể giữ nguyên hoặc tăng số láng giềng. Điểm đã đủ láng giềng không thể bị thiếu đi."
+  },
+  {
+    "chapter": 11,
+    "slug": "residual",
+    "level": "application",
+    "page": 55,
+    "question": "Electricity use depends strongly on outdoor temperature. Which score best targets unusually high use for the current weather?",
+    "textVi": "Điện năng tiêu thụ phụ thuộc mạnh vào nhiệt độ ngoài trời. Điểm số nào phù hợp nhất để tìm mức tiêu thụ cao bất thường trong thời tiết hiện tại?",
+    "choices": [
+      "Observed use minus the annual average",
+      "Outdoor temperature minus the annual average temperature",
+      "Observed use minus expected use at this temperature",
+      "Expected use at this temperature alone"
+    ],
+    "answer": 2,
+    "explanation": "A large positive residual measures excess use after accounting for the weather. A yearly baseline mixes unlike conditions.",
+    "explanationVi": "Phần dư dương lớn phản ánh mức tiêu thụ vượt dự kiến sau khi xét thời tiết. Trung bình năm gộp nhiều điều kiện khác nhau."
+  },
+  {
+    "chapter": 11,
+    "slug": "boxplot",
+    "level": "recognition",
+    "page": 25,
+    "question": "An observation lies beyond the upper 1.5 × IQR boxplot fence. What conclusion is justified by this fact alone?",
+    "textVi": "Một quan sát vượt hàng rào trên theo quy tắc 1,5 × IQR của biểu đồ hộp. Chỉ từ thông tin này có thể kết luận gì?",
+    "choices": [
+      "It is a confirmed measurement error.",
+      "It is a potential outlier worth investigating.",
+      "It must be removed before any analysis.",
+      "It proves the remaining observations are normally distributed."
+    ],
+    "answer": 1,
+    "explanation": "The fence is a screening rule. An extreme value can still be a valid observation.",
+    "explanationVi": "Hàng rào là quy tắc sàng lọc. Giá trị cực đoan vẫn có thể hợp lệ nên cần kiểm tra trước khi quyết định xử lý."
+  }
+]

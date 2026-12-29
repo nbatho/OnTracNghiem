@@ -161,31 +161,108 @@ export function initializeQuestionBank(questions, chapters, levels) {
   filterBank();
 }
 
-function initializeExams(questions, mockExams, chapters) {
+function initializeExams({ questions, mockExams, chapters, examMinutes }) {
   const dialog = document.getElementById('mining-exam');
   const selector = document.getElementById('mining-exam-select');
+  const start = document.getElementById('mining-exam-start');
   const form = document.getElementById('mining-exam-form');
+  const score = document.getElementById('mining-exam-score');
+  const timer = document.getElementById('mining-exam-time');
+  const breakdown = document.getElementById('mining-exam-breakdown');
   const questionList = document.getElementById('mining-exam-questions');
   const submit = document.getElementById('mining-exam-submit');
   const restart = document.getElementById('mining-exam-restart');
   const questionById = new Map(questions.map(question => [question.id, question]));
   const papers = mockExams.map(ids => ids.map(id => questionById.get(id)));
-  const attempts = papers.map(() => ({ answers: new Map(), submitted: false }));
-  const score = element('p', '', 'exam-score');
-  score.setAttribute('role', 'status');
-  score.tabIndex = -1;
-  selector.after(score);
+  const storageKey = 'on-trac-nghiem:data-mining:exams:v1';
+  const attempts = papers.map(() => null);
+  let interval;
+
+  document.getElementById('mining-exam-info').textContent =
+    `Mỗi đề có ${papers[0].length} câu lý thuyết tiếng Anh, chọn một đáp án mỗi câu. ` +
+    `Thời gian ${examMinutes} phút tính từ khi bắt đầu, kể cả khi đóng hộp thoại hoặc đổi đề. ` +
+    'Hết giờ, bài tự nộp. Sau khi nộp, bạn có thể xem bản dịch và lời giải.';
+  papers.forEach((paper, index) => selector.add(new Option(`Đề ${index + 1} · ${paper.length} câu`, index)));
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey));
+    if (saved && papers[saved.index]) selector.value = saved.index;
+    papers.forEach((paper, index) => {
+      const attempt = saved?.attempts?.[index];
+      if (!Number.isFinite(attempt?.deadline) || !attempt.answers) return;
+      const answers = {};
+      for (const { id, choices } of paper) {
+        if (choices.some(choice => choice.id === attempt.answers[id])) answers[id] = attempt.answers[id];
+      }
+      attempts[index] = { ...attempt, answers };
+    });
+  } catch {
+    // Practice can continue in memory if the browser blocks session storage.
+  }
+
+  function saveExam() {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ index: selector.value, attempts }));
+    } catch {
+      // In-memory answers and deadlines still work.
+    }
+  }
+
+  function showProgress() {
+    const { answers } = attempts[selector.value];
+    score.textContent = `Đã trả lời ${Object.keys(answers).length}/${papers[selector.value].length}`;
+  }
+
+  function updateClock() {
+    const attempt = attempts[selector.value];
+    if (!attempt || attempt.submitted) return;
+    const seconds = Math.ceil((attempt.deadline - Date.now()) / 1000);
+    if (seconds <= 0) {
+      finishExam();
+      return;
+    }
+    timer.textContent = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, '0')).join(':');
+    timer.classList.toggle('urgent', seconds <= 300);
+  }
+
+  function finishExam() {
+    const attempt = attempts[selector.value];
+    if (!attempt || attempt.submitted) return;
+    attempt.expired = Date.now() >= attempt.deadline;
+    attempt.submitted = true;
+    saveExam();
+    renderExam();
+    score.focus({ preventScroll: true });
+  }
 
   function renderExam() {
-    const paper = papers[selector.value];
-    const { answers, submitted } = attempts[selector.value];
-    let correct = 0;
+    clearInterval(interval);
+    dialog.scrollTop = 0;
     questionList.replaceChildren();
+    breakdown.replaceChildren();
+    const paper = papers[selector.value];
+    const attempt = attempts[selector.value];
+    start.hidden = Boolean(attempt);
+    form.hidden = !attempt;
+    if (!attempt) return;
+    const { answers, submitted } = attempt;
+    submit.hidden = submitted;
+    timer.hidden = submitted;
+    restart.hidden = !submitted;
+    breakdown.hidden = !submitted;
+    if (!submitted) {
+      updateClock();
+      if (attempt.submitted) return;
+      showProgress();
+      interval = setInterval(updateClock, 1000);
+    }
+    let correct = 0;
     for (const [index, question] of paper.entries()) {
       const item = element('fieldset', '', 'exam-question');
       const prompt = element('legend', `${index + 1}. ${question.text}`);
       prompt.lang = 'en';
-      item.append(prompt, element('p', question.textVi, 'question-translation'));
+      item.append(prompt);
+      if (submitted) item.append(element('p', question.textVi, 'question-translation'));
       appendContext(item, question);
       for (const choice of question.choices) {
         const label = element('label');
@@ -194,14 +271,14 @@ function initializeExams(questions, mockExams, chapters) {
         input.name = question.id;
         input.value = choice.id;
         input.disabled = submitted;
-        input.checked = answers.get(question.id) === choice.id;
+        input.checked = answers[question.id] === choice.id;
         label.lang = 'en';
         label.append(input, `${choice.id}. ${choice.text}`);
         item.append(label);
       }
       if (submitted) {
         const answer = question.choices.find(choice => choice.id === question.answer);
-        const selected = answers.get(question.id);
+        const selected = answers[question.id];
         if (selected === question.answer) correct++;
         const result = selected === question.answer ? 'Đúng' : selected ? 'Sai' : 'Chưa trả lời';
         item.append(element('p', `${result} · Đáp án ${answer.id}. ${answer.text}`, 'exam-answer'));
@@ -212,34 +289,49 @@ function initializeExams(questions, mockExams, chapters) {
       }
       questionList.append(item);
     }
-    submit.hidden = submitted;
-    restart.hidden = !submitted;
-    score.textContent = submitted
-      ? `Điểm ${correct}/${paper.length} · Chưa trả lời ${paper.length - answers.size}`
-      : `Đã trả lời ${answers.size}/${paper.length}`;
+    if (submitted) {
+      const unanswered = paper.length - Object.keys(answers).length;
+      score.textContent = `${attempt.expired ? 'Hết giờ · ' : ''}Điểm ${correct}/${paper.length} · Chưa trả lời ${unanswered}`;
+      for (const [id, title] of Object.entries(chapters)) {
+        const group = paper.filter(q => Object.hasOwn(q.chapters, id));
+        const hits = group.filter(q => answers[q.id] === q.answer).length;
+        const row = element('div');
+        row.append(title, element('strong', `${hits}/${group.length}`));
+        breakdown.append(row);
+      }
+    }
   }
 
-  for (const [index, paper] of papers.entries()) {
-    const title = paper.every(q => q.topic === 'final-review') ? 'Ôn tập cuối kỳ · Ptweb' : `Đề ${index + 1}`;
-    selector.add(new Option(`${title} · ${paper.length} câu`, index));
+  function startExam() {
+    attempts[selector.value] = { answers: {}, deadline: Date.now() + examMinutes * 60_000, submitted: false };
+    saveExam();
+    renderExam();
+    score.focus({ preventScroll: true });
   }
-  selector.addEventListener('change', renderExam);
+
+  selector.addEventListener('change', () => {
+    saveExam();
+    renderExam();
+  });
+  start.addEventListener('click', startExam);
+  restart.addEventListener('click', startExam);
   form.addEventListener('change', ({ target }) => {
-    if (target.type !== 'radio') return;
-    const { answers } = attempts[selector.value];
-    answers.set(target.name, target.value);
-    score.textContent = `Đã trả lời ${answers.size}/${papers[selector.value].length}`;
+    const attempt = attempts[selector.value];
+    if (target.type !== 'radio' || !attempt || attempt.submitted) return;
+    if (Date.now() >= attempt.deadline) return finishExam();
+    attempt.answers[target.name] = target.value;
+    saveExam();
+    showProgress();
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    attempts[selector.value].submitted = true;
-    renderExam();
-    score.focus();
+    finishExam();
   });
-  restart.addEventListener('click', () => {
-    attempts[selector.value] = { answers: new Map(), submitted: false };
-    renderExam();
-    selector.focus();
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) clearInterval(interval);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (dialog.open && !document.hidden) updateClock();
   });
   document.getElementById('open-mining-exam').addEventListener('click', () => {
     renderExam();
@@ -247,7 +339,7 @@ function initializeExams(questions, mockExams, chapters) {
   });
 }
 
-export function initializeMining({ questions, mockExams, chapters }) {
-  initializeExams(questions, mockExams, chapters);
+export function initializeMining(data) {
+  initializeExams(data);
   document.getElementById('mining-actions').hidden = false;
 }
