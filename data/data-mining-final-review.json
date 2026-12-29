@@ -10,7 +10,7 @@
     "textVi": "Một cửa hàng có hàng triệu bản ghi bán hàng. Việc nào dùng khai phá dữ liệu để giúp cửa hàng quyết định nên nhập mặt hàng gì?",
     "choices": [
       "Sorting invoices by date",
-      "Finding a previously unknown purchase pattern that helps plan inventory",
+      "Finding an unknown purchase pattern",
       "Copying records into a new table",
       "Looking up one invoice by number"
     ],
@@ -47,7 +47,7 @@
     "question": "A store wants fewer customers to cancel orders. What should the team decide before collecting examples for a model?",
     "textVi": "Cửa hàng muốn giảm số đơn bị khách hủy. Trước khi thu thập ví dụ để huấn luyện mô hình, nhóm cần thống nhất điều gì?",
     "choices": [
-      "A measurable objective and a definition of cancellation",
+      "A measurable goal and what counts as canceled",
       "The final number of tree leaves",
       "The winning algorithm",
       "The final prediction for every order"
@@ -145,7 +145,7 @@
       "Remove every low-priced product",
       "Sample half of each table",
       "Rank products by sales",
-      "Map both codes to a common product identifier"
+      "Map both codes to one product ID"
     ],
     "answer": 3,
     "explanation": "A shared identifier aligns the same entity across sources.",
@@ -221,7 +221,7 @@
       "Choose a class label, then cluster the labels",
       "Sort by confidence, then remove transactions",
       "Generate centroids, then test support",
-      "Find frequent itemsets, then generate rules meeting minimum confidence"
+      "Find frequent itemsets, then keep confident rules"
     ],
     "answer": 3,
     "explanation": "Frequent sets supply the items from which candidate rules are formed.",
@@ -239,7 +239,7 @@
     "choices": [
       "Customer identifier",
       "Mailing date",
-      "Purchase within the defined response window, yes or no",
+      "Purchase within 7 days",
       "Postal code"
     ],
     "answer": 2,
@@ -257,7 +257,7 @@
     "textVi": "Khách xem điện thoại, tiếp đến xem ốp, rồi quay lại xem điện thoại. Lưu dữ liệu theo cách nào để giữ đúng trình tự này?",
     "choices": [
       "A set of unique product IDs",
-      "A time-ordered sequence of product views",
+      "A time-ordered list of views",
       "An unordered basket",
       "A single count of visits"
     ],
@@ -334,7 +334,7 @@
     "choices": [
       "It requires labeled data",
       "It uses only categorical attributes",
-      "It assigns points by proximity to centroids, favoring convex regions",
+      "Nearest-centroid assignment favors convex groups",
       "It always chooses one cluster per observation"
     ],
     "answer": 2,

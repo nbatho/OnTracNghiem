@@ -848,5 +848,2045 @@
     "answer": 1,
     "explanation": "The fence is a screening rule. An extreme value can still be a valid observation.",
     "explanationVi": "Hàng rào là quy tắc sàng lọc. Giá trị cực đoan vẫn có thể hợp lệ nên cần kiểm tra trước khi quyết định xử lý."
+  },
+  {
+    "chapter": 1,
+    "slug": "olap",
+    "level": "basic",
+    "page": 7,
+    "question": "Which technology lets analysts view summarized data at several levels of detail along multiple dimensions?",
+    "textVi": "Công nghệ nào cho phép xem dữ liệu tổng hợp ở nhiều mức chi tiết và theo nhiều chiều?",
+    "choices": [
+      "A decision tree classifier",
+      "Sequential pattern mining",
+      "OLAP on a data cube",
+      "Gradient descent"
+    ],
+    "answer": 2,
+    "explanation": "Online analytical processing (OLAP) works on multidimensional aggregates, such as sales by region, quarter and product.",
+    "explanationVi": "OLAP (online analytical processing) làm việc trên các số liệu đã tổng hợp theo nhiều chiều. Ví dụ, từ doanh thu theo quý có thể xem chi tiết xuống tháng hoặc gộp lên năm."
+  },
+  {
+    "chapter": 1,
+    "slug": "predictive",
+    "level": "recognition",
+    "page": 15,
+    "question": "Which of the following is a predictive task rather than a descriptive one?",
+    "textVi": "Nhiệm vụ nào sau đây mang tính dự đoán, không phải mô tả?",
+    "choices": [
+      "Grouping customers by spending habits",
+      "Estimating next month's demand",
+      "Listing items often bought together",
+      "Summarizing sales by region and quarter"
+    ],
+    "answer": 1,
+    "explanation": "Prediction estimates unknown or future values. Grouping, co-occurrence and summaries describe the data already collected.",
+    "explanationVi": "Dự đoán là ước lượng giá trị chưa biết, như nhu cầu tháng tới. Phân cụm, tìm mặt hàng mua kèm và tổng hợp doanh số đều mô tả dữ liệu đã có."
+  },
+  {
+    "chapter": 1,
+    "slug": "time-series",
+    "level": "basic",
+    "page": 5,
+    "question": "Which description matches time-series data?",
+    "textVi": "Mô tả nào đúng với dữ liệu chuỗi thời gian (time series)?",
+    "choices": [
+      "Ordered numerical values recorded at equal time intervals",
+      "Nodes connected by edges that change over time",
+      "Symbols whose order matters but which carry no time stamps",
+      "A set of items bought together, with no order among them"
+    ],
+    "answer": 0,
+    "explanation": "A time series is an ordered set of numerical values with equal time intervals. A biological sequence also has order, but it has no time intervals.",
+    "explanationVi": "Chuỗi thời gian gồm các giá trị số có thứ tự và cách đều nhau về thời gian, ví dụ nhiệt độ đo mỗi giờ. Chuỗi gen cũng có thứ tự nhưng không gắn với khoảng thời gian đều."
+  },
+  {
+    "chapter": 1,
+    "slug": "structured",
+    "level": "basic",
+    "page": 4,
+    "question": "Which description fits structured data?",
+    "textVi": "Mô tả nào phù hợp với dữ liệu có cấu trúc?",
+    "choices": [
+      "Free text, images and audio without a fixed schema",
+      "A mixture of web pages and recorded calls",
+      "Records whose nested fields vary from object to object",
+      "Table-like records with a fixed set of attributes"
+    ],
+    "answer": 3,
+    "explanation": "Structured data have a uniform, table-like form. A data dictionary defines the attributes, their value ranges and their meaning.",
+    "explanationVi": "Dữ liệu có cấu trúc có dạng bảng đồng nhất, mỗi thuộc tính có miền giá trị và ý nghĩa xác định trước. Bản ghi có trường lồng nhau thay đổi là bán cấu trúc, còn văn bản và ảnh là phi cấu trúc."
+  },
+  {
+    "chapter": 1,
+    "slug": "after-mining",
+    "level": "basic",
+    "page": 3,
+    "question": "In the KDD process, which step comes directly after data mining?",
+    "textVi": "Trong quy trình KDD, bước nào đến ngay sau bước khai phá dữ liệu?",
+    "choices": [
+      "Data integration",
+      "Data selection",
+      "Data cleaning",
+      "Pattern evaluation"
+    ],
+    "answer": 3,
+    "explanation": "Discovered patterns are evaluated first, and then the useful ones are presented. Cleaning, integration and selection belong to data preparation.",
+    "explanationVi": "Sau khi tìm ra mẫu, cần đánh giá xem mẫu nào thật sự đáng quan tâm rồi mới trình bày tri thức. Làm sạch, tích hợp và chọn dữ liệu đều thuộc giai đoạn chuẩn bị trước đó."
+  },
+  {
+    "chapter": 1,
+    "slug": "not-preparation",
+    "level": "recognition",
+    "page": 3,
+    "question": "Which of the following is NOT a data preparation step in KDD?",
+    "textVi": "Bước nào sau đây KHÔNG thuộc giai đoạn chuẩn bị dữ liệu trong KDD?",
+    "choices": [
+      "Data cleaning",
+      "Data selection",
+      "Knowledge presentation",
+      "Data transformation"
+    ],
+    "answer": 2,
+    "explanation": "Preparation covers cleaning, integration, transformation and selection. Presentation is the last step, after the patterns have been evaluated.",
+    "explanationVi": "Chuẩn bị dữ liệu gồm làm sạch, tích hợp, biến đổi và chọn dữ liệu. Trình bày tri thức là bước cuối, diễn ra sau khi đã đánh giá các mẫu."
+  },
+  {
+    "chapter": 1,
+    "slug": "stream-scan",
+    "level": "application",
+    "page": 5,
+    "question": "Why can many traditional mining algorithms not be applied directly to a data stream?",
+    "textVi": "Vì sao nhiều thuật toán khai phá truyền thống không áp dụng trực tiếp được cho luồng dữ liệu?",
+    "choices": [
+      "They assume finite data that can be scanned repeatedly",
+      "They assume that the data contain no patterns at all",
+      "Streams contain only categorical values",
+      "Streams arrive in no particular order in time"
+    ],
+    "answer": 0,
+    "explanation": "A stream keeps arriving, may be unbounded and often needs a real-time response. Storing all of it and scanning it many times is not possible.",
+    "explanationVi": "Luồng dữ liệu đến liên tục, có thể vô hạn và cần phản hồi ngay. Ta không lưu hết để quét lại nhiều lần được, trong khi các thuật toán như Apriori cần quét dữ liệu nhiều lượt."
+  },
+  {
+    "chapter": 1,
+    "slug": "deep-learning",
+    "level": "recognition",
+    "page": 11,
+    "question": "Which statement about deep learning in data mining is correct?",
+    "textVi": "Phát biểu nào về học sâu trong khai phá dữ liệu là đúng?",
+    "choices": [
+      "It is another name for association rule mining",
+      "It supports tasks such as classification and clustering",
+      "It can be used only for image classification",
+      "It removes the need for any training data"
+    ],
+    "answer": 1,
+    "explanation": "Deep learning is a family of neural network methods. It is used for classification, clustering, outlier detection and other mining tasks.",
+    "explanationVi": "Học sâu gồm nhiều kiến trúc mạng nơ-ron và hỗ trợ nhiều nhiệm vụ: phân lớp, phân cụm, phát hiện ngoại lệ. Nó không giới hạn ở ảnh và vẫn cần dữ liệu để huấn luyện."
+  },
+  {
+    "chapter": 1,
+    "slug": "keep-outliers",
+    "level": "application",
+    "page": 12,
+    "question": "Why might an analyst study outliers instead of deleting them as noise?",
+    "textVi": "Vì sao nhà phân tích có thể nghiên cứu các ngoại lệ thay vì xóa chúng như nhiễu?",
+    "choices": [
+      "Rare cases such as fraud may be the target",
+      "Deleting any record is forbidden in KDD",
+      "Outliers always improve the accuracy of a model",
+      "Outliers make up most of a typical data set"
+    ],
+    "answer": 0,
+    "explanation": "In fraud detection and rare event analysis, the exceptions carry the information of interest.",
+    "explanationVi": "Trong phát hiện gian lận hay phân tích sự kiện hiếm, chính các trường hợp khác thường mới là thứ cần tìm. Xóa chúng đi là mất thông tin quan trọng nhất."
+  },
+  {
+    "chapter": 1,
+    "slug": "pagerank",
+    "level": "recognition",
+    "page": 14,
+    "question": "PageRank ranks web pages mainly by analyzing which information?",
+    "textVi": "PageRank xếp hạng trang web chủ yếu dựa vào thông tin nào?",
+    "choices": [
+      "The date each page was created",
+      "The length of each page title",
+      "The number of images on each page",
+      "The links between pages"
+    ],
+    "answer": 3,
+    "explanation": "PageRank treats the Web as a large information network. A page gains importance from the pages that link to it.",
+    "explanationVi": "PageRank xem Web là một mạng thông tin lớn. Trang được nhiều trang quan trọng liên kết tới sẽ có hạng cao. Đây là ví dụ về phân tích cấu trúc liên kết."
+  },
+  {
+    "chapter": 1,
+    "slug": "social-network",
+    "level": "basic",
+    "page": 14,
+    "question": "In social network analysis, what do nodes and edges usually represent?",
+    "textVi": "Trong phân tích mạng xã hội, đỉnh và cạnh thường biểu diễn điều gì?",
+    "choices": [
+      "Clusters and their centroids",
+      "Transactions and their items",
+      "Actors and their relationships",
+      "Attributes and their values"
+    ],
+    "answer": 2,
+    "explanation": "Each node is an actor, such as a person or an author. Each edge is a relationship between two actors.",
+    "explanationVi": "Mỗi đỉnh là một chủ thể, ví dụ một người hay một tác giả. Mỗi cạnh là quan hệ giữa hai chủ thể, ví dụ kết bạn hoặc cùng viết bài."
+  },
+  {
+    "chapter": 1,
+    "slug": "pattern-validity",
+    "level": "recognition",
+    "page": 15,
+    "question": "Which statement about discovered patterns is correct?",
+    "textVi": "Phát biểu nào về các mẫu tìm được là đúng?",
+    "choices": [
+      "The more patterns found, the more useful the result",
+      "Some patterns hold only for certain times or places",
+      "A pattern found once remains valid permanently",
+      "Every discovered pattern is interesting to every user"
+    ],
+    "answer": 1,
+    "explanation": "Patterns may fit only part of the data or be transient. Mined knowledge therefore has to be evaluated.",
+    "explanationVi": "Có mẫu chỉ đúng ở một khoảng thời gian, một địa điểm hoặc chỉ tồn tại tạm thời. Vì vậy phải đánh giá tri thức khai phá được, không thể coi mọi mẫu đều có giá trị."
+  },
+  {
+    "chapter": 1,
+    "slug": "novelty",
+    "level": "recognition",
+    "page": 15,
+    "question": "A pattern only repeats what every analyst already knows. Which evaluation criterion does it fail?",
+    "textVi": "Một mẫu chỉ lặp lại điều mà mọi nhà phân tích đã biết. Mẫu này không đạt tiêu chí đánh giá nào?",
+    "choices": [
+      "Accuracy",
+      "Typicality",
+      "Coverage",
+      "Novelty"
+    ],
+    "answer": 3,
+    "explanation": "Novelty asks whether the knowledge is new. A pattern can be accurate and typical and still tell the user nothing new.",
+    "explanationVi": "Tính mới (novelty) hỏi tri thức có mới hay không. Một mẫu có thể chính xác và điển hình nhưng vẫn không cho biết thêm điều gì."
+  },
+  {
+    "chapter": 1,
+    "slug": "disciplines",
+    "level": "application",
+    "page": 17,
+    "question": "Why does data mining combine statistics, machine learning, database systems and other fields?",
+    "textVi": "Vì sao khai phá dữ liệu kết hợp thống kê, học máy, hệ cơ sở dữ liệu và nhiều lĩnh vực khác?",
+    "choices": [
+      "A pattern is valid only if several fields discover it separately",
+      "Each field is responsible for exactly one step of the KDD process",
+      "Large, high-dimensional and complex data need all of them",
+      "Every algorithm can process only one type of attribute"
+    ],
+    "answer": 2,
+    "explanation": "Data volume calls for scalable algorithms, high dimensionality for special methods, and complex data types for varied techniques.",
+    "explanationVi": "Dữ liệu lớn cần thuật toán mở rộng được. Dữ liệu nhiều chiều và nhiều kiểu phức tạp cần thêm kỹ thuật từ các lĩnh vực khác nhau. Không lĩnh vực nào một mình giải quyết hết."
+  },
+  {
+    "chapter": 1,
+    "slug": "invisible",
+    "level": "recognition",
+    "page": 18,
+    "question": "A shop recommends products while customers never notice that a mining algorithm is running. What is this called?",
+    "textVi": "Cửa hàng gợi ý sản phẩm mà khách không hề nhận ra có thuật toán khai phá đang chạy. Đây gọi là gì?",
+    "choices": [
+      "Invisible data mining",
+      "Multidimensional data mining",
+      "Privacy-preserving data mining",
+      "Unsupervised data mining"
+    ],
+    "answer": 0,
+    "explanation": "In invisible data mining, the mining functions are built into an everyday service such as search or recommendation.",
+    "explanationVi": "Khai phá dữ liệu ẩn (invisible data mining) nghĩa là chức năng khai phá được tích hợp sẵn trong dịch vụ hằng ngày như tìm kiếm, gợi ý. Người dùng hưởng kết quả mà không trực tiếp thao tác khai phá."
+  },
+  {
+    "chapter": 1,
+    "slug": "privacy",
+    "level": "recognition",
+    "page": 19,
+    "question": "What is the goal of privacy-preserving data mining?",
+    "textVi": "Mục tiêu của khai phá dữ liệu bảo toàn tính riêng tư là gì?",
+    "choices": [
+      "To delete every attribute before mining begins",
+      "To get useful results without disclosing sensitive data",
+      "To make mining algorithms run faster on personal computers",
+      "To hide the discovered patterns from the analyst"
+    ],
+    "answer": 1,
+    "explanation": "It tries to obtain useful patterns while protecting data security and personal information.",
+    "explanationVi": "Ta vẫn muốn tìm được tri thức hữu ích nhưng không làm lộ thông tin cá nhân hay dữ liệu mật. Xóa hết thuộc tính thì không còn gì để khai phá."
+  },
+  {
+    "chapter": 2,
+    "slug": "sparsity",
+    "level": "recognition",
+    "page": 6,
+    "question": "A document matrix has thousands of term columns, and almost all entries are zero. Which characteristic of the data is this?",
+    "textVi": "Ma trận văn bản có hàng nghìn cột từ và gần như mọi ô đều bằng 0. Đây là đặc điểm nào của dữ liệu?",
+    "choices": [
+      "Sparsity",
+      "Resolution",
+      "Timeliness",
+      "Redundancy"
+    ],
+    "answer": 0,
+    "explanation": "In sparse data only the presence of a value matters. Most documents use a small part of the vocabulary.",
+    "explanationVi": "Dữ liệu thưa (sparsity) là dữ liệu mà phần lớn giá trị bằng 0 và chỉ sự xuất hiện mới đáng chú ý. Mỗi văn bản chỉ dùng một phần nhỏ của từ vựng nên ma trận gần như toàn số 0."
+  },
+  {
+    "chapter": 2,
+    "slug": "trimmed-mean",
+    "level": "recognition",
+    "page": 14,
+    "question": "How does a trimmed mean reduce the effect of extreme values?",
+    "textVi": "Trung bình cắt (trimmed mean) làm giảm ảnh hưởng của giá trị cực đoan bằng cách nào?",
+    "choices": [
+      "It replaces all values with the most frequent one",
+      "It averages only the minimum and the maximum",
+      "It drops the highest and lowest values before averaging",
+      "It gives extreme values a larger weight before averaging"
+    ],
+    "answer": 2,
+    "explanation": "Chopping off extreme values at both ends keeps a few unusual scores from pulling the average.",
+    "explanationVi": "Trung bình cắt bỏ một phần giá trị lớn nhất và nhỏ nhất rồi mới tính trung bình. Cách chấm điểm thể dục dụng cụ bỏ điểm cao nhất và thấp nhất là một ví dụ."
+  },
+  {
+    "chapter": 2,
+    "slug": "mode-nominal",
+    "level": "application",
+    "page": 16,
+    "question": "Which measure of central tendency can be used for a nominal attribute such as hair color?",
+    "textVi": "Độ đo xu hướng trung tâm nào dùng được cho thuộc tính định danh như màu tóc?",
+    "choices": [
+      "Weighted mean",
+      "Mode",
+      "Mean",
+      "Median"
+    ],
+    "answer": 1,
+    "explanation": "The mode is the most frequent value and needs only counting. The median needs an order, and means need numeric values.",
+    "explanationVi": "Mode là giá trị xuất hiện nhiều nhất nên chỉ cần đếm. Trung vị cần dữ liệu có thứ tự, còn trung bình cần giá trị số, trong khi màu tóc không có cả hai."
+  },
+  {
+    "chapter": 2,
+    "slug": "iqr",
+    "level": "basic",
+    "page": 33,
+    "question": "What does the interquartile range (IQR) measure?",
+    "textVi": "Khoảng tứ phân vị (IQR) đo điều gì?",
+    "choices": [
+      "The difference between the mean and the median",
+      "The distance between the minimum and the maximum",
+      "The average distance of values from the mean",
+      "The spread of the middle half of the data"
+    ],
+    "answer": 3,
+    "explanation": "IQR = Q3 − Q1. It covers the central 50% of the sorted values, so extreme values at the ends do not affect it.",
+    "explanationVi": "IQR = Q3 − Q1, tức độ rộng của 50% dữ liệu nằm giữa. Vì bỏ qua hai đầu nên IQR ít bị giá trị cực đoan ảnh hưởng, khác với khoảng biến thiên max − min."
+  },
+  {
+    "chapter": 2,
+    "slug": "correlation-cause",
+    "level": "application",
+    "page": 20,
+    "question": "Across cities, the number of hospitals is strongly correlated with the number of car thefts. What is the most reasonable explanation?",
+    "textVi": "Xét nhiều thành phố, số bệnh viện tương quan mạnh với số vụ trộm ô tô. Cách giải thích nào hợp lý nhất?",
+    "choices": [
+      "Car thefts cause hospitals to be built",
+      "Both numbers grow with the population",
+      "A correlation like this must be a calculation error",
+      "Hospitals cause car thefts"
+    ],
+    "answer": 1,
+    "explanation": "Correlation does not imply causality. A third variable, population, is linked to both numbers.",
+    "explanationVi": "Tương quan không có nghĩa là nhân quả. Thành phố đông dân thì vừa có nhiều bệnh viện vừa có nhiều vụ trộm. Dân số là biến thứ ba gây ra cả hai."
+  },
+  {
+    "chapter": 2,
+    "slug": "zero-covariance",
+    "level": "advanced",
+    "page": 27,
+    "question": "Which statement about covariance and independence is correct?",
+    "textVi": "Phát biểu nào về hiệp phương sai và tính độc lập là đúng?",
+    "choices": [
+      "Zero covariance always proves that two variables are independent",
+      "Covariance is zero only when both variables are constant",
+      "Independent variables can have a large positive covariance",
+      "Independence gives zero covariance, but the converse can fail"
+    ],
+    "answer": 3,
+    "explanation": "Independent variables have zero covariance. Dependent variables can also have zero covariance, for example when the relationship is symmetric and nonlinear.",
+    "explanationVi": "Hai biến độc lập thì hiệp phương sai bằng 0. Chiều ngược lại không luôn đúng. Ví dụ X đối xứng quanh 0 và Y = X² có hiệp phương sai 0 nhưng Y phụ thuộc hoàn toàn vào X. Chỉ khi có thêm giả thiết như phân phối chuẩn nhiều chiều thì chiều ngược mới đúng."
+  },
+  {
+    "chapter": 2,
+    "slug": "covariance-matrix",
+    "level": "recognition",
+    "page": 31,
+    "question": "What appears on the main diagonal of a covariance matrix?",
+    "textVi": "Trên đường chéo chính của ma trận hiệp phương sai là gì?",
+    "choices": [
+      "The variance of each variable",
+      "The mean of each variable",
+      "The value one for every variable",
+      "The correlation of each pair of variables"
+    ],
+    "answer": 0,
+    "explanation": "The covariance of a variable with itself is its variance. A diagonal of ones belongs to a correlation matrix.",
+    "explanationVi": "Hiệp phương sai của một biến với chính nó là phương sai của biến đó. Đường chéo toàn số 1 là đặc điểm của ma trận tương quan."
+  },
+  {
+    "chapter": 2,
+    "slug": "histogram-bar",
+    "level": "recognition",
+    "page": 34,
+    "question": "Which statement correctly distinguishes a histogram from a bar chart?",
+    "textVi": "Phát biểu nào phân biệt đúng histogram và biểu đồ cột (bar chart)?",
+    "choices": [
+      "A histogram compares categories, while a bar chart shows binned numeric data",
+      "A histogram has gaps for each category, while a bar chart has numeric bins",
+      "A histogram shows binned numeric data, while a bar chart compares categories",
+      "The bars of a histogram can be reordered, while those of a bar chart cannot"
+    ],
+    "answer": 2,
+    "explanation": "A histogram shows the distribution of a numeric variable, so the order of its bars is fixed. Bars for categories can be rearranged.",
+    "explanationVi": "Histogram chia dữ liệu số thành khoảng để xem phân bố nên thứ tự các cột cố định. Biểu đồ cột so sánh các hạng mục nên có thể đổi chỗ cột."
+  },
+  {
+    "chapter": 2,
+    "slug": "mean-absolute-deviation",
+    "level": "advanced",
+    "page": 44,
+    "question": "Why might you standardize with the mean absolute deviation instead of the standard deviation?",
+    "textVi": "Vì sao có thể chuẩn hóa bằng độ lệch tuyệt đối trung bình thay vì độ lệch chuẩn?",
+    "choices": [
+      "It removes the need to compute a mean",
+      "It always maps values into [0, 1]",
+      "It is less affected by outliers",
+      "It makes every attribute normally distributed"
+    ],
+    "answer": 2,
+    "explanation": "Deviations are not squared, so an extreme value inflates the scale less than it does with the standard deviation.",
+    "explanationVi": "Độ lệch chuẩn bình phương các độ lệch nên một giá trị cực đoan làm nó tăng mạnh. Độ lệch tuyệt đối trung bình không bình phương nên bền vững hơn với ngoại lệ."
+  },
+  {
+    "chapter": 2,
+    "slug": "simple-matching",
+    "level": "recognition",
+    "page": 51,
+    "question": "How does simple matching measure the dissimilarity of two objects with nominal attributes?",
+    "textVi": "Phương pháp so khớp đơn giản (simple matching) đo độ khác nhau của hai đối tượng có thuộc tính định danh như thế nào?",
+    "choices": [
+      "By the largest difference in any single attribute",
+      "By the angle between their value vectors",
+      "By the difference between their numeric category codes",
+      "By the fraction of attributes on which they differ"
+    ],
+    "answer": 3,
+    "explanation": "With m matches among p attributes, d = (p − m)/p. Category codes carry no quantity, so subtracting them has no meaning.",
+    "explanationVi": "Nếu p thuộc tính có m thuộc tính trùng nhau thì d = (p − m)/p. Mã số của hạng mục chỉ là nhãn nên trừ hai mã cho nhau không có ý nghĩa."
+  },
+  {
+    "chapter": 2,
+    "slug": "ordinal-rank",
+    "level": "recognition",
+    "page": 52,
+    "question": "How are ordinal values usually prepared before a distance is computed?",
+    "textVi": "Trước khi tính khoảng cách, các giá trị thứ bậc thường được xử lý thế nào?",
+    "choices": [
+      "They are removed because they cannot be compared",
+      "They are replaced by ranks scaled to [0, 1]",
+      "They are replaced by their frequency in the data",
+      "They are treated as equally far apart whenever they differ"
+    ],
+    "answer": 1,
+    "explanation": "Rank r among M levels becomes z = (r − 1)/(M − 1). The result is then treated like an interval-scaled value.",
+    "explanationVi": "Thay mỗi mức bằng thứ hạng r rồi đưa về [0, 1] theo z = (r − 1)/(M − 1). Ví dụ bốn mức năm nhất đến năm tư thành 0, 1/3, 2/3, 1 rồi tính khoảng cách như dữ liệu số."
+  },
+  {
+    "chapter": 2,
+    "slug": "kl-metric",
+    "level": "advanced",
+    "page": 57,
+    "question": "Why is KL divergence NOT a metric?",
+    "textVi": "Vì sao độ phân kỳ KL KHÔNG phải là một metric?",
+    "choices": [
+      "It is asymmetric and can violate the triangle inequality",
+      "It can be zero for two different distributions",
+      "It can take negative values for some pairs of distributions",
+      "It applies only to normal distributions"
+    ],
+    "answer": 0,
+    "explanation": "In general D(P‖Q) differs from D(Q‖P). KL divergence is never negative and equals zero only when P = Q.",
+    "explanationVi": "D(P‖Q) thường khác D(Q‖P) nên không đối xứng, và bất đẳng thức tam giác cũng có thể bị vi phạm. KL luôn không âm và chỉ bằng 0 khi P = Q, nên hai phương án kia sai."
+  },
+  {
+    "chapter": 2,
+    "slug": "word-order",
+    "level": "application",
+    "page": 59,
+    "question": "\"The cat bites a mouse\" and \"The mouse bites a cat\" have the same bag-of-words vector. What does this show about cosine similarity on such vectors?",
+    "textVi": "Hai câu \"The cat bites a mouse\" và \"The mouse bites a cat\" có cùng vectơ túi từ. Điều này cho thấy gì về độ tương tự cosine trên các vectơ đó?",
+    "choices": [
+      "It always equals zero for short sentences",
+      "It can compare only documents of equal length",
+      "It can miss differences in meaning",
+      "It depends on the order in which the words appear"
+    ],
+    "answer": 2,
+    "explanation": "The vectors are identical, so cosine similarity is one although the meanings are opposite. Bag-of-words vectors discard word order.",
+    "explanationVi": "Hai vectơ giống hệt nhau nên cosine bằng 1 dù nghĩa trái ngược. Túi từ chỉ đếm số lần xuất hiện và bỏ mất thứ tự, vì vậy cần cách biểu diễn khác để nắm được ngữ nghĩa ẩn."
+  },
+  {
+    "chapter": 2,
+    "slug": "disguised-missing",
+    "level": "recognition",
+    "page": 63,
+    "question": "Thousands of customers have January 1 recorded as their birthday. Which data problem does this suggest?",
+    "textVi": "Hàng nghìn khách hàng có ngày sinh ghi là 1 tháng 1. Điều này gợi ý vấn đề dữ liệu nào?",
+    "choices": [
+      "Redundant attributes",
+      "Sampling with replacement",
+      "Lossy compression",
+      "Disguised missing data"
+    ],
+    "answer": 3,
+    "explanation": "Users may accept a default value to avoid giving the real one. The field looks complete, but the true value is missing.",
+    "explanationVi": "Nhiều người để nguyên giá trị mặc định vì không muốn khai thật. Ô dữ liệu trông như đã điền nhưng giá trị thật vẫn thiếu, nên gọi là dữ liệu thiếu bị che giấu."
+  },
+  {
+    "chapter": 2,
+    "slug": "class-mean",
+    "level": "application",
+    "page": 65,
+    "question": "Which way of filling a missing value makes use of the record's class label?",
+    "textVi": "Cách điền giá trị thiếu nào có dùng nhãn lớp của bản ghi?",
+    "choices": [
+      "Ignoring the whole record",
+      "Using the mean of records in the same class",
+      "Using the mean of all records in the table",
+      "Using a global constant such as \"unknown\""
+    ],
+    "answer": 1,
+    "explanation": "The class mean is usually a better estimate than the overall mean because records of the same class tend to be more alike.",
+    "explanationVi": "Lấy trung bình của các bản ghi cùng lớp thường hợp lý hơn trung bình chung, vì các bản ghi cùng lớp thường giống nhau hơn. Ví dụ điền thu nhập thiếu của nhóm \"rủi ro thấp\" bằng trung bình của chính nhóm đó."
+  },
+  {
+    "chapter": 2,
+    "slug": "bin-boundaries",
+    "level": "application",
+    "page": 78,
+    "question": "In smoothing by bin boundaries, what replaces each value in a bin?",
+    "textVi": "Khi làm trơn theo biên của giỏ (bin boundaries), mỗi giá trị trong giỏ được thay bằng gì?",
+    "choices": [
+      "The closer of the bin's minimum and maximum",
+      "The width of the bin",
+      "The mean of all values in the bin",
+      "The median of all values in the bin"
+    ],
+    "answer": 0,
+    "explanation": "The minimum and maximum of the bin are its boundaries. For the bin 4, 8, 9, 15, the result is 4, 4, 4, 15.",
+    "explanationVi": "Biên của giỏ là giá trị nhỏ nhất và lớn nhất trong giỏ. Mỗi giá trị nhận biên gần nó hơn. Ví dụ giỏ 4, 8, 9, 15 trở thành 4, 4, 4, 15."
+  },
+  {
+    "chapter": 2,
+    "slug": "entity-identification",
+    "level": "basic",
+    "page": 69,
+    "question": "Two databases store the same person as \"Bill Clinton\" and \"William Clinton\". Which data integration problem is this?",
+    "textVi": "Hai cơ sở dữ liệu lưu cùng một người dưới tên \"Bill Clinton\" và \"William Clinton\". Đây là vấn đề nào khi tích hợp dữ liệu?",
+    "choices": [
+      "Entity identification",
+      "Numerosity reduction",
+      "Attribute discretization",
+      "Schema normalization"
+    ],
+    "answer": 0,
+    "explanation": "Entity identification matches records from different sources that refer to the same real-world object.",
+    "explanationVi": "Nhận dạng thực thể là xác định các bản ghi từ nhiều nguồn cùng nói về một đối tượng thật. Nếu bỏ qua, một người sẽ bị tính thành hai."
+  },
+  {
+    "chapter": 2,
+    "slug": "detect-redundancy",
+    "level": "recognition",
+    "page": 71,
+    "question": "How can redundant numeric attributes be detected during data integration?",
+    "textVi": "Khi tích hợp dữ liệu, có thể phát hiện thuộc tính số dư thừa bằng cách nào?",
+    "choices": [
+      "By counting the missing values",
+      "By lossless compression of each table",
+      "By stratified sampling of the records",
+      "By correlation and covariance analysis"
+    ],
+    "answer": 3,
+    "explanation": "If one attribute can be derived from another, the two are strongly correlated. One of them may then be unnecessary.",
+    "explanationVi": "Nếu một thuộc tính suy ra được từ thuộc tính khác thì hai thuộc tính tương quan rất mạnh. Ví dụ doanh thu năm và doanh thu trung bình tháng. Khi đó có thể bỏ bớt một."
+  },
+  {
+    "chapter": 2,
+    "slug": "minmax-outlier",
+    "level": "application",
+    "page": 74,
+    "question": "One extremely large income is added before min–max normalization to [0, 1]. What happens to the other normalized values?",
+    "textVi": "Thêm một mức thu nhập cực lớn rồi chuẩn hóa min–max về [0, 1]. Các giá trị chuẩn hóa còn lại thay đổi thế nào?",
+    "choices": [
+      "They spread more evenly over [0, 1]",
+      "They are squeezed into a narrow range near 0",
+      "They become greater than 1",
+      "They stay exactly the same as before"
+    ],
+    "answer": 1,
+    "explanation": "The new maximum enlarges the denominator, so all ordinary values move toward 0.",
+    "explanationVi": "Giá trị cực lớn trở thành max mới nên mẫu số max − min tăng mạnh. Các giá trị bình thường bị dồn sát về 0 và khó phân biệt với nhau."
+  },
+  {
+    "chapter": 2,
+    "slug": "chimerge",
+    "level": "advanced",
+    "page": 80,
+    "question": "In ChiMerge discretization, which neighboring intervals are merged first?",
+    "textVi": "Trong phương pháp rời rạc hóa ChiMerge, hai khoảng kề nhau nào được gộp trước?",
+    "choices": [
+      "Those with the most different class distributions",
+      "Those with the fewest distinct values",
+      "Those with the most similar class distributions",
+      "Those with the largest χ² value"
+    ],
+    "answer": 2,
+    "explanation": "A low χ² value means the class distribution hardly depends on the interval, so the two intervals can be merged. ChiMerge is supervised and works bottom-up.",
+    "explanationVi": "χ² thấp nghĩa là phân bố lớp ở hai khoảng gần như giống nhau nên gộp lại không mất thông tin về lớp. ChiMerge đi từ dưới lên và dùng nhãn lớp nên là phương pháp có giám sát, đúng như trang 80. Bảng tóm tắt ở trang 76 lại ghi \"unsupervised\", nên hãy theo phần giải thích chi tiết ở trang 80."
+  },
+  {
+    "chapter": 2,
+    "slug": "hierarchy-distinct",
+    "level": "recognition",
+    "page": 85,
+    "question": "When a concept hierarchy is generated from distinct-value counts, which attribute goes to the lowest level?",
+    "textVi": "Khi tự động sinh phân cấp khái niệm theo số giá trị khác nhau, thuộc tính nào nằm ở mức thấp nhất?",
+    "choices": [
+      "The one with the most missing values",
+      "The one listed first in the table",
+      "The one with the most distinct values",
+      "The one with the fewest distinct values"
+    ],
+    "answer": 2,
+    "explanation": "Street has far more distinct values than country, so street is at the bottom. Weekday, month and year are exceptions to this heuristic.",
+    "explanationVi": "Tên đường có rất nhiều giá trị khác nhau nên ở mức thấp nhất, còn quốc gia có ít giá trị nên ở mức cao nhất. Quy tắc này có ngoại lệ, như thứ trong tuần chỉ có 7 giá trị nhưng không nằm trên năm."
+  },
+  {
+    "chapter": 2,
+    "slug": "redundant-tax",
+    "level": "application",
+    "page": 100,
+    "question": "A table stores each purchase price and the sales tax computed from it. How should the tax attribute be described?",
+    "textVi": "Bảng lưu giá mua và tiền thuế được tính từ giá đó. Nên mô tả thuộc tính thuế như thế nào?",
+    "choices": [
+      "Noisy",
+      "Incomplete",
+      "Irrelevant",
+      "Redundant"
+    ],
+    "answer": 3,
+    "explanation": "A redundant attribute duplicates information held by another attribute. An irrelevant attribute has no useful information for the task.",
+    "explanationVi": "Thuế suy ra được từ giá nên lặp lại thông tin đã có, tức là dư thừa (redundant). Không liên quan (irrelevant) là loại khác, ví dụ mã sinh viên khi dự đoán điểm trung bình."
+  },
+  {
+    "chapter": 2,
+    "slug": "stepwise",
+    "level": "application",
+    "page": 101,
+    "question": "With d attributes there are 2^d possible subsets. How do stepwise selection methods deal with this?",
+    "textVi": "Có d thuộc tính thì có 2^d tập con. Các phương pháp chọn từng bước (stepwise) xử lý việc này thế nào?",
+    "choices": [
+      "They add or remove one attribute at a time greedily",
+      "They replace the attributes with principal components",
+      "They choose one subset completely at random",
+      "They evaluate every subset and keep the best one"
+    ],
+    "answer": 0,
+    "explanation": "Forward selection adds the best remaining attribute, and backward elimination removes the worst. Neither checks all subsets.",
+    "explanationVi": "Chọn tiến thêm dần thuộc tính tốt nhất, loại lùi bỏ dần thuộc tính kém nhất. Đây là tìm kiếm tham lam nên nhanh hơn nhiều so với thử hết 2^d tập con, nhưng không bảo đảm tối ưu."
+  },
+  {
+    "chapter": 2,
+    "slug": "pca-drop",
+    "level": "recognition",
+    "page": 99,
+    "question": "After PCA, which components can be dropped with the least loss of information?",
+    "textVi": "Sau PCA, bỏ thành phần nào thì mất ít thông tin nhất?",
+    "choices": [
+      "Those most correlated with the others",
+      "Those with the lowest variance",
+      "Those computed first",
+      "Those with the highest variance"
+    ],
+    "answer": 1,
+    "explanation": "Components are sorted by decreasing variance, so the weak ones at the end are removed. Principal components are uncorrelated with each other.",
+    "explanationVi": "Các thành phần chính được xếp theo phương sai giảm dần. Thành phần cuối có phương sai nhỏ nên đóng góp ít khi tái tạo dữ liệu. Các thành phần chính vốn không tương quan với nhau nên phương án cuối sai."
+  },
+  {
+    "chapter": 4,
+    "slug": "pattern-kinds",
+    "level": "basic",
+    "page": 2,
+    "question": "Which list names three kinds of frequent patterns?",
+    "textVi": "Danh sách nào nêu ba loại mẫu phổ biến?",
+    "choices": [
+      "Itemsets, subsequences and substructures",
+      "Means, medians and modes",
+      "Clusters, centroids and outliers",
+      "Classes, labels and training tuples"
+    ],
+    "answer": 0,
+    "explanation": "A pattern is a set of items, a subsequence or a substructure that occurs frequently in a data set.",
+    "explanationVi": "Mẫu phổ biến có thể là tập mục (hàng mua cùng nhau), chuỗi con (thứ tự mua) hoặc cấu trúc con (đồ thị con, ví dụ trong phân tử hóa học)."
+  },
+  {
+    "chapter": 4,
+    "slug": "relative-support",
+    "level": "basic",
+    "page": 6,
+    "question": "How does relative support differ from absolute support?",
+    "textVi": "Độ hỗ trợ tương đối khác độ hỗ trợ tuyệt đối ở điểm nào?",
+    "choices": [
+      "It is always larger than one",
+      "It divides the count by the number of items in the set",
+      "It counts only transactions with a single item",
+      "It divides the count by the number of transactions"
+    ],
+    "answer": 3,
+    "explanation": "Absolute support is a count. Relative support is the fraction of all transactions that contain the itemset.",
+    "explanationVi": "Độ hỗ trợ tuyệt đối là số giao dịch chứa tập mục. Độ hỗ trợ tương đối là số đó chia cho tổng số giao dịch. Ví dụ 3 trên 5 giao dịch là 60%."
+  },
+  {
+    "chapter": 4,
+    "slug": "long-pattern",
+    "level": "application",
+    "page": 11,
+    "question": "Why does one frequent itemset with 100 items create a storage problem?",
+    "textVi": "Vì sao chỉ một tập mục phổ biến gồm 100 mục đã gây khó khăn về lưu trữ?",
+    "choices": [
+      "Its confidence must be stored for each transaction",
+      "Each item needs a separate copy of the database",
+      "All of its nonempty subsets are frequent as well",
+      "Its support cannot be greater than zero"
+    ],
+    "answer": 2,
+    "explanation": "Such an itemset has 2^100 − 1 nonempty subsets, and all of them are frequent. Closed and max-patterns reduce this number.",
+    "explanationVi": "Theo tính chất đóng xuống, mọi tập con khác rỗng của nó đều phổ biến, tức 2^100 − 1 tập. Không thể liệt kê hay lưu hết, nên cần mẫu đóng hoặc mẫu cực đại."
+  },
+  {
+    "chapter": 4,
+    "slug": "lossless",
+    "level": "recognition",
+    "page": 13,
+    "question": "Which compressed form lets you recover the exact support of every frequent itemset?",
+    "textVi": "Dạng nén nào cho phép khôi phục chính xác độ hỗ trợ của mọi tập phổ biến?",
+    "choices": [
+      "Max-patterns with their supports",
+      "Closed patterns with their supports",
+      "Frequent single items with their supports",
+      "The longest frequent itemset with its support"
+    ],
+    "answer": 1,
+    "explanation": "Closed patterns are a lossless compression. Max-patterns tell you which itemsets are frequent but lose the supports of their subsets.",
+    "explanationVi": "Mẫu đóng là nén không mất thông tin. Độ hỗ trợ của một tập phổ biến bằng độ hỗ trợ lớn nhất trong các mẫu đóng chứa nó. Mẫu cực đại chỉ cho biết tập con là phổ biến, không cho biết độ hỗ trợ chính xác."
+  },
+  {
+    "chapter": 4,
+    "slug": "apriori-stop",
+    "level": "recognition",
+    "page": 18,
+    "question": "When does the Apriori algorithm stop?",
+    "textVi": "Thuật toán Apriori dừng khi nào?",
+    "choices": [
+      "After exactly two scans of the database",
+      "When all remaining items have the same support",
+      "When no new frequent itemset or candidate is found",
+      "When every rule reaches 100% confidence"
+    ],
+    "answer": 2,
+    "explanation": "Apriori works level by level. It stops when a level gives no frequent itemsets or no candidates for the next level.",
+    "explanationVi": "Apriori tăng dần độ dài tập mục. Nếu ở một mức không còn tập phổ biến hoặc không sinh được ứng viên nào thì không thể có tập dài hơn, nên thuật toán dừng."
+  },
+  {
+    "chapter": 4,
+    "slug": "prune-acde",
+    "level": "application",
+    "page": 21,
+    "question": "F3 = {abc, abd, acd, ace, bcd}. Why does Apriori prune the candidate acde?",
+    "textVi": "Cho F3 = {abc, abd, acd, ace, bcd}. Vì sao Apriori loại ứng viên acde?",
+    "choices": [
+      "Its support was already counted as zero",
+      "Its subset acd is in F3",
+      "It contains more than three items",
+      "Its subset ade is not in F3"
+    ],
+    "answer": 3,
+    "explanation": "Every size-three subset of a frequent size-four itemset must be frequent. The subset ade is missing, so acde is removed without counting.",
+    "explanationVi": "Muốn acde phổ biến thì cả bốn tập con acd, ace, ade, cde phải có trong F3. Ở đây thiếu ade (và cả cde) nên loại ngay mà không cần quét dữ liệu."
+  },
+  {
+    "chapter": 4,
+    "slug": "reduce-scans",
+    "level": "advanced",
+    "page": 23,
+    "question": "Which improvement of Apriori mainly reduces the number of database scans?",
+    "textVi": "Cải tiến nào của Apriori chủ yếu làm giảm số lần quét cơ sở dữ liệu?",
+    "choices": [
+      "Partitioning",
+      "Sorting items alphabetically",
+      "Hash-based pruning (DHP)",
+      "Support lower bounding"
+    ],
+    "answer": 0,
+    "explanation": "Partitioning needs only two scans. Hashing and support lower bounding mainly shrink the number of candidates.",
+    "explanationVi": "Phân hoạch chỉ cần hai lần quét. DHP và cắt tỉa theo cận dưới của độ hỗ trợ thuộc nhóm giảm số ứng viên."
+  },
+  {
+    "chapter": 4,
+    "slug": "partition-theorem",
+    "level": "advanced",
+    "page": 24,
+    "question": "An itemset is infrequent in every partition under the same relative support threshold. What follows?",
+    "textVi": "Một tập mục không phổ biến ở mọi phân hoạch với cùng ngưỡng hỗ trợ tương đối. Suy ra điều gì?",
+    "choices": [
+      "It must have zero support in the whole database",
+      "It cannot be frequent in the whole database",
+      "Its supersets may still be frequent",
+      "It may still be frequent in the whole database"
+    ],
+    "answer": 1,
+    "explanation": "If each local count is below σ times the partition size, the total count is below σ times the database size.",
+    "explanationVi": "Số đếm ở từng phần đều nhỏ hơn σ nhân kích thước phần đó. Cộng lại, tổng cũng nhỏ hơn σ nhân kích thước toàn bộ. Vì thế tập phổ biến toàn cục phải phổ biến ở ít nhất một phần."
+  },
+  {
+    "chapter": 4,
+    "slug": "diffset",
+    "level": "advanced",
+    "page": 26,
+    "question": "What does ECLAT keep when it uses diffsets?",
+    "textVi": "Khi dùng diffset, ECLAT lưu lại điều gì?",
+    "choices": [
+      "Only the differences between TID lists",
+      "Only the items that differ between two baskets",
+      "The transactions that contain no items",
+      "The gap between support and confidence"
+    ],
+    "answer": 0,
+    "explanation": "A diffset lists the transactions lost when an itemset is extended. It is often much shorter than the full TID list.",
+    "explanationVi": "Diffset chỉ ghi các giao dịch bị mất khi mở rộng tập mục. Ví dụ t(e) = {10, 20, 30} và t(ce) = {10, 30} thì diffset(ce, e) = {20}. Danh sách ngắn hơn nên tính nhanh hơn."
+  },
+  {
+    "chapter": 4,
+    "slug": "same-tids",
+    "level": "recognition",
+    "page": 26,
+    "question": "In ECLAT, itemsets X and Y have identical TID lists. What does this mean?",
+    "textVi": "Trong ECLAT, hai tập mục X và Y có danh sách TID giống hệt nhau. Điều này nghĩa là gì?",
+    "choices": [
+      "X and Y contain the same items",
+      "X and Y always occur together",
+      "X and Y are both infrequent",
+      "X and Y never occur together"
+    ],
+    "answer": 1,
+    "explanation": "Every transaction with X also has Y, and the reverse is true. The itemsets themselves can still be different.",
+    "explanationVi": "Giao dịch nào có X cũng có Y và ngược lại, nên chúng luôn xuất hiện cùng nhau. X và Y vẫn có thể gồm các mục khác nhau, ví dụ {a, c} và {d}."
+  },
+  {
+    "chapter": 4,
+    "slug": "fp-scans",
+    "level": "recognition",
+    "page": 28,
+    "question": "How many database scans are needed to build an FP-tree?",
+    "textVi": "Cần quét cơ sở dữ liệu bao nhiêu lần để dựng cây FP?",
+    "choices": [
+      "One for each frequent item",
+      "One for each itemset length",
+      "One",
+      "Two"
+    ],
+    "answer": 3,
+    "explanation": "The first scan counts single items. The second scan inserts the ordered frequent items of each transaction into the tree.",
+    "explanationVi": "Lần quét thứ nhất đếm từng mục để tìm mục phổ biến và sắp thứ tự. Lần thứ hai chèn các mục phổ biến đã sắp của mỗi giao dịch vào cây. Apriori thì cần một lần quét cho mỗi độ dài."
+  },
+  {
+    "chapter": 4,
+    "slug": "f-list",
+    "level": "recognition",
+    "page": 28,
+    "question": "In which order are the frequent items of a transaction inserted into an FP-tree?",
+    "textVi": "Các mục phổ biến của một giao dịch được chèn vào cây FP theo thứ tự nào?",
+    "choices": [
+      "Order of purchase",
+      "Ascending frequency",
+      "Descending frequency",
+      "Alphabetical order"
+    ],
+    "answer": 2,
+    "explanation": "The most frequent items are placed near the root, where transactions are most likely to share a prefix.",
+    "explanationVi": "Mục xuất hiện nhiều nhất đứng trước nên nằm gần gốc. Nhờ vậy nhiều giao dịch dùng chung tiền tố và cây gọn hơn."
+  },
+  {
+    "chapter": 4,
+    "slug": "single-path",
+    "level": "application",
+    "page": 33,
+    "question": "What can FP-growth do when a conditional FP-tree has only a single path?",
+    "textVi": "FP-growth có thể làm gì khi cây FP điều kiện chỉ còn một đường duy nhất?",
+    "choices": [
+      "Stop, because the path holds no frequent pattern",
+      "Keep only the longest pattern and drop the others",
+      "Restart Apriori on the items of the path",
+      "Generate all combinations of the items on the path"
+    ],
+    "answer": 3,
+    "explanation": "Each combination of items on a single path is a frequent pattern, so no further recursion is needed.",
+    "explanationVi": "Mọi tổ hợp các mục trên đường đơn đều là mẫu phổ biến, nên sinh ra một lượt mà không cần đệ quy tiếp. Ví dụ đường f–c–a cho f, c, a, fc, fa, ca, fca, rồi ghép với mục điều kiện."
+  },
+  {
+    "chapter": 4,
+    "slug": "projection",
+    "level": "advanced",
+    "page": 34,
+    "question": "How does parallel projection compare with partition projection in scaling FP-growth?",
+    "textVi": "Khi mở rộng FP-growth, phép chiếu song song khác phép chiếu phân hoạch ra sao?",
+    "choices": [
+      "It needs less space but must follow a fixed order",
+      "It needs no frequent items but loses exact supports",
+      "It needs more space but allows parallel processing",
+      "It builds one global tree but misses long patterns"
+    ],
+    "answer": 2,
+    "explanation": "Parallel projection sends each transaction to all related projected databases at once. Partition projection passes the unprocessed part on step by step.",
+    "explanationVi": "Chiếu song song đưa mỗi giao dịch vào mọi cơ sở dữ liệu chiếu liên quan nên tốn chỗ, đổi lại các phần xử lý đồng thời được. Chiếu phân hoạch xử lý lần lượt và chuyển phần còn lại sang bước sau nên tiết kiệm chỗ."
+  },
+  {
+    "chapter": 4,
+    "slug": "misleading-rule",
+    "level": "application",
+    "page": 38,
+    "question": "75% of all students eat cereal, but only 66.7% of basketball players do. Why is the rule basketball → cereal misleading?",
+    "textVi": "75% sinh viên ăn ngũ cốc nhưng chỉ 66,7% người chơi bóng rổ ăn. Vì sao luật bóng rổ → ngũ cốc gây hiểu nhầm?",
+    "choices": [
+      "Players are less likely than average to eat cereal",
+      "Any confidence below 75% makes a rule invalid",
+      "The lift of the rule is above one",
+      "The support of the rule must be zero"
+    ],
+    "answer": 0,
+    "explanation": "The confidence is high, but it is below the overall rate. The lift is 0.667/0.75 ≈ 0.89, which shows negative correlation.",
+    "explanationVi": "Độ tin cậy 66,7% nghe cao nhưng thấp hơn tỉ lệ chung 75%. Lift ≈ 0,667/0,75 ≈ 0,89 nhỏ hơn 1, nghĩa là chơi bóng rổ đi kèm với việc ăn ngũ cốc ít hơn."
+  },
+  {
+    "chapter": 4,
+    "slug": "null-invariance",
+    "level": "recognition",
+    "page": 42,
+    "question": "What does it mean for an interestingness measure to be null-invariant?",
+    "textVi": "Một độ đo tính thú vị có tính bất biến với giao dịch rỗng (null-invariant) nghĩa là gì?",
+    "choices": [
+      "It gives the same value for every pair of items",
+      "It is unaffected by the number of null transactions",
+      "It can be computed without any support counts",
+      "It equals zero whenever the items are independent"
+    ],
+    "answer": 1,
+    "explanation": "Null transactions contain none of the items under study. Lift and χ² change with their number, while Kulczynski does not.",
+    "explanationVi": "Giao dịch rỗng là giao dịch không chứa mục nào đang xét. Độ đo bất biến không đổi khi thêm bớt chúng. Lift và χ² bị ảnh hưởng, còn Kulczynski, Jaccard, all-confidence thì không."
+  },
+  {
+    "chapter": 4,
+    "slug": "chi-direction",
+    "level": "advanced",
+    "page": 40,
+    "question": "A χ² test shows that items B and C are correlated. How can you tell that the correlation is negative?",
+    "textVi": "Kiểm định χ² cho thấy B và C có tương quan. Làm sao biết đó là tương quan âm?",
+    "choices": [
+      "The confidence of B → C is below 50%",
+      "The χ² value itself is below zero",
+      "B and C occur together less often than expected",
+      "The expected count of B with C is zero"
+    ],
+    "answer": 2,
+    "explanation": "χ² is never negative, so it shows only the strength of the evidence. The direction comes from comparing observed and expected counts.",
+    "explanationVi": "χ² luôn không âm nên chỉ cho biết có tương quan hay không. Để biết chiều, so sánh số quan sát với số kỳ vọng. Ví dụ kỳ vọng 450 mà chỉ thấy 400 là tương quan âm."
+  },
+  {
+    "chapter": 4,
+    "slug": "kulczynski",
+    "level": "recognition",
+    "page": 44,
+    "question": "How does the Kulczynski measure combine the two directions of a rule between A and B?",
+    "textVi": "Độ đo Kulczynski kết hợp hai chiều của luật giữa A và B như thế nào?",
+    "choices": [
+      "It takes the smaller of P(A | B) and P(B | A)",
+      "It averages P(A | B) and P(B | A)",
+      "It multiplies P(A) by P(B)",
+      "It divides P(A | B) by P(A)"
+    ],
+    "answer": 1,
+    "explanation": "Kulc is the mean of the two conditional probabilities. The minimum of the two is all-confidence, and the last option is lift.",
+    "explanationVi": "Kulc là trung bình cộng của hai độ tin cậy P(A|B) và P(B|A). Lấy giá trị nhỏ hơn là all-confidence, còn chia P(A|B) cho P(A) là lift."
+  },
+  {
+    "chapter": 6,
+    "slug": "numeric-prediction",
+    "level": "basic",
+    "page": 4,
+    "question": "How does classification differ from numeric prediction?",
+    "textVi": "Phân lớp khác dự đoán số (numeric prediction) ở điểm nào?",
+    "choices": [
+      "It works without any labeled training data",
+      "It predicts continuous values, not categorical labels",
+      "It applies only when all attributes are numeric",
+      "It predicts categorical labels, not continuous values"
+    ],
+    "answer": 3,
+    "explanation": "Classification assigns discrete or nominal class labels. Numeric prediction models a continuous-valued function.",
+    "explanationVi": "Phân lớp trả về nhãn rời rạc như \"duyệt\" hoặc \"từ chối\". Dự đoán số trả về giá trị liên tục như giá nhà. Cả hai đều cần dữ liệu huấn luyện có sẵn đáp án."
+  },
+  {
+    "chapter": 6,
+    "slug": "tree-greedy",
+    "level": "recognition",
+    "page": 9,
+    "question": "How is a decision tree usually constructed?",
+    "textVi": "Cây quyết định thường được xây dựng như thế nào?",
+    "choices": [
+      "Top-down, by recursive greedy splitting",
+      "Bottom-up, by merging the most similar leaves",
+      "By solving one closed-form equation",
+      "By testing all possible trees and keeping the best"
+    ],
+    "answer": 0,
+    "explanation": "All training tuples start at the root and are partitioned recursively. Each node uses the attribute that looks best at that moment.",
+    "explanationVi": "Mọi mẫu bắt đầu ở gốc rồi được chia dần theo thuộc tính tốt nhất tại từng nút. Cách chọn này tham lam và không quay lại, vì tìm cây tối ưu trên toàn bộ là bài toán quá tốn kém."
+  },
+  {
+    "chapter": 6,
+    "slug": "tree-scaling",
+    "level": "application",
+    "page": 12,
+    "question": "Why do decision trees usually NOT need normalized attributes?",
+    "textVi": "Vì sao cây quyết định thường KHÔNG cần chuẩn hóa thuộc tính?",
+    "choices": [
+      "They measure Euclidean distance over all attributes",
+      "Each split tests one attribute on its own scale",
+      "They accept only nominal attributes",
+      "They convert every attribute to a z-score internally"
+    ],
+    "answer": 1,
+    "explanation": "Rescaling an attribute only moves its threshold. The partition of the tuples stays the same, unlike in distance-based methods.",
+    "explanationVi": "Mỗi lần chia chỉ so một thuộc tính với một ngưỡng. Đổi đơn vị thì ngưỡng đổi theo nhưng cách chia mẫu giữ nguyên. k-NN thì khác vì cộng khoảng cách của nhiều thuộc tính."
+  },
+  {
+    "chapter": 6,
+    "slug": "tree-unstable",
+    "level": "recognition",
+    "page": 13,
+    "question": "Which of the following is a known weakness of a single decision tree?",
+    "textVi": "Đâu là nhược điểm thường gặp của một cây quyết định đơn lẻ?",
+    "choices": [
+      "Its decisions cannot be explained to non-experts",
+      "It cannot use attributes with categories",
+      "It requires normally distributed attributes",
+      "Small changes in the data can produce a different tree"
+    ],
+    "answer": 3,
+    "explanation": "Decision trees are unstable and sensitive to noise. They are easy to explain and make no assumption about the data distribution.",
+    "explanationVi": "Cây quyết định không ổn định: vài mẫu thay đổi có thể làm nút gốc chọn thuộc tính khác và cả cây đổi theo. Ngược lại, cây dễ giải thích và không cần giả định phân phối."
+  },
+  {
+    "chapter": 6,
+    "slug": "posterior",
+    "level": "basic",
+    "page": 20,
+    "question": "In Bayes' theorem, X is the observed data and H is a hypothesis about its class. What is P(H | X) called?",
+    "textVi": "Trong định lý Bayes, X là dữ liệu quan sát và H là giả thuyết về lớp. P(H | X) được gọi là gì?",
+    "choices": [
+      "Posterior probability",
+      "Prior probability",
+      "Evidence",
+      "Likelihood"
+    ],
+    "answer": 0,
+    "explanation": "The posterior is the probability of the hypothesis after seeing X. P(H) is the prior and P(X | H) is the likelihood.",
+    "explanationVi": "Xác suất hậu nghiệm P(H|X) là niềm tin vào H sau khi đã thấy X. P(H) là tiên nghiệm (trước khi thấy dữ liệu), P(X|H) là khả năng (likelihood), P(X) là bằng chứng (evidence)."
+  },
+  {
+    "chapter": 6,
+    "slug": "ignore-evidence",
+    "level": "advanced",
+    "page": 20,
+    "question": "Why can a Bayes classifier leave out P(X) when it compares classes for the same tuple X?",
+    "textVi": "Vì sao bộ phân lớp Bayes có thể bỏ qua P(X) khi so sánh các lớp cho cùng một mẫu X?",
+    "choices": [
+      "P(X) is always equal to one",
+      "P(X) is zero for the wrong classes",
+      "P(X) is the same for every class",
+      "P(X) is already part of the prior"
+    ],
+    "answer": 2,
+    "explanation": "The classifier needs only the largest posterior. Dividing all scores by the same positive number does not change their order.",
+    "explanationVi": "Ta chỉ cần lớp có hậu nghiệm lớn nhất. P(X) là mẫu số chung cho mọi lớp nên chia hay không chia thì thứ tự vẫn giữ nguyên. Vì vậy chỉ cần so P(X|C)·P(C)."
+  },
+  {
+    "chapter": 6,
+    "slug": "bayes-continuous",
+    "level": "recognition",
+    "page": 23,
+    "question": "How does Naive Bayes usually estimate the likelihood of a continuous feature?",
+    "textVi": "Naive Bayes thường ước lượng khả năng (likelihood) của thuộc tính liên tục như thế nào?",
+    "choices": [
+      "With the share of tuples that have exactly the same value",
+      "With a Gaussian distribution fitted within each class",
+      "With one constant value shared by all classes",
+      "With the distance to the k nearest tuples of the class"
+    ],
+    "answer": 1,
+    "explanation": "Exact values of a continuous feature rarely repeat. The mean and standard deviation of each class define a Gaussian density instead.",
+    "explanationVi": "Giá trị liên tục hiếm khi lặp lại chính xác nên không đếm được như thuộc tính phân loại. Ta tính trung bình và độ lệch chuẩn theo từng lớp rồi dùng hàm mật độ Gauss."
+  },
+  {
+    "chapter": 6,
+    "slug": "weighted-knn",
+    "level": "recognition",
+    "page": 36,
+    "question": "In distance-weighted k-NN, which of the k neighbors has the greatest influence on the prediction?",
+    "textVi": "Trong k-NN có trọng số theo khoảng cách, láng giềng nào trong k láng giềng ảnh hưởng mạnh nhất?",
+    "choices": [
+      "The one closest to the query point",
+      "The one stored first in the training set",
+      "The one from the largest class",
+      "The one farthest from the query point"
+    ],
+    "answer": 0,
+    "explanation": "A common weight is 1/d², so the influence of a neighbor falls quickly as its distance d grows.",
+    "explanationVi": "Trọng số thường dùng là 1/d² nên láng giềng càng gần thì phiếu càng nặng. Ví dụ điểm cách 1 đơn vị nặng gấp 4 lần điểm cách 2 đơn vị."
+  },
+  {
+    "chapter": 6,
+    "slug": "knn-average",
+    "level": "application",
+    "page": 36,
+    "question": "How does k-NN predict a real-valued target for a new tuple?",
+    "textVi": "k-NN dự đoán giá trị số cho một mẫu mới bằng cách nào?",
+    "choices": [
+      "It returns the target of the farthest neighbor",
+      "It takes a majority vote among the k nearest neighbors",
+      "It fits one straight line to all training tuples",
+      "It averages the targets of the k nearest neighbors"
+    ],
+    "answer": 3,
+    "explanation": "Voting suits class labels. For a real-valued target, k-NN returns the mean target value of the neighbors.",
+    "explanationVi": "Bỏ phiếu đa số dùng cho nhãn lớp. Khi đích là số, ví dụ giá nhà, k-NN lấy trung bình giá của k căn gần nhất."
+  },
+  {
+    "chapter": 6,
+    "slug": "least-squares",
+    "level": "basic",
+    "page": 42,
+    "question": "What does least-squares linear regression minimize?",
+    "textVi": "Hồi quy tuyến tính bình phương tối thiểu làm nhỏ nhất đại lượng nào?",
+    "choices": [
+      "The number of attributes with nonzero weights",
+      "The number of misclassified training tuples",
+      "The sum of squared prediction errors",
+      "The sum of distances between training tuples"
+    ],
+    "answer": 2,
+    "explanation": "For each tuple, the error is the observed value minus the predicted value. Least squares chooses w and b to minimize the sum of the squared errors.",
+    "explanationVi": "Sai số của mỗi mẫu là giá trị thật trừ giá trị dự đoán. Phương pháp chọn w và b sao cho tổng bình phương các sai số này nhỏ nhất."
+  },
+  {
+    "chapter": 6,
+    "slug": "logistic-training",
+    "level": "advanced",
+    "page": 46,
+    "question": "How are the weights of logistic regression usually found?",
+    "textVi": "Trọng số của hồi quy logistic thường được tìm bằng cách nào?",
+    "choices": [
+      "By storing the k nearest training tuples",
+      "By the same closed-form formula as least-squares regression",
+      "By iterative gradient-based optimization of the likelihood",
+      "By counting class frequencies in each leaf node"
+    ],
+    "answer": 2,
+    "explanation": "Maximum likelihood estimation for logistic regression has no closed-form solution. Gradient ascent on the log-likelihood improves the weights step by step.",
+    "explanationVi": "Ước lượng hợp lý cực đại của hồi quy logistic không có nghiệm dạng đóng. Vì vậy phải cập nhật trọng số dần bằng gradient: tăng log-likelihood, tương đương với giảm negative log-likelihood."
+  },
+  {
+    "chapter": 6,
+    "slug": "specificity",
+    "level": "recognition",
+    "page": 54,
+    "question": "Which metric is the proportion of actual negatives that are classified as negative?",
+    "textVi": "Độ đo nào là tỉ lệ mẫu âm thật được phân lớp đúng là âm?",
+    "choices": [
+      "Precision",
+      "Specificity",
+      "Sensitivity",
+      "F1 score"
+    ],
+    "answer": 1,
+    "explanation": "Specificity = TN/N, the true negative rate. Sensitivity = TP/P is the corresponding rate for actual positives.",
+    "explanationVi": "Specificity = TN/(TN + FP), tức tỉ lệ nhận đúng trong các mẫu âm thật. Sensitivity (recall) làm việc tương tự với các mẫu dương thật."
+  },
+  {
+    "chapter": 6,
+    "slug": "f1-mean",
+    "level": "recognition",
+    "page": 56,
+    "question": "How does the F1 score combine precision and recall?",
+    "textVi": "Điểm F1 kết hợp precision và recall như thế nào?",
+    "choices": [
+      "As their arithmetic mean",
+      "As their difference",
+      "As the larger of the two",
+      "As their harmonic mean"
+    ],
+    "answer": 3,
+    "explanation": "F1 = 2PR/(P + R). The harmonic mean stays low when either precision or recall is low.",
+    "explanationVi": "F1 = 2PR/(P + R) là trung bình điều hòa. Chỉ cần một trong hai thấp thì F1 thấp. Ví dụ P = 1 và R = 0,1 cho F1 ≈ 0,18, trong khi trung bình cộng là 0,55."
+  },
+  {
+    "chapter": 6,
+    "slug": "f-beta",
+    "level": "advanced",
+    "page": 56,
+    "question": "Which value of β makes the Fβ score weight recall more heavily than precision?",
+    "textVi": "Giá trị β nào khiến điểm Fβ coi trọng recall hơn precision?",
+    "choices": [
+      "β greater than 1",
+      "β between 0 and 1",
+      "β equal to 0",
+      "β equal to 1"
+    ],
+    "answer": 0,
+    "explanation": "Fβ gives recall β times as much weight as precision. β = 1 balances them, and a smaller β favors precision.",
+    "explanationVi": "Fβ gán cho recall mức quan trọng gấp β lần precision. β = 2 dùng khi bỏ sót nguy hiểm hơn báo nhầm, ví dụ sàng lọc bệnh. β = 0,5 thì ưu tiên precision."
+  },
+  {
+    "chapter": 6,
+    "slug": "leave-one-out",
+    "level": "recognition",
+    "page": 61,
+    "question": "What is leave-one-out cross-validation?",
+    "textVi": "Kiểm định chéo leave-one-out là gì?",
+    "choices": [
+      "k-fold cross-validation with k equal to the number of tuples",
+      "A single split that keeps one third of the data for testing",
+      "Testing on the same tuples that were used for training",
+      "k-fold cross-validation that leaves out one attribute per fold"
+    ],
+    "answer": 0,
+    "explanation": "Each fold contains a single tuple, so the model is trained n times. It is meant for small data sets.",
+    "explanationVi": "Mỗi lượt giữ đúng một mẫu để kiểm tra và huấn luyện trên n − 1 mẫu còn lại, nên phải huấn luyện n lần. Cách này phù hợp với tập dữ liệu nhỏ."
+  },
+  {
+    "chapter": 6,
+    "slug": "bagging-boosting",
+    "level": "recognition",
+    "page": 67,
+    "question": "What is a key difference between bagging and boosting?",
+    "textVi": "Khác biệt chính giữa bagging và boosting là gì?",
+    "choices": [
+      "Bagging builds only one model, while boosting combines several models",
+      "Bagging trains models in parallel, while boosting trains them in sequence",
+      "Bagging trains models in sequence, while boosting trains them in parallel",
+      "Bagging needs labeled training data, while boosting works without labels"
+    ],
+    "answer": 1,
+    "explanation": "Bagging models are built independently on bootstrap samples. Each boosting model focuses on the tuples that earlier models misclassified.",
+    "explanationVi": "Bagging huấn luyện các mô hình độc lập trên các mẫu bootstrap nên chạy song song được. Boosting huấn luyện lần lượt, mô hình sau tập trung vào mẫu mà mô hình trước phân lớp sai."
+  },
+  {
+    "chapter": 6,
+    "slug": "boosting-vote",
+    "level": "recognition",
+    "page": 69,
+    "question": "How does boosting combine the votes of its classifiers?",
+    "textVi": "Boosting kết hợp phiếu của các bộ phân lớp như thế nào?",
+    "choices": [
+      "Only the last classifier decides",
+      "Every classifier gets the same weight",
+      "More accurate classifiers get larger weights",
+      "The classifier with the highest error decides"
+    ],
+    "answer": 2,
+    "explanation": "The weight of each vote is a function of the classifier's accuracy. In basic bagging, all votes count equally.",
+    "explanationVi": "Bộ phân lớp càng chính xác thì phiếu càng nặng. Trong AdaBoost, trọng số phiếu là α = ½ ln((1 − ε)/ε), nên lỗi ε càng nhỏ thì α càng lớn. Bagging cơ bản thì cho mọi phiếu ngang nhau."
+  },
+  {
+    "chapter": 6,
+    "slug": "gradient-boosting",
+    "level": "recognition",
+    "page": 72,
+    "question": "What does gradient boosting add at each step?",
+    "textVi": "Gradient boosting thêm gì ở mỗi bước?",
+    "choices": [
+      "An attribute unrelated to the target",
+      "A new fold of validation data",
+      "A copy of the best model found so far",
+      "A weak learner that reduces the current loss"
+    ],
+    "answer": 3,
+    "explanation": "Gradient boosting builds an additive model. Each new weak learner, usually a tree, is chosen to lower a differentiable loss function.",
+    "explanationVi": "Mô hình là tổng của nhiều bộ học yếu, thường là cây nhỏ. Mỗi bước thêm một cây để giảm hàm mất mát còn lại của mô hình hiện tại. XGBoost là bản cài đặt có khả năng mở rộng tốt."
+  },
+  {
+    "chapter": 6,
+    "slug": "under-sampling",
+    "level": "recognition",
+    "page": 77,
+    "question": "What does under-sampling do to an imbalanced training set?",
+    "textVi": "Under-sampling làm gì với tập huấn luyện mất cân bằng?",
+    "choices": [
+      "It removes tuples from the majority class",
+      "It moves the decision threshold",
+      "It duplicates tuples of the minority class",
+      "It creates synthetic minority tuples"
+    ],
+    "answer": 0,
+    "explanation": "Under-sampling randomly eliminates majority tuples. The other options are oversampling, synthesizing and threshold-moving.",
+    "explanationVi": "Under-sampling bỏ bớt ngẫu nhiên mẫu của lớp đa số để hai lớp cân bằng hơn. Nhân bản lớp thiểu số là oversampling, còn dời ngưỡng là cách xử lý ở mức thuật toán."
+  },
+  {
+    "chapter": 6,
+    "slug": "forest-interpret",
+    "level": "application",
+    "page": 75,
+    "question": "What do you usually give up when you replace one decision tree with a random forest?",
+    "textVi": "Khi thay một cây quyết định bằng rừng ngẫu nhiên, ta thường phải đánh đổi điều gì?",
+    "choices": [
+      "The ability to use tabular data",
+      "Robustness to noise",
+      "Ease of interpretation",
+      "The ability to predict several classes"
+    ],
+    "answer": 2,
+    "explanation": "One tree can be read as a set of rules. A vote over hundreds of trees is more accurate in many cases but much harder to explain.",
+    "explanationVi": "Một cây có thể đọc như một bộ luật nếu–thì. Kết quả bỏ phiếu của hàng trăm cây khó giải thích hơn nhiều, đổi lại thường chính xác và ổn định hơn."
+  },
+  {
+    "chapter": 6,
+    "slug": "no-best-method",
+    "level": "basic",
+    "page": 80,
+    "question": "Which statement about classification methods is correct?",
+    "textVi": "Phát biểu nào về các phương pháp phân lớp là đúng?",
+    "choices": [
+      "All methods give equal accuracy on the same data",
+      "No single method is best for all data sets",
+      "The most complex model always generalizes best",
+      "Random forests are best for every data set"
+    ],
+    "answer": 1,
+    "explanation": "Performance depends on the data and the goal. Candidate methods should be compared by validation.",
+    "explanationVi": "Chưa phương pháp nào tốt nhất cho mọi tập dữ liệu. Cần so sánh các mô hình trên tập kiểm định rồi chọn theo dữ liệu và mục tiêu cụ thể."
+  },
+  {
+    "chapter": 8,
+    "slug": "non-exclusive",
+    "level": "recognition",
+    "page": 9,
+    "question": "A news article may belong to both the \"sports\" and the \"business\" group. Which kind of clustering allows this?",
+    "textVi": "Một bài báo có thể thuộc cả nhóm \"thể thao\" lẫn \"kinh doanh\". Kiểu phân cụm nào cho phép điều này?",
+    "choices": [
+      "Constraint-based clustering",
+      "Single-level partitioning",
+      "Exclusive clustering",
+      "Non-exclusive clustering"
+    ],
+    "answer": 3,
+    "explanation": "In non-exclusive clustering an object can belong to more than one cluster. Exclusive clustering assigns each object to exactly one.",
+    "explanationVi": "Phân cụm không loại trừ cho phép một đối tượng thuộc nhiều cụm. Phân cụm loại trừ như K-means chỉ cho mỗi đối tượng vào đúng một cụm."
+  },
+  {
+    "chapter": 8,
+    "slug": "constraint",
+    "level": "recognition",
+    "page": 10,
+    "question": "A planner requires every customer cluster to contain at least 50 people. Which kind of clustering is needed?",
+    "textVi": "Người lập kế hoạch yêu cầu mỗi cụm khách hàng có ít nhất 50 người. Cần kiểu phân cụm nào?",
+    "choices": [
+      "Constraint-based clustering",
+      "Incremental clustering",
+      "Hierarchical clustering",
+      "Subspace clustering"
+    ],
+    "answer": 0,
+    "explanation": "Constraint-based clustering takes user-given conditions or domain knowledge into account while forming the clusters.",
+    "explanationVi": "Phân cụm có ràng buộc đưa điều kiện của người dùng hoặc kiến thức chuyên ngành vào quá trình chia cụm, ví dụ kích thước tối thiểu của cụm."
+  },
+  {
+    "chapter": 8,
+    "slug": "gaussian-em",
+    "level": "recognition",
+    "page": 12,
+    "question": "Which algorithm is typically used to estimate the parameters of a mixture of Gaussians?",
+    "textVi": "Thuật toán nào thường dùng để ước lượng tham số của mô hình trộn Gauss?",
+    "choices": [
+      "Apriori",
+      "Expectation-Maximization (EM)",
+      "DBSCAN",
+      "Partitioning Around Medoids (PAM)"
+    ],
+    "answer": 1,
+    "explanation": "Model-based clustering assumes a generative model. EM alternates between estimating memberships and updating parameters to increase the likelihood.",
+    "explanationVi": "Phân cụm theo mô hình sinh giả định dữ liệu đến từ các phân phối như Gauss. EM lặp hai bước: ước lượng xác suất mỗi điểm thuộc từng phân phối, rồi cập nhật tham số để tăng likelihood."
+  },
+  {
+    "chapter": 8,
+    "slug": "sse-meaning",
+    "level": "basic",
+    "page": 19,
+    "question": "What does the SSE objective of K-means add up?",
+    "textVi": "Hàm mục tiêu SSE của K-means cộng những đại lượng nào?",
+    "choices": [
+      "The number of points in each cluster",
+      "The number of points that change cluster",
+      "Squared distances from points to their own centroids",
+      "Squared distances between all pairs of centroids"
+    ],
+    "answer": 2,
+    "explanation": "SSE is the within-cluster sum of squared errors. A lower SSE means more compact clusters for the same K.",
+    "explanationVi": "SSE là tổng bình phương khoảng cách từ mỗi điểm đến tâm cụm của nó. Với cùng K, SSE nhỏ hơn nghĩa là các cụm gọn hơn."
+  },
+  {
+    "chapter": 8,
+    "slug": "kmeans-not-limit",
+    "level": "recognition",
+    "page": 22,
+    "question": "Which of the following is NOT a limitation of standard K-means?",
+    "textVi": "Điều nào sau đây KHÔNG phải hạn chế của K-means chuẩn?",
+    "choices": [
+      "It is sensitive to noise and outliers",
+      "It has difficulty with non-convex clusters",
+      "It needs K to be specified in advance",
+      "It needs class labels for training"
+    ],
+    "answer": 3,
+    "explanation": "K-means is unsupervised and uses no labels. The other three statements are its well-known limitations.",
+    "explanationVi": "K-means là phương pháp không giám sát nên không cần nhãn lớp. Ba điều còn lại đều là hạn chế thật: phải chọn trước K, nhạy với ngoại lệ và khó tìm cụm không lồi."
+  },
+  {
+    "chapter": 8,
+    "slug": "k-medians",
+    "level": "recognition",
+    "page": 29,
+    "question": "Why might you choose K-medians instead of K-means?",
+    "textVi": "Vì sao có thể chọn K-medians thay cho K-means?",
+    "choices": [
+      "Medians remove the need to choose K",
+      "Medians are always actual data objects",
+      "Medians are less affected by extreme values",
+      "Medians can be computed for nominal attributes"
+    ],
+    "answer": 2,
+    "explanation": "An extreme salary moves the mean a lot but hardly moves the median. K-medians uses the median of each feature with the L1 distance.",
+    "explanationVi": "Thêm vài mức lương rất cao làm trung bình tăng mạnh nhưng trung vị gần như không đổi. K-medians lấy trung vị theo từng thuộc tính với khoảng cách L1, nên tâm có thể không trùng điểm dữ liệu nào."
+  },
+  {
+    "chapter": 8,
+    "slug": "pam-swap",
+    "level": "application",
+    "page": 28,
+    "question": "When does PAM replace a medoid with a non-medoid object?",
+    "textVi": "Khi nào PAM thay một medoid bằng một đối tượng không phải medoid?",
+    "choices": [
+      "When the object is farthest from all medoids",
+      "When the swap lowers the total clustering cost",
+      "When both objects belong to different clusters",
+      "After every fixed number of iterations"
+    ],
+    "answer": 1,
+    "explanation": "PAM computes the total cost of a possible swap. It keeps the swap only if the quality of the clustering improves.",
+    "explanationVi": "PAM thử hoán đổi rồi tính tổng chi phí. Nếu chi phí giảm thì nhận medoid mới, nếu không thì giữ medoid cũ. Việc thử nhiều cặp khiến PAM chậm trên dữ liệu lớn."
+  },
+  {
+    "chapter": 8,
+    "slug": "k-prototype",
+    "level": "recognition",
+    "page": 30,
+    "question": "Which K-means variant handles data that mix numeric and categorical attributes?",
+    "textVi": "Biến thể nào của K-means xử lý dữ liệu có cả thuộc tính số và thuộc tính phân loại?",
+    "choices": [
+      "K-prototype",
+      "K-modes",
+      "K-medians",
+      "K-means++"
+    ],
+    "answer": 0,
+    "explanation": "K-prototype combines the K-means treatment of numeric attributes with the K-modes treatment of categorical attributes.",
+    "explanationVi": "K-prototype kết hợp trung bình cho thuộc tính số với mode cho thuộc tính phân loại. K-modes chỉ dành cho dữ liệu phân loại, K-medians cần dữ liệu số."
+  },
+  {
+    "chapter": 8,
+    "slug": "no-undo",
+    "level": "recognition",
+    "page": 48,
+    "question": "What is a well-known weakness of basic agglomerative clustering?",
+    "textVi": "Nhược điểm quen thuộc của phân cụm gộp (agglomerative) cơ bản là gì?",
+    "choices": [
+      "It can use only Euclidean distance",
+      "K must be fixed before it starts",
+      "Its result depends on random initial centroids",
+      "A merge cannot be undone later"
+    ],
+    "answer": 3,
+    "explanation": "Merge decisions are final, so an early mistake is carried up the hierarchy. The method needs neither K nor initial centroids.",
+    "explanationVi": "Đã gộp hai cụm thì không tách lại, nên lỗi ở bước sớm kéo theo các bước sau. Phương pháp này không cần chọn trước K và không có tâm khởi tạo ngẫu nhiên."
+  },
+  {
+    "chapter": 8,
+    "slug": "needs-k",
+    "level": "basic",
+    "page": 37,
+    "question": "What does K-means require as input that hierarchical clustering does not?",
+    "textVi": "K-means cần đầu vào nào mà phân cụm phân cấp không cần?",
+    "choices": [
+      "The number of clusters",
+      "A class label for each object",
+      "A way to compare objects",
+      "A set of data objects"
+    ],
+    "answer": 0,
+    "explanation": "Hierarchical clustering builds a whole dendrogram. The user can cut it later at the level that gives the desired clusters.",
+    "explanationVi": "Phân cụm phân cấp dựng cả cây dendrogram rồi mới cắt ở mức mong muốn, nên không cần biết trước số cụm. Cả hai phương pháp đều không cần nhãn lớp."
+  },
+  {
+    "chapter": 8,
+    "slug": "split-choice",
+    "level": "application",
+    "page": 47,
+    "question": "In divisive clustering, which cluster is a sensible choice to split next?",
+    "textVi": "Trong phân cụm chia (divisive), nên chọn cụm nào để tách tiếp?",
+    "choices": [
+      "The one with the smallest diameter",
+      "The one created first",
+      "The one with the largest SSE",
+      "The one with the fewest points"
+    ],
+    "answer": 2,
+    "explanation": "A large sum of squared errors means that the cluster is spread out, so splitting it can reduce the error most.",
+    "explanationVi": "SSE lớn cho thấy các điểm trong cụm nằm phân tán, nên tách cụm này có khả năng giảm lỗi nhiều nhất. Cụm quá nhỏ thường chỉ chứa nhiễu nên không nên tách thêm."
+  },
+  {
+    "chapter": 8,
+    "slug": "density-connected",
+    "level": "advanced",
+    "page": 65,
+    "question": "When are points p and q density-connected in DBSCAN?",
+    "textVi": "Trong DBSCAN, hai điểm p và q là density-connected khi nào?",
+    "choices": [
+      "When the distance between them is exactly ε",
+      "When both are density-reachable from some point o",
+      "When both have the same number of neighbors",
+      "When both are core points of any two clusters"
+    ],
+    "answer": 1,
+    "explanation": "Density-connectivity is symmetric and can link two border points of the same cluster. A DBSCAN cluster is a maximal set of density-connected points.",
+    "explanationVi": "Chỉ cần có một điểm o mà từ đó đi tới được cả p và q theo mật độ. Nhờ vậy hai điểm biên của cùng một cụm vẫn được nối với nhau, dù không điểm nào trong hai điểm là điểm lõi."
+  },
+  {
+    "chapter": 8,
+    "slug": "core-distance",
+    "level": "advanced",
+    "page": 70,
+    "question": "What is the core-distance of an object in OPTICS?",
+    "textVi": "Core-distance của một đối tượng trong OPTICS là gì?",
+    "choices": [
+      "The distance to the centroid of its cluster",
+      "The number of objects within the radius ε",
+      "The distance to the farthest object in the data",
+      "The smallest radius that makes it a core object"
+    ],
+    "answer": 3,
+    "explanation": "It is the smallest radius whose neighborhood contains at least MinPts objects. It is undefined if the ε-neighborhood is too sparse.",
+    "explanationVi": "Đó là bán kính nhỏ nhất để vùng lân cận của đối tượng có đủ MinPts điểm. Nếu trong bán kính ε vẫn chưa đủ MinPts điểm thì core-distance không xác định."
+  },
+  {
+    "chapter": 8,
+    "slug": "optics-why",
+    "level": "recognition",
+    "page": 68,
+    "question": "Which limitation of DBSCAN is OPTICS designed to address?",
+    "textVi": "OPTICS được thiết kế để khắc phục hạn chế nào của DBSCAN?",
+    "choices": [
+      "Sensitivity to the parameter setting",
+      "The need for class labels",
+      "The inability to detect noise",
+      "The restriction to spherical clusters"
+    ],
+    "answer": 0,
+    "explanation": "OPTICS produces an ordering that represents density-based clusterings over a broad range of ε values. DBSCAN already handles noise and arbitrary shapes.",
+    "explanationVi": "DBSCAN cho kết quả rất khác nhau khi đổi ε. OPTICS tạo một thứ tự các điểm chứa thông tin phân cụm ứng với nhiều giá trị ε. DBSCAN vốn đã xử lý được nhiễu và cụm có hình dạng bất kỳ."
+  },
+  {
+    "chapter": 8,
+    "slug": "sting-cells",
+    "level": "recognition",
+    "page": 76,
+    "question": "What does STING store in advance for each grid cell?",
+    "textVi": "STING tính và lưu sẵn thông tin gì cho mỗi ô lưới?",
+    "choices": [
+      "One medoid found by running PAM on the cell",
+      "The class label of every point in the cell",
+      "Statistics such as count, mean, minimum and maximum",
+      "The distances between all pairs of points in the cell"
+    ],
+    "answer": 2,
+    "explanation": "Higher-level cells get their statistics from the lower-level ones. Queries can then be answered from the statistics without reading each point.",
+    "explanationVi": "STING lưu các thống kê như số điểm, trung bình, độ lệch chuẩn, min, max và loại phân phối. Ô mức trên tính được từ các ô mức dưới, nên trả lời truy vấn mà không cần đọc lại từng điểm."
+  },
+  {
+    "chapter": 8,
+    "slug": "clique-apriori",
+    "level": "recognition",
+    "page": 79,
+    "question": "How does CLIQUE use the Apriori principle to limit its search?",
+    "textVi": "CLIQUE dùng nguyên lý Apriori để thu hẹp tìm kiếm như thế nào?",
+    "choices": [
+      "Every pair of dense units must be merged into one",
+      "A dense unit must have dense lower-dimensional projections",
+      "Each unit is tested first in the full space",
+      "A dense unit must have projections that are all sparse"
+    ],
+    "answer": 1,
+    "explanation": "CLIQUE starts with dense one-dimensional intervals. It combines them into candidates in higher-dimensional subspaces level by level.",
+    "explanationVi": "Nếu một ô dày đặc trong không gian k chiều thì hình chiếu của nó xuống k − 1 chiều cũng dày đặc. Vì vậy CLIQUE bắt đầu từ 1 chiều và chỉ ghép các vùng đã dày đặc."
+  },
+  {
+    "chapter": 8,
+    "slug": "elbow",
+    "level": "application",
+    "page": 90,
+    "question": "In the elbow method, which point on the curve suggests a suitable number of clusters?",
+    "textVi": "Trong phương pháp khuỷu tay (elbow), điểm nào trên đường cong gợi ý số cụm phù hợp?",
+    "choices": [
+      "Where the within-cluster variance finally reaches zero",
+      "Where the within-cluster variance has its largest value",
+      "Where the number of clusters equals the number of points",
+      "Where extra clusters begin to reduce variance only slightly"
+    ],
+    "answer": 3,
+    "explanation": "Within-cluster variance keeps falling as K grows. The turning point marks where splitting cohesive clusters brings little gain.",
+    "explanationVi": "Tổng phương sai trong cụm luôn có xu hướng giảm khi tăng K. Điểm gãy là nơi tăng thêm cụm chỉ còn giảm rất ít, vì đang chia nhỏ các cụm vốn đã chặt."
+  },
+  {
+    "chapter": 8,
+    "slug": "rag-bag",
+    "level": "advanced",
+    "page": 93,
+    "question": "Under the \"rag bag\" criterion, where should one miscellaneous object be placed to do the least harm?",
+    "textVi": "Theo tiêu chí \"rag bag\", nên đặt một đối tượng lạc loài vào đâu để ít gây hại nhất?",
+    "choices": [
+      "In the largest cluster of a single category",
+      "In a pure cluster chosen at random",
+      "In a cluster that already mixes many categories",
+      "In the cluster with the highest purity"
+    ],
+    "answer": 2,
+    "explanation": "Putting a heterogeneous object into a pure cluster should be penalized more than putting it into a \"miscellaneous\" cluster.",
+    "explanationVi": "Thêm một đối tượng khác loại vào cụm thuần sẽ làm hỏng cụm đó. Đặt nó vào cụm \"tạp\" vốn đã lẫn nhiều loại thì ít ảnh hưởng hơn, nên độ đo ngoại tại tốt phải phạt nhẹ hơn."
+  },
+  {
+    "chapter": 8,
+    "slug": "nmi",
+    "level": "recognition",
+    "page": 100,
+    "question": "What does a normalized mutual information (NMI) close to 1 indicate?",
+    "textVi": "Thông tin tương hỗ chuẩn hóa (NMI) gần 1 cho biết điều gì?",
+    "choices": [
+      "The ground truth contains only one group",
+      "The clustering agrees closely with the ground truth",
+      "Every cluster contains exactly one point",
+      "The clustering is independent of the ground truth"
+    ],
+    "answer": 1,
+    "explanation": "NMI lies in [0, 1]. It is 0 when the clustering and the ground truth are independent.",
+    "explanationVi": "NMI nằm trong [0, 1]. Gần 1 nghĩa là kết quả phân cụm khớp với nhóm thật, bằng 0 nghĩa là hai cách chia độc lập với nhau. Chuẩn hóa là cần thiết vì thông tin tương hỗ thô không có cận trên."
+  },
+  {
+    "chapter": 8,
+    "slug": "pairwise-jaccard",
+    "level": "recognition",
+    "page": 101,
+    "question": "In pairwise evaluation against the ground truth, which count does the Jaccard coefficient ignore?",
+    "textVi": "Khi đánh giá theo cặp với nhóm thật, hệ số Jaccard bỏ qua số đếm nào?",
+    "choices": [
+      "True negatives",
+      "True positives",
+      "False positives",
+      "False negatives"
+    ],
+    "answer": 0,
+    "explanation": "Jaccard = TP/(TP + FN + FP). Pairs that are apart in both the clustering and the ground truth are not counted.",
+    "explanationVi": "Jaccard = TP/(TP + FN + FP). True negative là cặp điểm khác cụm và cũng khác nhóm thật. Số cặp này thường rất lớn nên Jaccard bỏ qua để không làm kết quả đẹp giả."
+  },
+  {
+    "chapter": 8,
+    "slug": "dunn",
+    "level": "recognition",
+    "page": 102,
+    "question": "What does a larger Dunn index indicate?",
+    "textVi": "Chỉ số Dunn càng lớn cho biết điều gì?",
+    "choices": [
+      "A larger number of clusters",
+      "Clusters that overlap more",
+      "A closer match with the ground truth",
+      "Compact clusters that are far apart"
+    ],
+    "answer": 3,
+    "explanation": "The Dunn index divides the minimum distance between clusters by the maximum distance within a cluster. It needs no ground truth.",
+    "explanationVi": "Dunn = khoảng cách nhỏ nhất giữa hai cụm chia cho khoảng cách lớn nhất trong một cụm. Tỉ số lớn nghĩa là cụm chặt và tách xa nhau. Đây là độ đo nội tại nên không cần nhãn thật."
+  },
+  {
+    "chapter": 11,
+    "slug": "versus-clustering",
+    "level": "recognition",
+    "page": 4,
+    "question": "How do clustering and outlier detection differ in purpose?",
+    "textVi": "Mục đích của phân cụm và phát hiện ngoại lệ khác nhau thế nào?",
+    "choices": [
+      "Clustering finds exceptions, while outlier detection finds majority patterns",
+      "Clustering always needs labels, while outlier detection never uses them",
+      "Clustering finds majority patterns, while outlier detection finds exceptions",
+      "Clustering predicts numeric values, while outlier detection predicts labels"
+    ],
+    "answer": 2,
+    "explanation": "The two tasks are closely related. Clustering organizes the main groups, and outlier detection looks for objects that deviate from them.",
+    "explanationVi": "Phân cụm tìm và sắp xếp các nhóm chính trong dữ liệu. Phát hiện ngoại lệ tìm những trường hợp lệch khỏi các nhóm đó. Phát hiện ngoại lệ có thể dùng nhãn, còn phân cụm thường là không giám sát."
+  },
+  {
+    "chapter": 11,
+    "slug": "global-special-case",
+    "level": "advanced",
+    "page": 14,
+    "question": "When does contextual outlier detection reduce to global outlier detection?",
+    "textVi": "Khi nào phát hiện ngoại lệ theo ngữ cảnh trở thành phát hiện ngoại lệ toàn cục?",
+    "choices": [
+      "When the set of behavioral attributes is empty",
+      "When all objects have the same behavior",
+      "When every object has a context of its own",
+      "When the set of contextual attributes is empty"
+    ],
+    "answer": 3,
+    "explanation": "Without contextual attributes, the whole data set is the context, so each object is compared with all the others.",
+    "explanationVi": "Không có thuộc tính ngữ cảnh nào thì toàn bộ dữ liệu chính là ngữ cảnh. Mỗi đối tượng được so với tất cả các đối tượng khác, đúng như ngoại lệ toàn cục."
+  },
+  {
+    "chapter": 11,
+    "slug": "collective-needs",
+    "level": "recognition",
+    "page": 17,
+    "question": "What background information does collective outlier detection need?",
+    "textVi": "Phát hiện ngoại lệ tập thể cần thông tin nền nào?",
+    "choices": [
+      "How the data objects are related to each other",
+      "A normal distribution for each attribute",
+      "The class label of every single object",
+      "The exact number of clusters in the data"
+    ],
+    "answer": 0,
+    "explanation": "The method must find groups of objects that deviate together. That requires relationships such as distance, order or links.",
+    "explanationVi": "Phải biết quan hệ giữa các đối tượng (khoảng cách, thứ tự thời gian, liên kết) thì mới ghép thành nhóm để xét. Nhìn từng đối tượng riêng lẻ thì không thấy bất thường."
+  },
+  {
+    "chapter": 11,
+    "slug": "clustered-normal",
+    "level": "recognition",
+    "page": 20,
+    "question": "What do unsupervised outlier detection methods implicitly assume?",
+    "textVi": "Các phương pháp phát hiện ngoại lệ không giám sát ngầm giả định điều gì?",
+    "choices": [
+      "Outliers always form one large cluster",
+      "Normal objects are somewhat clustered",
+      "Every object already has a label",
+      "Outliers outnumber normal objects"
+    ],
+    "answer": 1,
+    "explanation": "Normal objects are expected to follow patterns far more often than outliers. Objects that lie apart from these groups become suspicious.",
+    "explanationVi": "Khi không có nhãn, ta giả định đối tượng bình thường tụ thành nhóm vì có hành vi giống nhau. Đối tượng nằm ngoài các nhóm đó bị nghi là ngoại lệ. Giả định này sai thì kết quả cũng sai."
+  },
+  {
+    "chapter": 11,
+    "slug": "rare-labels",
+    "level": "application",
+    "page": 51,
+    "question": "Why is it difficult to train an ordinary supervised classifier for outlier detection?",
+    "textVi": "Vì sao khó huấn luyện bộ phân lớp có giám sát thông thường để phát hiện ngoại lệ?",
+    "choices": [
+      "Outliers usually form the largest class",
+      "Classifiers cannot use numeric attributes",
+      "Labeled outliers are usually very rare",
+      "Normal objects can never be labeled"
+    ],
+    "answer": 2,
+    "explanation": "Normal samples far exceed outlier samples, so the training set is heavily imbalanced. A model may simply learn to call everything normal.",
+    "explanationVi": "Mẫu ngoại lệ quá ít so với mẫu bình thường nên tập huấn luyện mất cân bằng nặng. Mô hình dễ học cách gọi mọi thứ là bình thường. Vì vậy thường dùng mô hình một lớp."
+  },
+  {
+    "chapter": 11,
+    "slug": "low-probability",
+    "level": "basic",
+    "page": 23,
+    "question": "In statistical outlier detection, which objects are flagged as outliers?",
+    "textVi": "Trong phương pháp thống kê, đối tượng nào bị coi là ngoại lệ?",
+    "choices": [
+      "Those in low-probability regions of the model",
+      "Those in high-probability regions of the model",
+      "Those closest to the estimated mean",
+      "Those used to estimate the parameters"
+    ],
+    "answer": 0,
+    "explanation": "The method fits a generative model to the data. An object that the model is unlikely to generate is a possible outlier.",
+    "explanationVi": "Trước hết khớp một mô hình sinh, ví dụ phân phối chuẩn, với dữ liệu. Đối tượng rơi vào vùng có xác suất rất thấp thì khó do mô hình đó sinh ra, nên bị nghi là ngoại lệ."
+  },
+  {
+    "chapter": 11,
+    "slug": "grubbs",
+    "level": "recognition",
+    "page": 26,
+    "question": "Which quantity does Grubbs' test compare with a critical value?",
+    "textVi": "Kiểm định Grubbs so sánh đại lượng nào với giá trị tới hạn?",
+    "choices": [
+      "The length of its code",
+      "Its silhouette coefficient",
+      "The number of its neighbors",
+      "The z-score of the object"
+    ],
+    "answer": 3,
+    "explanation": "Grubbs' test assumes approximately normal data. An object is an outlier if its z-score exceeds a threshold based on the t-distribution.",
+    "explanationVi": "Grubbs tính z = |x − μ|/σ rồi so với ngưỡng suy ra từ phân phối t theo mức ý nghĩa α. Phương pháp này giả định dữ liệu gần phân phối chuẩn và xét từng biến."
+  },
+  {
+    "chapter": 11,
+    "slug": "mahalanobis",
+    "level": "advanced",
+    "page": 27,
+    "question": "Why is Mahalanobis distance useful for detecting multivariate outliers?",
+    "textVi": "Vì sao khoảng cách Mahalanobis hữu ích khi phát hiện ngoại lệ đa biến?",
+    "choices": [
+      "It counts only the attributes that differ",
+      "It takes variances and correlations into account",
+      "It needs no estimate of the mean",
+      "It ignores the covariance between attributes"
+    ],
+    "answer": 1,
+    "explanation": "It uses the inverse covariance matrix. The multivariate problem then becomes a univariate test on the distances from the mean.",
+    "explanationVi": "Công thức dùng ma trận hiệp phương sai nghịch đảo nên tính đến độ phân tán và tương quan giữa các thuộc tính. Mỗi đối tượng chỉ còn một con số là khoảng cách đến trung bình, sau đó áp dụng Grubbs."
+  },
+  {
+    "chapter": 11,
+    "slug": "mixture-model",
+    "level": "application",
+    "page": 29,
+    "question": "Normal data form two separate groups with different means. Which model fits them better than a single normal distribution?",
+    "textVi": "Dữ liệu bình thường gồm hai nhóm tách biệt có trung bình khác nhau. Mô hình nào phù hợp hơn một phân phối chuẩn duy nhất?",
+    "choices": [
+      "A uniform distribution between the two means",
+      "A normal distribution with a larger mean",
+      "A mixture of two normal distributions",
+      "A normal distribution with zero variance"
+    ],
+    "answer": 2,
+    "explanation": "A single normal curve would give high probability to the empty area between the groups. A mixture models each group, and EM can estimate its parameters.",
+    "explanationVi": "Một đường chuẩn duy nhất sẽ đặt đỉnh ở khoảng trống giữa hai nhóm, nên điểm bất thường nằm ở đó lại được coi là bình thường. Mô hình trộn mô tả riêng từng nhóm và ước lượng tham số bằng EM."
+  },
+  {
+    "chapter": 11,
+    "slug": "wide-bins",
+    "level": "application",
+    "page": 30,
+    "question": "In histogram-based detection, what can go wrong if the bins are too wide?",
+    "textVi": "Khi phát hiện ngoại lệ bằng histogram, chọn khoảng quá rộng thì dễ gặp vấn đề gì?",
+    "choices": [
+      "Normal objects fall into empty bins and are flagged",
+      "Outliers share bins with normal objects and are missed",
+      "The histogram turns into a parametric model",
+      "Every object gets a separate bin of its own"
+    ],
+    "answer": 1,
+    "explanation": "Wide bins cause false negatives. Bins that are too narrow cause the opposite problem and flag normal objects.",
+    "explanationVi": "Khoảng quá rộng gom cả ngoại lệ lẫn đối tượng bình thường nên ngoại lệ bị bỏ sót. Khoảng quá hẹp thì nhiều đối tượng bình thường rơi vào khoảng rỗng hoặc rất thưa và bị báo nhầm."
+  },
+  {
+    "chapter": 11,
+    "slug": "reach-asymmetric",
+    "level": "advanced",
+    "page": 38,
+    "question": "Which statement about the reachability distance used in LOF is correct?",
+    "textVi": "Phát biểu nào về khoảng cách khả đạt (reachability distance) trong LOF là đúng?",
+    "choices": [
+      "It is always zero for objects that are close",
+      "It does not depend on the choice of k",
+      "It is always smaller than the actual distance",
+      "It is generally not symmetric between two objects"
+    ],
+    "answer": 3,
+    "explanation": "It is the larger of the actual distance and the k-distance of one of the objects. The two objects usually have different k-distances.",
+    "explanationVi": "reachdist(o ← o′) = max{dist_k(o), dist(o, o′)}. Vì dist_k của hai đối tượng thường khác nhau nên đổi chiều có thể ra giá trị khác. Giá trị này không bao giờ nhỏ hơn khoảng cách thật."
+  },
+  {
+    "chapter": 11,
+    "slug": "categorical-reconstruction",
+    "level": "recognition",
+    "page": 40,
+    "question": "Which reconstruction-based approach is designed for categorical data?",
+    "textVi": "Cách tiếp cận dựa trên tái tạo nào được thiết kế cho dữ liệu phân loại?",
+    "choices": [
+      "Pattern-based compression",
+      "Grubbs' test",
+      "Kernel density estimation",
+      "Matrix factorization"
+    ],
+    "answer": 0,
+    "explanation": "Matrix factorization suits numeric data. Turning many categories into binary columns would make the matrix very large.",
+    "explanationVi": "Phân rã ma trận hợp với dữ liệu số. Với dữ liệu phân loại, mỗi giá trị phải thành một cột nhị phân nên ma trận rất lớn. Nén theo mẫu dùng bảng mã, và mẫu nào cần mã dài thì đáng ngờ."
+  },
+  {
+    "chapter": 11,
+    "slug": "one-class",
+    "level": "recognition",
+    "page": 51,
+    "question": "What does a one-class model for outlier detection describe?",
+    "textVi": "Mô hình một lớp (one-class) dùng để phát hiện ngoại lệ mô tả điều gì?",
+    "choices": [
+      "Only the normal class",
+      "Every class with equal weight",
+      "Only the outlier class",
+      "Only the unlabeled objects"
+    ],
+    "answer": 0,
+    "explanation": "The classifier learns what normal objects look like. Anything that does not belong to the normal class is treated as an outlier.",
+    "explanationVi": "Bộ phân lớp chỉ học đặc điểm của lớp bình thường. Đối tượng nào không thuộc lớp đó bị coi là ngoại lệ, nên phát hiện được cả kiểu ngoại lệ chưa từng gặp khi huấn luyện."
+  },
+  {
+    "chapter": 11,
+    "slug": "small-context",
+    "level": "advanced",
+    "page": 54,
+    "question": "A context group contains too few customers for a reliable comparison. What is a reasonable solution?",
+    "textVi": "Một nhóm ngữ cảnh có quá ít khách hàng để so sánh tin cậy. Cách xử lý hợp lý là gì?",
+    "choices": [
+      "Remove all behavioral attributes from the data",
+      "Generalize the context to include similar customers",
+      "Use the outlier score as the context",
+      "Label every customer in the group as an outlier"
+    ],
+    "answer": 1,
+    "explanation": "Customers of similar age or from nearby areas are assumed to behave similarly, so their groups can be combined.",
+    "explanationVi": "Khách hàng ở độ tuổi gần nhau hoặc sống cùng khu vực thường có hành vi giống nhau. Vì vậy có thể mở rộng ngữ cảnh, ví dụ gộp mã bưu chính lân cận, để có đủ dữ liệu so sánh."
+  },
+  {
+    "chapter": 11,
+    "slug": "hidden-structures",
+    "level": "advanced",
+    "page": 56,
+    "question": "What makes collective outlier detection especially difficult?",
+    "textVi": "Điều gì khiến phát hiện ngoại lệ tập thể đặc biệt khó?",
+    "choices": [
+      "It can be applied only to image data",
+      "Each object in the group must be a global outlier",
+      "The structures to examine often have to be discovered",
+      "It requires a label for every possible group"
+    ],
+    "answer": 2,
+    "explanation": "The relevant structures may be time segments, local areas or subgraphs. They are often not given explicitly in the data.",
+    "explanationVi": "Nhóm cần xét có thể là đoạn thời gian, vùng lân cận hoặc đồ thị con. Các cấu trúc này thường không được cho sẵn, nên phải tìm ra chúng ngay trong quá trình phát hiện."
+  },
+  {
+    "chapter": 11,
+    "slug": "noisy-distance",
+    "level": "recognition",
+    "page": 59,
+    "question": "Why do proximity-based methods become less reliable in high-dimensional data?",
+    "textVi": "Vì sao phương pháp dựa trên khoảng cách kém tin cậy khi dữ liệu có nhiều chiều?",
+    "choices": [
+      "Objects have fewer attributes to compare",
+      "Distances can no longer be computed",
+      "The data become too dense to separate",
+      "Noise begins to dominate the distances"
+    ],
+    "answer": 3,
+    "explanation": "Many irrelevant attributes add noise to each distance. Near and far neighbors then look almost equally distant.",
+    "explanationVi": "Càng nhiều thuộc tính không liên quan thì nhiễu cộng vào khoảng cách càng lớn. Khi đó láng giềng gần và xa có khoảng cách gần như bằng nhau, nên khó phân biệt ngoại lệ."
+  },
+  {
+    "chapter": 11,
+    "slug": "hilout",
+    "level": "advanced",
+    "page": 60,
+    "question": "How does HilOut adapt distance-based detection to high-dimensional data?",
+    "textVi": "HilOut điều chỉnh phát hiện theo khoảng cách cho dữ liệu nhiều chiều như thế nào?",
+    "choices": [
+      "It keeps only one attribute and removes all the others",
+      "It counts neighbors within one fixed absolute radius",
+      "It ranks objects by distance instead of using absolute values",
+      "It trains a classifier on a large set of labeled outliers"
+    ],
+    "answer": 2,
+    "explanation": "Each object gets a weight, the sum of the distances to its k nearest neighbors. The objects with the highest-ranked weights are reported.",
+    "explanationVi": "HilOut tính trọng số bằng tổng khoảng cách đến k láng giềng gần nhất, rồi xếp hạng giảm dần và lấy l đối tượng đứng đầu. Dùng thứ hạng thay cho ngưỡng khoảng cách tuyệt đối thì bền hơn khi số chiều lớn."
+  },
+  {
+    "chapter": 11,
+    "slug": "subspace-explain",
+    "level": "application",
+    "page": 61,
+    "question": "Besides finding hidden outliers, what is an advantage of detecting an outlier in a low-dimensional subspace?",
+    "textVi": "Ngoài việc tìm ra ngoại lệ bị ẩn, phát hiện ngoại lệ trong không gian con ít chiều còn có lợi ích gì?",
+    "choices": [
+      "The subspace helps explain why the object is unusual",
+      "All other subspaces are proved to be useless",
+      "The result is guaranteed to have no false positives",
+      "The object no longer needs any attribute values"
+    ],
+    "answer": 0,
+    "explanation": "The few attributes of the subspace show in what respect the object deviates, for example a large average amount and a low purchase frequency.",
+    "explanationVi": "Vài thuộc tính của không gian con chỉ rõ đối tượng khác thường ở điểm nào. Ví dụ khách có giá trị giao dịch trung bình rất cao nhưng tần suất mua rất thấp. Người dùng hiểu được lý do, không chỉ nhận một cảnh báo."
+  },
+  {
+    "chapter": 11,
+    "slug": "sparsity-coefficient",
+    "level": "advanced",
+    "page": 64,
+    "question": "What does a strongly negative sparsity coefficient S(C) say about cube C?",
+    "textVi": "Hệ số thưa S(C) âm lớn cho biết điều gì về khối C?",
+    "choices": [
+      "It holds exactly the expected number of objects",
+      "It holds far more objects than expected",
+      "It contains attributes with negative values",
+      "It holds far fewer objects than expected"
+    ],
+    "answer": 3,
+    "explanation": "S(C) compares the actual count with the count expected if the attributes were independent. Objects in a very sparse cube may be outliers.",
+    "explanationVi": "S(C) lấy số đối tượng thực tế trừ số kỳ vọng nếu các thuộc tính độc lập, rồi chia cho độ lệch chuẩn. Giá trị âm càng lớn thì khối càng thưa, nên đối tượng nằm trong đó càng đáng nghi."
+  },
+  {
+    "chapter": 11,
+    "slug": "normalize-scores",
+    "level": "application",
+    "page": 67,
+    "question": "Why should the scores of base detectors be normalized before an ensemble combines them?",
+    "textVi": "Vì sao cần chuẩn hóa điểm của các bộ phát hiện cơ sở trước khi kết hợp?",
+    "choices": [
+      "So that every score becomes a whole number",
+      "So that no detector dominates because of its scale",
+      "So that all detectors produce the same ranking",
+      "So that fewer base detectors are needed"
+    ],
+    "answer": 1,
+    "explanation": "One detector may give scores in [0, 1] and another in the thousands. Without normalization, the larger scale would overwhelm the average or the maximum.",
+    "explanationVi": "Bộ này cho điểm trong [0, 1], bộ kia cho điểm hàng nghìn. Nếu lấy trung bình hoặc lấy max ngay thì bộ có thang lớn lấn át. Chuẩn hóa min–max hoặc z-score đưa các điểm về cùng thang."
   }
 ]

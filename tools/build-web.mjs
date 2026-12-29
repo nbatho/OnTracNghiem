@@ -375,7 +375,7 @@ for (const [field, label, entries] of [
 }
 // The exam announcement specifies six subjects but no weights. Split the 50 slots evenly for practice.
 const examIds = new Set();
-if (mockExams.length !== 5) throw new Error('Expected five Data Mining mock exams');
+if (mockExams.length !== 7) throw new Error('Expected seven Data Mining mock exams');
 for (const [index, paper] of mockExams.entries()) {
   const title = `Data Mining Mock Exam ${index + 1}`;
   if (paper.length !== 50) throw new Error(`${title} needs 50 questions`);

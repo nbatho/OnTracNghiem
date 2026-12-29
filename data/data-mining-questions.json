@@ -255,9 +255,9 @@
       "textVi": "K-means vừa chọn các tâm ban đầu. Trước khi tính tâm mới, thuật toán làm gì?",
       "choices": [
         "Assign each point to its nearest center",
-        "Merge centers",
-        "Discard distant points",
-        "Increase k"
+        "Merge the two closest centers",
+        "Discard points far from all centers",
+        "Increase k by one"
       ],
       "answer": 0,
       "explanation": "Assignments determine which points contribute to each new mean.",
