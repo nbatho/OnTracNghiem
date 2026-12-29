@@ -172,6 +172,12 @@ progress::-moz-progress-bar { border-radius: 99px; background: var(--accent); }
 .quiz-content { min-height: 0; overflow-y: auto; padding: 16px 22px; scrollbar-width: thin; }
 .question-translation { margin: 6px 0 10px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 .review-content p[lang="en"] { font-weight: 600; }
+.question-data { margin: 10px 0; white-space: pre-line; }
+.mining-table { overflow-x: auto; margin-block: 12px; }
+.mining-table table { border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.mining-table th, .mining-table td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; }
+.mining-table th { background: var(--tint); color: var(--accent-dark); }
+.mining-table tr:nth-child(even) { background: #faf9fd; }
 .question-figure { display: block; max-width: 100%; height: auto; margin: 12px 0; }
 .question-index { padding: 4px 9px; border-radius: 7px; background: var(--tint); color: var(--accent-dark); font-size: .875rem; font-weight: 750; }
 .quiz-scope { color: var(--muted); font-size: .875rem; font-weight: 650; }
@@ -307,7 +313,7 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .mining-bank .dialog-heading { margin: 0; padding: 14px var(--bank-inset) 12px; }
 #bank-filters {
   display: grid;
-  grid-template-columns: 2fr 1.35fr 1fr auto;
+  grid-template-columns: 2fr 1.35fr 1fr 1fr auto;
   gap: 8px;
   padding-inline: var(--bank-inset);
   font-size: .875rem;
@@ -353,9 +359,9 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
 .bank-entry .source { font-size: .84rem; }
 .bank-empty { text-align: center; padding: 30px 0; }
 @media (max-width: 800px) {
-  #bank-filters { grid-template-columns: 1.4fr 1fr; gap: 6px; }
-  #bank-filters input { grid-column: 1; font-size: 1rem; }
-  #bank-filters button { grid-area: 1 / 2; padding-inline: 4px; }
+  #bank-filters { grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; }
+  #bank-filters input { grid-column: span 2; font-size: 1rem; }
+  #bank-filters button { grid-area: 1 / 3; padding-inline: 4px; }
   #bank-filters select { padding-inline: 3px; }
 }
 @media (max-width: 520px) {
@@ -455,6 +461,28 @@ dialog summary { cursor: pointer; font-weight: 650; line-height: 1.45; }
   .theory-terms dt { padding: 10px 0 3px; }
   .theory-terms dd { border-top: 0; padding-top: 0; }
 }
+.formula-group { margin-top: 16px; }
+.review-content .formula-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 10px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.review-content .formula-card { min-width: 0; margin: 0; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; background: #fbfaff; }
+.formula-card h5 { margin: 0 0 7px; color: var(--accent-dark); font-size: .94rem; line-height: 1.4; }
+.formula-expression { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 5px; }
+.formula-expression math { font-size: 1.06rem; }
+.formula-expression mtext { font-family: "Segoe UI", system-ui, sans-serif; }
+.review-content .formula-note { margin: 8px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.cue-table { width: 100%; line-height: 1.5; }
+.cue-table td:last-child { font-weight: 650; }
+.exam-overview { margin-top: 14px; padding: 16px clamp(14px, 2.4vw, 24px); line-height: 1.6; }
+.exam-overview h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.exam-overview p { margin: 6px 0; }
+.exam-overview a { color: var(--accent-dark); text-underline-offset: 2px; }
+.exam-topics :is(th, td):nth-child(n + 2) { text-align: right; }
 .review-sources { padding-top: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 720px) {

@@ -184,6 +184,7 @@ const levelPractice = JSON.parse(await readFile(new URL('../data/data-mining-lev
 const vietnameseQuestions = JSON.parse(await readFile(new URL('../data/data-mining-questions-vi.json', import.meta.url), 'utf8'));
 const vietnameseExplanations = JSON.parse(await readFile(new URL('../data/data-mining-explanations-vi.json', import.meta.url), 'utf8'));
 const mockExams = JSON.parse(await readFile(new URL('../data/data-mining-mock-exams.json', import.meta.url), 'utf8'));
+const calculations = JSON.parse(await readFile(new URL('../data/data-mining-calculations.json', import.meta.url), 'utf8'));
 const finalTheory = JSON.parse(await readFile(new URL('../data/data-mining-final-theory.json', import.meta.url), 'utf8'));
 const miningIds = new Set();
 const miningStems = new Set();
@@ -209,7 +210,7 @@ function slideSource(chapter, range) {
 function addMiningQuestion(chapter, position, row, basis, topic, context) {
   const [slug, kind, text, choices, answer, explanation] = row;
   const id = `${chapter}-${slug}`;
-  if (!Object.hasOwn(miningChapters, chapter) || !slug || miningIds.has(id) || kind !== 'concept' ||
+  if (!Object.hasOwn(miningChapters, chapter) || !slug || miningIds.has(id) || !['concept', 'calculation'].includes(kind) ||
       !text?.trim() || miningStems.has(text.trim()) || !explanation?.trim() || choices?.length !== 4 ||
       choices.some(choice => typeof choice !== 'string' || !choice.trim()) ||
       new Set(choices.map(choice => choice.trim())).size !== 4 || !Number.isInteger(answer) || !choices[answer]) {
@@ -323,6 +324,21 @@ for (const { chapter, slug, level, page, question, choices, answer, explanation,
     basis, 'final-theory', { level: `level-${level}`, basisUrl, textVi, explanationVi });
 }
 
+for (const item of calculations) {
+  const { chapter, slug, level, slides, source, pages = [], data, figure, question, choices, answer, explanation, textVi, explanationVi } = item;
+  const guide = guides.get(String(chapter));
+  if (!guide || !slug || !slides === !source || (figure && !/^[a-z-]+$/.test(figure)) || explanationVi?.split('\n').length < 3) {
+    throw new Error(`Invalid calculation question ${chapter}-${slug}`);
+  }
+  const { basis, basisUrl } = slides ? slideSource(guide, slides) : { basis: source };
+  addMiningQuestion(`dm${chapter}`, miningQuestions.length + 1,
+    [slug, 'calculation', question, choices, answer, explanation], basis, 'calculation', {
+      level: `level-${level}`, textVi, explanationVi, pages,
+      ...(basisUrl && { basisUrl }), ...(data && { data }),
+      ...(figure && { figure: `data-mining-figures/${figure}.png` }),
+    });
+}
+
 const miningQuestionsById = new Map(miningQuestions.map(question => [question.id, question]));
 const { milestones } = miningReview;
 if (!Array.isArray(milestones) || milestones.length !== miningReview.chapters.length ||
@@ -330,8 +346,9 @@ if (!Array.isArray(milestones) || milestones.length !== miningReview.chapters.le
   throw new Error('Each Data Mining chapter must have one review milestone');
 }
 const checkpointIds = new Set();
-for (const { id, studyGuide } of miningReview.chapters) {
-  if (!studyGuide?.topics?.length || !studyGuide.questionSlugs?.length) {
+for (const { id, examTopic, studyGuide } of miningReview.chapters) {
+  if (!examTopic || !studyGuide?.topics?.length || !studyGuide.questionSlugs?.length || !studyGuide.formulaGroups?.length ||
+      ![...(studyGuide.cues ?? [[]]), ...(studyGuide.confusions ?? [[]])].every(pair => pair.length === 2 && pair.every(text => text.trim()))) {
     throw new Error(`Incomplete Data Mining study guide for Chapter ${id}`);
   }
   for (const slug of studyGuide.questionSlugs) {
@@ -400,4 +417,4 @@ await writeFile(new URL('data-mining.json', dist), JSON.stringify({
   review: { ...miningReview, references: [...miningReview.references, studocu.source] },
 }));
 console.log(`Đã tạo dist với ${questions.length} câu ngân hàng (gồm ${onthiptitBank.questions.length} câu bổ sung từ Ôn thi PTIT), ${lms.length} câu LMS, ${history.length} câu mốc lịch sử và trích dẫn, cùng ${excluded.length} câu tham khảo.`);
-console.log(`Data Mining: ${miningQuestions.length} questions and ${mockExams.length} mock exams.`);
+console.log(`Data Mining: ${miningQuestions.length - calculations.length} theory questions, ${calculations.length} calculations and ${mockExams.length} mock exams.`);

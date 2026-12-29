@@ -26,7 +26,8 @@
             "terms": {
               "Data Mining": "Tìm quy luật hữu ích còn ẩn trong dữ liệu. Ví dụ, đối chiếu nhiều hóa đơn để phát hiện khách mua máy ảnh thường mua thêm thẻ nhớ.",
               "Pattern": "Mẫu là mối liên hệ hoặc cấu trúc lặp lại trong dữ liệu. Tra số tiền của một hóa đơn chỉ là truy vấn một dữ kiện đã biết.",
-              "Pattern Evaluation": "Đánh giá mẫu có đúng trên dữ liệu mới, bao phủ đủ trường hợp, đem lại thông tin mới và giúp ra quyết định hay không."
+              "Pattern Evaluation": "Đánh giá mẫu có đúng trên dữ liệu mới, bao phủ đủ trường hợp, đem lại thông tin mới và giúp ra quyết định hay không.",
+              "Evaluation Criteria": "Một số tiêu chí trong slide: Coverage (độ bao phủ), Novelty (tính mới), Typicality (tính điển hình), Accuracy (độ chính xác), Timeliness (tính kịp thời)."
             },
             "questionId": "dm1-evaluation-replication"
           },
@@ -78,14 +79,121 @@
               "Data Stream": "Dữ liệu đến liên tục, chẳng hạn số đo cảm biến. Nhiều bài toán phải xử lý từng phần vì khó lưu và quét lại toàn bộ luồng."
             },
             "questionId": "dm1-recognition-semi-structured"
+          },
+          {
+            "title": "OLAP, tóm tắt dữ liệu và các chức năng khác",
+            "note": "Mô tả một nhóm là Characterization. So sánh hai nhóm là Discrimination. Hai nhiệm vụ này chỉ tóm tắt dữ liệu đã có, không dự đoán.",
+            "terms": {
+              "Data Cube & OLAP": "Lưu và xem số liệu tổng hợp theo nhiều chiều như vùng, quý, sản phẩm, ở nhiều mức chi tiết.",
+              "Characterization & Discrimination": "Characterization tóm tắt đặc điểm chung của một lớp. Discrimination đối chiếu lớp đó với lớp khác, ví dụ vùng khô và vùng ẩm.",
+              "Trend & Periodicity Analysis": "Trend là xu hướng kéo dài. Periodicity là mẫu lặp lại đều, ví dụ điện tăng vào mỗi buổi tối.",
+              "Graph & Web Mining": "Khai phá cấu trúc gồm đỉnh và cạnh. PageRank xếp hạng trang web dựa vào liên kết giữa các trang.",
+              "Deep Learning": "Nhóm mô hình mạng nơ-ron (CNN, RNN, GNN, Transformer) dùng cho phân lớp, phân cụm, phát hiện ngoại lệ và nhiều nhiệm vụ khác."
+            },
+            "questionId": "dm1-theory-olap"
+          },
+          {
+            "title": "Khai phá dữ liệu trong thực tế",
+            "note": "Câu hỏi về xã hội thường xoay quanh hai ý: khai phá đem lại lợi ích, nhưng phải tránh làm lộ dữ liệu mật và thông tin cá nhân.",
+            "terms": {
+              "Descriptive vs. Predictive": "Mô tả nói về dữ liệu đã có. Dự đoán ước lượng giá trị chưa biết hoặc sẽ xảy ra.",
+              "Confluence of Disciplines": "Kết hợp thống kê, học máy, cơ sở dữ liệu và nhiều ngành vì dữ liệu lớn, nhiều chiều và phức tạp.",
+              "Scalability": "Khả năng xử lý khi dữ liệu tăng lên nhiều lần mà thời gian vẫn chấp nhận được.",
+              "Invisible Data Mining": "Chức năng khai phá được tích hợp sẵn trong tìm kiếm, gợi ý. Người dùng không nhận ra nó đang chạy.",
+              "Privacy-preserving Data Mining": "Tìm tri thức hữu ích mà không tiết lộ thông tin nhạy cảm của cá nhân, doanh nghiệp."
+            },
+            "questionId": "dm1-theory-privacy"
           }
         ],
         "questionSlugs": [
           "focus-prepare",
           "focus-unlabelled",
-          "focus-event-order"
+          "focus-event-order",
+          "theory-after-mining",
+          "theory-pattern-validity",
+          "focus-recover-left"
+        ],
+        "cues": [
+          [
+            "previously unknown, useful patterns",
+            "Data mining"
+          ],
+          [
+            "merge data from multiple sources",
+            "Data integration"
+          ],
+          [
+            "predict a category / class label",
+            "Classification"
+          ],
+          [
+            "predict a number, estimate a quantity",
+            "Regression"
+          ],
+          [
+            "no predefined labels, find groups",
+            "Clustering"
+          ],
+          [
+            "often bought together",
+            "Association / frequent pattern mining"
+          ],
+          [
+            "first …, then on a later visit …",
+            "Sequential pattern mining"
+          ],
+          [
+            "compare two groups of data",
+            "Discrimination"
+          ],
+          [
+            "unbounded, continuously arriving data",
+            "Data stream"
+          ]
+        ],
+        "confusions": [
+          [
+            "Classification vs. Clustering",
+            "Có nhãn cho trước thì là Classification. Phải tự tìm nhóm thì là Clustering."
+          ],
+          [
+            "Data Mining vs. KDD",
+            "Data Mining chỉ là một bước. KDD là toàn bộ quá trình từ làm sạch đến trình bày tri thức."
+          ],
+          [
+            "Noise vs. Outlier",
+            "Noise là sai số ngẫu nhiên. Outlier có thể do một cơ chế khác sinh ra nên đáng phân tích."
+          ]
+        ],
+        "formulaGroups": [
+          {
+            "title": "Đọc một luật kết hợp",
+            "items": [
+              {
+                "title": "Support và confidence",
+                "lines": [
+                  "A → B [support, confidence]"
+                ],
+                "note": "Diaper → Beer [0,5%, 75%]: 0,5% số giỏ có cả hai món. Trong các giỏ có Diaper, 75% có thêm Beer."
+              },
+              {
+                "title": "Suy ngược số giao dịch",
+                "lines": [
+                  [
+                    "count(A) =",
+                    [
+                      "support × N",
+                      "confidence"
+                    ]
+                  ]
+                ],
+                "note": "N là tổng số giao dịch."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "examTopic": "Data mining concepts"
     },
     {
       "id": 2,
@@ -172,17 +280,447 @@
               "Covariance": "Hiệp phương sai dương cho thấy hai biến có xu hướng tăng giảm cùng chiều, âm cho thấy ngược chiều. Độ lớn phụ thuộc đơn vị đo.",
               "Pearson Correlation": "Chuẩn hóa hiệp phương sai bằng tích hai độ lệch chuẩn khác 0. Hệ số thuộc [−1, 1] và đo liên hệ tuyến tính. Tương quan không đủ để kết luận nhân quả.",
               "Chi-square Test of Independence": "Dùng bảng đếm để xét hai biến phân loại. Từng ô có kỳ vọng E = tổng hàng × tổng cột / tổng chung. Cộng (O − E)²/E trên các ô để được χ².",
-              "Degrees of Freedom": "Với bảng r hàng và c cột, bậc tự do bằng (r − 1)(c − 1). So sánh thống kê kiểm định với ngưỡng tới hạn tương ứng hoặc dùng p-value."
+              "Degrees of Freedom": "Với bảng r hàng và c cột, bậc tự do bằng (r − 1)(c − 1). So sánh thống kê kiểm định với ngưỡng tới hạn tương ứng hoặc dùng p-value.",
+              "Zero Covariance": "Hai biến độc lập thì hiệp phương sai bằng 0. Chiều ngược lại có thể sai, trừ khi có thêm giả thiết như phân phối chuẩn nhiều chiều.",
+              "Covariance Matrix": "Ma trận đối xứng. Đường chéo chính là phương sai của từng biến, các ô còn lại là hiệp phương sai của từng cặp biến."
             },
             "questionId": "dm2-pearson-nonlinear"
+          },
+          {
+            "title": "Đọc biểu đồ và hình dạng phân phối",
+            "note": "Hai tập dữ liệu có thể có cùng boxplot nhưng histogram khác hẳn, vì boxplot không cho thấy số đỉnh.",
+            "terms": {
+              "Histogram vs. Bar Chart": "Histogram chia dữ liệu số thành khoảng để xem phân phối nên không đổi chỗ cột được. Bar chart so sánh các hạng mục nên đổi chỗ được.",
+              "Quantile Plot": "Vẽ mỗi giá trị cùng tỷ lệ dữ liệu nhỏ hơn hoặc bằng nó. Dùng cho một phân phối.",
+              "Q–Q Plot": "Vẽ phân vị của phân phối này theo phân vị tương ứng của phân phối kia để thấy độ dịch chuyển.",
+              "Scatter Plot": "Mỗi điểm là một cặp giá trị của hai thuộc tính số. Dùng để nhìn quan hệ, cụm điểm và ngoại lệ.",
+              "Skewness": "Lệch dương thường có mode < median < mean, đuôi dài bên phải. Lệch âm thì ngược lại.",
+              "Trimmed Mean": "Bỏ một phần giá trị lớn nhất và nhỏ nhất rồi mới tính trung bình để giảm ảnh hưởng của cực trị."
+            },
+            "questionId": "dm2-theory-histogram-bar"
+          },
+          {
+            "title": "Chất lượng dữ liệu và tích hợp nguồn",
+            "note": "Phân biệt ba lỗi: thiếu giá trị là Incomplete, giá trị sai như lương âm là Noisy, hai trường mâu thuẫn nhau là Inconsistent.",
+            "terms": {
+              "Data Quality Measures": "Accuracy, Completeness, Consistency, Timeliness, Believability (có đáng tin không) và Interpretability (có dễ hiểu không).",
+              "Disguised Missing Data": "Dữ liệu thiếu bị che bằng giá trị mặc định, ví dụ hàng nghìn người cùng sinh ngày 1 tháng 1.",
+              "Handling Missing Values": "Bỏ bản ghi, điền tay, điền hằng số, trung bình, trung bình theo cùng lớp hoặc giá trị có khả năng nhất (Bayes, cây quyết định).",
+              "Handling Noise": "Làm trơn theo bin, hồi quy, phân cụm để tìm ngoại lệ, hoặc kết hợp máy và người kiểm tra.",
+              "Schema Integration & Entity Identification": "Schema Integration ghép tên cột tương ứng. Entity Identification xác định các bản ghi cùng nói về một đối tượng thật.",
+              "Redundancy": "Thuộc tính suy ra được từ thuộc tính khác. Phát hiện bằng phân tích tương quan và hiệp phương sai."
+            },
+            "questionId": "dm2-theory-disguised-missing"
+          },
+          {
+            "title": "Đo độ khác nhau với dữ liệu phi số và phân phối",
+            "note": "KL divergence đo độ khác nhau giữa hai phân phối nhưng không phải metric: đổi chỗ P và Q có thể ra kết quả khác.",
+            "terms": {
+              "Metric": "Khoảng cách không âm, bằng 0 khi và chỉ khi hai điểm trùng nhau, đối xứng và thỏa bất đẳng thức tam giác.",
+              "Nominal · Simple Matching": "Tỷ lệ thuộc tính khác nhau, d = (p − m)/p với m là số thuộc tính trùng.",
+              "Ordinal · Rank": "Đổi thành thứ hạng, đưa về [0, 1], rồi tính như dữ liệu số.",
+              "Mixed Types": "Tính độ khác nhau của từng thuộc tính trong [0, 1] rồi lấy trung bình có trọng số. Bỏ qua thuộc tính bị thiếu.",
+              "KL Divergence": "Lượng thông tin mất đi khi dùng Q để xấp xỉ P. Luôn ≥ 0, bằng 0 khi P = Q. Bằng ∞ nếu P > 0 ở chỗ Q = 0, nên cần làm trơn.",
+              "Hidden Semantics": "Cosine trên túi từ không nhận ra thứ tự từ. “Mèo cắn chuột” và “Chuột cắn mèo” có cùng vectơ."
+            },
+            "questionId": "dm2-theory-kl-metric"
+          },
+          {
+            "title": "Rời rạc hóa, phân cấp khái niệm và giảm dữ liệu",
+            "note": "ChiMerge dùng nhãn lớp nên là phương pháp có giám sát (slide trang 80). Bảng ở trang 76 ghi “unsupervised”, hai chỗ này không khớp nhau.",
+            "terms": {
+              "Supervised vs. Unsupervised Discretization": "Decision-tree analysis và ChiMerge dùng nhãn lớp. Binning, histogram và clustering không dùng nhãn.",
+              "Split vs. Merge": "Decision tree chia từ trên xuống. ChiMerge gộp từ dưới lên hai khoảng kề nhau có χ² thấp nhất.",
+              "Concept Hierarchy": "Thay giá trị chi tiết bằng khái niệm cao hơn: street < city < state < country. Thuộc tính nhiều giá trị khác nhau nhất thường ở mức thấp nhất.",
+              "Parametric vs. Nonparametric Reduction": "Parametric giả định mô hình và chỉ lưu tham số (hồi quy, log-linear). Nonparametric dùng histogram, clustering, sampling.",
+              "Lossless vs. Lossy Compression": "Lossless khôi phục chính xác, thường dùng cho chuỗi. Lossy chỉ khôi phục gần đúng, thường dùng cho ảnh, âm thanh, video.",
+              "Sampling With / Without Replacement": "Có hoàn lại thì một bản ghi có thể được chọn nhiều lần. Không hoàn lại thì mỗi bản ghi được chọn tối đa một lần."
+            },
+            "questionId": "dm2-theory-chimerge"
+          },
+          {
+            "title": "Số chiều lớn và chọn thuộc tính",
+            "note": "Dư thừa (redundant) là lặp lại thông tin của thuộc tính khác. Không liên quan (irrelevant) là không giúp ích cho nhiệm vụ đang làm.",
+            "terms": {
+              "Curse of Dimensionality": "Số chiều tăng thì dữ liệu càng thưa, khoảng cách và mật độ kém ý nghĩa, số không gian con tăng theo hàm mũ.",
+              "Heuristic Search": "d thuộc tính có 2ᵈ tập con. Stepwise selection thêm dần, elimination bỏ dần, không thử hết mọi tập con.",
+              "Principal Components": "Vectơ riêng của ma trận hiệp phương sai, trực giao, xếp theo phương sai giảm dần. PCA chỉ dùng cho dữ liệu số và không dùng nhãn.",
+              "Kernel PCA": "Giảm chiều phi tuyến bằng hàm nhân. Dùng nhân tuyến tính thì trở về PCA thường.",
+              "SNE / t-SNE": "Giữ quan hệ láng giềng bằng cách làm nhỏ KL divergence giữa hai ma trận lân cận."
+            },
+            "questionId": "dm2-theory-stepwise"
           }
         ],
         "questionSlugs": [
           "focus-robust-price",
           "focus-bin-choice",
-          "theory-ordinal"
+          "theory-ordinal",
+          "theory-mode-nominal",
+          "theory-minmax-outlier",
+          "focus-scale-price",
+          "application-asymmetric-distance"
+        ],
+        "cues": [
+          [
+            "labels with no order",
+            "Nominal attribute"
+          ],
+          [
+            "order known, gaps unknown",
+            "Ordinal attribute"
+          ],
+          [
+            "true / inherent zero point",
+            "Ratio-scaled attribute"
+          ],
+          [
+            "positive outcome matters more",
+            "Asymmetric binary, Jaccard"
+          ],
+          [
+            "not affected by extreme values",
+            "Median, IQR"
+          ],
+          [
+            "compare the quantiles of two distributions",
+            "Q–Q plot"
+          ],
+          [
+            "same number of values in each bin",
+            "Equal-frequency (equal-depth) binning"
+          ],
+          [
+            "keep the original attributes",
+            "Feature / attribute subset selection"
+          ],
+          [
+            "new orthogonal axes, maximum variance",
+            "PCA"
+          ],
+          [
+            "contradictory values in a record",
+            "Inconsistent data"
+          ]
+        ],
+        "confusions": [
+          [
+            "Interval vs. Ratio",
+            "Ratio có điểm 0 thật nên nói được “gấp đôi”. Độ C là Interval, độ K là Ratio."
+          ],
+          [
+            "Equal-width vs. Equal-frequency",
+            "Equal-width: các khoảng rộng bằng nhau. Equal-frequency: các khoảng chứa số giá trị gần bằng nhau."
+          ],
+          [
+            "Feature Selection vs. Feature Extraction",
+            "Selection giữ cột gốc. Extraction như PCA tạo cột mới từ các cột cũ."
+          ],
+          [
+            "Correlation vs. Causality",
+            "Hai biến tương quan có thể cùng chịu tác động của biến thứ ba."
+          ]
+        ],
+        "formulaGroups": [
+          {
+            "title": "Chuẩn hóa và chia khoảng",
+            "items": [
+              {
+                "title": "Min–max normalization",
+                "lines": [
+                  [
+                    "x′ = a +",
+                    [
+                      "x − min",
+                      "max − min"
+                    ],
+                    "× (b − a)"
+                  ],
+                  [
+                    "Về [0, 1]   x′ =",
+                    [
+                      "x − min",
+                      "max − min"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Z-score standardization",
+                "lines": [
+                  [
+                    "z =",
+                    [
+                      "x − μ",
+                      "σ"
+                    ]
+                  ]
+                ],
+                "note": "Nếu có train/test, dùng μ và σ tính từ tập train để biến đổi cả hai tập."
+              },
+              {
+                "title": "Decimal scaling",
+                "lines": [
+                  [
+                    "x′ =",
+                    [
+                      "x",
+                      "10ʲ"
+                    ]
+                  ]
+                ],
+                "note": "Chọn j nhỏ nhất sao cho max |x′| < 1."
+              },
+              {
+                "title": "Equal-width binning",
+                "lines": [
+                  [
+                    "w =",
+                    [
+                      "max − min",
+                      "k"
+                    ]
+                  ]
+                ],
+                "note": "k là số khoảng. Khi làm trơn, bin mean thay mỗi giá trị bằng trung bình của bin. Bin boundary thay bằng biên gần nhất."
+              },
+              {
+                "title": "Mean absolute deviation",
+                "lines": [
+                  [
+                    "s =",
+                    [
+                      "Σ |xᵢ − m|",
+                      "n"
+                    ]
+                  ]
+                ],
+                "note": "m là trung bình. Dùng s thay cho độ lệch chuẩn khi muốn bớt nhạy với ngoại lệ."
+              }
+            ]
+          },
+          {
+            "title": "Khoảng cách và độ tương đồng",
+            "items": [
+              {
+                "title": "Manhattan, Euclidean và supremum",
+                "lines": [
+                  "L₁ = Σ |xᵢ − yᵢ|",
+                  "L₂ = √[Σ (xᵢ − yᵢ)²]",
+                  "L∞ = maxᵢ |xᵢ − yᵢ|"
+                ]
+              },
+              {
+                "title": "Minkowski",
+                "lines": [
+                  "dₚ(x, y) = [Σ |xᵢ − yᵢ|ᵖ]¹⁄ᵖ"
+                ],
+                "note": "p ≥ 1. Với p = 1, ta có Manhattan. Với p = 2, ta có Euclidean."
+              },
+              {
+                "title": "Cosine similarity",
+                "lines": [
+                  [
+                    "cos(x, y) =",
+                    [
+                      "x · y",
+                      "‖x‖ × ‖y‖"
+                    ]
+                  ],
+                  "x · y = Σ xᵢyᵢ"
+                ]
+              },
+              {
+                "title": "Jaccard similarity và distance",
+                "lines": [
+                  [
+                    "J =",
+                    [
+                      "n₁₁",
+                      "n₁₁ + n₁₀ + n₀₁"
+                    ]
+                  ],
+                  "dⱼ = 1 − J"
+                ],
+                "note": "n₁₁ đếm vị trí hai giá trị cùng là 1. n₁₀ và n₀₁ đếm vị trí khác nhau. Bỏ qua cặp 0–0."
+              },
+              {
+                "title": "Simple matching similarity",
+                "lines": [
+                  [
+                    "SMC =",
+                    [
+                      "n₁₁ + n₀₀",
+                      "n₁₁ + n₀₀ + n₁₀ + n₀₁"
+                    ]
+                  ]
+                ],
+                "note": "Tính cả n₀₀, số vị trí hai giá trị cùng là 0."
+              },
+              {
+                "title": "Chuẩn hóa thứ bậc",
+                "lines": [
+                  [
+                    "z =",
+                    [
+                      "r − 1",
+                      "M − 1"
+                    ]
+                  ]
+                ],
+                "note": "r là hạng, M là số mức."
+              },
+              {
+                "title": "Khoảng cách cho thuộc tính định danh",
+                "lines": [
+                  [
+                    "d =",
+                    [
+                      "p − m",
+                      "p"
+                    ]
+                  ]
+                ],
+                "note": "p là số thuộc tính, m là số thuộc tính trùng nhau."
+              },
+              {
+                "title": "Kiểu hỗn hợp",
+                "lines": [
+                  [
+                    "d(i, j) =",
+                    [
+                      "Σ wᶠ dᶠ",
+                      "Σ wᶠ"
+                    ]
+                  ]
+                ],
+                "note": "Mỗi dᶠ nằm trong [0, 1]. Đặt wᶠ = 0 nếu thiếu giá trị."
+              }
+            ]
+          },
+          {
+            "title": "Thống kê, chi-square và PCA",
+            "items": [
+              {
+                "title": "Mean, weighted mean và IQR",
+                "lines": [
+                  [
+                    "x̄ =",
+                    [
+                      "Σ xᵢ",
+                      "n"
+                    ]
+                  ],
+                  [
+                    "x̄ có trọng số =",
+                    [
+                      "Σ wᵢxᵢ",
+                      "Σ wᵢ"
+                    ]
+                  ],
+                  "IQR = Q₃ − Q₁"
+                ]
+              },
+              {
+                "title": "Variance và standard deviation",
+                "lines": [
+                  [
+                    "σ² =",
+                    [
+                      "Σ (xᵢ − μ)²",
+                      "N"
+                    ]
+                  ],
+                  [
+                    "s² =",
+                    [
+                      "Σ (xᵢ − x̄)²",
+                      "n − 1"
+                    ]
+                  ]
+                ],
+                "note": "σ² là phương sai tổng thể. s² là phương sai mẫu. Độ lệch chuẩn là căn bậc hai của phương sai."
+              },
+              {
+                "title": "Covariance và Pearson",
+                "lines": [
+                  "Cov(X, Y) = E[XY] − E[X]E[Y]",
+                  [
+                    "sₓᵧ =",
+                    [
+                      "Σ (xᵢ − x̄)(yᵢ − ȳ)",
+                      "n − 1"
+                    ]
+                  ],
+                  [
+                    "r =",
+                    [
+                      "sₓᵧ",
+                      "sₓ × sᵧ"
+                    ]
+                  ]
+                ],
+                "note": "Cov(X, Y) là hiệp phương sai tổng thể. sₓᵧ là hiệp phương sai mẫu."
+              },
+              {
+                "title": "Chi-square",
+                "lines": [
+                  [
+                    "E =",
+                    [
+                      "tổng hàng × tổng cột",
+                      "tổng toàn bảng"
+                    ]
+                  ],
+                  [
+                    "χ² = Σ",
+                    [
+                      "(O − E)²",
+                      "E"
+                    ]
+                  ],
+                  "df = (số hàng − 1)(số cột − 1)"
+                ],
+                "note": "O là tần số quan sát. E là tần số kỳ vọng. Cộng qua tất cả các ô."
+              },
+              {
+                "title": "PCA",
+                "lines": [
+                  [
+                    "Tỷ lệ phương sai =",
+                    [
+                      "tổng k trị riêng lớn nhất",
+                      "tổng mọi trị riêng"
+                    ]
+                  ],
+                  "Điểm chiếu = (x − x̄) · v"
+                ],
+                "note": "k là số thành phần được giữ. v là vector đơn vị theo hướng thành phần chính."
+              },
+              {
+                "title": "KL divergence",
+                "lines": [
+                  [
+                    "D(P‖Q) = Σ p(x) log",
+                    [
+                      "p(x)",
+                      "q(x)"
+                    ]
+                  ]
+                ],
+                "note": "Dùng log cơ số 2 thì đơn vị là bit."
+              },
+              {
+                "title": "Quan hệ mean, median, mode",
+                "lines": [
+                  "mean − mode ≈ 3 × (mean − median)"
+                ],
+                "note": "Công thức kinh nghiệm cho dữ liệu một đỉnh, lệch vừa phải."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "examTopic": "Data measurements and preprocessing"
     },
     {
       "id": 4,
@@ -257,14 +795,202 @@
               "Kulczynski & Imbalance Ratio": "Kulc là trung bình Confidence của hai chiều. IR lấy độ chênh tuyệt đối giữa n(A) và n(B) chia cho số giỏ có ít nhất một trong hai mục. IR gần 0 cho thấy tần suất hai vế gần nhau."
             },
             "questionId": "dm4-closed-equal"
+          },
+          {
+            "title": "Cải tiến Apriori và mở rộng FP-growth",
+            "note": "Khi đề hỏi cải tiến Apriori, xem câu hỏi nhắm vào giảm số lần quét dữ liệu hay giảm số ứng viên.",
+            "terms": {
+              "Reduce Database Scans": "Partitioning (hai lần quét) và dynamic itemset counting.",
+              "Shrink the Number of Candidates": "DHP (băm), support lower bounding và sampling.",
+              "Partition Theorem": "Tập phổ biến trên toàn bộ dữ liệu phải phổ biến ở ít nhất một phân hoạch.",
+              "Diffset": "ECLAT chỉ lưu phần TID bị mất khi mở rộng tập mục. Ví dụ t(e) = {10, 20, 30}, t(ce) = {10, 30} thì diffset là {20}.",
+              "Parallel vs. Partition Projection": "Chiếu song song tốn chỗ nhưng xử lý đồng thời được. Chiếu phân hoạch tiết kiệm chỗ và làm lần lượt.",
+              "Single-path FP-tree": "Cây chỉ có một đường thì sinh ngay mọi tổ hợp các mục trên đường đó.",
+              "CLOSET+": "Khai phá trực tiếp tập đóng. Nếu Y xuất hiện trong mọi giao dịch có X thì gộp Y với X."
+            },
+            "questionId": "dm4-theory-diffset"
+          },
+          {
+            "title": "Độ đo tính thú vị và tính bất biến",
+            "note": "Luật có Support và Confidence cao vẫn có thể gây hiểu nhầm. Hãy so Confidence với tỷ lệ chung của vế phải.",
+            "terms": {
+              "Objective vs. Subjective": "Objective tính từ dữ liệu: support, confidence, lift. Subjective dựa vào người dùng: bất ngờ, mới, đúng nhu cầu.",
+              "Chi-square (χ²)": "χ² lớn cho thấy hai mục có tương quan. Muốn biết chiều âm hay dương thì so số quan sát với số kỳ vọng.",
+              "Null-invariance": "Giá trị không đổi khi thêm giao dịch không chứa mục nào đang xét. Lift và χ² không có tính chất này.",
+              "Null-invariant Measures": "All-confidence, max-confidence, Jaccard, cosine và Kulczynski.",
+              "Kulczynski + Imbalance Ratio": "Nên dùng cặp này khi có nhiều giao dịch rỗng. Kulc cho mức liên hệ trung bình, IR cho biết hai chiều lệch nhau bao nhiêu."
+            },
+            "questionId": "dm4-theory-null-invariance"
           }
         ],
         "questionSlugs": [
           "focus-missing-pair",
           "theory-lift-negative",
-          "theory-fp-order"
+          "theory-fp-order",
+          "theory-lossless",
+          "theory-misleading-rule",
+          "focus-lift-meaning",
+          "application-nuts-eggs"
+        ],
+        "cues": [
+          [
+            "fraction of all transactions",
+            "Support"
+          ],
+          [
+            "among transactions that contain X",
+            "Confidence"
+          ],
+          [
+            "compared with independence",
+            "Lift"
+          ],
+          [
+            "any subset of a frequent itemset is frequent",
+            "Downward closure (Apriori)"
+          ],
+          [
+            "level-wise, generate and test candidates",
+            "Apriori"
+          ],
+          [
+            "vertical format, intersect TID lists",
+            "ECLAT"
+          ],
+          [
+            "without candidate generation, prefix tree",
+            "FP-growth"
+          ],
+          [
+            "no superset with the same support",
+            "Closed pattern (lossless)"
+          ],
+          [
+            "no frequent superset",
+            "Max-pattern (lossy)"
+          ],
+          [
+            "contain neither A nor B",
+            "Null transactions"
+          ]
+        ],
+        "confusions": [
+          [
+            "Closed vs. Maximal",
+            "Mọi tập tối đại đều đóng, chiều ngược lại có thể sai. Tập đóng giữ được độ hỗ trợ, tập tối đại thì không."
+          ],
+          [
+            "Confidence vs. Lift",
+            "Confidence cao vẫn có thể có Lift < 1 nếu vế phải vốn rất phổ biến."
+          ],
+          [
+            "DHP bucket count",
+            "Ô băm dưới ngưỡng thì loại mọi cặp trong ô. Ô đạt ngưỡng chưa chứng minh cặp nào phổ biến."
+          ]
+        ],
+        "formulaGroups": [
+          {
+            "title": "Support, confidence và lift",
+            "items": [
+              {
+                "title": "Support",
+                "lines": [
+                  [
+                    "sup(A → B) =",
+                    [
+                      "count(A ∪ B)",
+                      "N"
+                    ]
+                  ]
+                ],
+                "note": "N là tổng số giao dịch. count(A ∪ B) đếm các giao dịch chứa đủ mục của A và B."
+              },
+              {
+                "title": "Confidence",
+                "lines": [
+                  [
+                    "conf(A → B) =",
+                    [
+                      "count(A ∪ B)",
+                      "count(A)"
+                    ]
+                  ]
+                ],
+                "note": "Mẫu số là số giao dịch chứa vế trái A."
+              },
+              {
+                "title": "Lift",
+                "lines": [
+                  [
+                    "lift(A → B) =",
+                    [
+                      "conf(A → B)",
+                      "sup(B)"
+                    ]
+                  ]
+                ],
+                "note": "Lift > 1 nghĩa là A và B đồng xuất hiện nhiều hơn mức kỳ vọng nếu độc lập."
+              },
+              {
+                "title": "Kulczynski",
+                "lines": [
+                  [
+                    "Kulc(A, B) =",
+                    [
+                      "P(B | A) + P(A | B)",
+                      "2"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Imbalance ratio",
+                "lines": [
+                  [
+                    "IR(A, B) =",
+                    [
+                      "|sup(A) − sup(B)|",
+                      "sup(A) + sup(B) − sup(A ∪ B)"
+                    ]
+                  ]
+                ],
+                "note": "IR = 0 khi hai vế xuất hiện nhiều như nhau. sup(A ∪ B) đếm giao dịch chứa cả A và B."
+              },
+              {
+                "title": "All-confidence và cosine",
+                "lines": [
+                  "all-conf = min{P(A | B), P(B | A)}",
+                  "cosine = √[P(A | B) × P(B | A)]"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Điều kiện prune",
+            "items": [
+              {
+                "title": "Apriori pruning",
+                "note": "Loại một ứng viên nếu có tập con không đạt minsup."
+              },
+              {
+                "title": "ECLAT",
+                "lines": [
+                  "TID(A ∪ B) = TID(A) ∩ TID(B)"
+                ],
+                "note": "Lấy giao hai tập mã giao dịch để đếm các giao dịch chứa đủ hai tập mục."
+              },
+              {
+                "title": "Số tập con và số luật",
+                "lines": [
+                  "Tập con khác rỗng của k mục = 2ᵏ − 1",
+                  "Luật dùng đủ k mục = 2ᵏ − 2"
+                ]
+              }
+            ]
+          }
         ]
-      }
+      },
+      "examTopic": "Pattern mining"
     },
     {
       "id": 6,
@@ -354,14 +1080,321 @@
               "Gradient Boosting": "Mỗi mô hình mới học hướng làm giảm hàm mất mát. Với mất mát bình phương, hướng đó tương ứng với phần dư còn lại."
             },
             "questionId": "dm6-forest-diversity"
+          },
+          {
+            "title": "Hồi quy tuyến tính, logistic và cách huấn luyện",
+            "note": "Tên gọi là hồi quy nhưng Logistic Regression dùng để phân lớp, vì đầu ra là xác suất thuộc lớp.",
+            "terms": {
+              "Classification vs. Numeric Prediction": "Phân lớp dự đoán nhãn rời rạc. Numeric prediction dự đoán giá trị liên tục.",
+              "Least Squares": "Hồi quy tuyến tính chọn w và b để tổng bình phương sai số nhỏ nhất. Có công thức nghiệm trực tiếp.",
+              "Maximum Likelihood Estimation": "Hồi quy logistic chọn trọng số làm dữ liệu quan sát được có khả năng xảy ra cao nhất. Không có công thức nghiệm trực tiếp.",
+              "Gradient Descent": "Đi từng bước ngược hướng gradient để giảm hàm mất mát. Gradient ascent đi theo hướng gradient để tăng log-likelihood."
+            },
+            "questionId": "dm6-theory-logistic-training"
+          },
+          {
+            "title": "Ưu nhược điểm và dữ liệu mất cân bằng",
+            "note": "Dữ liệu lệch lớp thì đừng nhìn Accuracy. Hãy xem Recall, Precision, F1 hoặc ROC của lớp hiếm.",
+            "terms": {
+              "Decision Tree": "Ưu điểm: dễ giải thích, không cần chuẩn hóa, dùng được nhiều kiểu thuộc tính. Nhược điểm: không ổn định, dễ quá khớp, chia nút tham lam.",
+              "Eager vs. Lazy Learning": "Eager dựng mô hình trước (cây quyết định, Naive Bayes). Lazy lưu mẫu, học nhanh nhưng dự đoán chậm (k-NN, case-based reasoning).",
+              "Oversampling & Under-sampling": "Oversampling tăng mẫu lớp hiếm. Under-sampling bỏ bớt mẫu lớp đa số. Synthesizing tạo mẫu mới cho lớp hiếm.",
+              "Threshold-moving & Class Weights": "Xử lý ở mức thuật toán: hạ ngưỡng để bắt thêm lớp hiếm, hoặc phạt nặng hơn khi bỏ sót.",
+              "Fβ Score": "β > 1 coi trọng Recall, β < 1 coi trọng Precision, β = 1 là F1.",
+              "Leave-one-out": "K-fold với k bằng số mẫu. Mỗi lần kiểm tra một mẫu, hợp với dữ liệu nhỏ.",
+              "No Single Best Method": "Không phương pháp nào tốt nhất cho mọi tập dữ liệu."
+            },
+            "questionId": "dm6-theory-under-sampling"
           }
         ],
         "questionSlugs": [
           "focus-clean-split",
           "theory-precision",
-          "theory-bayes"
+          "theory-bayes",
+          "theory-specificity",
+          "theory-bagging-boosting",
+          "focus-flagged",
+          "focus-weighted-gain"
+        ],
+        "cues": [
+          [
+            "normalize information gain, many-valued attribute",
+            "Gain ratio (C4.5)"
+          ],
+          [
+            "features independent given the class",
+            "Naive Bayes"
+          ],
+          [
+            "avoid zero probability",
+            "Laplace correction"
+          ],
+          [
+            "stores tuples, waits for a query",
+            "Lazy learner (k-NN)"
+          ],
+          [
+            "maps to a value between 0 and 1",
+            "Sigmoid"
+          ],
+          [
+            "of the predicted positives, how many are right",
+            "Precision"
+          ],
+          [
+            "of the actual positives, how many are found",
+            "Recall (sensitivity)"
+          ],
+          [
+            "low training error, high test error",
+            "Overfitting"
+          ],
+          [
+            "bootstrap samples, trained in parallel",
+            "Bagging"
+          ],
+          [
+            "focus on misclassified tuples, in sequence",
+            "Boosting"
+          ],
+          [
+            "random attributes at each split",
+            "Random forest"
+          ]
+        ],
+        "confusions": [
+          [
+            "Precision vs. Recall",
+            "Precision chia cho số dự đoán dương. Recall chia cho số dương thật."
+          ],
+          [
+            "Validation vs. Test Set",
+            "Validation dùng để chọn mô hình. Test chỉ dùng để đánh giá lần cuối."
+          ],
+          [
+            "Bagging vs. Boosting",
+            "Bagging huấn luyện song song, phiếu ngang nhau. Boosting huấn luyện tuần tự, phiếu có trọng số."
+          ],
+          [
+            "Small k vs. Large k",
+            "Trong k-NN, k nhỏ: bias thấp, variance cao. k lớn: bias cao, variance thấp."
+          ]
+        ],
+        "formulaGroups": [
+          {
+            "title": "Cây quyết định và bộ phân lớp",
+            "items": [
+              {
+                "title": "Entropy và information gain",
+                "lines": [
+                  "H = −Σ pᵢ log₂(pᵢ)",
+                  [
+                    "Gain = H(nút cha) − Σ",
+                    [
+                      "|Dᵥ|",
+                      "|D|"
+                    ],
+                    "H(Dᵥ)"
+                  ]
+                ],
+                "note": "Quy ước 0 log₂(0) = 0. H(Dᵥ) là entropy của nhánh v."
+              },
+              {
+                "title": "Gain ratio",
+                "lines": [
+                  [
+                    "Gain ratio =",
+                    [
+                      "gain",
+                      "split information"
+                    ]
+                  ]
+                ],
+                "note": "Dùng khi split information khác 0."
+              },
+              {
+                "title": "Bayes và Naive Bayes",
+                "lines": [
+                  [
+                    "P(C | X) =",
+                    [
+                      "P(X | C) P(C)",
+                      "P(X)"
+                    ]
+                  ],
+                  "Naive Bayes score = P(C) × ∏ P(xᵢ | C)"
+                ],
+                "note": "So điểm giữa các lớp với cùng quan sát X."
+              },
+              {
+                "title": "Laplace smoothing",
+                "lines": [
+                  [
+                    "Xác suất =",
+                    [
+                      "count + 1",
+                      "số mẫu của lớp + k"
+                    ]
+                  ]
+                ],
+                "note": "k là số giá trị có thể nhận của thuộc tính."
+              },
+              {
+                "title": "Logistic regression",
+                "lines": [
+                  "z = w · x + b",
+                  [
+                    "p =",
+                    [
+                      "1",
+                      "1 + exp(−z)"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Split information",
+                "lines": [
+                  [
+                    "SplitInfo = −Σ",
+                    [
+                      "|Dᵥ|",
+                      "|D|"
+                    ],
+                    "log₂",
+                    [
+                      "|Dᵥ|",
+                      "|D|"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "k-NN có trọng số",
+                "lines": [
+                  [
+                    "w =",
+                    [
+                      "1",
+                      "d²"
+                    ]
+                  ]
+                ],
+                "note": "d là khoảng cách tới điểm cần dự đoán. Có đề dùng w = 1/d."
+              },
+              {
+                "title": "AdaBoost",
+                "lines": [
+                  [
+                    "α = ½ ln",
+                    [
+                      "1 − ε",
+                      "ε"
+                    ]
+                  ]
+                ],
+                "note": "ε là tổng trọng số của các mẫu bị phân loại sai. ε càng nhỏ thì phiếu α càng lớn."
+              },
+              {
+                "title": "Hồi quy tuyến tính",
+                "lines": [
+                  [
+                    "w =",
+                    [
+                      "Σ (xᵢ − x̄)(yᵢ − ȳ)",
+                      "Σ (xᵢ − x̄)²"
+                    ]
+                  ],
+                  "b = ȳ − w x̄"
+                ],
+                "note": "Làm nhỏ nhất Σ (yᵢ − wxᵢ − b)²."
+              }
+            ]
+          },
+          {
+            "title": "Confusion matrix",
+            "items": [
+              {
+                "title": "Accuracy",
+                "lines": [
+                  [
+                    "Accuracy =",
+                    [
+                      "TP + TN",
+                      "TP + TN + FP + FN"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Precision và recall",
+                "lines": [
+                  [
+                    "Precision =",
+                    [
+                      "TP",
+                      "TP + FP"
+                    ]
+                  ],
+                  [
+                    "Recall =",
+                    [
+                      "TP",
+                      "TP + FN"
+                    ]
+                  ]
+                ],
+                "note": "Precision xét các dự đoán dương. Recall xét các ca thực sự dương."
+              },
+              {
+                "title": "Specificity và false-positive rate",
+                "lines": [
+                  [
+                    "Specificity =",
+                    [
+                      "TN",
+                      "TN + FP"
+                    ]
+                  ],
+                  [
+                    "FPR =",
+                    [
+                      "FP",
+                      "FP + TN"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "F1-score",
+                "lines": [
+                  [
+                    "F1 =",
+                    [
+                      "2TP",
+                      "2TP + FP + FN"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Fβ-score",
+                "lines": [
+                  [
+                    "Fβ =",
+                    [
+                      "(β² + 1) × P × R",
+                      "β² × P + R"
+                    ]
+                  ]
+                ],
+                "note": "P là precision, R là recall."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "examTopic": "Classification"
     },
     {
       "id": 8,
@@ -451,14 +1484,248 @@
               "Internal & External Evaluation": "Đánh giá nội tại như Silhouette chỉ dùng dữ liệu và phân cụm. Đánh giá bên ngoài như Purity hoặc NMI cần nhãn tham chiếu để so sánh."
             },
             "questionId": "dm8-intrinsic-extrinsic"
+          },
+          {
+            "title": "Yêu cầu và các nhóm phương pháp",
+            "note": "Nhìn từ khóa để chọn nhóm: tâm cụm là partitioning, cây dendrogram là hierarchical, ε và MinPts là density-based, ô lưới là grid-based.",
+            "terms": {
+              "Exclusive vs. Non-exclusive": "Exclusive cho mỗi đối tượng vào đúng một cụm. Non-exclusive cho phép thuộc nhiều cụm.",
+              "Full Space vs. Subspace": "Dữ liệu ít chiều thường phân cụm trên mọi thuộc tính. Dữ liệu nhiều chiều thường cần tìm cụm trong không gian con.",
+              "Constraint-based Clustering": "Chia cụm theo điều kiện người dùng đặt ra, ví dụ mỗi cụm có ít nhất 50 khách.",
+              "Partitioning": "K-means, K-medoids, K-medians, K-modes. Phải chọn trước K.",
+              "Hierarchical": "AGNES, DIANA, BIRCH, CURE, CHAMELEON. Không cần chọn trước K.",
+              "Density-based & Grid-based": "DBSCAN, OPTICS, DENCLUE theo mật độ. STING, CLIQUE theo lưới.",
+              "Model-based · EM": "Giả định dữ liệu sinh từ các phân phối như Gauss. EM lặp giữa ước lượng xác suất thuộc cụm và cập nhật tham số."
+            },
+            "questionId": "dm8-theory-non-exclusive"
+          },
+          {
+            "title": "Biến thể của K-means và phân cấp mở rộng",
+            "note": "Chọn biến thể theo khó khăn gặp phải: có ngoại lệ thì K-medians hoặc K-medoids, dữ liệu phân loại thì K-modes, cụm cong thì Kernel K-means.",
+            "terms": {
+              "K-medians": "Dùng trung vị từng thuộc tính với khoảng cách L₁ nên ít bị cực trị ảnh hưởng.",
+              "K-prototype": "Dùng cho dữ liệu có cả thuộc tính số và thuộc tính phân loại.",
+              "Kernel K-means": "Phân cụm trong không gian đặc trưng tạo bởi hàm nhân nên tách được cụm không lồi. Tốn bộ nhớ vì cần ma trận n × n.",
+              "CLARA & CLARANS": "CLARA chạy PAM trên mẫu dữ liệu. CLARANS lấy mẫu ngẫu nhiên lại trong quá trình tìm.",
+              "No Undo": "Phân cụm phân cấp không hoàn tác được bước gộp hoặc tách đã làm.",
+              "CF-tree · BIRCH": "CF = (n, LS, SS) cộng được khi gộp cụm. Cây có hai tham số: branching factor và đường kính tối đa của cụm con ở lá. BIRCH thiên về cụm hình cầu.",
+              "CURE & CHAMELEON": "CURE dùng nhiều điểm đại diện rải rác cho mỗi cụm. CHAMELEON phân hoạch đồ thị k láng giềng gần nhất."
+            },
+            "questionId": "dm8-theory-k-prototype"
+          },
+          {
+            "title": "OPTICS và các chỉ số đánh giá khác",
+            "note": "Hỏi trước: có nhãn thật (ground truth) hay không. Có thì dùng Purity, NMI, Jaccard. Không có thì dùng Silhouette, Dunn.",
+            "terms": {
+              "Core-distance": "Bán kính nhỏ nhất để một điểm trở thành điểm lõi. Không xác định nếu trong ε chưa đủ MinPts điểm.",
+              "Reachability Distance (OPTICS)": "max(core-distance của p, khoảng cách p–q). Không xác định nếu p không phải điểm lõi.",
+              "Density-connected": "p và q cùng density-reachable từ một điểm o. Quan hệ này đối xứng.",
+              "Hopkins Statistic": "Kiểm tra dữ liệu có xu hướng tạo cụm hay chỉ phân bố ngẫu nhiên. Làm trước khi phân cụm.",
+              "Dunn Index": "Khoảng cách nhỏ nhất giữa hai cụm chia cho đường kính cụm lớn nhất. Càng lớn càng tốt, nhưng nhạy với ngoại lệ.",
+              "Purity & NMI": "Purity dễ đạt 1 khi chia quá nhỏ. NMI trong [0, 1], gần 1 là khớp với nhãn thật.",
+              "Pairwise Jaccard": "TP/(TP + FN + FP), bỏ qua true negative.",
+              "Four Extrinsic Criteria": "Cluster homogeneity, cluster completeness, rag bag và small cluster preservation."
+            },
+            "questionId": "dm8-theory-dunn"
           }
         ],
         "questionSlugs": [
           "focus-real-center",
           "focus-border",
-          "theory-silhouette"
+          "theory-silhouette",
+          "theory-kmeans-not-limit",
+          "theory-nmi",
+          "focus-closest-link",
+          "focus-count-cores"
+        ],
+        "cues": [
+          [
+            "actual data object as the center",
+            "K-medoids (PAM)"
+          ],
+          [
+            "categorical data, most frequent values",
+            "K-modes"
+          ],
+          [
+            "bottom-up, merge clusters",
+            "Agglomerative (AGNES)"
+          ],
+          [
+            "top-down, split clusters",
+            "Divisive (DIANA)"
+          ],
+          [
+            "closest pair / farthest pair",
+            "Single link / complete link"
+          ],
+          [
+            "arbitrary shape, handles noise",
+            "DBSCAN"
+          ],
+          [
+            "cluster ordering, reachability plot",
+            "OPTICS"
+          ],
+          [
+            "clustering feature, CF-tree",
+            "BIRCH"
+          ],
+          [
+            "statistics stored in grid cells",
+            "STING"
+          ],
+          [
+            "dense units in subspaces, Apriori",
+            "CLIQUE"
+          ],
+          [
+            "no ground truth",
+            "Silhouette, Dunn index"
+          ]
+        ],
+        "confusions": [
+          [
+            "K-means vs. K-medoids",
+            "Tâm của K-means là trung bình, có thể không phải điểm thật. Medoid luôn là một đối tượng có trong dữ liệu."
+          ],
+          [
+            "Border Point vs. Noise",
+            "Cả hai đều không đủ MinPts. Border nằm trong ε của một điểm lõi, Noise thì không."
+          ],
+          [
+            "STING vs. CLIQUE",
+            "STING lưu thống kê ở lưới nhiều mức. CLIQUE tìm ô dày đặc trong không gian con."
+          ],
+          [
+            "K-means++ trong slide",
+            "Slide trang 24 viết là chọn tâm “farthest”. Chính xác là chọn ngẫu nhiên, điểm càng xa càng dễ được chọn."
+          ]
+        ],
+        "formulaGroups": [
+          {
+            "title": "Tâm cụm, mật độ và đánh giá",
+            "items": [
+              {
+                "title": "Centroid và SSE",
+                "lines": [
+                  [
+                    "μₖ =",
+                    [
+                      "Σ x",
+                      "|Cₖ|"
+                    ]
+                  ],
+                  "SSE = Σₖ Σₓ∈Cₖ ‖x − μₖ‖²"
+                ],
+                "note": "Tính centroid từ các điểm x thuộc cụm Cₖ."
+              },
+              {
+                "title": "DBSCAN",
+                "lines": [
+                  "Điểm lõi: |Nε(p)| ≥ MinPts"
+                ],
+                "note": "Thông thường tính cả p trong Nε(p). Điểm biên nằm trong lân cận của điểm lõi và không đủ MinPts. Các điểm còn lại là noise."
+              },
+              {
+                "title": "Silhouette",
+                "lines": [
+                  [
+                    "s =",
+                    [
+                      "b − a",
+                      "max(a, b)"
+                    ]
+                  ]
+                ],
+                "note": "a là khoảng cách trung bình trong cụm. b là khoảng cách trung bình nhỏ nhất đến một cụm khác."
+              },
+              {
+                "title": "BIRCH",
+                "lines": [
+                  "CF = (n, LS, SS)",
+                  [
+                    "Tâm cụm =",
+                    [
+                      "LS",
+                      "n"
+                    ]
+                  ]
+                ],
+                "note": "Gộp hai cụm thì cộng từng phần: n, LS và SS."
+              },
+              {
+                "title": "OPTICS",
+                "lines": [
+                  "reach(p, q) = max(core(p), d(p, q))"
+                ],
+                "note": "p là điểm lõi, core(p) là core-distance của p."
+              },
+              {
+                "title": "Dunn index",
+                "lines": [
+                  [
+                    "DI =",
+                    [
+                      "khoảng cách nhỏ nhất giữa hai cụm",
+                      "đường kính cụm lớn nhất"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Purity",
+                "lines": [
+                  [
+                    "purity =",
+                    [
+                      "Σᵢ maxⱼ |Cᵢ ∩ Gⱼ|",
+                      "n"
+                    ]
+                  ]
+                ],
+                "note": "Trong mỗi cụm Cᵢ, đếm số điểm của lớp thật Gⱼ đông nhất. Cộng lại rồi chia cho tổng số điểm n."
+              },
+              {
+                "title": "Jaccard theo cặp và NMI",
+                "lines": [
+                  [
+                    "Jaccard =",
+                    [
+                      "TP",
+                      "TP + FN + FP"
+                    ]
+                  ],
+                  [
+                    "NMI =",
+                    [
+                      "I(C, G)",
+                      "√[H(C) × H(G)]"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Ước lượng nhanh số cụm",
+                "lines": [
+                  "k ≈ √(n/2)"
+                ],
+                "note": "Mỗi cụm khi đó có khoảng √(2n) điểm."
+              },
+              {
+                "title": "Khoảng cách giữa hai cụm",
+                "lines": [
+                  "Single = min d(x, y)",
+                  "Complete = max d(x, y)",
+                  "Average = trung bình mọi d(x, y)"
+                ],
+                "note": "x thuộc cụm này, y thuộc cụm kia."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "examTopic": "Clustering"
     },
     {
       "id": 11,
@@ -533,14 +1800,198 @@
               "Model Limitations": "Sai số tái tạo lớn gợi ý mẫu không khớp cấu trúc đã học. Mô hình quá linh hoạt có thể tái tạo tốt cả điểm bất thường nên sai số nhỏ chưa đảm bảo mẫu bình thường."
             },
             "questionId": "dm11-basic-reconstruction-signal"
+          },
+          {
+            "title": "Kiểm định và mô hình thống kê",
+            "note": "Phương pháp thống kê có ưu điểm là giải thích được bằng xác suất, nhưng khó dùng khi dữ liệu nhiều chiều.",
+            "terms": {
+              "Parametric vs. Nonparametric": "Parametric giả định phân phối có số tham số hữu hạn, ví dụ μ và σ. Nonparametric học từ dữ liệu, ví dụ histogram và kernel density.",
+              "Grubbs’ Test": "Kiểm định một biến. Tính |x − μ|/σ rồi so với ngưỡng suy ra từ phân phối t.",
+              "Mahalanobis Distance": "Dùng cho nhiều biến. Có xét phương sai và tương quan thông qua ma trận hiệp phương sai nghịch đảo.",
+              "Mixture Model": "Dữ liệu bình thường gồm nhiều nhóm thì dùng nhiều phân phối, ước lượng bằng EM.",
+              "Bin Size": "Bin quá hẹp dễ báo nhầm. Bin quá rộng dễ bỏ sót ngoại lệ.",
+              "Bandwidth": "Tham số làm trơn của kernel density. Nhỏ thì đường cong bám sát nhiễu, lớn thì quá trơn."
+            },
+            "questionId": "dm11-theory-grubbs"
+          },
+          {
+            "title": "Học có nhãn, mô hình một lớp và không gian con",
+            "note": "Chỉ có nhãn của dữ liệu bình thường thì nghĩ tới one-class model. Không có nhãn nào thì dùng phương pháp không giám sát.",
+            "terms": {
+              "Supervised, Semi-supervised, Unsupervised": "Có giám sát gặp khó vì ngoại lệ rất ít. Bán giám sát chỉ có ít nhãn. Không giám sát giả định dữ liệu bình thường tụ thành nhóm.",
+              "One-class Model": "Chỉ học lớp bình thường. Mẫu nào nằm ngoài lớp này bị coi là ngoại lệ.",
+              "Novelty Detection": "Mẫu mới sau khi xác nhận được đưa vào mô hình bình thường, lần sau không bị báo nữa.",
+              "Matrix Factorization vs. Pattern-based Compression": "Phân rã ma trận dùng cho dữ liệu số, xét sai số tái tạo. Nén theo mẫu dùng cho dữ liệu phân loại, mã càng dài càng đáng ngờ.",
+              "HilOut": "Cộng khoảng cách tới k láng giềng gần nhất rồi xếp hạng, không dùng ngưỡng khoảng cách tuyệt đối.",
+              "Sparsity Coefficient": "S(C) âm nhiều nghĩa là ô chứa ít đối tượng hơn kỳ vọng. Lưới chia theo equal-depth.",
+              "ABOD": "Đo biến thiên của góc. ABOF càng nhỏ càng có khả năng là ngoại lệ.",
+              "Score Aggregation": "Chuẩn hóa điểm trước, rồi lấy trung bình hoặc giá trị lớn nhất của các bộ phát hiện."
+            },
+            "questionId": "dm11-theory-one-class"
           }
         ],
         "questionSlugs": [
           "focus-sequence-alarm",
           "focus-unusual-season",
-          "theory-lof-high"
+          "theory-lof-high",
+          "theory-low-probability",
+          "theory-wide-bins",
+          "focus-upper-fence",
+          "focus-local-ratio"
+        ],
+        "cues": [
+          [
+            "deviates from the whole data set",
+            "Global outlier"
+          ],
+          [
+            "unusual only in a certain situation",
+            "Contextual outlier"
+          ],
+          [
+            "a group deviates, single objects look normal",
+            "Collective outlier"
+          ],
+          [
+            "density compared with its neighbors",
+            "LOF (density-based)"
+          ],
+          [
+            "too few neighbors within radius r",
+            "Distance-based detection"
+          ],
+          [
+            "low probability under a fitted model",
+            "Statistical method"
+          ],
+          [
+            "cannot be rebuilt well from a compact form",
+            "Reconstruction-based method"
+          ],
+          [
+            "learn only the normal class",
+            "One-class model"
+          ],
+          [
+            "extreme values hide one another",
+            "Masking"
+          ]
+        ],
+        "confusions": [
+          [
+            "Contextual vs. Behavioral Attributes",
+            "Contextual xác định bối cảnh (ngày, địa điểm). Behavioral là giá trị được đánh giá (nhiệt độ)."
+          ],
+          [
+            "Outlier vs. Novelty Detection",
+            "Novelty sau khi xác nhận được coi là bình thường. Outlier vẫn là bất thường."
+          ],
+          [
+            "LOF ≈ 1 vs. LOF ≫ 1",
+            "Gần 1 là mật độ giống láng giềng. Lớn hơn 1 nhiều là thưa hơn láng giềng, đáng nghi."
+          ]
+        ],
+        "formulaGroups": [
+          {
+            "title": "IQR, mật độ và sai số tái tạo",
+            "items": [
+              {
+                "title": "IQR và hàng rào boxplot",
+                "lines": [
+                  "IQR = Q₃ − Q₁",
+                  "Hàng rào dưới = Q₁ − 1.5 × IQR",
+                  "Hàng rào trên = Q₃ + 1.5 × IQR"
+                ]
+              },
+              {
+                "title": "Reachability distance và LRD",
+                "lines": [
+                  "reach-distₖ(p, o) = max(k-distance(o), d(p, o))",
+                  [
+                    "lrdₖ(p) =",
+                    [
+                      "1",
+                      "trung bình reach-distₖ(p, o)"
+                    ]
+                  ]
+                ],
+                "note": "Lấy trung bình qua các láng giềng o của p."
+              },
+              {
+                "title": "Local Outlier Factor",
+                "lines": [
+                  [
+                    "LOFₖ(p) = trung bình của",
+                    [
+                      "lrdₖ(o)",
+                      "lrdₖ(p)"
+                    ]
+                  ]
+                ],
+                "note": "Lấy trung bình qua các láng giềng o. LOF gần 1 nghĩa là mật độ địa phương tương đương."
+              },
+              {
+                "title": "Lỗi tái tạo",
+                "lines": [
+                  "score(x) = ‖x − x̂‖²"
+                ],
+                "note": "x̂ là bản tái tạo từ mô hình."
+              },
+              {
+                "title": "Z-score và Grubbs",
+                "lines": [
+                  [
+                    "z =",
+                    [
+                      "|x − μ|",
+                      "σ"
+                    ]
+                  ]
+                ],
+                "note": "So z với ngưỡng của kiểm định Grubbs."
+              },
+              {
+                "title": "DB(r, π)-outlier",
+                "lines": [
+                  [
+                    [
+                      "số điểm trong bán kính r",
+                      "|D|"
+                    ],
+                    "≤ π"
+                  ]
+                ]
+              },
+              {
+                "title": "Điểm histogram",
+                "lines": [
+                  [
+                    "score =",
+                    [
+                      "1",
+                      "tỷ lệ dữ liệu trong bin"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "title": "Sparsity coefficient",
+                "lines": [
+                  [
+                    "S(C) =",
+                    [
+                      "n(C) − fᵏ n",
+                      "√[fᵏ (1 − fᵏ) n]"
+                    ]
+                  ]
+                ],
+                "note": "f = 1/φ, với φ là số khoảng equal-depth trên mỗi chiều. k là số chiều đang xét."
+              }
+            ]
+          }
         ]
-      }
+      },
+      "examTopic": "Outlier detection"
     }
   ]
 }

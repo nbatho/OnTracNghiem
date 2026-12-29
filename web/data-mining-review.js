@@ -34,7 +34,100 @@ function renderTheory({ terms, note }) {
   return block;
 }
 
-function renderChapterGuide({ topics, questionSlugs }, chapterId, questionById) {
+function mathNode(tag, value) {
+  const node = document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
+  if (value) node.textContent = value;
+  return node;
+}
+
+// A formula line is plain text or a list of text parts and [numerator, denominator] pairs.
+function renderFormulaLine(line) {
+  const row = mathNode('mrow');
+  for (const [index, part] of [line].flat().entries()) {
+    if (index > 0) {
+      const space = mathNode('mspace');
+      space.setAttribute('width', '0.25em');
+      row.append(space);
+    }
+    if (typeof part === 'string') {
+      row.append(mathNode('mtext', part));
+    } else {
+      const fraction = mathNode('mfrac');
+      fraction.append(mathNode('mtext', part[0]), mathNode('mtext', part[1]));
+      row.append(fraction);
+    }
+  }
+  const math = mathNode('math');
+  math.append(row);
+  const expression = element('div', '', 'formula-expression');
+  expression.append(math);
+  return expression;
+}
+
+function renderFormulaGroup({ title, items }) {
+  const group = element('div', '', 'formula-group');
+  const cards = element('ul', '', 'formula-cards');
+  for (const { title: name, lines = [], note } of items) {
+    const card = element('li', '', 'formula-card');
+    card.append(element('h5', name), ...lines.map(renderFormulaLine));
+    if (note) card.append(element('p', note, 'formula-note'));
+    cards.append(card);
+  }
+  group.append(element('h4', title), cards);
+  return group;
+}
+
+function renderTable(headers, rows, className) {
+  const wrapper = element('div', '', 'mining-table');
+  const table = element('table', '', className);
+  const head = table.createTHead().insertRow();
+  for (const name of headers) {
+    const cell = element('th', name);
+    cell.scope = 'col';
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    for (const value of values) row.insertCell().append(value);
+  }
+  wrapper.append(table);
+  return wrapper;
+}
+
+function english(text) {
+  const node = element('span', text);
+  node.lang = 'en';
+  return node;
+}
+
+function renderExamOverview({ questions, chapters, mockExams, examMinutes }) {
+  const section = document.getElementById('exam-overview');
+  const size = mockExams[0].length;
+  const heading = element('h2', 'Đề thi cuối kỳ');
+  heading.id = 'exam-overview-title';
+  const count = (id, calculation) => String(questions.filter(question =>
+    Object.hasOwn(question.chapters, `dm${id}`) && (question.kind === 'calculation') === calculation).length);
+  const rows = chapters.map(({ id, examTopic }) => {
+    const link = element('a', examTopic);
+    link.href = `#chuong-${id}`;
+    link.lang = 'en';
+    return [link, String(id), count(id, false), count(id, true)];
+  });
+  const practice = element('p');
+  const exams = element('a', `${mockExams.length} đề thi thử`);
+  exams.href = './?subject=data-mining';
+  const calculations = element('a', 'bộ Bài tính toán');
+  calculations.href = './?subject=data-mining&set=calculation';
+  practice.append('Đề hỏi lý thuyết và nguyên lý, nên học kỹ khái niệm trước. Sau đó làm ', exams,
+    ', rồi luyện ', calculations, ' để hiểu cách dùng công thức.');
+  section.append(heading,
+    element('p', `${size} câu trắc nghiệm tiếng Anh, làm trên máy trong ${examMinutes} phút, trung bình ${Math.floor(examMinutes * 60 / size)} giây mỗi câu.`),
+    renderTable(['Nội dung thi', 'Chương', 'Lý thuyết', 'Bài tính'], rows, 'exam-topics'), practice);
+  section.hidden = false;
+}
+
+function renderChapterGuide({ topics, cues, confusions, formulaGroups, questionSlugs }, chapterId, questionById) {
   const guide = element('div', '', 'chapter-study-guide');
   guide.lang = 'vi';
   const jump = element('select', '', 'review-jump');
@@ -46,9 +139,23 @@ function renderChapterGuide({ topics, questionSlugs }, chapterId, questionById) 
     section.append(element('h4', `${index + 1}. ${topic.title}`), renderTheory(topic));
     guide.append(section);
   }
-  guide.append(element('h3', 'Trắc nghiệm lý thuyết'));
+  guide.append(
+    element('h3', 'Từ khóa tiếng Anh và đáp án'),
+    element('p', 'Khi câu hỏi có cụm từ ở cột trái, hãy nghĩ ngay tới khái niệm ở cột phải.'),
+    renderTable(['Cụm từ trong câu hỏi', 'Đáp án cần nghĩ tới'], cues.map(pair => pair.map(english)), 'cue-table'),
+    element('h3', 'Dễ nhầm'),
+  );
+  const pairs = element('dl', '', 'theory-terms');
+  for (const [pair, difference] of confusions) {
+    const name = element('dt', pair);
+    name.lang = 'en';
+    pairs.append(name, element('dd', difference));
+  }
+  guide.append(pairs, element('h3', 'Công thức cần nhớ'), ...formulaGroups.map(renderFormulaGroup),
+    element('h3', 'Trắc nghiệm luyện nhanh'));
   for (const [index, slug] of questionSlugs.entries()) {
-    const { text, textVi, choices, answer, explanationVi, basis, basisUrl } = questionById.get(`dm${chapterId}-${slug}`);
+    const question = questionById.get(`dm${chapterId}-${slug}`);
+    const { text, textVi, choices, answer, explanationVi, basis, basisUrl } = question;
     const exercise = element('div', '', 'chapter-study-exercise');
     const prompt = element('p', text);
     const options = studyList(choices.map(choice => `${choice.id}. ${choice.text}`));
@@ -63,7 +170,9 @@ function renderChapterGuide({ topics, questionSlugs }, chapterId, questionById) 
       element('p', textVi, 'question-translation'), answerText, renderVietnameseSolution(explanationVi));
     const source = element('p', '', 'source');
     source.append(lectureLink(basis, basisUrl));
-    exercise.append(element('h4', `Câu ${index + 1}`), prompt, options, answerDetails, source);
+    exercise.append(element('h4', `Câu ${index + 1}${question.kind === 'calculation' ? ' · Bài tính' : ''}`), prompt);
+    appendContext(exercise, question);
+    exercise.append(options, answerDetails, source);
     guide.append(exercise);
   }
   const headings = [...guide.querySelectorAll('.theory-topic h4, :scope > h3')].slice(1);
@@ -251,7 +360,7 @@ async function initializeReview() {
   try {
     const response = await fetch('./data-mining.json');
     if (!response.ok) throw new Error(`Data Mining review returned HTTP ${response.status}`);
-    const { questions, review: { chapters, references, milestones } } = await response.json();
+    const { questions, mockExams, examMinutes, review: { chapters, references, milestones } } = await response.json();
     const questionById = new Map(questions.map(question => [question.id, question]));
     const availableChapters = milestoneMode ? milestones.map(id => chapters.find(chapter => chapter.id === id)) : chapters;
     const chaptersByHash = new Map(availableChapters.map(chapter => [`#chuong-${chapter.id}`, chapter]));
@@ -310,10 +419,11 @@ async function initializeReview() {
       links.get(activeHash)?.removeAttribute('aria-current');
       links.get(hash).setAttribute('aria-current', 'location');
       picker.value = hash;
-      if (activeHash) window.scrollTo(0, 0);
+      if (activeHash) (milestoneMode ? document.body : layout).scrollIntoView();
       activeHash = hash;
     }
 
+    if (!milestoneMode) renderExamOverview({ questions, chapters, mockExams, examMinutes });
     showChapter();
     picker.addEventListener('change', () => { location.hash = picker.value; });
     window.addEventListener('hashchange', showChapter);

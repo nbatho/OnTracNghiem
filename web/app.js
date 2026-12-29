@@ -499,13 +499,17 @@ function showBank(graded, excluded) {
 function initialize({ questions: graded, excluded = [], lms, history, chapters: labels, topics = {}, levels = {}, mockExams = [], examMinutes }) {
   const levelIds = Object.keys(levels);
   const chapterIds = labels ? Object.keys(labels) : [...new Set(graded.flatMap(question => Object.keys(question.chapters)))].sort();
-  const chapters = chapterIds.map(chapter => [
+  const chapterLists = list => chapterIds.map(chapter => [
     chapter,
-    graded.filter(question => Object.hasOwn(question.chapters, chapter))
+    list.filter(question => Object.hasOwn(question.chapters, chapter))
       .sort((left, right) => levelIds.indexOf(left.level) - levelIds.indexOf(right.level)
         || left.chapters[chapter] - right.chapters[chapter]),
   ]);
-  scopes.set('all', [...new Set([...chapters.flatMap(([, list]) => list), ...graded])]);
+  const bankOrder = list => [...new Set([...chapterLists(list).flatMap(([, group]) => group), ...list])];
+  const calculations = graded.filter(question => question.kind === 'calculation');
+  const chapters = chapterLists(graded);
+  // Calculations stay in their own set so that theory practice and saved progress keep the exam format.
+  scopes.set('all', bankOrder(graded.filter(question => question.kind !== 'calculation')));
   for (const [chapter, chapterQuestions] of chapters) {
     scopeLabels.set(chapter, labels?.[chapter] ?? `Chương ${chapter.slice(1)}`);
     if (!isMining) scopes.set(chapter, chapterQuestions);
@@ -531,6 +535,8 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
       scopeLabels.set('slide-practice', 'Câu chuyên sâu theo slide');
       scopes.set('slide-practice', graded.filter(question => Object.hasOwn(topics, question.topic)));
     }
+    scopeLabels.set('calculation', 'Bài tính toán');
+    scopes.set('calculation', bankOrder(calculations));
   } else {
     scopeLabels.set('lms', 'LMS');
     scopes.set('lms', lms);
@@ -559,17 +565,17 @@ function initialize({ questions: graded, excluded = [], lms, history, chapters: 
     chapterFilter.value = chapterIds.includes(lastChapter) ? lastChapter : '';
     const url = new URL(location.href);
     const requested = url.searchParams.get('set');
-    const linkedSet = ['concept', 'calculation'].includes(requested) ? 'all' : requested;
+    const linkedSet = requested === 'concept' ? 'all' : requested;
     if (scopes.has(linkedSet)) {
       scopeInput.value = linkedSet;
       chapterFilter.value = levelInput.value = '';
       url.searchParams.delete('set');
       window.history.replaceState(null, '', url);
     }
-    byId('subject-summary').textContent = `${graded.length} câu lý thuyết · ${chapterIds.length} chương theo slide · ${mockExams.length} đề thi thử · ${mockExams[0].length} câu / ${examMinutes} phút`;
+    byId('subject-summary').textContent = `${graded.length - calculations.length} câu lý thuyết · ${calculations.length} bài tính · ${chapterIds.length} chương theo slide · ${mockExams.length} đề thi thử · ${mockExams[0].length} câu / ${examMinutes} phút`;
     byId('open-bank').querySelector('span').textContent = 'Xem tất cả câu hỏi';
     byId('open-bank').addEventListener('click', () => {
-      mining.initializeQuestionBank(scopes.get('all'), labels, levels);
+      mining.initializeQuestionBank([...scopes.get('all'), ...scopes.get('calculation')], labels, levels);
     }, { once: true });
   } else {
     byId('subject-summary').textContent = `${number.format(graded.length)} câu trong ngân hàng · ${chapterIds.length} chương · Có bộ LMS và ôn mốc lịch sử, trích dẫn`;
